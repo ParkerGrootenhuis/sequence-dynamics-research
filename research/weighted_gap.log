@@ -1,0 +1,3 @@
+PASS 564 {'singleton': 56, 'double': 276, 'other': 40, 'shield': 192}
+examples {'singleton': ((-7, 1, 2, -7), 5, ('singleton', 5, (-28,))), 'double': ((-7, 1, 2, -8), 5, ('double', 5, (-14, -15))), 'other': ((-7, 1, 5, -7), 5, ('other', 5, (-16, 2, -16))), 'shield': ((-7, 1, 2, -8, 1, 7, -7), 10, ('shield', 8, (-18, 1, 15, -2, -22)))}
+PASS arbitrary precision

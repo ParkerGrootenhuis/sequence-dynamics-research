@@ -1,0 +1,17 @@
+rule,count,generation,population,max_value_seen,last_window_factor,cycle_start:period,stop,initial_lengths
+edge_difference,1+abs(p-l),2,2,1,1.414213562,1:1,exact cycle,1 2 2
+run_gradient,k+abs(p-l),32,210476,5,1.442667256,,population cap,1 2 2 4 4 8 16 20 34 48 66 96 138 198 286 378 550 816
+roughness,"1+max(p,k,l)-min(p,k,l)",57,172630,4,1.162560452,,population cap,1 2 4 4 8 16 20 36 50 64 84 110 136 166 204 240 306 368
+minimum,"min(nonzero p,k,l)",5,6,2,1.430969081,4:1,exact cycle,1 2 2 4 6 6
+median,"median(p,k,l)",2,2,1,1.414213562,1:1,exact cycle,1 2 2
+local_range,1+abs(k-l),40,151352,3,1.327242014,,population cap,1 2 4 6 8 14 18 24 32 42 44 60 76 86 106 136 170 224
+value_gradient,1+abs(u-w),2,2,1,1.414213562,1:1,exact cycle,1 2 2
+value_difference,1+abs(v-w),3,4,2,1.587401052,2:1,exact cycle,1 2 4 4
+mixed_difference,1+abs(k-w),21,177354,3,1.767626686,,population cap,1 2 4 6 8 12 18 26 40 66 114 206 386 740 1440 2834 5614 11166
+parity,1+(p+k+l)%2,150,144,2,1.006698908,,generation cap,1 2 4 6 6 8 8 10 12 12 14 16 16 18 20 22 24 26
+xor,"max(1,p xor k xor l)",43,179120,3,1.312695867,,population cap,1 2 2 4 6 8 8 10 16 20 22 32 42 56 72 84 112 144
+equal_neighbors,k+int(p==l),37,203232,4,1.358715379,,population cap,1 2 4 6 6 8 10 14 20 26 40 56 84 116 168 232 320 442
+min_plus,"k+min(p,l)",39,175060,5,1.342231827,,population cap,1 2 2 4 6 6 10 14 16 26 38 46 68 94 116 154 216 286
+peak,k+int(k>p and k>l),32,179014,4,1.435314863,,population cap,1 2 4 6 8 12 16 22 32 44 60 88 130 170 252 388 500 746
+valley,k+int(k<p and k<l),42,155230,3,1.295606778,,population cap,1 2 2 4 6 6 8 10 14 20 26 38 50 70 90 124 168 212
+second_difference,1+abs(p+l-2*k),29,218274,5,1.476515379,,population cap,1 2 4 8 12 18 26 44 64 90 144 206 294 458 678 950 1406 2134

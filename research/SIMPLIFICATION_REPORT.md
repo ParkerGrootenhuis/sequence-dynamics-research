@@ -1,0 +1,29 @@
+# NC2 — selective permanent-cut optimization and timed grammar
+
+## Input and scope
+Seed 1, generation zero. NC2 emits (p+k+l,v) for each maximal run v^k. Input: the previously verified 4190-state maximal permanent-boundary grammar. This continuation does not change the underlying sequence or independently redo the inherited polynomial factorization.
+
+## Exact selective splitting
+Let E(i) be the ordered offspring of a maximal atom i. Close the set of pairs within E(i) under T(i,j)=(last(E(i)),first(E(j))). There are 8833 pairs and 11 directed cycles (3 of length 3, 7 of length 6, 1 of length 8). Every pair belongs to a permanent cut of the maximal grammar. Any subset C of the pairs such that T(C) is contained in C is safe for a coarsened grammar: concatenate maximal offspring in order, split only at pairs in C, and retain each unsplit tuple as a compound. The old compound boundaries persist since their descendant pairs are selected. Thus no regrouping across an old compound boundary is required. The compound's exact exterior signals are those of its first and last constituent. This produces an ordinary autonomous ordered grammar if the compound-state search closes. Independent literal row and adjacency checks verify the resulting grammar without assuming the cut-selection construction is correct.
+
+For each cycle choose a horizon h (negative means exclude basin); select exactly those pairs at distance <= h from its eventual cycle. This is forward closed. Uniform horizon 12 yields 4067 states. A two-pass coordinate optimization, testing 398 horizon vectors, yields 3818 states with horizons (3,14,11,8,13,12,-1,1,5,9,4) in the deterministic cycle order of coarsen.py. A further 1200-step randomized local search uses legal individual insertions (successor selected) or removals (no selected predecessor); the final 4775-pair set is forward closed. 112 accepted moves reduced the count to 3735. Search minimizes lexicographically number of states, maximum word length, and total stored word symbols; not an exhaustive global optimization.
+
+| metric | original | maximal | cycle-optimized | local-optimized |
+|---|---:|---:|---:|---:|
+| autonomous states | 4393 | 4190 | 3818 | 3735 |
+| distinct words | 4393 | 2800 | 3506 | 3437 |
+| population quotient | 4280 | 4031 | 3668 | 3587 |
+| maximum word length | 2998 | 72 | 109 | 109 |
+| median word length | 462 | 12 | 24 | 24 |
+| stored word symbols | 2461841 | 59722 | 105494 | 104677 |
+
+The new best is 14.98% fewer states than original and 10.86% fewer than maximal. Maximal still wins on distinct words and length. The last new local-optimized state arrives at generation 51, one state. The exact ordered-word quotient merges no further states. All 3735 local-optimized ordered rows and 7998 adjacent pairs pass literal and exterior-signal checks. The 3818-state intermediate also passes all 8073 pairs. Archived population checks 0..200 and literal words 0..24 pass for both. Local verification is a finite inductive proof for all generations.
+
+## Additional algebraic negative results on maximal grammar
+Compute the first 128 length outputs for each atom modulo 2^64. There are 4031 different signatures, exactly matching the already certified count-only equitable partition. Therefore no two distinct classes have identical full population histories. Also test every possible two-class sum, using positivity of initial weights to exclude summands no shorter than the target and a linear modular fingerprint for efficient lookup; compare all 128 coordinates on a match. No equality A=B+C occurs even modulo 2^64 in these 128 outputs, including repeated summands. Thus no exact two-term positive decomposition exists in this catalogue. Three-or-more-term, signed, or alternative state representations are not excluded. Fingerprints are only necessary conditions; no positive identity is accepted on the strength of a hash.
+
+## Timed reproduction (different representation)
+In the maximal graph, 2197 of 4190 states have one child and the remaining 1993 branch. All unary paths terminate at branching states (no unary cycles); maximum wait to first branching is 8 steps. Define entry ports as the root and all offspring of branching states (2005 types). A port has a deterministic list of phase words up to and including its first branching state. At the next step it emits the ordered ports from that branching rule. This is an exact variable-duration reproduction grammar, with durations 1..9. The timed simulator's phase-state lists equal the original lists through generation 24, and the path construction proves equality inductively for all times. The full phase dictionary is still needed; 2005 is not the dimension of an ordinary one-step reproduction matrix. Local-optimized graph has 2008 branching states and 2040 timed ports, max duration 8. Different objectives favor different decompositions.
+
+## Reproduce
+Unzip this handoff preserving directories. `nc2_reduction/` contains the exact input and the independent verifier dependencies. From `nc2_simplification/`, run `python explore.py` (NumPy), `python coarsen.py`, `python optimize.py`, `python local_optimize.py`, `python verify_and_export.py`, `python verify_local.py`. Candidate graph searches are heuristic; all final grammar claims use exact integer verification. `local_graph.json` and `local_catalogue.csv` are the recommended smallest autonomous catalogue, `local_population_quotient.json` the count-only version, `maximal_timed_grammar.json` the smallest timed entry-port representation found here. `locally_optimized_compound.json` includes the retained cut set and compound decomposition. The prior full handoff is included as a nested archive. No claim of global minimality, all-seed completeness, or reduction of the inherited degree-1533 Perron polynomial.

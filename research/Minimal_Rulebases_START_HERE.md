@@ -1,0 +1,24 @@
+# Exploratory minimal rulebases — first screen
+
+This supplement uses the definitions in Combined_Research_START_HERE_with_Stuttering.md. It does not change any existing research project. All new rules start with the one-token seed (1). Names are provisional; no literature/priority search was performed. Results other than the explicit proofs below and exact detected word cycles are finite observations, not asymptotic theorems.
+
+## Run-based rules
+For each maximal run v^k, emit (f,v) simultaneously. p,l denote preceding and following run lengths, u,w their values. Missing neighbors have length and value zero. The minimum rule ignores missing lengths; the median rule uses zeros then clamps the result to >=1. Integer tokens, not decimal digits. `screen.py` specifies all sixteen variants. It stops at generation 150, first population >=150000, or an exact repeated word (stored for length <=5000). Recent factors are endpoint geometric ratios over up to 20 transitions; for cycles they may include the startup and should not be interpreted as a growth constant.
+
+### The mixed-difference rule: exact growth constant 2
+Take f=1+abs(k-w). At generation 7 the exact word (zero-based positions 7 through 15) contains (2,3,1)^3, as verified by extend.py. If an input contains a contiguous length L>=9 periodic segment with three distinct values 1,2,3 in cyclic order, positions 2 through L-2 (one-based within the segment) are singleton runs with the next value known. Their outputs are (w,v) because 1+abs(1-w)=w. The concatenated outputs are again a cyclic ordering of three distinct values repeated, length 2(L-3). Thus a segment of length L>=6+3*2^j exists at generation 7+j by induction. Since every input run emits exactly two tokens, N_n<=2^n. Consequently N_n=Theta(2^n), lim N_n^(1/n)=2, and the minimal growth polynomial is x-2. This does not establish convergence of N_n/2^n to a particular constant or exact eventual doubling. The finite witness and simple induction suffice.
+
+### Parity rule
+f=1+((p+k+l) mod 2). Alphabet {1,2} by construction; at n=3000 length 3012. For n>=1 all observed increments through generation 3000 are 0 or 2. No proof of monotonicity or linear growth; N_n/n is not an established limit. The word keeps rearranging. `parity_extended.csv` provides the entire length history.
+
+## RG variants
+`rg_screen.py` specifies the baseline RG-F and seven modifications, one change at a time. It compares baseline dynamics with the archived `rgf_reference.py` for the first 70 steps. Each green identity is assigned on fusion; successful feeding preserves identity; decay or fusion terminates it. Age is generation minus birth generation, not number of states inclusive. A repeated word need not imply a repeated identity assignment. Cap: generation 200 or population >=40000 (cycles detected for stored words of length <=2000). `peak_red` is just a count bonus k+1 for every red run, not a local-peak test. One-pass fusion can leave identical adjacent tokens for next step; red-only fusion leaves identical adjacent greens alone. The one-pass rule agrees with RG-F on the measured trajectory through n=175 only.
+
+### One-sided feeding (one_neighbor)
+A green is a candidate with at least one immediate red neighbor. It requests one unit from every immediate red neighbor, gains exactly the number consumed, and becomes red if not fed. Conflicts are rejected simultaneously using demands of all original candidates. All other RG-F rules unchanged. At n=10000 the population is 238. Green ID 319 was born at n=261, remains continuously present through n=10000, and has magnitude 12115 (birth magnitude 127). This is an exact finite simulation with identity tracking, NOT a proof of immortality. Investigate repeating local donor renewal, potential shielding from disturbances, and whether that individual lives forever. `one_neighbor_extended.csv` records its position and magnitude and population metrics through n=10000.
+
+### Difference-red reproduction: exact exponential mass, constant population
+Change red reproduction to (1+abs(k-v),v). For a lone R_a, k=1 and a>=1, the two emitted tokens are both a, so fusion gives G_(2a). Alone, that green cannot feed; it turns into R_(2a). Thus s_(2j)=(2^j), s_(2j+1)=(-2^(j+1)), N_n=1, M_n=2^ceil(n/2). Exact mass exponent sqrt(2), population exponent 1. Green lifespan is zero completed transitions in this seed orbit. The 201-state regression check is in extend.py; the induction above proves all times.
+
+## Reproduce
+Python 3 standard library only. Run `python screen.py`, `python rg_screen.py`, `python extend.py` from this directory. CSVs store the complete screens and extended trajectories. The original RG-F reference is included for comparison. No new mathematical certificate is claimed for other rules. Future priority: one-sided green immortality and parity-rule growth law, plus the local-range and XOR run rules if looking for complex reproductive chemistries.
