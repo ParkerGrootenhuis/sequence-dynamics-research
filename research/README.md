@@ -11,6 +11,7 @@ The reports here are reading copies. Paths and commands in the original reports 
 | NC Max | [Population theorem](NC_Max_START_HERE.md) | [Exact growth](NC_Max_exact_growth_handoff.zip) |
 | Neighbour-Sum | [Growth theorem](Neighbour_sum_START_HERE.md) | [Exact growth](Neighbour_sum_exact_growth_handoff.zip) |
 | Stuttering Look-and-Say | [Reconstruction](Stuttering_look_and_say_START_HERE.md) | [Working files](Stuttering_look_and_say_reconstruction.zip) |
+| Increment-and-annihilate | [Report](increment-annihilate/REPORT.md) | [Code and data](increment-annihilate/) |
 | One-sided RG | [Checkpoint 44](CHECKPOINT_44.md) · [History](RG_CHECKPOINTS.md) | [RG44](One_Sided_RG_Working_Handoff_RG44.zip) |
 | RG-F | [Precursor report](RG_F_PRECURSOR_REPORT.md) | [Working files](RG_F_precursor_research_handoff.zip) |
 | Minimal rulebases | [Exploration](Minimal_Rulebases_START_HERE.md) | [Working files](Minimal_Rulebase_Exploration_Handoff.zip) |

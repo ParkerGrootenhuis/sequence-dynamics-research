@@ -1,0 +1,168 @@
+2 1 2 R :: CYCLE period=3 (entered by 4) max=5 L=4
+2 1 2 L :: CYCLE period=3 (entered by 4) max=5 L=4
+2 1 3 R :: FAST_GROWTH n=30 L>3000000
+2 1 3 L :: FAST_GROWTH n=30 L>3000000
+3 1 2 L :: CYCLE period=6 (entered by 8) max=6 L=5
+3 1 2 R :: CYCLE period=6 (entered by 8) max=6 L=5
+3 1 3 L :: FAST_GROWTH n=53 L>3000000
+3 2 2 L :: CYCLE period=1 (entered by 4) max=5 L=5
+3 1 3 R :: FAST_GROWTH n=53 L>3000000
+3 2 2 R :: CYCLE period=1 (entered by 4) max=5 L=5
+3 2 3 L :: FAST_GROWTH n=3801 L>3000000
+4 1 2 L :: CYCLE period=15 (entered by 16) max=6 L=3
+4 1 2 R :: CYCLE period=15 (entered by 16) max=6 L=3
+4 1 3 L :: FAST_GROWTH n=75 L>3000000
+3 2 3 R :: FAST_GROWTH n=3801 L>3000000
+4 2 2 L :: DIES at n=3 max=2
+4 2 2 R :: DIES at n=3 max=2
+4 2 3 L :: DIES at n=5 max=4
+4 2 3 R :: DIES at n=5 max=4
+4 1 3 R :: FAST_GROWTH n=75 L>3000000
+4 3 2 L :: TIMEOUT
+4 3 2 R :: TIMEOUT
+4 3 3 L :: TIMEOUT
+5 1 2 L :: CYCLE period=20 (entered by 32) max=9 L=8
+5 1 2 R :: CYCLE period=20 (entered by 32) max=9 L=8
+4 3 3 R :: TIMEOUT
+5 1 3 L :: FAST_GROWTH n=97 L>3000000
+5 2 2 L :: CYCLE period=2 (entered by 4) max=4 L=3
+5 1 3 R :: FAST_GROWTH n=97 L>3000000
+5 2 2 R :: CYCLE period=2 (entered by 4) max=4 L=3
+5 2 3 R :: FAST_GROWTH n=84 L>3000000
+5 2 3 L :: FAST_GROWTH n=84 L>3000000
+5 3 2 R :: FAST_GROWTH n=3675 L>3000000
+5 3 3 L :: FAST_GROWTH n=66 L>3000000
+5 3 3 R :: FAST_GROWTH n=66 L>3000000
+6 1 2 L :: CYCLE period=16251 (entered by 16384) max=76 L=21
+6 1 2 R :: CYCLE period=16251 (entered by 16384) max=76 L=21
+6 1 3 L :: FAST_GROWTH n=119 L>3000000
+6 1 3 R :: FAST_GROWTH n=119 L>3000000
+6 2 2 L :: DIES at n=4 max=2
+6 2 2 R :: DIES at n=4 max=2
+6 2 3 L :: DIES at n=7 max=4
+6 2 3 R :: DIES at n=7 max=4
+6 3 2 L :: DIES at n=3 max=2
+6 3 2 R :: DIES at n=3 max=2
+6 3 3 L :: DIES at n=5 max=4
+6 3 3 R :: DIES at n=5 max=4
+7 1 2 L :: CYCLE period=42 (entered by 64) max=10 L=4
+7 1 2 R :: CYCLE period=42 (entered by 64) max=10 L=4
+7 1 3 L :: FAST_GROWTH n=141 L>3000000
+7 1 3 R :: FAST_GROWTH n=141 L>3000000
+7 2 2 L :: CYCLE period=3 (entered by 8) max=4 L=2
+7 2 2 R :: CYCLE period=3 (entered by 8) max=4 L=2
+7 2 3 L :: FAST_GROWTH n=110 L>3000000
+5 3 2 L :: FAST_GROWTH n=3675 L>3000000
+7 2 3 R :: FAST_GROWTH n=110 L>3000000
+7 3 2 L :: TIMEOUT
+7 3 2 R :: TIMEOUT
+7 3 3 L :: FAST_GROWTH n=103 L>3000000
+8 1 2 L :: CYCLE period=63 (entered by 64) max=10 L=3
+7 3 3 R :: FAST_GROWTH n=103 L>3000000
+8 1 2 R :: CYCLE period=63 (entered by 64) max=10 L=3
+8 1 3 L :: FAST_GROWTH n=163 L>3000000
+8 1 3 R :: FAST_GROWTH n=163 L>3000000
+8 2 2 L :: DIES at n=5 max=2
+8 2 2 R :: DIES at n=5 max=2
+8 2 3 L :: DIES at n=9 max=4
+8 2 3 R :: DIES at n=9 max=4
+8 3 2 L :: TIMEOUT
+8 3 2 R :: TIMEOUT
+8 3 3 R :: FAST_GROWTH n=90 L>3000000
+8 3 3 L :: FAST_GROWTH n=90 L>3000000
+9 1 2 L :: CYCLE period=72 (entered by 128) max=15 L=14
+9 1 2 R :: CYCLE period=72 (entered by 128) max=15 L=14
+9 1 3 L :: FAST_GROWTH n=185 L>3000000
+9 1 3 R :: FAST_GROWTH n=185 L>3000000
+9 2 2 L :: CYCLE period=4 (entered by 8) max=4 L=3
+9 2 2 R :: CYCLE period=4 (entered by 8) max=4 L=3
+9 2 3 L :: FAST_GROWTH n=139 L>3000000
+9 2 3 R :: FAST_GROWTH n=139 L>3000000
+9 3 2 L :: DIES at n=4 max=2
+9 3 2 R :: DIES at n=4 max=2
+9 3 3 L :: DIES at n=7 max=4
+9 3 3 R :: DIES at n=7 max=4
+10 1 2 L :: OPEN N=2000000 max=527 at 541996 mean[N/4,N/2]=394.0 mean[N/2,N]=369.0 maxGrowthExp=0.056 L=359
+10 1 2 R :: OPEN N=2000000 max=527 at 541996 mean[N/4,N/2]=394.0 mean[N/2,N]=369.0 maxGrowthExp=0.056 L=359
+10 1 3 L :: FAST_GROWTH n=207 L>3000000
+10 2 2 L :: DIES at n=6 max=2
+10 2 2 R :: DIES at n=6 max=2
+10 2 3 L :: DIES at n=11 max=4
+10 2 3 R :: DIES at n=11 max=4
+10 1 3 R :: FAST_GROWTH n=207 L>3000000
+10 3 2 L :: TIMEOUT
+10 3 2 R :: TIMEOUT
+10 3 3 L :: FAST_GROWTH n=116 L>3000000
+10 3 3 R :: FAST_GROWTH n=116 L>3000000
+11 1 2 R :: OPEN N=2000000 max=944 at 1755241 mean[N/4,N/2]=655.1 mean[N/2,N]=736.3 maxGrowthExp=0.167 L=750
+11 1 2 L :: OPEN N=2000000 max=944 at 1755241 mean[N/4,N/2]=655.1 mean[N/2,N]=736.3 maxGrowthExp=0.167 L=750
+11 1 3 L :: FAST_GROWTH n=229 L>3000000
+11 2 2 L :: CYCLE period=5 (entered by 8) max=4 L=2
+11 2 2 R :: CYCLE period=5 (entered by 8) max=4 L=2
+11 1 3 R :: FAST_GROWTH n=229 L>3000000
+11 2 3 L :: FAST_GROWTH n=170 L>3000000
+11 2 3 R :: FAST_GROWTH n=170 L>3000000
+11 3 2 L :: TIMEOUT
+11 3 2 R :: TIMEOUT
+11 3 3 L :: FAST_GROWTH n=121 L>3000000
+11 3 3 R :: FAST_GROWTH n=121 L>3000000
+12 1 2 R :: OPEN N=2000000 max=1360 at 1206670 mean[N/4,N/2]=1101.8 mean[N/2,N]=1125.1 maxGrowthExp=0.161 L=1094
+12 1 3 L :: FAST_GROWTH n=251 L>3000000
+12 1 2 L :: OPEN N=2000000 max=1360 at 1206670 mean[N/4,N/2]=1101.8 mean[N/2,N]=1125.1 maxGrowthExp=0.161 L=1094
+12 2 2 L :: DIES at n=7 max=2
+12 2 2 R :: DIES at n=7 max=2
+12 2 3 L :: DIES at n=13 max=4
+12 2 3 R :: DIES at n=13 max=4
+12 3 2 L :: DIES at n=5 max=2
+12 3 2 R :: DIES at n=5 max=2
+12 3 3 L :: DIES at n=9 max=4
+12 3 3 R :: DIES at n=9 max=4
+13 1 2 L :: CYCLE period=156 (entered by 256) max=17 L=7
+13 1 2 R :: CYCLE period=156 (entered by 256) max=17 L=7
+12 1 3 R :: FAST_GROWTH n=251 L>3000000
+13 1 3 L :: FAST_GROWTH n=273 L>3000000
+13 2 2 L :: CYCLE period=6 (entered by 8) max=4 L=2
+13 2 2 R :: CYCLE period=6 (entered by 8) max=4 L=2
+13 1 3 R :: FAST_GROWTH n=273 L>3000000
+13 2 3 L :: FAST_GROWTH n=202 L>3000000
+13 2 3 R :: FAST_GROWTH n=202 L>3000000
+13 3 2 L :: TIMEOUT
+13 3 2 R :: TIMEOUT
+13 3 3 L :: FAST_GROWTH n=146 L>3000000
+13 3 3 R :: FAST_GROWTH n=146 L>3000000
+14 1 2 L :: OPEN N=2000000 max=3690 at 1932867 mean[N/4,N/2]=2701.1 mean[N/2,N]=3064.8 maxGrowthExp=0.362 L=3389
+14 1 2 R :: OPEN N=2000000 max=3690 at 1932867 mean[N/4,N/2]=2701.1 mean[N/2,N]=3064.8 maxGrowthExp=0.362 L=3389
+14 1 3 L :: FAST_GROWTH n=295 L>3000000
+14 2 2 L :: DIES at n=8 max=2
+14 2 2 R :: DIES at n=8 max=2
+14 2 3 L :: DIES at n=15 max=4
+14 2 3 R :: DIES at n=15 max=4
+14 1 3 R :: FAST_GROWTH n=295 L>3000000
+14 3 2 L :: TIMEOUT
+14 3 2 R :: TIMEOUT
+14 3 3 L :: FAST_GROWTH n=152 L>3000000
+15 1 2 L :: CYCLE period=210 (entered by 256) max=18 L=4
+15 1 2 R :: CYCLE period=210 (entered by 256) max=18 L=4
+14 3 3 R :: FAST_GROWTH n=152 L>3000000
+15 1 3 L :: FAST_GROWTH n=317 L>3000000
+15 2 2 L :: CYCLE period=7 (entered by 16) max=4 L=2
+15 2 2 R :: CYCLE period=7 (entered by 16) max=4 L=2
+15 1 3 R :: FAST_GROWTH n=317 L>3000000
+15 2 3 L :: FAST_GROWTH n=234 L>3000000
+15 3 2 L :: DIES at n=6 max=2
+15 3 2 R :: DIES at n=6 max=2
+15 3 3 L :: DIES at n=11 max=4
+15 3 3 R :: DIES at n=11 max=4
+16 1 2 L :: CYCLE period=255 (entered by 256) max=18 L=3
+16 1 2 R :: CYCLE period=255 (entered by 256) max=18 L=3
+15 2 3 R :: FAST_GROWTH n=234 L>3000000
+16 1 3 L :: FAST_GROWTH n=339 L>3000000
+16 2 2 L :: DIES at n=9 max=2
+16 2 2 R :: DIES at n=9 max=2
+16 2 3 L :: DIES at n=17 max=4
+16 2 3 R :: DIES at n=17 max=4
+16 1 3 R :: FAST_GROWTH n=339 L>3000000
+16 3 2 L :: TIMEOUT
+16 3 2 R :: TIMEOUT
+16 3 3 L :: FAST_GROWTH n=177 L>3000000
+16 3 3 R :: FAST_GROWTH n=177 L>3000000
