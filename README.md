@@ -16,6 +16,7 @@ The reports below document the results and their assumptions. The archive includ
 | NC Max | [Cubic growth and periodic correction](research/NC_Max_START_HERE.md) | [Growth polynomial](research/NC_Max.csv) |
 | Neighbour-Sum | [Proof of exponential growth factor 2](research/Neighbour_sum_START_HERE.md) | [Growth polynomial](research/Neighbour_sum.csv) |
 | Stuttering Look-and-Say | [Reconstruction of Comes’s result](research/Stuttering_look_and_say_START_HERE.md) | [Degree 415 polynomial](research/Stuttering_look_and_say.csv) |
+| Triple-reduction Look-and-Say | [Linear growth and open limits](research/triple-reduction/) | [Growth certificates](research/triple-reduction/growth/proof.md) · [Digit counts](research/triple-reduction/digits/ratios.csv) |
 | One-sided RG | [Checkpoint 44](research/CHECKPOINT_44.md). The square-root asymptotic remains open. | [Local verification code](research/weighted_gap.py) |
 | RG-F | [Precursor bounds](research/RG_F_PRECURSOR_REPORT.md). The growth rate remains open. | [Rule](research/RG_F_reference_rule.md) |
 | Minimal rulebases | [Exploratory results](research/Minimal_Rulebases_START_HERE.md) | [Run data](research/run_summary.csv) · [RG data](research/rg_summary.csv) |

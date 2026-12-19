@@ -1,0 +1,7 @@
+__pycache__/
+*.npz
+tail*.bin
+/catalogue/exports/
+/growth/enclosure
+/models/edge
+/digits/ratio
