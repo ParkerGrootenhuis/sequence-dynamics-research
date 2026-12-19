@@ -22,7 +22,6 @@ research/<project-name>/     lowercase words joined by hyphens
   REPORT.md or *_START_HERE.md   the main write-up
   code/                      programs (C, C++, Python); no compiled binaries
   data/                      small saved outputs and tables (keep files under about 1 MB)
-  *.zip                      the original working archive, if any
 ```
 
 Older projects keep their original file names; their README maps the names to contents.
@@ -36,7 +35,7 @@ Older projects keep their original file names; their README maps the names to co
 
 ## Large files
 
-Keep files over about 10 MB out of the tree where possible. The preferred home for large archives is a GitHub release, linked from the project README. The existing archives are still in the tree; see the cleanup note in the pull request that introduced this file.
+Do not commit archives or files over about 10 MB. Attach them to a GitHub release and link to the download from the project README. The existing working archives are on the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). The [Publish archives release](.github/workflows/publish-archives.yml) workflow attaches every `.zip` under `research/` to a release with one button; run it before removing a new archive from the tree.
 
 ## Growth polynomials
 

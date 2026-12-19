@@ -2,7 +2,7 @@
 
 [Return to the project guide](../README.md) · [Conventions](../CONVENTIONS.md) · [Polynomial table conventions](POLYNOMIALS.md) · [Original project index](PROJECT_INDEX.md)
 
-Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. For the complete 17 December 2026 handoff, see the [archive instructions](../archive/).
+Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. Working archives are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); for the complete 17 December 2026 handoff, see the [archive instructions](../archive/).
 
 | Folder | Project | Status |
 |---|---|---|

@@ -28,3 +28,6 @@ archive/Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip
 .DS_Store
 Thumbs.db
 *.swp
+
+# The old five-part handoff copy (now on the release)
+archive/handoff.zip.*

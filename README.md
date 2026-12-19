@@ -25,14 +25,14 @@ Every project folder has a README listing its files. See the [research index](re
 ```
 README.md            this guide
 CONVENTIONS.md       status labels, folder template, how to add a project
-research/<project>/  one folder per project: README, reports, code, data, working archive
+research/<project>/  one folder per project: README, reports, code, data
 research/POLYNOMIALS.md   growth-polynomial CSV conventions (shared)
-archive/             the complete 17 December 2026 handoff in five parts, with restore.py
+archive/             how to get the complete 17 December 2026 handoff (attached to a release)
 ```
 
 ## Reproducing results
 
-Each project README says how to run its checks. Most use only the Python standard library or a C/C++ compiler. For all historical dependencies and the full NC2 working tree, restore the complete handoff by following the [archive instructions](archive/).
+Each project README says how to run its checks. Most use only the Python standard library or a C/C++ compiler. Working archives for each project, and the complete handoff with all historical dependencies and the full NC2 working tree, are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); see the [archive instructions](archive/).
 
 Ordinary Conway Look-and-Say appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
 
