@@ -1,0 +1,256 @@
+SSSS EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.3035
+SSSD EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.3035
+SSSC EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.3035
+SSSE EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.3035
+SSDS OPEN after 4000 steps: length 3426, slope(log L vs log n) 1.007, per-step ratio 1.00035, max digit 2
+SSDD OPEN after 4000 steps: length 3426, slope(log L vs log n) 1.007, per-step ratio 1.00035, max digit 2
+SSDC OPEN after 4000 steps: length 3426, slope(log L vs log n) 1.007, per-step ratio 1.00035, max digit 2
+SSDE OPEN after 4000 steps: length 3426, slope(log L vs log n) 1.007, per-step ratio 1.00035, max digit 2
+SSCS EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2443
+SSCD EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2443
+SSCC EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2443
+SSES CYCLE period 6 (entered by 8), length 2
+SSED CYCLE period 6 (entered by 8), length 2
+SSCE EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2443
+SSEC CYCLE period 6 (entered by 8), length 2
+SSEE CYCLE period 6 (entered by 8), length 2
+SDSS CYCLE period 2 (entered by 2), length 1
+SDSD CYCLE period 2 (entered by 2), length 1
+SDSC CYCLE period 2 (entered by 2), length 1
+SDSE CYCLE period 2 (entered by 2), length 1
+SDDS CYCLE period 2 (entered by 2), length 1
+SDDD CYCLE period 2 (entered by 2), length 1
+SDDC CYCLE period 2 (entered by 2), length 1
+SDDE CYCLE period 2 (entered by 2), length 1
+SDCS CYCLE period 2 (entered by 2), length 1
+SDCD CYCLE period 2 (entered by 2), length 1
+SDCC CYCLE period 2 (entered by 2), length 1
+SDCE CYCLE period 2 (entered by 2), length 1
+SDED CYCLE period 2 (entered by 2), length 1
+SDES CYCLE period 2 (entered by 2), length 1
+SDEC CYCLE period 2 (entered by 2), length 1
+SDEE CYCLE period 2 (entered by 2), length 1
+SCSS EXPONENTIAL-ish: length > 6000000 at step 62; ratio of last steps 1.2804
+SCSD EXPONENTIAL-ish: length > 6000000 at step 62; ratio of last steps 1.2804
+SCSC EXPONENTIAL-ish: length > 6000000 at step 62; ratio of last steps 1.2804
+SCDS CYCLE period 9 (entered by 32), length 13
+SCDD CYCLE period 9 (entered by 32), length 13
+SCDC CYCLE period 9 (entered by 32), length 13
+SCDE CYCLE period 9 (entered by 32), length 13
+SCSE EXPONENTIAL-ish: length > 6000000 at step 62; ratio of last steps 1.2804
+SCCS EXPONENTIAL-ish: length > 6000000 at step 76; ratio of last steps 1.2237
+SCCD EXPONENTIAL-ish: length > 6000000 at step 76; ratio of last steps 1.2237
+SCCC EXPONENTIAL-ish: length > 6000000 at step 76; ratio of last steps 1.2237
+SCES CYCLE period 2 (entered by 4), length 4
+SCED CYCLE period 2 (entered by 4), length 4
+SCEC CYCLE period 2 (entered by 4), length 4
+SCEE CYCLE period 2 (entered by 4), length 4
+SESS DIES at step 2
+SESD DIES at step 2
+SESC DIES at step 2
+SCCE EXPONENTIAL-ish: length > 6000000 at step 76; ratio of last steps 1.2237
+SESE DIES at step 2
+SEDS DIES at step 2
+SEDD DIES at step 2
+SEDC DIES at step 2
+SEDE DIES at step 2
+SECS DIES at step 2
+SECD DIES at step 2
+SECC DIES at step 2
+SECE DIES at step 2
+SEES DIES at step 2
+SEED DIES at step 2
+SEEC DIES at step 2
+SEEE DIES at step 2
+DSSS CYCLE period 1 (entered by 0), length 1
+DSSD CYCLE period 1 (entered by 0), length 1
+DSSC CYCLE period 1 (entered by 0), length 1
+DSSE CYCLE period 1 (entered by 0), length 1
+DSDS CYCLE period 1 (entered by 0), length 1
+DSDD CYCLE period 1 (entered by 0), length 1
+DSDC CYCLE period 1 (entered by 0), length 1
+DSDE CYCLE period 1 (entered by 0), length 1
+DSCS CYCLE period 1 (entered by 0), length 1
+DSCD CYCLE period 1 (entered by 0), length 1
+DSCC CYCLE period 1 (entered by 0), length 1
+DSCE CYCLE period 1 (entered by 0), length 1
+DSES CYCLE period 1 (entered by 0), length 1
+DSED CYCLE period 1 (entered by 0), length 1
+DSEC CYCLE period 1 (entered by 0), length 1
+DSEE CYCLE period 1 (entered by 0), length 1
+DDSS CYCLE period 1 (entered by 0), length 1
+DDSD CYCLE period 1 (entered by 0), length 1
+DDSC CYCLE period 1 (entered by 0), length 1
+DDSE CYCLE period 1 (entered by 0), length 1
+DDDS CYCLE period 1 (entered by 0), length 1
+DDDD CYCLE period 1 (entered by 0), length 1
+DDDC CYCLE period 1 (entered by 0), length 1
+DDDE CYCLE period 1 (entered by 0), length 1
+DDCS CYCLE period 1 (entered by 0), length 1
+DDCD CYCLE period 1 (entered by 0), length 1
+DDCC CYCLE period 1 (entered by 0), length 1
+DDCE CYCLE period 1 (entered by 0), length 1
+DDES CYCLE period 1 (entered by 0), length 1
+DDED CYCLE period 1 (entered by 0), length 1
+DDEC CYCLE period 1 (entered by 0), length 1
+DDEE CYCLE period 1 (entered by 0), length 1
+DCSS CYCLE period 1 (entered by 0), length 1
+DCSD CYCLE period 1 (entered by 0), length 1
+DCSC CYCLE period 1 (entered by 0), length 1
+DCSE CYCLE period 1 (entered by 0), length 1
+DCDS CYCLE period 1 (entered by 0), length 1
+DCDD CYCLE period 1 (entered by 0), length 1
+DCDC CYCLE period 1 (entered by 0), length 1
+DCDE CYCLE period 1 (entered by 0), length 1
+DCCS CYCLE period 1 (entered by 0), length 1
+DCCD CYCLE period 1 (entered by 0), length 1
+DCCC CYCLE period 1 (entered by 0), length 1
+DCCE CYCLE period 1 (entered by 0), length 1
+DCES CYCLE period 1 (entered by 0), length 1
+DCED CYCLE period 1 (entered by 0), length 1
+DCEC CYCLE period 1 (entered by 0), length 1
+DCEE CYCLE period 1 (entered by 0), length 1
+DESS CYCLE period 1 (entered by 0), length 1
+DESD CYCLE period 1 (entered by 0), length 1
+DESC CYCLE period 1 (entered by 0), length 1
+DESE CYCLE period 1 (entered by 0), length 1
+DEDS CYCLE period 1 (entered by 0), length 1
+DEDD CYCLE period 1 (entered by 0), length 1
+DEDC CYCLE period 1 (entered by 0), length 1
+DEDE CYCLE period 1 (entered by 0), length 1
+DECS CYCLE period 1 (entered by 0), length 1
+DECD CYCLE period 1 (entered by 0), length 1
+DECC CYCLE period 1 (entered by 0), length 1
+DECE CYCLE period 1 (entered by 0), length 1
+DEES CYCLE period 1 (entered by 0), length 1
+DEED CYCLE period 1 (entered by 0), length 1
+DEEC CYCLE period 1 (entered by 0), length 1
+DEEE CYCLE period 1 (entered by 0), length 1
+CSSS CYCLE period 1 (entered by 0), length 1
+CSSD CYCLE period 1 (entered by 0), length 1
+CSSC CYCLE period 1 (entered by 0), length 1
+CSSE CYCLE period 1 (entered by 0), length 1
+CSDS CYCLE period 1 (entered by 0), length 1
+CSDD CYCLE period 1 (entered by 0), length 1
+CSDC CYCLE period 1 (entered by 0), length 1
+CSDE CYCLE period 1 (entered by 0), length 1
+CSCS CYCLE period 1 (entered by 0), length 1
+CSCD CYCLE period 1 (entered by 0), length 1
+CSCC CYCLE period 1 (entered by 0), length 1
+CSCE CYCLE period 1 (entered by 0), length 1
+CSES CYCLE period 1 (entered by 0), length 1
+CSED CYCLE period 1 (entered by 0), length 1
+CSEC CYCLE period 1 (entered by 0), length 1
+CSEE CYCLE period 1 (entered by 0), length 1
+CDSS CYCLE period 1 (entered by 0), length 1
+CDSD CYCLE period 1 (entered by 0), length 1
+CDSC CYCLE period 1 (entered by 0), length 1
+CDSE CYCLE period 1 (entered by 0), length 1
+CDDS CYCLE period 1 (entered by 0), length 1
+CDDD CYCLE period 1 (entered by 0), length 1
+CDDC CYCLE period 1 (entered by 0), length 1
+CDDE CYCLE period 1 (entered by 0), length 1
+CDCS CYCLE period 1 (entered by 0), length 1
+CDCD CYCLE period 1 (entered by 0), length 1
+CDCC CYCLE period 1 (entered by 0), length 1
+CDCE CYCLE period 1 (entered by 0), length 1
+CDES CYCLE period 1 (entered by 0), length 1
+CDED CYCLE period 1 (entered by 0), length 1
+CDEC CYCLE period 1 (entered by 0), length 1
+CDEE CYCLE period 1 (entered by 0), length 1
+CCSS CYCLE period 1 (entered by 0), length 1
+CCSD CYCLE period 1 (entered by 0), length 1
+CCSC CYCLE period 1 (entered by 0), length 1
+CCSE CYCLE period 1 (entered by 0), length 1
+CCDS CYCLE period 1 (entered by 0), length 1
+CCDD CYCLE period 1 (entered by 0), length 1
+CCDC CYCLE period 1 (entered by 0), length 1
+CCDE CYCLE period 1 (entered by 0), length 1
+CCCS CYCLE period 1 (entered by 0), length 1
+CCCD CYCLE period 1 (entered by 0), length 1
+CCCC CYCLE period 1 (entered by 0), length 1
+CCCE CYCLE period 1 (entered by 0), length 1
+CCED CYCLE period 1 (entered by 0), length 1
+CCES CYCLE period 1 (entered by 0), length 1
+CCEC CYCLE period 1 (entered by 0), length 1
+CCEE CYCLE period 1 (entered by 0), length 1
+CESS CYCLE period 1 (entered by 0), length 1
+CESD CYCLE period 1 (entered by 0), length 1
+CESC CYCLE period 1 (entered by 0), length 1
+CESE CYCLE period 1 (entered by 0), length 1
+CEDS CYCLE period 1 (entered by 0), length 1
+CEDD CYCLE period 1 (entered by 0), length 1
+CEDC CYCLE period 1 (entered by 0), length 1
+CEDE CYCLE period 1 (entered by 0), length 1
+CECS CYCLE period 1 (entered by 0), length 1
+CECD CYCLE period 1 (entered by 0), length 1
+CECC CYCLE period 1 (entered by 0), length 1
+CECE CYCLE period 1 (entered by 0), length 1
+CEES CYCLE period 1 (entered by 0), length 1
+CEED CYCLE period 1 (entered by 0), length 1
+CEEC CYCLE period 1 (entered by 0), length 1
+CEEE CYCLE period 1 (entered by 0), length 1
+ESSS DIES at step 1
+ESSD DIES at step 1
+ESSC DIES at step 1
+ESSE DIES at step 1
+ESDS DIES at step 1
+ESDD DIES at step 1
+ESDC DIES at step 1
+ESDE DIES at step 1
+ESCS DIES at step 1
+ESCD DIES at step 1
+ESCC DIES at step 1
+ESCE DIES at step 1
+ESES DIES at step 1
+ESED DIES at step 1
+ESEC DIES at step 1
+ESEE DIES at step 1
+EDSS DIES at step 1
+EDSD DIES at step 1
+EDSC DIES at step 1
+EDSE DIES at step 1
+EDDS DIES at step 1
+EDDD DIES at step 1
+EDDC DIES at step 1
+EDDE DIES at step 1
+EDCS DIES at step 1
+EDCD DIES at step 1
+EDCC DIES at step 1
+EDCE DIES at step 1
+EDES DIES at step 1
+EDED DIES at step 1
+EDEC DIES at step 1
+EDEE DIES at step 1
+ECSS DIES at step 1
+ECSD DIES at step 1
+ECSC DIES at step 1
+ECSE DIES at step 1
+ECDS DIES at step 1
+ECDD DIES at step 1
+ECDC DIES at step 1
+ECDE DIES at step 1
+ECCS DIES at step 1
+ECCD DIES at step 1
+ECCC DIES at step 1
+ECCE DIES at step 1
+ECES DIES at step 1
+ECED DIES at step 1
+ECEC DIES at step 1
+ECEE DIES at step 1
+EESS DIES at step 1
+EESD DIES at step 1
+EESC DIES at step 1
+EESE DIES at step 1
+EEDS DIES at step 1
+EEDD DIES at step 1
+EEDC DIES at step 1
+EEDE DIES at step 1
+EECS DIES at step 1
+EECD DIES at step 1
+EECC DIES at step 1
+EECE DIES at step 1
+EEES DIES at step 1
+EEED DIES at step 1
+EEEC DIES at step 1
+EEEE DIES at step 1

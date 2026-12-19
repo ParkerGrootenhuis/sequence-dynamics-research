@@ -1,0 +1,13 @@
+Width-20 enclosure: 6285708 windows
+Period 54: 12 missing phases
+Period 94: 0 missing phases
+Period 10: 0 missing phases
+Period 134: 0 missing phases
+Period 174: 0 missing phases
+Verified edge bounds on 53 states.
+Verified 108 inequalities. Accumulated digits / accumulated runs
+has liminf >= 9/5 and limsup <= 13/7.
+Width-12 enclosure: 27608 Projected width-10 enclosure: 6910
+Verified 6910 integer inequalities; 61 tight.
+Cyclic witness: 10 runs, 18 digits, mean 9/5
+Cyclic witness: 94 runs, 174 digits, mean 87/47

@@ -1,30 +1,41 @@
 # Sequence dynamics research
 
-How does a change in a local counting rule affect the growth of the entire sequence? For a run with left, current and right lengths $p,k,l$, the NC2 rule emits their sum and keeps the run value. NC Max takes the largest of the three lengths instead. Starting from the single symbol 1, the archived proofs give exponential growth for NC2 and cubic growth for NC Max.
+How does a change in a local counting rule affect the growth of the entire sequence? For a run with left, current and right lengths $p,k,l$, the NC2 rule emits their sum and keeps the run value. NC Max takes the largest of the three lengths instead. Starting from the single symbol 1, the archived proofs give exponential growth for NC2 and cubic growth for NC Max. Later projects vary the rule further: look-and-say variants, run-annihilating rules and rule families.
 
-[Browse the research](research/) · [Restore the complete RG44 and NC2 handoff](archive/) · [Sporadic Look-and-Say checkpoint 20](CHECKPOINT_20.md)
+## Projects
 
-## Research guide
+| Project | Question | Status | Start here |
+|---|---|---|---|
+| Difference-and-Say | Exact growth | **Proved**: degree-489 growth polynomial | [Global proof](research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) |
+| NC1 and NC2 | Exact growth; smallest positive model | **Proved**: polynomials of degree 752 and 1533. **Open**: minimal positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
+| NC Max | Exact growth | **Proved**: cubic growth with periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
+| Neighbour-Sum | Exact growth | **Proved**: exponential, factor 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
+| Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree-415 polynomial | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
+| Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
+| Increment-and-annihilate | Is the length bounded? | **Open**; reduced to a wrap-counting statement | [Summary](research/increment-annihilate/README.md) · [Report](research/increment-annihilate/REPORT.md) |
+| One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
+| RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
+| Minimal rulebases | Survey of small rule sets | Exploratory | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
+| Sporadic Look-and-Say | Commuting contexts, linear completeness | In progress (checkpoint 20) | [Checkpoint 20](research/sporadic-look-and-say/CHECKPOINT_20.md) |
 
-The reports below document the results and their assumptions. The archive includes computational certificates, historical logs and work in progress.
+Every project folder has a README listing its files. See the [research index](research/README.md).
 
-| Project | Where to start | Data or supporting material |
-|---|---|---|
-| Difference-and-Say | [Global growth proof](research/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) covering the XOR dynamics and periodic boundary signals | [Degree 489 polynomial](research/Difference_and_say.csv) |
-| NC1 and NC2 | [Closed grammar](research/NC1_NC2_closed_grammar.md) and [irreducibility certificates](research/NC1_NC2_START_HERE.md) | [NC1, degree 752](research/NC1.csv) · [NC2, degree 1533](research/NC2.csv) |
-| NC2 reductions | [Six reports](research/NC2.md) on smaller population models. The minimum positive size remains open. | [Trace obstruction](research/OBSERVABLE_REDUCTION.md) |
-| NC Max | [Cubic growth and periodic correction](research/NC_Max_START_HERE.md) | [Growth polynomial](research/NC_Max.csv) |
-| Neighbour-Sum | [Proof of exponential growth factor 2](research/Neighbour_sum_START_HERE.md) | [Growth polynomial](research/Neighbour_sum.csv) |
-| Stuttering Look-and-Say | [Reconstruction of Comes’s result](research/Stuttering_look_and_say_START_HERE.md) | [Degree 415 polynomial](research/Stuttering_look_and_say.csv) |
-| Triple-reduction Look-and-Say | [Rule and first terms](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/blob/9b9c8ab3376489b1aefb52ca4e2a001864e13aaf/research/triple-reduction/README.md). Digit and run counts grow linearly in order. The limiting rates remain open. | [Growth certificates](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/blob/9b9c8ab3376489b1aefb52ca4e2a001864e13aaf/research/triple-reduction/growth/proof.md) · [Digit counts](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/blob/9b9c8ab3376489b1aefb52ca4e2a001864e13aaf/research/triple-reduction/digits/ratios.csv) |
-| Increment-and-annihilate | [Report](research/increment-annihilate/REPORT.md). Boundedness of the length remains open; an exact charge identity reduces it to a wrap-counting statement. | [Code and data](research/increment-annihilate/) |
-| One-sided RG | [Checkpoint 44](research/CHECKPOINT_44.md). The square-root asymptotic remains open. | [Local verification code](research/weighted_gap.py) |
-| RG-F | [Precursor bounds](research/RG_F_PRECURSOR_REPORT.md). The growth rate remains open. | [Rule](research/RG_F_reference_rule.md) |
-| Minimal rulebases | [Exploratory results](research/Minimal_Rulebases_START_HERE.md) | [Run data](research/run_summary.csv) · [RG data](research/rg_summary.csv) |
-| Sporadic Look-and-Say | [Checkpoint 20](CHECKPOINT_20.md) on commuting contexts and linear completeness | [Separate working archive](Sporadic_Look_and_Say_Working_Handoff_20.zip) |
+## Repository layout
+
+```
+README.md            this guide
+CONVENTIONS.md       status labels, folder template, how to add a project
+research/<project>/  one folder per project: README, reports, code, data, working archive
+research/POLYNOMIALS.md   growth-polynomial CSV conventions (shared)
+archive/             the complete 17 December 2026 handoff in five parts, with restore.py
+```
 
 ## Reproducing results
 
-For individual projects, open the [research folder](research/) and choose a proof guide or project ZIP. For all historical dependencies and the full NC2 working tree, download the repository using **Code → Download ZIP**, extract it and follow the [archive instructions](archive/). The original research handoff is dated 17 December 2026. Sporadic Look-and-Say is maintained separately at the repository root.
+Each project README says how to run its checks. Most use only the Python standard library or a C/C++ compiler. For all historical dependencies and the full NC2 working tree, restore the complete handoff by following the [archive instructions](archive/).
 
 Ordinary Conway Look-and-Say appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
+
+## Licence and citation
+
+Text and data are licensed under CC BY 4.0, and code under the MIT licence; see [LICENSE](LICENSE). To cite this repository, use [CITATION.cff](CITATION.cff).
