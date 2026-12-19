@@ -15,6 +15,6 @@ Each project has its own folder with a README that lists every file. Reports are
 | [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open: boundedness (reduced to a wrap-counting statement) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
-| [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: checkpoint 20 |
+| [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 
 Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.
