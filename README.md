@@ -16,7 +16,7 @@ How does a change in a local counting rule affect the growth of the entire seque
 | One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
 | Minimal rulebases | Survey of small rule sets | Exploratory | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
-| Sporadic Look-and-Say | Commuting contexts, linear completeness | In progress (checkpoint 20) | [Checkpoint 20](research/sporadic-look-and-say/CHECKPOINT_20.md) |
+| Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
 
 Every project folder has a README listing its files. See the [research index](research/README.md).
 
