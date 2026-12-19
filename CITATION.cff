@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as below."
+title: "Sequence dynamics research"
+type: software
+authors:
+  - family-names: Grootenhuis
+    given-names: Parker
+repository-code: "https://github.com/ParkerGrootenhuis/sequence-dynamics-research"
+license:
+  - CC-BY-4.0
+  - MIT
+date-released: "2026-12-19"
+keywords:
+  - look-and-say
+  - integer sequences
+  - growth polynomials
+  - discrete dynamical systems

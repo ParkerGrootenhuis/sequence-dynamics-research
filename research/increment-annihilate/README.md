@@ -61,7 +61,7 @@ Python 3 with NumPy and SciPy is needed only for `lp.py`. A few experiments read
 | `blocks.c`, `sft_check.py`, `sft_iter.py`, `sftc.c`, `mixblocks.c`, `sftmix.c` | Block-language closures (attempts C and D) |
 | `front_waves.py` | Timing of waves anchored on the leftmost digit |
 | `variant.c`, `variant2.c`, `variant3.c` | Rule family: base, step, erase threshold, carry digit and side, collapse |
-| `las3.c`, `las3b.c`, `las3.py` | Independent check of triple-reduction look-and-say (see the [triple-reduction study](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/blob/9b9c8ab3376489b1aefb52ca4e2a001864e13aaf/research/triple-reduction/README.md)) |
+| `las3.c`, `las3b.c`, `las3.py` | Independent check of triple-reduction look-and-say (see the [triple-reduction study](../triple-reduction/README.md)) |
 
 ## Variants (summary)
 

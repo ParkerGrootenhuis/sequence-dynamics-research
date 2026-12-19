@@ -1,0 +1,7 @@
+Reset check, input length 10 : 178 of 1024 inputs survive
+Reset check, input length 11 : 260 of 2048 inputs survive
+Reset check, input length 12 : 382 of 4096 inputs survive
+Reset check, input length 13 : 560 of 8192 inputs survive
+Reset check, input length 14 : 820 of 16384 inputs survive
+Reset check, input length 15 : 1202 of 32768 inputs survive
+Exact island identities verified on all nonempty binary words of length <= 11.

@@ -1,0 +1,112 @@
+2 SSSS EXPONENTIAL-ish: length > 6000000 at step 56; ratio of last steps 1.3041
+2 SSDS OPEN after 4000 steps: length 3439, slope(log L vs log n) 1.003, per-step ratio 1.00035, max digit 2
+2 SSCS EXPONENTIAL-ish: length > 6000000 at step 68; ratio of last steps 1.2429
+2 SSES CYCLE period 2 (entered by 2), length 4
+2 SDSS OPEN after 4000 steps: length 4001, slope(log L vs log n) 0.999, per-step ratio 1.00035, max digit 3
+2 SDDS CYCLE period 1 (entered by 4), length 3
+2 SDCS CYCLE period 8 (entered by 8), length 5
+2 SDES CYCLE period 2 (entered by 2), length 4
+2 SCSS EXPONENTIAL-ish: length > 6000000 at step 60; ratio of last steps 1.2804
+2 SCDS CYCLE period 9 (entered by 32), length 12
+2 SCCS EXPONENTIAL-ish: length > 6000000 at step 74; ratio of last steps 1.2237
+2 SCES CYCLE period 2 (entered by 2), length 4
+2 SESS CYCLE period 3 (entered by 4), length 4
+2 SEDS CYCLE period 3 (entered by 4), length 2
+2 SECS CYCLE period 9 (entered by 16), length 10
+2 SEES CYCLE period 2 (entered by 2), length 4
+3 SSSS EXPONENTIAL-ish: length > 6000000 at step 56; ratio of last steps 1.3041
+3 SSDS OPEN after 4000 steps: length 3439, slope(log L vs log n) 1.003, per-step ratio 1.00035, max digit 3
+3 SSCS EXPONENTIAL-ish: length > 6000000 at step 68; ratio of last steps 1.2429
+3 SSES CYCLE period 2 (entered by 2), length 4
+3 SDSS OPEN after 4000 steps: length 4001, slope(log L vs log n) 0.999, per-step ratio 1.00035, max digit 3
+3 SDDS CYCLE period 1 (entered by 4), length 3
+3 SDCS CYCLE period 8 (entered by 8), length 5
+3 SDES CYCLE period 2 (entered by 2), length 4
+3 SCSS EXPONENTIAL-ish: length > 6000000 at step 60; ratio of last steps 1.2804
+3 SCDS CYCLE period 9 (entered by 32), length 12
+3 SCCS EXPONENTIAL-ish: length > 6000000 at step 74; ratio of last steps 1.2237
+3 SCES CYCLE period 2 (entered by 2), length 4
+3 SESS CYCLE period 3 (entered by 4), length 4
+3 SEDS CYCLE period 3 (entered by 4), length 2
+3 SECS CYCLE period 9 (entered by 16), length 10
+3 SEES CYCLE period 2 (entered by 2), length 4
+12 SSSS EXPONENTIAL-ish: length > 6000000 at step 55; ratio of last steps 1.3041
+12 SSDS OPEN after 4000 steps: length 3419, slope(log L vs log n) 0.988, per-step ratio 1.00034, max digit 2
+12 SSCS EXPONENTIAL-ish: length > 6000000 at step 67; ratio of last steps 1.2429
+12 SSES CYCLE period 2 (entered by 2), length 2
+12 SDSS OPEN after 4000 steps: length 4003, slope(log L vs log n) 1.000, per-step ratio 1.00035, max digit 3
+12 SDDS CYCLE period 1 (entered by 2), length 3
+12 SDCS CYCLE period 8 (entered by 8), length 5
+12 SDES CYCLE period 2 (entered by 2), length 2
+12 SCSS EXPONENTIAL-ish: length > 6000000 at step 59; ratio of last steps 1.2804
+12 SCDS CYCLE period 9 (entered by 32), length 8
+12 SCCS EXPONENTIAL-ish: length > 6000000 at step 73; ratio of last steps 1.2237
+12 SCES CYCLE period 2 (entered by 2), length 2
+12 SESS CYCLE period 3 (entered by 4), length 8
+12 SEDS CYCLE period 3 (entered by 4), length 4
+12 SECS CYCLE period 9 (entered by 16), length 12
+12 SEES CYCLE period 2 (entered by 2), length 2
+22 SSSS CYCLE period 1 (entered by 0), length 2
+22 SSDS CYCLE period 1 (entered by 0), length 2
+22 SSCS CYCLE period 1 (entered by 0), length 2
+22 SSES CYCLE period 1 (entered by 0), length 2
+22 SDSS OPEN after 4000 steps: length 4000, slope(log L vs log n) 1.000, per-step ratio 1.00035, max digit 3
+22 SDDS CYCLE period 1 (entered by 4), length 3
+22 SDCS CYCLE period 8 (entered by 8), length 4
+22 SDES CYCLE period 2 (entered by 2), length 2
+22 SCSS EXPONENTIAL-ish: length > 6000000 at step 61; ratio of last steps 1.2804
+22 SCDS CYCLE period 9 (entered by 32), length 13
+22 SCCS EXPONENTIAL-ish: length > 6000000 at step 75; ratio of last steps 1.2237
+22 SCES CYCLE period 2 (entered by 2), length 2
+22 SESS DIES at step 1
+22 SEDS DIES at step 1
+22 SECS DIES at step 1
+22 SEES DIES at step 1
+123 SSSS EXPONENTIAL-ish: length > 6000000 at step 53; ratio of last steps 1.3036
+123 SSDS OPEN after 4000 steps: length 3428, slope(log L vs log n) 1.000, per-step ratio 1.00035, max digit 3
+123 SSCS EXPONENTIAL-ish: length > 6000000 at step 64; ratio of last steps 1.2430
+123 SSES CYCLE period 2 (entered by 2), length 6
+123 SDSS OPEN after 4000 steps: length 8004, slope(log L vs log n) 0.999, per-step ratio 1.00035, max digit 3
+123 SDDS CYCLE period 1 (entered by 4), length 6
+123 SDCS CYCLE period 8 (entered by 8), length 10
+123 SDES CYCLE period 2 (entered by 2), length 6
+123 SCSS EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.2791
+123 SCDS CYCLE period 9 (entered by 16), length 7
+123 SCCS EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2235
+123 SCES CYCLE period 2 (entered by 2), length 6
+123 SESS CYCLE period 3 (entered by 4), length 12
+123 SEDS CYCLE period 3 (entered by 4), length 6
+123 SECS CYCLE period 9 (entered by 16), length 22
+123 SEES CYCLE period 2 (entered by 2), length 6
+3112 SSSS EXPONENTIAL-ish: length > 6000000 at step 53; ratio of last steps 1.3041
+3112 SSDS OPEN after 4000 steps: length 6873, slope(log L vs log n) 1.004, per-step ratio 1.00035, max digit 3
+3112 SSCS EXPONENTIAL-ish: length > 6000000 at step 63; ratio of last steps 1.2431
+3112 SSES OPEN after 4000 steps: length 87782, slope(log L vs log n) 1.966, per-step ratio 1.00068, max digit 5
+3112 SDSS OPEN after 4000 steps: length 4004, slope(log L vs log n) 0.998, per-step ratio 1.00035, max digit 3
+3112 SDDS CYCLE period 1 (entered by 4), length 6
+3112 SDCS CYCLE period 8 (entered by 8), length 8
+3112 SDES CYCLE period 2 (entered by 2), length 7
+3112 SCSS EXPONENTIAL-ish: length > 6000000 at step 57; ratio of last steps 1.2804
+3112 SCDS CYCLE period 9 (entered by 32), length 20
+3112 SCCS EXPONENTIAL-ish: length > 6000000 at step 70; ratio of last steps 1.2236
+3112 SCES CYCLE period 2 (entered by 2), length 10
+3112 SESS CYCLE period 3 (entered by 4), length 4
+3112 SEDS CYCLE period 3 (entered by 4), length 4
+3112 SECS CYCLE period 9 (entered by 32), length 8
+3112 SEES CYCLE period 2 (entered by 2), length 8
+21123211 SSSS EXPONENTIAL-ish: length > 6000000 at step 52; ratio of last steps 1.3036
+21123211 SSDS OPEN after 4000 steps: length 6859, slope(log L vs log n) 0.988, per-step ratio 1.00034, max digit 3
+21123211 SSCS EXPONENTIAL-ish: length > 6000000 at step 61; ratio of last steps 1.2439
+21123211 SSES OPEN after 4000 steps: length 87350, slope(log L vs log n) 1.973, per-step ratio 1.00068, max digit 5
+21123211 SDSS OPEN after 4000 steps: length 8009, slope(log L vs log n) 0.997, per-step ratio 1.00035, max digit 3
+21123211 SDDS CYCLE period 2 (entered by 4), length 14
+21123211 SDCS CYCLE period 8 (entered by 16), length 17
+21123211 SDES CYCLE period 2 (entered by 2), length 17
+21123211 SCSS EXPONENTIAL-ish: length > 6000000 at step 55; ratio of last steps 1.2792
+21123211 SCDS CYCLE period 9 (entered by 64), length 19
+21123211 SCCS EXPONENTIAL-ish: length > 6000000 at step 67; ratio of last steps 1.2234
+21123211 SCES CYCLE period 2 (entered by 4), length 20
+21123211 SESS CYCLE period 3 (entered by 4), length 12
+21123211 SEDS CYCLE period 3 (entered by 4), length 8
+21123211 SECS CYCLE period 9 (entered by 32), length 36
+21123211 SEES CYCLE period 2 (entered by 2), length 16

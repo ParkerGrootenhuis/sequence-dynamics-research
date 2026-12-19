@@ -1,19 +1,20 @@
-# Research reports and data
+# Research projects
 
-[Return to the project guide](../README.md) · [Original project index](PROJECT_INDEX.md) · [Polynomial table conventions](POLYNOMIALS.md)
+[Return to the project guide](../README.md) · [Conventions](../CONVENTIONS.md) · [Polynomial table conventions](POLYNOMIALS.md) · [Original project index](PROJECT_INDEX.md)
 
-The reports here are reading copies. Paths and commands in the original reports refer to their extracted project directories. For the complete NC2 working files and earlier checkpoint history, [restore the full handoff](../archive/).
+Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. For the complete 17 December 2026 handoff, see the [archive instructions](../archive/).
 
-| Research | Read online | Download the project |
+| Folder | Project | Status |
 |---|---|---|
-| Difference-and-Say | [Global proof](Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) | [Proof and certificates](Difference_and_say_GLOBAL_degree489_proof.zip) |
-| NC1 and NC2 | [Growth polynomials](NC1_NC2_START_HERE.md) · [Later NC2 reductions](NC2.md) | [Original grammar and certificates](NC1_NC2_irreducible_growth_polynomials_handoff.zip) |
-| NC Max | [Population theorem](NC_Max_START_HERE.md) | [Exact growth](NC_Max_exact_growth_handoff.zip) |
-| Neighbour-Sum | [Growth theorem](Neighbour_sum_START_HERE.md) | [Exact growth](Neighbour_sum_exact_growth_handoff.zip) |
-| Stuttering Look-and-Say | [Reconstruction](Stuttering_look_and_say_START_HERE.md) | [Working files](Stuttering_look_and_say_reconstruction.zip) |
-| Increment-and-annihilate | [Report](increment-annihilate/REPORT.md) | [Code and data](increment-annihilate/) |
-| One-sided RG | [Checkpoint 44](CHECKPOINT_44.md) · [History](RG_CHECKPOINTS.md) | [RG44](One_Sided_RG_Working_Handoff_RG44.zip) |
-| RG-F | [Precursor report](RG_F_PRECURSOR_REPORT.md) | [Working files](RG_F_precursor_research_handoff.zip) |
-| Minimal rulebases | [Exploration](Minimal_Rulebases_START_HERE.md) | [Working files](Minimal_Rulebase_Exploration_Handoff.zip) |
+| [difference-and-say/](difference-and-say/) | Difference-and-Say | Proved: growth polynomial of degree 489 |
+| [nc1-nc2/](nc1-nc2/) | NC1 and NC2, with the later NC2 reductions | Proved: growth polynomials of degree 752 and 1533. Open: minimal positive NC2 model |
+| [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
+| [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
+| [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
+| [triple-reduction/](triple-reduction/) | Triple-reduction Look-and-Say, with [variants](triple-reduction/variants/) | Proved: linear growth in order. Open: the limiting rates |
+| [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open: boundedness (reduced to a wrap-counting statement) |
+| [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
+| [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
+| [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: checkpoint 20 |
 
-For the RG44 local checks, run `python weighted_gap.py` from this folder. The [archived log](weighted_gap.log) records finite checks. The global bound remains open.
+Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.
