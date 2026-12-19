@@ -1,0 +1,76 @@
+# Publish the research archives as a GitHub release.
+# Run it by hand: Actions tab -> "Publish archives release" -> Run workflow.
+# It attaches every project .zip in research/ to the release with the given tag (the existing draft by
+# default), checks that the complete handoff zip is attached with the expected size, and publishes the
+# release unless "publish" is set to false. It never deletes or changes files in the repository.
+name: Publish archives release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (the existing draft uses v0.1.0-rg44-nc2)"
+        required: true
+        default: "v0.1.0-rg44-nc2"
+      publish:
+        description: "Publish the release after uploading (false = keep it as a draft)"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the release
+        run: |
+          id=$(gh api "repos/$REPO/releases" --paginate --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -n 1)
+          if [ -z "$id" ]; then
+            echo "No release with tag $TAG. Create a draft with that tag first." >&2
+            exit 1
+          fi
+          echo "RELEASE_ID=$id" >> "$GITHUB_ENV"
+          echo "Release id: $id"
+
+      - name: Check the complete handoff is attached
+        run: |
+          size=$(gh api "repos/$REPO/releases/$RELEASE_ID" --jq '.assets[] | select(.name == "Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip") | .size')
+          if [ "$size" != "107354812" ]; then
+            echo "Expected Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip of 107354812 bytes on the release, found '${size:-none}'." >&2
+            exit 1
+          fi
+          echo "Handoff zip present, $size bytes."
+
+      - name: Attach project archives
+        run: |
+          existing=$(gh api "repos/$REPO/releases/$RELEASE_ID/assets" --paginate --jq '.[].name')
+          find research -name '*.zip' -print | sort | while read -r f; do
+            name=$(basename "$f")
+            if printf '%s\n' "$existing" | grep -qxF "$name"; then
+              echo "already attached: $name"
+              continue
+            fi
+            echo "uploading: $f"
+            gh api --method POST -H "Content-Type: application/zip" \
+              "https://uploads.github.com/repos/$REPO/releases/$RELEASE_ID/assets?name=$name" \
+              --input "$f" --jq '.name + " (" + (.size|tostring) + " bytes)"'
+          done
+
+      - name: Publish
+        if: ${{ inputs.publish }}
+        run: |
+          gh api --method PATCH "repos/$REPO/releases/$RELEASE_ID" -F draft=false \
+            --jq '"Published " + .tag_name + ": " + .html_url'
+
+      - name: Summary
+        run: |
+          gh api "repos/$REPO/releases/$RELEASE_ID" --jq '"Release " + .tag_name + " (draft: " + (.draft|tostring) + ")", (.assets[] | "  " + .name + "  " + (.size|tostring) + " bytes")' | tee -a "$GITHUB_STEP_SUMMARY"
