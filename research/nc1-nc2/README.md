@@ -10,6 +10,6 @@ Closed reproductive grammars and exact growth polynomials for the neighbour-coun
 | [NC1.csv](NC1.csv) | NC1 growth polynomial, degree 752 |
 | [NC2.csv](NC2.csv) | NC2 growth polynomial, degree 1533 |
 | [nc2-reductions/NC2.md](nc2-reductions/NC2.md) | Six later reports on smaller NC2 population models |
-| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive) |
+| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive) (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
 
-Archives (`.zip`) are the original working packages; paths inside the reports refer to their extracted contents. [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); paths inside the reports refer to their extracted contents. [Back to the research index](../README.md)

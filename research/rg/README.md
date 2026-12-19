@@ -19,7 +19,7 @@ Two distinct rules that share the reference implementation `reference.py` (do no
 | [RG_F_CUMULATIVE_REPORT.md](RG_F_CUMULATIVE_REPORT.md) | RG-F cumulative report |
 | [Difference_red_population.csv](Difference_red_population.csv) | Exploratory: difference_red variant, population polynomial x − 1 |
 | [Difference_red_mass.csv](Difference_red_mass.csv) | Exploratory: difference_red variant, mass polynomial x² − 2 (mass, not population) |
-| [One_Sided_RG_Working_Handoff_RG44.zip](One_Sided_RG_Working_Handoff_RG44.zip) | One-sided RG working archive (RG44) |
-| [RG_F_precursor_research_handoff.zip](RG_F_precursor_research_handoff.zip) | RG-F working archive |
+| [One_Sided_RG_Working_Handoff_RG44.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/One_Sided_RG_Working_Handoff_RG44.zip) | One-sided RG working archive (RG44) (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
+| [RG_F_precursor_research_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/RG_F_precursor_research_handoff.zip) | RG-F working archive (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
 
-Archives (`.zip`) are the original working packages; paths inside the reports refer to their extracted contents. [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); paths inside the reports refer to their extracted contents. [Back to the research index](../README.md)
