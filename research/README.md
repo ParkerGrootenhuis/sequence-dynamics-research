@@ -12,10 +12,12 @@ Each project has its own folder with a README that lists every file. Reports are
 | [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
 | [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
 | [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
+| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved: rebellion degree 28. Computer-assisted: blind max 476, blind sum 7,506 (one assumption open). Open: range, consensus |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
 | [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
 | [triple-reduction/](triple-reduction/) | Triple-reduction Look-and-Say, with [variants](triple-reduction/variants/) | Proved: linear growth in order. Open: the limiting rates |
+| [recursive-look-and-say/](recursive-look-and-say/) | Recursive Look-and-Say | Exploratory: three recombinations; growth 2, about 1.887 and linear |
 | [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open: boundedness (reduced to a wrap-counting statement) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |

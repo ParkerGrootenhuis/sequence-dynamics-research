@@ -12,10 +12,12 @@ How does a change in a local counting rule affect the growth of the entire seque
 | NC Max | Exact growth | **Proved**: cubic growth with periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | Extended NC Max | All left and right radii from seed 1 | **Proved** for every finite window. **Open** for general seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
 | NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034. **Open**: general seed classification | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
+| NC variants (range, blind, consensus, rebellion) | Degrees of the growth constants for five more neighbour rules | **Proved**: rebellion degree 28. **Computer-assisted**: blind max degree 476, blind sum degree 7,506. **Open**: range and consensus | [Results](research/nc-variants/README.md) |
 | NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
 | Neighbour-Sum | Exact growth | **Proved**: exponential, factor 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
 | Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree-415 polynomial | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
 | Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
+| Recursive Look-and-Say | Describe run lengths and values separately | Exploratory: growth 2 (concat), about 1.887 (alternate), linear (expand) | [Overview](research/recursive-look-and-say/README.md) |
 | Increment-and-annihilate | Is the length bounded? | **Open**; reduced to a wrap-counting statement | [Summary](research/increment-annihilate/README.md) · [Report](research/increment-annihilate/REPORT.md) |
 | One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |

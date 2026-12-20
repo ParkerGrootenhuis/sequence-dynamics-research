@@ -1,0 +1,8 @@
+p=23068673 degree 28: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 1
+  found 1 factor(s) of degree 2
+  found 1 factor(s) of degree 3
+  found 1 factor(s) of degree 6
+  progress: degree 14 checked, remaining degree 16, 0s
+FACTOR DEGREES p=23068673: 1 2 3 6 16
+time 0s

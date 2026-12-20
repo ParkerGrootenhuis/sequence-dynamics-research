@@ -1,0 +1,8 @@
+p=65537 degree 476: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 6
+  found 1 factor(s) of degree 16
+  found 1 factor(s) of degree 23
+  found 1 factor(s) of degree 35
+  found 1 factor(s) of degree 124
+FACTOR DEGREES p=65537: 6 16 23 35 124 272
+time 1s
