@@ -1,6 +1,6 @@
 # Sequence dynamics research
 
-How does a change in a local counting rule affect the growth of the entire sequence? For a run with left, current and right lengths $p,k,l$, the NC2 rule emits their sum and keeps the run value. NC Max takes the largest of the three lengths instead. Starting from the single symbol 1, the archived proofs give exponential growth for NC2 and cubic growth for NC Max. Later projects vary the rule further: look-and-say variants, run-annihilating rules and rule families.
+How does a change in a local counting rule affect the growth of the entire sequence? **NC** stands for **neighbour-count**. For a run with left, current and right lengths $p,k,l$, NC2 emits their sum and keeps the run value. NC Max, NC Median and NC Min take the largest, middle and smallest lengths respectively. Starting from the single symbol 1 with zero at missing neighbours, NC2 and NC Median grow exponentially, NC Max grows cubically and NC Min reaches a fixed word in two steps.
 
 ## Projects
 
@@ -10,6 +10,7 @@ How does a change in a local counting rule affect the growth of the entire seque
 | NC1 and NC2 | Exact growth; smallest positive model | **Proved**: polynomials of degree 752 and 1533. **Open**: minimal positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
 | NC Max | Exact growth | **Proved**: cubic growth with periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034. **Open**: general seed classification | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
+| NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
 | Neighbour-Sum | Exact growth | **Proved**: exponential, factor 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
 | Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree-415 polynomial | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
 | Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
