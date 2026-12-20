@@ -9,3 +9,5 @@ All CSV rows give (degree, coefficient), in descending degree order, including z
 Stuttering_look_and_say.csv: degree 415 for decimal seed 0, independently reconstructed from exact seed lengths. Irreducibility attributed to Comes (2022), arXiv:2206.11991.
 
 Exploratory exact results: Mixed_difference_and_say.csv is x-2; Difference_red_population.csv is x-1; Difference_red_mass.csv is x^2-2 (mass, NOT population). One-sided RG from R1 has no certified growth polynomial; x-1 is conjectural.
+
+[Extended NC Max](extended-nc-max/REPORT.md) covers a family of windows. All subexponential cases have growth factor 1. For (L,R) = (2,1) the growth factor satisfies $x^{15}-x^{10}-x^5-1=0$. The classification does not give a polynomial for every exponential case.
