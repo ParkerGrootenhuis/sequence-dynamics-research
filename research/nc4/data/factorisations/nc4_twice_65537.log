@@ -1,0 +1,17 @@
+p=65537 degree 10895: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 1
+  found 1 factor(s) of degree 12
+  found 1 factor(s) of degree 71
+  found 1 factor(s) of degree 219
+  found 1 factor(s) of degree 292
+  progress: degree 512 checked, remaining degree 10300, 172s
+  progress: degree 1024 checked, remaining degree 10300, 347s
+  progress: degree 1536 checked, remaining degree 10300, 518s
+  found 1 factor(s) of degree 1803
+  progress: degree 2048 checked, remaining degree 8497, 687s
+  progress: degree 2560 checked, remaining degree 8497, 855s
+  progress: degree 3072 checked, remaining degree 8497, 1025s
+  progress: degree 3584 checked, remaining degree 8497, 1192s
+  found 1 factor(s) of degree 4035
+FACTOR DEGREES p=65537: 1 12 71 219 292 1803 4035 4462
+time 1347s

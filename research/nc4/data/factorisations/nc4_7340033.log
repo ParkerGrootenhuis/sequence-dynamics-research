@@ -1,0 +1,17 @@
+p=7340033 degree 8031: gcd(F,F') has degree 0 (squarefree)
+  found 3 factor(s) of degree 1
+  found 2 factor(s) of degree 2
+  found 1 factor(s) of degree 5
+  found 1 factor(s) of degree 104
+  found 1 factor(s) of degree 180
+  found 1 factor(s) of degree 352
+  found 1 factor(s) of degree 381
+  progress: degree 512 checked, remaining degree 7002, 118s
+  found 1 factor(s) of degree 566
+  progress: degree 1024 checked, remaining degree 6436, 235s
+  progress: degree 1536 checked, remaining degree 6436, 351s
+  progress: degree 2048 checked, remaining degree 6436, 466s
+  progress: degree 2560 checked, remaining degree 6436, 582s
+  progress: degree 3072 checked, remaining degree 6436, 698s
+FACTOR DEGREES p=7340033: 1 1 1 2 2 5 104 180 352 381 566 6436
+time 731s
