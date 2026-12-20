@@ -9,6 +9,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [difference-and-say/](difference-and-say/) | Difference-and-Say | Proved: growth polynomial of degree 489 |
 | [nc1-nc2/](nc1-nc2/) | NC1 and NC2, with the later NC2 reductions | Proved: growth polynomials of degree 752 and 1533. Open: minimal positive NC2 model |
 | [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
+| [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
 | [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
