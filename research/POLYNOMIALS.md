@@ -2,6 +2,8 @@
 
 All CSV rows give (degree, coefficient), in descending degree order, including zeros. These describe exponential growth constants, not necessarily population recurrences. The degree-489, 752 and 1533 tables are copied byte-for-byte from the original certificates. NC Max and Neighbour-sum are written directly from their archived theorems. RG-F has no established growth polynomial. Classical look-and-say is reference only.
 
+[NC Median](nc-median/data/NC_Median.csv) has degree 149 for seed 1. The [proof and checker](nc-median/) distinguish the growth polynomial from the degree-159 population recurrence and its degree-158 eventual form.
+
 Stuttering_look_and_say.csv: degree 415 for decimal seed 0, independently reconstructed from exact seed lengths. Irreducibility attributed to Comes (2022), arXiv:2206.11991.
 
 Exploratory exact results: Mixed_difference_and_say.csv is x-2; Difference_red_population.csv is x-1; Difference_red_mass.csv is x^2-2 (mass, NOT population). One-sided RG from R1 has no certified growth polynomial; x-1 is conjectural.
