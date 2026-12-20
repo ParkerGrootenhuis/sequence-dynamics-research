@@ -1,0 +1,8 @@
+{"rule": "w=[1, 0, 1, 0, 1] d=0 (fv)", "growth": 1.4675308773741405, "status": "open grammar", "states": 35}
+{"rule": "w=[1, 1, 0, 1, 1] d=0 (fv)", "growth": 1.5159736492616323, "status": "open grammar", "states": 28}
+{"rule": "w=[0, 1, 1, 1, 1] d=0 (fv)", "growth": 1.528711270368063, "status": "closed", "states": 16000, "scc": 15855, "rho": 1.530914640301767, "bm_degree": 4119, "cuts": 40}
+{"rule": "w=[1, 1, 1, 1, 0] d=0 (fv)", "growth": 1.5597568007336293, "status": "closed", "states": 11062, "scc": 10910, "rho": 1.560412190508192, "bm_degree": 1467, "cuts": 30}
+{"rule": "w=[1, 2, 1, 2, 1] d=0 (fv)", "growth": 1.6142911449877568, "status": "open grammar", "states": 151}
+{"rule": "w=[2, 1, 1, 1, 2] d=0 (fv)", "growth": 1.6139736761247372, "status": "closed", "states": 23099, "scc": 22912, "rho": 1.6139355049619284, "bm_degree": 5450, "cuts": 53}
+{"rule": "w=[1, 1, 1, 1, 1, 1, 1] d=0 (fv)", "growth": 1.6271891294585117, "status": "open grammar", "states": 33620}
+{"rule": "w=[1, 1, 2, 1, 1] d=0 (fv)", "growth": 1.5890546780707193, "status": "closed", "states": 49357, "scc": 48942, "rho": 1.5887569610610754, "bm_degree": 10941, "cuts": 151}
