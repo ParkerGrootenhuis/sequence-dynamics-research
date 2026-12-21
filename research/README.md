@@ -16,7 +16,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
 | [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
 | [triple-reduction/](triple-reduction/) | Triple-reduction Look-and-Say, with [variants](triple-reduction/variants/) | Proved: linear growth in order. Open: the limiting rates |
-| [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open: boundedness (reduced to a wrap-counting statement) |
+| [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 |
 | [kolakoski/](kolakoski/) | Kolakoski density and recursive symmetries | Open. Five checkpoints covering symmetry, smoothness and [cross-scale consistency](kolakoski/CHECKPOINT_05.md) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |

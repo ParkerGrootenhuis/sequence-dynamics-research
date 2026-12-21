@@ -63,6 +63,14 @@ Python 3 with NumPy and SciPy is needed only for `lp.py`. A few experiments read
 | `variant.c`, `variant2.c`, `variant3.c` | Rule family: base, step, erase threshold, carry digit and side, collapse |
 | `las3.c`, `las3b.c`, `las3.py` | Independent check of triple-reduction look-and-say (see the [triple-reduction study](../triple-reduction/README.md)) |
 
+## Pascal's triangle and the first return
+
+**Theorem.** For the original rule from seed 1 in base b, let P be the smallest power of two at least b. If b = P, the least period is b²−1. Otherwise, if P+1−b is a power of two, the least period is b(b−1). In the remaining cases no state repeats through step (P+2)(b−1). Later cycles are possible.
+
+**Finite.** The [proof and base comparison](BASES.md) includes a [sweep of bases 2–129](data/base_sweep.csv). The 29 predicted early cycles matched. Bases 6 and 10 both reach `103` after the first collapse. Base 6 later enters a cycle of period 16,251. Boundedness in base 10 remains open.
+
+Run `sh code/check_bases.sh` from this directory with GNU C++17 and Python 3. To generate the illustration with Matplotlib, run `python3 -B code/base_diagram.py`.
+
 ## Variants (summary)
 
-Erasing only runs of length ≥ 3 always explodes. With step 1 and pairs erased, bases 2–9, 13, 15–17, 25, 29, 31–33 end in short cycles; bases 10, 11, 12 and 14 settle at about 384, 730, 1,200 and 3,600 digits; bases 26, 27 and 34–36 grow about linearly to at least 2×10⁶ steps. In base 10, carry digits 3, 7 and 9 (9 → `c0`) settle at about 480, 2,080 and 2,000. Full results: [data/sweep.txt](data/sweep.txt), [data/carry7.txt](data/carry7.txt).
+Erasing only runs of length ≥ 3 always explodes. With step 1 and pairs erased, bases 2–5, 7–9, 13, 15–17, 25, 29, 31–33 end in short cycles; bases 10, 11, 12 and 14 settle at about 384, 730, 1,200 and 3,600 digits; bases 26, 27 and 34–36 grow about linearly to at least 2×10⁶ steps. In base 10, carry digits 3, 7 and 9 (9 → `c0`) settle at about 480, 2,080 and 2,000. Full results: [data/sweep.txt](data/sweep.txt), [data/carry7.txt](data/carry7.txt).
