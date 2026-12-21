@@ -71,6 +71,16 @@ Python 3 with NumPy and SciPy is needed only for `lp.py`. A few experiments read
 
 Run `sh code/check_bases.sh` from this directory with GNU C++17 and Python 3. To generate the illustration with Matplotlib, run `python3 -B code/base_diagram.py`.
 
+## Collisions from 103
+
+The [five-base study](FAMILY_103.md) starts the clock at `103` and proves the first wrap time. The [collision recursion](COLLISIONS.md) predicts the next wrap using shifted Pascal rows and the current word.
+
+**Theorem (computer-assisted).** For b = 2^m + 2 with m ≥ 2, the first three wrap times are 2b²−6b+2, 6b²−16b+6 and 6b²−16b+10. The fourth and fifth formulas remain conjectures. Boundedness for base 10 remains open.
+
+**Finite.** Two predictors matched literal updates over 500,000 steps each in bases 6, 10, 18, 34 and 66. See the [timings through base 8,194](data/collisions/timings.csv) and [verification summaries](data/collisions/).
+
+Run `sh code/collisions/check.sh` here with Python 3 and GNU C++17 for the recursion checks. For just the proof certificate run `python3 -B code/collisions/proof.py`. For base 10 through step 2,000 run `python3 -B code/collisions/quick.py 10 2000`. The [earlier experiments](code/family103/) have separate instructions in the five-base study.
+
 ## Variants (summary)
 
 Erasing only runs of length ≥ 3 always explodes. With step 1 and pairs erased, bases 2–5, 7–9, 13, 15–17, 25, 29, 31–33 end in short cycles; bases 10, 11, 12 and 14 settle at about 384, 730, 1,200 and 3,600 digits; bases 26, 27 and 34–36 grow about linearly to at least 2×10⁶ steps. In base 10, carry digits 3, 7 and 9 (9 → `c0`) settle at about 480, 2,080 and 2,000. Full results: [data/sweep.txt](data/sweep.txt), [data/carry7.txt](data/carry7.txt).
