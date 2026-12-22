@@ -1,0 +1,148 @@
+{
+ "degree": 7506,
+ "verdict": "not yet certified",
+ "steps": [
+  {
+   "prime": 65537,
+   "factor_degrees": [
+    1,
+    2,
+    2,
+    13,
+    18,
+    52,
+    238,
+    667,
+    2665,
+    3848
+   ],
+   "possible_proper_factor_degrees_remaining": 367
+  },
+  {
+   "prime": 786433,
+   "factor_degrees": [
+    1,
+    2,
+    13,
+    15,
+    35,
+    53,
+    85,
+    114,
+    254,
+    635,
+    1232,
+    1462,
+    3605
+   ],
+   "possible_proper_factor_degrees_remaining": 216
+  },
+  {
+   "prime": 5767169,
+   "factor_degrees": [
+    2,
+    18,
+    29,
+    122,
+    156,
+    496,
+    2407,
+    4276
+   ],
+   "possible_proper_factor_degrees_remaining": 14
+  },
+  {
+   "prime": 7340033,
+   "factor_degrees": [
+    1,
+    1,
+    11,
+    14,
+    17,
+    40,
+    42,
+    65,
+    292,
+    389,
+    520,
+    3054,
+    3060
+   ],
+   "possible_proper_factor_degrees_remaining": 9
+  },
+  {
+   "prime": 23068673,
+   "factor_degrees": [
+    1,
+    2,
+    2,
+    2,
+    3,
+    7,
+    14,
+    15,
+    21,
+    39,
+    43,
+    46,
+    322,
+    361,
+    638,
+    686,
+    5304
+   ],
+   "possible_proper_factor_degrees_remaining": 7
+  },
+  {
+   "prime": 104857601,
+   "factor_degrees": [
+    1,
+    2,
+    4,
+    18,
+    268,
+    533,
+    609,
+    955,
+    2225,
+    2891
+   ],
+   "possible_proper_factor_degrees_remaining": 2
+  },
+  {
+   "prime": 167772161,
+   "factor_degrees": [
+    1,
+    7,
+    11,
+    13,
+    20,
+    235,
+    484,
+    658,
+    3021,
+    3056
+   ],
+   "possible_proper_factor_degrees_remaining": 1
+  },
+  {
+   "prime": 469762049,
+   "factor_degrees": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    7,
+    8,
+    15,
+    49,
+    190,
+    340,
+    1845,
+    5031
+   ],
+   "possible_proper_factor_degrees_remaining": 1
+  }
+ ]
+}
