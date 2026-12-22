@@ -49,6 +49,8 @@ This is independent, exploratory research. **It has not been peer reviewed.**
 
 Much of the work was carried out with AI assistants, including ChatGPT and Claude, working from the author's questions; commits authored by Claude are marked as such in the history. Many results are computer-assisted. A "Theorem" here means a proof written out in the reports, or a certificate together with the program that checks it. It does not mean an independently verified result.
 
+The [Codex contribution record](CONTRIBUTIONS.md) lists nine earlier commits prepared with Codex and links to their pull requests.
+
 Each report labels its claims as Theorem, Finite, Empirical, Heuristic or Conjecture ([conventions](CONVENTIONS.md)). Before relying on a result, read its proof and rerun the included checks. Corrections and independent verifications are welcome: please open an issue.
 
 ## Licence and citation
