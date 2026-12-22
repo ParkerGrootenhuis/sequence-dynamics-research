@@ -1,0 +1,12 @@
+verified archived prefixes 25
+verified archived prefixes 50
+verified archived prefixes 75
+verified archived prefixes 100
+verified archived prefixes 125
+PASS all 139 archived prefixes; 337 physical cells, max tracked runs 33 max repeat time 242 output periods {20: 238, 17: 30, 36: 69} emissions 658 unknown 270
+PASS prefix_cell_dag.json 11982 states, 5393 split rows; DAG depth 156 max terminal multiplicity 109
+PASS nine-state one-3 compatible-prefix invariant, 18 edges, at most one new good pair per two generations; output pairs [(1, 3), (2, 3), (3, 2)]
+PASS all 666 normalized-tail one-3 cells, max tracked runs 24 max repeat time 120 output periods {36: 490, 17: 176} distinct output signals 100 emissions 236
+PASS three_tail_dag.json 226 states, 117 split rows; DAG depth 13 max terminal multiplicity 9
+PASS 222 singleton-2 tail cases; all emissions safe, max tracked runs 18 max repeat time 135
+All archived prefixes safe. Arbitrary compatible-prefix one-3 cells and singleton-2 cells safe uniformly at rho by induction in notes.

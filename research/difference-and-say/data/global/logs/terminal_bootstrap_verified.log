@@ -1,0 +1,9 @@
+PASS 127 episode starts; 365 finite T words; 286 eligible finite H inputs; 430 safe T/H emissions; min time to q93 182 ; repeats 1
+verified new cells 1000
+verified new cells 2000
+verified new cells 3000
+verified new cells 4000
+verified new cells 5000
+PASS 16060 finite terminal roots, 5443 distinct cell computations, 5379 new; 1266 emissions; 312 new roots; max cell runs 24 max repeat time 180
+PASS 4456 new DAG states; max depth 78 max terminal multiplicity 45
+CONCLUSION all finite exceptional terminal interruptions uniformly O(rho^t).

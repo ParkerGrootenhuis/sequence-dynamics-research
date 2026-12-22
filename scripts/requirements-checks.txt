@@ -1,6 +1,7 @@
 # Third-party packages some checks need (installed in CI before the checks run).
 # Pinned so a regenerated output that is compared byte for byte stays stable.
 mpmath==1.3.0
+networkx==3.7
 numpy==2.5.5
 scipy==1.18.1
 sympy==1.14.0

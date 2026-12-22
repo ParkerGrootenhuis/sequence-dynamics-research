@@ -1,0 +1,4 @@
+PASS nested bootstrap 48 states; {'cycle': 1, 'join': 47} maximum compatible steps to join/repeat 15 max index offset 2 distinct finite emissions 111
+PASS new emission DAG 43 states; six new roots safe; all finite bootstrap, synchronization and q[0..93] prefix emissions safe
+PASS residual bound finite constants: base through generation 186 max 50 finite exception max 36 nested anchor/right tail starts with 49 runs; time delay 182
+All q_j sizes and intermediate-generation sizes satisfy the quadratic bound in the notes. H-emission growth still open.

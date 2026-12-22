@@ -1,0 +1,5 @@
+PASS states 1318 max runs 22 distinct (run word, external value) pairs 215
+finite-difference heights 104 266
+classes {(1, (), (1,)): 162, (1, (), (0,)): 92, (2, (), (1,)): 336, (2, (), (0,)): 406, (1, (1, 3), (1,)): 161, (1, (3,), (1,)): 161}
+events {'phase shift': 994, 'peel value 2': 162, 'peel value 1': 161}
+period changes [(1059, 30254, 256, 512), (2118, 31431, 512, 1024)]

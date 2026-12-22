@@ -1,0 +1,8 @@
+verified 5000 rows
+verified 10000 rows
+verified 15000 rows
+verified 20000 rows
+PASS all 23251 rows: 19506 direct unsplit, 3745 independent guarded or driven splits
+PASS all 493 emission roots covered; 135 direct safe/inert; 23251 SCCs; 0 cyclic SCCs; no internal reproductive SCC
+maximum new fragment runs 36 maximum preperiod 149 maximum period 36
+PASS maximum steps to terminal safe/inert fragments 170; maximum terminal fragment multiplicity 429

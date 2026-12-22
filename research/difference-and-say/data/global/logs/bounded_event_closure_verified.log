@@ -1,0 +1,4 @@
+PASS conditional graph: 212 event states, 54272 event edges, 488 distinct safe emissions, 1185 intermediate word/mode states, max residual runs 69 max 3 runs 4 max emissions per event 72
+PASS exact event map on 160 archived event transitions, first and last event generations 875 2179
+PASS initial bridge generation 2187 to 2189, event state 68
+PASS actual replay: 799896 generations to 802083 distinct word/mode states 468 max runs 23 max 3 runs 4 emissions 564039 distinct 142 all safe, max event gap 36 final pair period 131072

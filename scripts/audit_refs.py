@@ -5,7 +5,7 @@ Many reports were written against an extracted handoff archive, so they name
 programs and certificates that are not in the tree. A mention in a document under
 research/<project>/ counts as present only if that project holds a file of that
 name (or lists it in a SHA256SUMS or JSON_DIGESTS, meaning it is rebuilt and
-hash-checked);
+hash-checked; a compressed X.xz counts as X);
 documents elsewhere are resolved against the whole repository. Those are recorded in
 scripts/known_missing.txt as a baseline. This script fails only when a document
 gains a NEW missing reference, so the backlog can shrink without blocking work.
@@ -47,7 +47,7 @@ def scan(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
         rel_dir = "" if rel_dir == "." else rel_dir
-        names = set(filenames)
+        names = set(filenames) | {n[:-3] for n in filenames if n.endswith(".xz")}
         for manifest in ("SHA256SUMS", "JSON_DIGESTS"):
             if manifest not in filenames:
                 continue

@@ -1,0 +1,6 @@
+PASS all 212 event states have H-image in a shared compatible orbit by at most 15 T steps; offsets {0: 115, 2: 97}
+PASS q[93] has a permanent compatible suffix of 48 runs; all 32 phases have no internal T-cut and reset inside suffix on fourth H step; outputs 15 all in H(S); length histogram {12: 4, 16: 8, 24: 20}
+PASS exact event map on 160 archived event transitions, first and last event generations 875 2179
+PASS initial actual event at generation 2189 belongs to S; H(S) closed at every subsequent H completion for arbitrary finite k>=1
+IMPORTANT: the reset theorem certifies the residual only, not the possibly long fragments emitted during unbounded T excursions or their terminating H blocks.
+Exploration q[0..256]: max runs 126 unknown T emissions 12 first T index 161 unknown H emissions 139 first H index 158
