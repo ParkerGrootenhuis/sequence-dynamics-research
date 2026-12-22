@@ -10,6 +10,8 @@ build/
 *.o
 *.obj
 *.out
+# ...but files in a project's data/ folder are committed data, never build outputs
+!research/**/data/*.out
 *.exe
 *.a
 *.so

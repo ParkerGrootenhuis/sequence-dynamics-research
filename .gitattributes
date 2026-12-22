@@ -1,0 +1,4 @@
+# Committed outputs are compared byte for byte with regenerated ones (see
+# scripts/scratch_run.sh). Some are written with CRLF line endings by Python's
+# csv module, so never convert line endings in project data.
+research/**/data/** -text

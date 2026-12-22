@@ -24,4 +24,20 @@ Each project has its own folder with a README that lists every file. Reports are
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 
+## Which results can be checked from a clone
+
+The repository's standard for **Theorem** is a proof written out in the reports, or a
+certificate together with the program that checks it ([conventions](../CONVENTIONS.md)).
+That program is in the tree for some projects and only in the release archive for others.
+This table says which, so a reader knows what a clone alone lets them verify. It is a
+statement about packaging, not about whether a result is believed.
+
+| Checks in the tree | Partly in the tree | Archive only |
+|---|---|---|
+| [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [difference-and-say](difference-and-say/) (core root and its degree-489 minimal polynomial checked; the global upper bound is not) · [nc-variants](nc-variants/) (pipeline needs the nc4 programs) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | [minimal-rulebases](minimal-rulebases/) |
+
+"Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, and Stuttering's degree-415 irreducibility is attributed to Comes (2022) rather than verified. Each README says which.
+
+The checkers for NC1/NC2 (degrees 752 and 1533), NC Max, Neighbour-Sum, Stuttering (415) and the Difference-and-Say core (489) were moved out of the release archives in December 2026. They run unmodified, in a temporary copy, and their regenerated outputs are compared byte for byte with the committed ones. Files that are too large to commit are rebuilt and checked against `SHA256SUMS` or `JSON_DIGESTS`. What each report still names but the tree does not hold is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list` to see it.
+
 Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.

@@ -1,0 +1,9 @@
+PASS exact integer factorization degrees 489 and 612
+prime 29 possible smaller degrees 55
+prime 41 possible smaller degrees 11
+prime 47 possible smaller degrees 4
+prime 43 possible smaller degrees 2
+prime 59 possible smaller degrees 1
+PASS both factors irreducible (any further split gives smaller factor degree <489)
+PASS unique root in inherited Perron bracket, degree 489; other factor positive throughout
+PASS refined exact interval: 1.106976476268867506569710894266 1.106976476268867506569710894267

@@ -1,5 +1,13 @@
 # Project index — latest status and provenance
 
+> **Historical document.** This is the original handoff index from the archive era. Its
+> entry points (`nc2/START_HERE.md`, `legacy_all_projects/...zip`) are paths *inside the
+> extracted handoff archive*, not paths in this repository, and its status lines have not
+> been updated since. For the current layout and status, use the
+> [research index](README.md); for the archive itself, see the
+> [archive instructions](../archive/). Kept for provenance only — do not treat a status
+> here as current.
+
 | Project | Entry point | Status / scope |
 |---|---|---|
 | NC2 | `nc2/START_HERE.md` | Growth constant 1.4863439643631055840489708..., irreducible growth polynomial degree 1533 (inherited). Latest positive tail realization 1869 states from generation 74; lower bound 1538 conditional on exact scalar minimality. Full positive realization 1942 states retained. Positive minimality open. |

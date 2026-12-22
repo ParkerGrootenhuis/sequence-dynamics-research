@@ -1,0 +1,4 @@
+PASS exact seed and anchor at generation 15: [(6, 1, 'C'), (11, 1, ''), (9, 1, ''), (5, 1, 'P'), (11, 1, ''), (8, 1, '')]
+PASS anchored P,C on 13122 finite contexts
+PASS preparation CPP macro on 882 finite parameters
+PASS exact enumeration through 65536 ideal paths; second-moment bounds and good-event safety

@@ -1,9 +1,14 @@
-# Codex commit attribution
+# AI agent commit attribution
 
-For every commit you create in this repository, preserve the primary author and any existing attribution. Include the following trailer exactly once in the final trailer block of the commit message, separated from the message body by a blank line.
+These instructions apply to any AI agent that creates commits in this repository, such as OpenAI Codex or Anthropic's Claude.
 
-```text
-Co-authored-by: Codex <noreply@openai.com>
-```
+For every commit you create, preserve the primary author and any existing attribution. Include one `Co-authored-by` trailer naming yourself, exactly once, in the final trailer block of the commit message, separated from the message body by a blank line. Use your own agent's standard identity:
 
-Apply this instruction to commits made through Git and the GitHub API, including squash and merge commits whose messages you control.
+| Agent | Trailer |
+|---|---|
+| OpenAI Codex | `Co-authored-by: Codex <noreply@openai.com>` |
+| Anthropic Claude | `Co-authored-by: Claude <noreply@anthropic.com>` |
+
+An agent not listed should use its vendor's published co-author identity, or its name with a vendor no-reply address. Credit only the agent that actually helped produce the commit; never add another agent's trailer. When several agents contributed to one commit, include one trailer for each.
+
+Apply this to commits made through Git and the GitHub API, including squash and merge commits whose messages you control.

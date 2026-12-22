@@ -39,7 +39,18 @@ archive/             how to get the complete 17 December 2026 handoff (attached 
 
 ## Reproducing results
 
-Each project README says how to run its checks. Most use only the Python standard library or a C/C++ compiler. Working archives for each project, and the complete handoff with all historical dependencies and the full NC2 working tree, are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); see the [archive instructions](archive/).
+Each project README says how to run its checks. Most use only the Python standard library or a C/C++ compiler.
+
+To run every in-tree check at once:
+
+```sh
+python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
+scripts/check_all.sh          # fast tier: no compiler, about a minute
+scripts/check_all.sh slow     # needs g++ and libgmp-dev, about seven minutes
+scripts/check_all.sh --list   # every check and its tier
+```
+
+The checks are declared in [scripts/checks.tsv](scripts/checks.tsv); the fast tier runs on every push and pull request, and the slow tier on pull requests and nightly ([workflow](.github/workflows/checks.yml)). Which projects ship their checkers in the tree, and which keep them only in the release archive, is listed in the [research index](research/README.md#which-results-can-be-checked-from-a-clone). Working archives for each project, and the complete handoff with all historical dependencies and the full NC2 working tree, are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); see the [archive instructions](archive/).
 
 Ordinary Conway Look-and-Say appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
 
