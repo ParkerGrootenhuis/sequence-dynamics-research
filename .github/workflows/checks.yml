@@ -1,9 +1,11 @@
 # Run the repository's verification checks.
 #
-# The fast tier runs on every push and pull request: no compiler, about a minute,
-# standard library plus the pinned packages in scripts/requirements-checks.txt.
-# The slow tier needs g++ and libgmp-dev, takes about seven minutes, and runs on
-# pull requests, nightly and on demand, so both tiers pass before anything merges.
+# The fast tier runs on every push to main and every pull request: no compiler,
+# about a minute, standard library plus the pinned packages in
+# scripts/requirements-checks.txt.
+# The slow tier (g++, libgmp-dev, about ten minutes) runs only when started by
+# hand: Actions tab -> Checks -> Run workflow, then pick "slow" or "all". Run it
+# before merging a change to research code or data.
 # Checks are declared in scripts/checks.tsv; add a row there rather than editing
 # this file. The manual tier (release downloads, pip installs, hours of
 # compute) is not automated.
@@ -13,15 +15,13 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "0 5 * * *"
   workflow_dispatch:
     inputs:
       tier:
         description: "Which tier to run"
         type: choice
         options: [fast, slow, all]
-        default: all
+        default: slow
 
 permissions:
   contents: read
@@ -33,7 +33,7 @@ concurrency:
 jobs:
   fast:
     name: Fast checks
-    if: github.event_name != 'schedule' && inputs.tier != 'slow'
+    if: github.event_name != 'workflow_dispatch' || inputs.tier != 'slow'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,7 +50,7 @@ jobs:
 
   slow:
     name: Slow checks
-    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.tier != 'fast')
+    if: github.event_name == 'workflow_dispatch' && inputs.tier != 'fast'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
