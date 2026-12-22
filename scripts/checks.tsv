@@ -26,6 +26,8 @@ fast	nc1-nc2-intervals	.	scripts/checks/nc1-nc2.sh intervals
 fast	nc1-nc2-grammar	.	scripts/checks/nc1-nc2.sh grammar
 fast	difference-and-say-core	.	scripts/checks/difference-and-say.sh core
 fast	difference-and-say-factors	.	scripts/checks/difference-and-say.sh factors
+fast	minimal-rulebases-screens	research/minimal-rulebases	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/screen.py code/rg_screen.py code/rgf_reference.py" -r "python3 screen.py >/dev/null && python3 rg_screen.py >/dev/null && mkdir data && mv run_history.csv rg_history.csv data/" -e . -o "run_summary.csv rg_summary.csv data/run_history.csv data/rg_history.csv"
+fast	minimal-rulebases-witnesses	research/minimal-rulebases	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/screen.py code/rg_screen.py code/rgf_reference.py code/extend.py" -r "python3 extend.py && mkdir data && mv one_neighbor_extended.csv parity_extended.csv data/" -e . -o "data/one_neighbor_extended.csv data/parity_extended.csv" | "$REPO_ROOT/scripts/expect.sh" '^Extended screens and exact seed witnesses passed\.$'
 fast	nc-median	research/nc-median	python3 code/verify.py
 fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
 fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py
