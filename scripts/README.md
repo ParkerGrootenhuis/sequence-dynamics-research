@@ -20,7 +20,7 @@ a C/C++ compiler or GMP, as each check's tier says.
 ## Tiers
 
 - **fast** — no compiler, about a minute in total. Standard library, plus the pinned packages where a row needs them. Runs on every push.
-- **slow** — needs g++ (and libgmp-dev for the exact recurrence checks) or a longer runtime. About seven minutes. Runs nightly.
+- **slow** — needs g++ (and libgmp-dev for the exact recurrence checks) or a longer runtime. About seven minutes. Runs on pull requests and nightly.
 - **manual** — needs downloads or hours of compute. Recorded but not automated.
 
 ## How archived checkers are run

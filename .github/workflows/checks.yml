@@ -1,9 +1,11 @@
 # Run the repository's verification checks.
 #
-# The fast tier runs on every push and pull request: no compiler, minutes at most,
-# standard library plus the pinned packages in scripts/requirements-checks.txt. The slow tier needs a compiler and runs nightly and
-# on demand. Checks are declared in scripts/checks.tsv; add a row there rather than
-# editing this file. The manual tier (release downloads, pip installs, hours of
+# The fast tier runs on every push and pull request: no compiler, about a minute,
+# standard library plus the pinned packages in scripts/requirements-checks.txt.
+# The slow tier needs g++ and libgmp-dev, takes about seven minutes, and runs on
+# pull requests, nightly and on demand, so both tiers pass before anything merges.
+# Checks are declared in scripts/checks.tsv; add a row there rather than editing
+# this file. The manual tier (release downloads, pip installs, hours of
 # compute) is not automated.
 name: Checks
 
@@ -48,7 +50,7 @@ jobs:
 
   slow:
     name: Slow checks
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.tier != 'fast')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

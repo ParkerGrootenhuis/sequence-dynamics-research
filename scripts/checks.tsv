@@ -2,7 +2,8 @@
 #
 # tier=fast    No compiler, minutes at most. Standard library, plus the pinned packages in
 #              scripts/requirements-checks.txt where a row needs them. Runs on every push.
-# tier=slow    Needs a C/C++ compiler or takes longer. Runs nightly.
+# tier=slow    Needs a C/C++ compiler (and libgmp-dev for exact recurrence checks) or takes
+#              longer. Runs on pull requests and nightly.
 # tier=manual  Needs pip installs, release downloads or hours of compute. Not automated;
 #              the command is recorded so it is not lost. Run it by hand before a release.
 #
