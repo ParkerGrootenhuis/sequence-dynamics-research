@@ -1,0 +1,35 @@
+base 7 all 4: seeds 2800, OPEN 0, end cycles 76, separate long runs 301, longest run 54844598 (seed 50), total steps 1.28e+09, 252s
+  period 0 (/42 = 0.000): 1 cycles, 101 seeds, end erasures 0
+  period 42 (/42 = 1.000): 1 cycles, 491 seeds, end erasures 0
+  period 48 (/42 = 1.143): 1 cycles, 56 seeds, end erasures 1
+  period 96 (/42 = 2.286): 1 cycles, 2 seeds, end erasures 1
+  period 192 (/42 = 4.571): 2 cycles, 42 seeds, end erasures 3
+  period 336 (/42 = 8.000): 1 cycles, 167 seeds, end erasures 0
+  period 672 (/42 = 16.000): 19 cycles, 305 seeds, end erasures 0
+  period 1344 (/42 = 32.000): 36 cycles, 1176 seeds, end erasures 0
+  period 2016 (/42 = 48.000): 1 cycles, 14 seeds, end erasures 0
+  period 2688 (/42 = 64.000): 5 cycles, 40 seeds, end erasures 0
+  period 3360 (/42 = 80.000): 1 cycles, 4 seeds, end erasures 0
+  period 4032 (/42 = 96.000): 2 cycles, 3 seeds, end erasures 0
+  period 6720 (/42 = 160.000): 2 cycles, 3 seeds, end erasures 0
+  period 31584 (/42 = 752.000): 1 cycles, 2 seeds, end erasures 0
+  period 1751400 (/42 = 41700.000): 1 cycles, 92 seeds, end erasures 17
+  period 1963956 (/42 = 46760.857): 1 cycles, 5 seeds, end erasures 13
+  period 21290166 (/42 = 506908.714): 1 cycles, 297 seeds, end erasures 119
+base 7 rand 200: seeds 200, OPEN 0, end cycles 61, separate long runs 190, longest run 54844598 (seed 33660063632341345536), total steps 1.14e+09, 225s
+  period 0 (/42 = 0.000): 1 cycles, 0 seeds, end erasures 0
+  period 42 (/42 = 1.000): 1 cycles, 3 seeds, end erasures 0
+  period 48 (/42 = 1.143): 1 cycles, 6 seeds, end erasures 1
+  period 192 (/42 = 4.571): 2 cycles, 6 seeds, end erasures 3
+  period 336 (/42 = 8.000): 1 cycles, 9 seeds, end erasures 0
+  period 672 (/42 = 16.000): 16 cycles, 45 seeds, end erasures 0
+  period 1344 (/42 = 32.000): 30 cycles, 94 seeds, end erasures 0
+  period 2688 (/42 = 64.000): 2 cycles, 6 seeds, end erasures 0
+  period 3360 (/42 = 80.000): 1 cycles, 1 seeds, end erasures 0
+  period 4032 (/42 = 96.000): 1 cycles, 1 seeds, end erasures 0
+  period 6720 (/42 = 160.000): 1 cycles, 1 seeds, end erasures 0
+  period 8400 (/42 = 200.000): 1 cycles, 3 seeds, end erasures 0
+  period 9408 (/42 = 224.000): 1 cycles, 1 seeds, end erasures 0
+  period 31584 (/42 = 752.000): 1 cycles, 2 seeds, end erasures 0
+  period 1751400 (/42 = 41700.000): 1 cycles, 4 seeds, end erasures 17
+  period 21290166 (/42 = 506908.714): 1 cycles, 18 seeds, end erasures 119

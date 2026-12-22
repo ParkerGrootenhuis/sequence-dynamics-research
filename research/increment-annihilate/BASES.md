@@ -16,6 +16,8 @@ For b<P the state at time (P+2)(b−1) is exactly the three digits [1,0,b−δ].
 
 **Finite check.** A direct simulation tested bases 2 through 129. All 29 predicted short cycles matched, including their first entry times. No other base repeated before its simulation cutoff. The sweep stops at 3b(b−1)+10 steps or length above 12b, whichever comes first, unless a repeat is detected earlier. A separate check compares every sampled row with the algebraic formula through the first return test for bases 3–129.
 
+**Update.** These results are for seed 1. Most other seeds in bases 8 and 9 do not settle quickly. See [balance across bases](ACROSS_BASES.md).
+
 ## How to see the triangle
 
 Take a snapshot every b−1 steps. Call the snapshot at time (r+1)(b−1) row r. Write a leading 1, then use positions k=0,1,…, each containing digit −k modulo b when occupied. For 0 ≤ r < b, keep exactly the positions where binomial(r,k) is odd. For instance in base ten the sparse row 8 gives 102, and row 9 gives 10921.

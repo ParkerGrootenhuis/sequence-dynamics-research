@@ -4,7 +4,7 @@ Start with `1`. At each step, every maximal run of equal digits is rewritten at 
 
     1, 2, …, 9, 10, 21, 32, …, 98, 109, 2110, 31, 42, …
 
-Is the length bounded? **Unresolved.** The [full report](REPORT.md) has every result with its status: **[Theorem]** proved, **[Finite]** exhaustively computed, **[Empirical]** observed, **[Conjecture]**.
+Is the length bounded? **Unresolved.** For the overall picture start with [balance across bases](ACROSS_BASES.md). The [full report](REPORT.md) has every result with its status: **[Theorem]** proved, **[Finite]** exhaustively computed, **[Empirical]** observed, **[Conjecture]**.
 
 ## Main results
 
@@ -25,6 +25,7 @@ Is the length bounded? **Unresolved.** The [full report](REPORT.md) has every re
 
 * [REPORT.md](REPORT.md): the full write-up (sections 1–15).
 * [COLLISION_LAW.md](COLLISION_LAW.md): the shift-register description, collision proofs and the right end.
+* [ACROSS_BASES.md](ACROSS_BASES.md): the closing summary. How bases 2–10 behave from many seeds, lock-in, and the left front.
 * [FAST_SOLVER.md](FAST_SOLVER.md): the fast base-10 solver and the search past one trillion steps.
 * [code/](code/): all programs.
 * [data/](data/): saved outputs (run logs, sweeps, crystal lists).
@@ -97,6 +98,16 @@ The [collision law report](COLLISION_LAW.md) describes the rule as a shift regis
 | Open | Boundedness for base 10. |
 
 Run `sh code/collision_law/check.sh` (about a minute) and `sh code/collision_law/right_end/check.sh` (a few minutes). Both need GNU C++17 on a 64-bit machine. The first also needs Python 3. Programs are in [code/collision_law/](code/collision_law/) and saved results in [data/collision_law/](data/collision_law/).
+
+## Across bases and seeds
+
+| Status | Result |
+|---|---|
+| Finite | Every tested seed settles in bases 2–7. In base 8, 56 of 737 long-running seeds lock into 56 different cycles within 10¹⁰ steps, with periods divisible by 56. |
+| Theorem | The left front repeats with period 9·2^k steps in firing-row coordinates while no wrap reaches it. |
+| Heuristic | The wait for lock-in grows by a factor of thousands from base 7 to 8, so base 10 is probably out of reach of simulation. |
+
+See [ACROSS_BASES.md](ACROSS_BASES.md). Run `sh code/across_bases/check.sh` for quick checks.
 
 ## Variants (summary)
 
