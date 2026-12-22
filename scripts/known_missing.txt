@@ -38,12 +38,6 @@ research/increment-annihilate/REPORT.md: _proof3.py
 research/kolakoski/CHECKPOINT_05.md: trial.jsonl
 research/kolakoski/HANDOFF.md: trial.jsonl
 research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: Combined_Research_START_HERE_with_Stuttering.md
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: extend.py
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: one_neighbor_extended.csv
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: parity_extended.csv
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: rg_screen.py
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: rgf_reference.py
-research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: screen.py
 research/nc-variants/README.md: bm.cpp
 research/nc-variants/README.md: certify.py
 research/nc-variants/README.md: ddf.c
