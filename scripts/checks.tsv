@@ -1,6 +1,7 @@
 # Verification checks, one per line:  tier <TAB> name <TAB> working directory <TAB> command
 #
-# tier=fast    Python standard library only, no compiler, minutes at most. Runs on every push.
+# tier=fast    No compiler, minutes at most. Standard library, plus the pinned packages in
+#              scripts/requirements-checks.txt where a row needs them. Runs on every push.
 # tier=slow    Needs a C/C++ compiler or takes longer. Runs nightly.
 # tier=manual  Needs pip installs, release downloads or hours of compute. Not automated;
 #              the command is recorded so it is not lost. Run it by hand before a release.
@@ -14,6 +15,7 @@
 fast	audit-links	.	python3 scripts/audit_links.py
 fast	audit-refs	.	python3 scripts/audit_refs.py
 fast	nc-min	research/nc-min	python3 code/verify.py
+fast	nc-max	research/nc-max	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/explore.py code/stable.py code/verify_exact.py data/prior_maximum.csv" -r "python3 verify_exact.py" -e data -o "population.csv polynomial.csv stable_graph.json generating_function.txt" -s data/verification.txt
 fast	nc-median	research/nc-median	python3 code/verify.py
 fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
 fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py
