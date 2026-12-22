@@ -1,0 +1,2 @@
+RESULT base=10 seed=053 CYCLE period=360 entered-by-step=640 found-at-step=1000 length-now=28
+RESULT base=10 seed=1010 CYCLE period=144 entered-by-step=1280 found-at-step=2000 length-now=16
