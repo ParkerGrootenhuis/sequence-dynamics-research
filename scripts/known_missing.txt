@@ -131,7 +131,6 @@ research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: optimize.py
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: verify_and_export.py
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: verify_local.py
 research/nc4/README.md: check_graph.py
-research/neighbour-sum/Neighbour_sum_START_HERE.md: path_moments.csv
 research/rg/RG_CHECKPOINTS.md: 26_Global_Clean_Feeding.md
 research/rg/RG_CHECKPOINTS.md: 27_Clock_and_Marker_Collisions.md
 research/rg/RG_CHECKPOINTS.md: 28_Exact_Domains_and_Resonance_Births.md

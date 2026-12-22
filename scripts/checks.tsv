@@ -16,6 +16,7 @@ fast	audit-links	.	python3 scripts/audit_links.py
 fast	audit-refs	.	python3 scripts/audit_refs.py
 fast	nc-min	research/nc-min	python3 code/verify.py
 fast	nc-max	research/nc-max	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/explore.py code/stable.py code/verify_exact.py data/prior_maximum.csv" -r "python3 verify_exact.py" -e data -o "population.csv polynomial.csv stable_graph.json generating_function.txt" -s data/verification.txt
+fast	neighbour-sum	research/neighbour-sum	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/verify.py" -r "python3 verify.py" -e data -o "path_moments.csv" -s data/verification.txt
 fast	nc-median	research/nc-median	python3 code/verify.py
 fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
 fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py
