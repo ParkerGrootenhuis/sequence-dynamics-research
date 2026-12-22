@@ -7,7 +7,7 @@ Longer periods or later entry remain possible.
 
 The first 1,073,750,000,000 steps ran on a 2.3 GHz Xeon. The rest continued from that checkpoint on the author's
 Ryzen 9 7950X3D. All 126 checkpoints of the second part satisfy the exact balance between steps, registers
-and wraps. Between them the length averages 382 with extremes 288 and 474, and shows no significant trend.
+and wraps. At those checkpoints the length averages 382, ranges from 288 to 474 and shows no significant trend.
 The largest number of registers seen anywhere in the run is 102.
 
 Neither end of the word was erased. The last digit therefore advances by one each step modulo 10,
