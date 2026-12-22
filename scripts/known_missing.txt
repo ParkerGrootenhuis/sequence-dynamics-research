@@ -23,6 +23,8 @@ research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md: verif
 research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md: verify_contraction.py
 research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md: verify_terminal_bootstrap.py
 research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md: verify_terminal_prefix.py
+research/difference-and-say/README.md: graph.json
+research/difference-and-say/README.md: verification.txt
 research/increment-annihilate/COLLISIONS.md: predicted.txt
 research/increment-annihilate/COLLISIONS.md: reference.txt
 research/increment-annihilate/FAMILY_103.md: events.csv

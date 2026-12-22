@@ -1,0 +1,8 @@
+PASS all 30000 grammar rows and cut certificates
+PASS ordered word equality through generation 100
+PASS all population counts through generation 249, archive through 138
+PASS exact core eigenvector inequalities and reachability
+Horner nonzero entries 1822
+PASS exact recurrence all t by Cayley-Hamilton
+PASS exact compressed population through generation 869; first unresolved mass 51
+PASS factorization and exact rational endpoint signs

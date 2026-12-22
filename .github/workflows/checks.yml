@@ -1,7 +1,7 @@
 # Run the repository's verification checks.
 #
-# The fast tier runs on every push and pull request: Python standard library only,
-# no compiler, minutes at most. The slow tier needs a compiler and runs nightly and
+# The fast tier runs on every push and pull request: no compiler, minutes at most,
+# standard library plus the pinned packages in scripts/requirements-checks.txt. The slow tier needs a compiler and runs nightly and
 # on demand. Checks are declared in scripts/checks.tsv; add a row there rather than
 # editing this file. The manual tier (release downloads, pip installs, hours of
 # compute) is not automated.
@@ -39,6 +39,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements-checks.txt
+      - name: Install pinned packages for the checks
+        run: python3 -m pip install -r scripts/requirements-checks.txt
       - name: Run the fast tier
         run: bash scripts/check_all.sh fast
 
@@ -52,6 +56,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements-checks.txt
+      - name: Install pinned packages and GMP
+        run: |
+          python3 -m pip install -r scripts/requirements-checks.txt
+          sudo apt-get update -q && sudo apt-get install -y -q libgmp-dev
       - name: Show compiler versions
         run: gcc --version | head -1 && g++ --version | head -1
       - name: Run the slow tier

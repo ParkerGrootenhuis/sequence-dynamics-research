@@ -44,8 +44,9 @@ Each project README says how to run its checks. Most use only the Python standar
 To run every in-tree check at once:
 
 ```sh
-scripts/check_all.sh          # fast tier: standard library only, minutes at most
-scripts/check_all.sh slow     # adds the checks that need a C/C++ compiler
+python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
+scripts/check_all.sh          # fast tier: no compiler, about a minute
+scripts/check_all.sh slow     # needs g++ and libgmp-dev, about seven minutes
 scripts/check_all.sh --list   # every check and its tier
 ```
 

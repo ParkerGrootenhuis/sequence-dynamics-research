@@ -34,15 +34,10 @@ statement about packaging, not about whether a result is believed.
 
 | Checks in the tree | Partly in the tree | Archive only |
 |---|---|---|
-| [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [nc4](nc4/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [sporadic-look-and-say](sporadic-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (pipeline needs the nc4 programs) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | [difference-and-say](difference-and-say/) · [minimal-rulebases](minimal-rulebases/) · [nc1-nc2](nc1-nc2/) · [nc-max](nc-max/) · [neighbour-sum](neighbour-sum/) · [stuttering-look-and-say](stuttering-look-and-say/) |
+| [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [difference-and-say](difference-and-say/) (core root and its degree-489 minimal polynomial checked; the global upper bound is not) · [nc-variants](nc-variants/) (pipeline needs the nc4 programs) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | [minimal-rulebases](minimal-rulebases/) |
 
-The archive-only column holds several of the strongest claims, including the degree-489,
-752, 1533 and 415 growth polynomials. Their reports name the checkers and certificates
-(`check_graph.py`, `verify_poly.cpp`, `irreducibility_certificate.json`, `library1.json`
-and others), but those files live only in the working archives on the
-[v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2).
-Moving them into each project's `code/` and `data/` folders, as the newer projects already
-do, is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list`
-to see what each report still refers to.
+"Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, and Stuttering's degree-415 irreducibility is attributed to Comes (2022) rather than verified. Each README says which.
+
+The checkers for NC1/NC2 (degrees 752 and 1533), NC Max, Neighbour-Sum, Stuttering (415) and the Difference-and-Say core (489) were moved out of the release archives in December 2026. They run unmodified, in a temporary copy, and their regenerated outputs are compared byte for byte with the committed ones. Files that are too large to commit are rebuilt and checked against `SHA256SUMS` or `JSON_DIGESTS`. What each report still names but the tree does not hold is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list` to see it.
 
 Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.
