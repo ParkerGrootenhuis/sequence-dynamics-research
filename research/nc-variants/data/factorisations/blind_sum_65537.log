@@ -1,0 +1,16 @@
+p=65537 degree 7506: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 1
+  found 2 factor(s) of degree 2
+  found 1 factor(s) of degree 13
+  found 1 factor(s) of degree 18
+  found 1 factor(s) of degree 52
+  found 1 factor(s) of degree 238
+  progress: degree 512 checked, remaining degree 7180, 80s
+  found 1 factor(s) of degree 667
+  progress: degree 1024 checked, remaining degree 6513, 158s
+  progress: degree 1536 checked, remaining degree 6513, 238s
+  progress: degree 2048 checked, remaining degree 6513, 318s
+  progress: degree 2560 checked, remaining degree 6513, 396s
+  found 1 factor(s) of degree 2665
+FACTOR DEGREES p=65537: 1 2 2 13 18 52 238 667 2665 3848
+time 416s

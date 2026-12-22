@@ -1,0 +1,42 @@
+{
+ "degree": 476,
+ "verdict": "IRREDUCIBLE",
+ "steps": [
+  {
+   "prime": 65537,
+   "factor_degrees": [
+    6,
+    16,
+    23,
+    35,
+    124,
+    272
+   ],
+   "possible_proper_factor_degrees_remaining": 31
+  },
+  {
+   "prime": 786433,
+   "factor_degrees": [
+    1,
+    2,
+    3,
+    8,
+    96,
+    128,
+    238
+   ],
+   "possible_proper_factor_degrees_remaining": 3
+  },
+  {
+   "prime": 5767169,
+   "factor_degrees": [
+    7,
+    43,
+    48,
+    166,
+    212
+   ],
+   "possible_proper_factor_degrees_remaining": 0
+  }
+ ]
+}
