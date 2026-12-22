@@ -45,6 +45,7 @@ slow	nc1-nc2-rederive	.	scripts/checks/nc1-nc2.sh rederive
 slow	nc1-nc2-recompute	.	scripts/checks/nc1-nc2.sh recompute
 slow	difference-and-say-recurrence	.	scripts/checks/difference-and-say.sh recurrence
 slow	difference-and-say-rederive	.	scripts/checks/difference-and-say.sh rederive
+slow	difference-and-say-global	.	scripts/checks/difference-and-say.sh global
 slow	difference-and-say-recompute	.	scripts/checks/difference-and-say.sh recompute
 slow	kolakoski-checks	research/kolakoski	sh code/check.sh
 slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh

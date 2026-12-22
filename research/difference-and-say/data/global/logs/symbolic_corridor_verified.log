@@ -1,0 +1,3 @@
+PASS 1566 abstract rows verified; all 493 new emissions covered; max emissions per step 14
+Unexpanded abstract states: [(1566, 81, 'B'), (1567, 81, 'C')]
+PASS corridor local identities and 992 finite affine recurrence regression tests

@@ -1,0 +1,8 @@
+PASS prefix graph 687 states; 529 word/automaton pairs; 186 safe emissions; 6388 terminal roots; max even-time runs 30
+verified cells 500
+verified cells 1000
+verified cells 1500
+verified cells 2000
+PASS 2041 original-run cell computations covering all terminal roots; 677 emitted states; max tracked runs 20 max steps 151
+PASS 976 new DAG states for 124 new emissions; max depth 37 max terminal multiplicity 20
+CONCLUSION bounded-gap E0 subclass including every allowed terminal interruption is uniformly O(rho^t); unrestricted E2 remains open.

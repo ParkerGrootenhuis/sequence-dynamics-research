@@ -1,0 +1,6 @@
+PASS all four compatible pair transitions preserve two runs and compatible output
+PASS all 32 fixed suffix phases: exact drivers through first H cut; suffix left-piece emissions safe; max tracked suffix-cell runs 16 other safe suffix emissions 86
+PASS 74 normalized signals, 148 transfers, 125 distinct emitted states, 19 new roots; max tracked runs 15 max steps to repeat 122 max cycle length 20 output periods {20: 148}
+PASS 78 new DAG states, max depth 21 max terminal multiplicity 17 all transfer emissions safe
+PASS archived reduction: 139 roots, 2209 good-pair transfers; 139 distinct remaining prefixes, max runs 4 max driver preperiod 200 ; 139 prefixes not in known safe set
+All compatible-prefix corridor descendants bounded uniformly at rho per initial pair. General non-corridor prefix bound remains open.

@@ -15,6 +15,7 @@
 # and never writes into the checkout. See research/nc1-nc2/README.md for how the links combine.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+self="$here/$(basename "${BASH_SOURCE[0]}")"
 repo="$(cd "$here/../.." && pwd)"
 run="$repo/scripts/scratch_run.sh"
 expect="$repo/scripts/expect.sh"
@@ -73,7 +74,7 @@ case "${1:-}" in
     "$run" -c "$factor_inputs code/mod2.py code/modp_fast.cpp" -r "python3 verify.py --recompute" -s data/verification.txt
     ;;
   *)
-    sed -n '2,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,/^[^#]/p' "$self" | sed '$d' | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac

@@ -1,0 +1,9 @@
+PASS exact event map on 160 archived event transitions, first and last event generations 875 2179
+record at event 1 generation 2189 gap 10 pair period 512
+record at event 16 generation 2305 gap 14 pair period 512
+record at event 116 generation 3113 gap 20 pair period 512
+record at event 881 generation 9169 gap 22 pair period 2048
+record at event 995 generation 10103 gap 24 pair period 2048
+record at event 1273 generation 12351 gap 28 pair period 2048
+record at event 3487 generation 30105 gap 36 pair period 4096
+END 100000 events, generation 802083 pair period 131072 maximum gap 36 histogram {6: 49686, 8: 25336, 10: 12566, 12: 6225, 14: 3216, 16: 1460, 18: 742, 20: 376, 22: 193, 24: 93, 26: 47, 28: 33, 30: 12, 32: 9, 34: 4, 36: 2} seconds 8.0

@@ -1,0 +1,1 @@
+PASS for every rho >= 11/10: 2*rho^(-185)/(1-rho^(-4)) < 2e-7, hence strict contraction

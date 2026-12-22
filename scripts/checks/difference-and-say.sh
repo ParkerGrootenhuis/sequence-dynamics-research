@@ -9,12 +9,15 @@
 #                                                    lists; unique root of A in the Perron bracket                         [stdlib]
 #   scripts/checks/difference-and-say.sh recompute   every modular factor-degree list recomputed from scratch             [g++]
 #   scripts/checks/difference-and-say.sh rederive    the modular Berlekamp-Massey outputs reproduced byte for byte        [g++]
+#   scripts/checks/difference-and-say.sh global      the seventeen global-upper-bound verifiers, in their original layout,
+#                                                    each reproducing its archived log                                    [networkx]
 #
-# These cover levels 9 and 11 of the archive tower: the core's growth root has minimal polynomial
-# of degree 489, and it is a lower bound for global growth. The matching global upper bound is not
-# checked here; see research/difference-and-say/README.md.
+# core, recurrence, factors, recompute and rederive establish the core half: the growth root has
+# minimal polynomial of degree 489 and is a lower bound for global growth. global checks the
+# certificates of the matching upper bound. See research/difference-and-say/README.md.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+self="$here/$(basename "${BASH_SOURCE[0]}")"
 repo="$(cd "$here/../.." && pwd)"
 run="$repo/scripts/scratch_run.sh"
 expect="$repo/scripts/expect.sh"
@@ -59,8 +62,11 @@ case "${1:-}" in
   rederive)
     "$run" -c "code/bm.cpp data/bm.in" -r "g++ -O3 bm.cpp -o bm && ./bm < bm.in > bm.out" -e data -o "bm.out"
     ;;
+  global)
+    python3 "$here/difference_and_say_global.py"
+    ;;
   *)
-    sed -n '2,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,/^[^#]/p' "$self" | sed '$d' | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
