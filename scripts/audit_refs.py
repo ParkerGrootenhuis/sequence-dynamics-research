@@ -2,7 +2,10 @@
 """Report filenames mentioned in reports that are absent from the repository.
 
 Many reports were written against an extracted handoff archive, so they name
-programs and certificates that are not in the tree. Those are recorded in
+programs and certificates that are not in the tree. A mention in a document under
+research/<project>/ counts as present only if that project holds a file of that
+name (or lists it in a SHA256SUMS, meaning it is rebuilt and hash-checked);
+documents elsewhere are resolved against the whole repository. Those are recorded in
 scripts/known_missing.txt as a baseline. This script fails only when a document
 gains a NEW missing reference, so the backlog can shrink without blocking work.
 
@@ -19,16 +22,38 @@ import os
 import re
 import sys
 
-MENTION = re.compile(r'\b([A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:py|cpp|c|sh|json|jsonl|csv|txt|md))\b')
+MENTION = re.compile(r'((?:\.{1,2}/|[A-Za-z0-9_.\-]+/)*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:py|cpp|c|sh|json|jsonl|csv|txt|md))\b')
 SKIP_DIRS = {".git"}
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_missing.txt")
 
 
+def scope_of(rel):
+    """The folder a document's mentions are resolved in: its project under research/,
+    otherwise the whole repository."""
+    parts = rel.split("/")
+    if len(parts) >= 3 and parts[0] == "research":
+        return "/".join(parts[:2])
+    return ""
+
+
 def scan(root):
-    present = set()
+    # Filenames present in each scope. A file listed in a SHA256SUMS counts as present:
+    # it is rebuilt by the project's checks and verified against that hash rather than
+    # committed (for example because it is over the data size limit).
+    present = {}
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        present.update(filenames)
+        rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
+        rel_dir = "" if rel_dir == "." else rel_dir
+        names = set(filenames)
+        if "SHA256SUMS" in filenames:
+            for line in open(os.path.join(dirpath, "SHA256SUMS"), encoding="utf-8"):
+                fields = line.split()
+                if len(fields) == 2:
+                    names.add(os.path.basename(fields[1].lstrip("*")))
+        scope = scope_of(rel_dir + "/x") if rel_dir else ""
+        for key in {scope, ""}:
+            present.setdefault(key, set()).update(names)
 
     found = set()
     for dirpath, dirnames, filenames in os.walk(root):
@@ -39,9 +64,16 @@ def scan(root):
             path = os.path.join(dirpath, name)
             text = open(path, encoding="utf-8", errors="replace").read()
             rel = os.path.relpath(path, root).replace(os.sep, "/")
+            here = present.get(scope_of(rel), set())
             for match in MENTION.finditer(text):
-                base = os.path.basename(match.group(1))
-                if base not in present:
+                mention = match.group(1)
+                base = os.path.basename(mention)
+                if "/" in mention:
+                    # Written with a path: resolve it from the document, then from the root.
+                    if any(os.path.exists(os.path.normpath(os.path.join(b, mention)))
+                           for b in (os.path.dirname(path), root)):
+                        continue
+                if base not in here:
                     found.add(f"{rel}: {base}")
     return found
 

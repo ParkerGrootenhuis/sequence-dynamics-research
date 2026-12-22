@@ -46,17 +46,24 @@ research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: parity_extended.csv
 research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: rg_screen.py
 research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: rgf_reference.py
 research/minimal-rulebases/Minimal_Rulebases_START_HERE.md: screen.py
+research/nc-variants/README.md: bm.cpp
+research/nc-variants/README.md: certify.py
+research/nc-variants/README.md: ddf.c
+research/nc-variants/README.md: strip.py
 research/nc1-nc2/NC1_NC2_START_HERE.md: NC1_minimal_growth_polynomial.csv
 research/nc1-nc2/NC1_NC2_START_HERE.md: NC2_minimal_growth_polynomial.csv
 research/nc1-nc2/NC1_NC2_START_HERE.md: irreducibility_certificate.json
 research/nc1-nc2/NC1_NC2_START_HERE.md: refine.py
 research/nc1-nc2/NC1_NC2_START_HERE.md: rem1.json
 research/nc1-nc2/NC1_NC2_START_HERE.md: rem2.json
+research/nc1-nc2/NC1_NC2_START_HERE.md: verify.py
 research/nc1-nc2/NC1_NC2_closed_grammar.md: _core.csv
 research/nc1-nc2/NC1_NC2_closed_grammar.md: _full.csv
+research/nc1-nc2/NC1_NC2_closed_grammar.md: bm.cpp
 research/nc1-nc2/NC1_NC2_closed_grammar.md: census.py
 research/nc1-nc2/NC1_NC2_closed_grammar.md: check_graph.py
 research/nc1-nc2/NC1_NC2_closed_grammar.md: cuts.py
+research/nc1-nc2/NC1_NC2_closed_grammar.md: grammar.py
 research/nc1-nc2/NC1_NC2_closed_grammar.md: library1.json
 research/nc1-nc2/NC1_NC2_closed_grammar.md: library2.json
 research/nc1-nc2/NC1_NC2_closed_grammar.md: population1.csv
@@ -75,6 +82,7 @@ research/nc1-nc2/nc2-reductions/CONTINUATION.md: rank3.py
 research/nc1-nc2/nc2-reductions/CONTINUATION.md: rank_bound.json
 research/nc1-nc2/nc2-reductions/CONTINUATION.md: rank_bound.py
 research/nc1-nc2/nc2-reductions/CONTINUATION.md: search.py
+research/nc1-nc2/nc2-reductions/CONTINUATION.md: verify.py
 research/nc1-nc2/nc2-reductions/FEEDBACK_AND_POSITIVE_REALIZATION.md: cover_factor.py
 research/nc1-nc2/nc2-reductions/FEEDBACK_AND_POSITIVE_REALIZATION.md: export.py
 research/nc1-nc2/nc2-reductions/FEEDBACK_AND_POSITIVE_REALIZATION.md: extend_factor.py
@@ -93,6 +101,7 @@ research/nc1-nc2/nc2-reductions/FURTHER_SIMPLIFICATION.md: verify_timed.py
 research/nc1-nc2/nc2-reductions/NC2.md: annihilate.cpp
 research/nc1-nc2/nc2-reductions/NC2.md: positive_full_population.json
 research/nc1-nc2/nc2-reductions/NC2.md: positive_tail_population.json
+research/nc1-nc2/nc2-reductions/NC2.md: verify.py
 research/nc1-nc2/nc2-reductions/NC2.md: verify_package.py
 research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: absorb.py
 research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: annihilate.cpp
@@ -109,6 +118,7 @@ research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: six_quotient.py
 research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: spectral_probe.py
 research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: tail_search.py
 research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: test_elim.py
+research/nc1-nc2/nc2-reductions/OBSERVABLE_REDUCTION.md: verify.py
 research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: NC2_element_words.csv
 research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: NC2_reduced_states.csv
 research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: backward.py
@@ -121,6 +131,7 @@ research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: maximal_graph_population_qu
 research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: new_boundary_cycles.json
 research/nc1-nc2/nc2-reductions/REDUCTION_REPORT.md: verify_reduction.py
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: coarsen.py
+research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: explore.py
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: local_catalogue.csv
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: local_graph.json
 research/nc1-nc2/nc2-reductions/SIMPLIFICATION_REPORT.md: local_optimize.py
@@ -143,6 +154,8 @@ research/rg/RG_CHECKPOINTS.md: 34_Protected_Bulk_and_Logarithmic_Tail.md
 research/rg/RG_CHECKPOINTS.md: 35_Safe_Expiries_and_Accelerated_Tail.md
 research/rg/RG_CHECKPOINTS.md: 36_Deferred_Fusion_and_Endpoint_Resonances.md
 research/rg/RG_CHECKPOINTS.md: AGE_RESET_REDUCTION.md
+research/rg/RG_CHECKPOINTS.md: CHECKPOINT_27.md
+research/rg/RG_CHECKPOINTS.md: CHECKPOINT_28.md
 research/rg/RG_CHECKPOINTS.md: CHECKPOINT_29.md
 research/rg/RG_CHECKPOINTS.md: CHECKPOINT_30.md
 research/rg/RG_CHECKPOINTS.md: CHECKPOINT_31.md
@@ -169,6 +182,7 @@ research/rg/RG_F_CUMULATIVE_REPORT.md: verify_cumulative.py
 research/rg/RG_F_POLYNOMIAL_REPORT.md: RESEARCH_REPORT.md
 research/rg/RG_F_POLYNOMIAL_REPORT.md: START_HERE.md
 research/rg/RG_F_POLYNOMIAL_REPORT.md: analyze_transfer.py
+research/rg/RG_F_POLYNOMIAL_REPORT.md: obstruction.py
 research/rg/RG_F_POLYNOMIAL_REPORT.md: rank_certificates.json
 research/rg/RG_F_POLYNOMIAL_REPORT.md: rank_certificates.py
 research/rg/RG_F_POLYNOMIAL_REPORT.md: root_certificate.py
@@ -226,9 +240,4 @@ research/sporadic-look-and-say/CHECKPOINT_28.md: search.json
 research/sporadic-look-and-say/README.md: monster.json
 research/sporadic-look-and-say/README.md: scores.json
 research/sporadic-look-and-say/README.md: search.json
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: grammar.json
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: lengths.txt
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: reconstruct.py
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: recover_polynomial.py
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: recurrence.csv
-research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md: verify_stutter.py
+research/triple-reduction/variants/README.md: las3b.c

@@ -17,6 +17,8 @@ fast	audit-refs	.	python3 scripts/audit_refs.py
 fast	nc-min	research/nc-min	python3 code/verify.py
 fast	nc-max	research/nc-max	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/explore.py code/stable.py code/verify_exact.py data/prior_maximum.csv" -r "python3 verify_exact.py" -e data -o "population.csv polynomial.csv stable_graph.json generating_function.txt" -s data/verification.txt
 fast	neighbour-sum	research/neighbour-sum	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/verify.py" -r "python3 verify.py" -e data -o "path_moments.csv" -s data/verification.txt
+fast	stuttering-verify	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/reconstruct.py code/verify_stutter.py Stuttering_look_and_say.csv data/SHA256SUMS" -r "python3 reconstruct.py >/dev/null && cp Stuttering_look_and_say.csv recurrence.csv && sha256sum --quiet -c SHA256SUMS && python3 verify_stutter.py" -s data/verified.log
+fast	stuttering-rederive	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/reconstruct.py code/recover_polynomial.py" -r "python3 reconstruct.py >/dev/null && python3 recover_polynomial.py" -e . -o "Stuttering_look_and_say.csv"
 fast	nc-median	research/nc-median	python3 code/verify.py
 fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
 fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py

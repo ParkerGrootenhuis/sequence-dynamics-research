@@ -1,0 +1,5 @@
+PASS: exact grammar; 714 states, strongly connected and period 1.
+PASS: 1014 exact zero recurrence residuals; all subsequent follow by Cayley-Hamilton.
+Residual for recurrence starting at generation zero: 0
+Root approximation: 1.445330011726338194098604844630982163755680052906889547420079411635917
+Irreducibility: attributed to Comes, 2022, not independently verified here.
