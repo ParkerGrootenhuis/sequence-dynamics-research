@@ -6,7 +6,9 @@
 #              the command is recorded so it is not lost. Run it by hand before a release.
 #
 # Commands run with `bash -o pipefail -c` from the working directory, which is relative to
-# the repository root. Keep assertions enabled: do not add -O to python3.
+# the repository root; $REPO_ROOT is the absolute repository root. A checker that prints
+# its verdict but exits 0 either way should be piped through $REPO_ROOT/scripts/expect.sh,
+# so the verdict decides pass or fail. Keep assertions enabled: do not add -O to python3.
 # Add a project here when you add its checker. See CONVENTIONS.md.
 
 fast	audit-links	.	python3 scripts/audit_links.py
@@ -20,13 +22,14 @@ fast	triple-reduction-growth	research/triple-reduction	python3 growth/verify_bou
 fast	triple-reduction-stationarity	research/triple-reduction	python3 stationarity/verify.py --verify-only
 fast	triple-reduction-resets	research/triple-reduction	python3 resets/verify.py
 fast	kolakoski-certificates	research/kolakoski/data	python3 -B ../code/certify.py
-fast	nc4-certificate	research/nc4	python3 code/certify.py nc4 'data/factorisations/nc4_[0-9]*.log'
-fast	nc4-twice-certificate	research/nc4	python3 code/certify.py twice 'data/factorisations/nc4_twice_*.log'
+fast	nc4-certificate	research/nc4	python3 code/certify.py nc4 'data/factorisations/nc4_[0-9]*.log' | "$REPO_ROOT/scripts/expect.sh" '^H of degree 8031: IRREDUCIBLE$'
+fast	nc4-twice-certificate	research/nc4	python3 code/certify.py twice 'data/factorisations/nc4_twice_*.log' | "$REPO_ROOT/scripts/expect.sh" '^H of degree 10895: (IRREDUCIBLE|not yet certified; remaining candidate degrees \(first 20\): \[1\])$'
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
 
 slow	kolakoski-checks	research/kolakoski	sh code/check.sh
 slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh
 slow	triple-reduction-enclosure	research/triple-reduction	python3 growth/verify.py
+slow	nc4-twice-rootcheck	research/nc4	t=$(mktemp -d) && trap 'rm -rf "$t"' EXIT && d=$PWD && cd "$t" && python3 "$d/code/strip.py" "$d/data/bm_nc4_twice.txt" twice | "$REPO_ROOT/scripts/expect.sh" 'stripped degree 10895' '!stripped degree ([^1]|1[^0]|10[^8]|108[^9]|1089[^5]|10895[0-9])' && python3 "$d/code/rootcheck.py" twice | "$REPO_ROOT/scripts/expect.sh" 'no integer root' '!POSSIBLE ROOT'
 slow	increment-annihilate-bases	research/increment-annihilate	python3 code/verify_bases.py
 
 manual	sporadic-geometry	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh geometry

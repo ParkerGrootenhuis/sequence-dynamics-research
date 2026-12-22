@@ -12,6 +12,7 @@
 set -u
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export REPO_ROOT="$root"
 manifest="$root/scripts/checks.tsv"
 [ -f "$manifest" ] || { echo "missing $manifest" >&2; exit 2; }
 
