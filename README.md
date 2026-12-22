@@ -12,7 +12,7 @@ How does a change in a local counting rule affect the growth of the entire seque
 | NC Max | Exact growth | **Proved**: cubic growth with periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | Extended NC Max | All left and right radii from seed 1 | **Proved** for every finite window. **Open** for general seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
 | NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034. **Open**: general seed classification | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
-| NC variants (range, blind, consensus, rebellion) | Degrees of the growth constants for five more neighbour rules | **Proved**: rebellion degree 28. **Conditional**: blind max degree 476, blind sum degree 7,506. **Open**: range and consensus | [Results](research/nc-variants/README.md) |
+| NC variants (range, blind, consensus, rebellion) | Degrees of the growth constants for five more neighbour rules | **Proved**: rebellion degree 28; blind max degree 476 and blind sum degree 7,506 (computer-assisted, given the grammar). **Open**: range and consensus | [Results](research/nc-variants/README.md) |
 | NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
 | Neighbour-Sum | Exact growth | **Proved**: exponential, factor 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
 | Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree-415 polynomial | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
