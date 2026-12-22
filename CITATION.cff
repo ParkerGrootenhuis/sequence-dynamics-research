@@ -9,8 +9,8 @@ repository-code: "https://github.com/ParkerGrootenhuis/sequence-dynamics-researc
 license:
   - CC-BY-4.0
   - MIT
-version: "0.2.0"
-date-released: "2026-12-21"
+version: "0.2.1"
+date-released: "2026-12-22"
 keywords:
   - look-and-say
   - integer sequences
