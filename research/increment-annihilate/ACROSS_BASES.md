@@ -77,7 +77,7 @@ This explains why erasure of the left end is rare. It does not prove that it nev
 ## 6. Where this leaves the problem
 
 * **Known.** The rule between collisions, the effect of a collision, the exact balance, and the clocks at both ends.
-* **Likely.** Base 10 is bounded and eventually periodic. Lengths show no trend, long words shrink, and bases 7 and 8 lock in.
+* **Likely.** Base 10 is bounded and eventually periodic. Lengths show no trend over [13.6 trillion steps](FAST_SOLVER.md), long words shrink, and bases 7 and 8 lock in.
 * **Missing.** A proof that long words lose registers fast enough. The chaotic middle must be handled on average, and no method here does that.
 
 If the project is reopened, the best targets are a proof that every base-4 or base-5 word settles, and an explanation of lock-in in base 7, where it can be observed in minutes.
