@@ -40,6 +40,26 @@ if [ "$run_status" -ne 0 ]; then
   exit "$run_status"
 fi
 
+# Say where two files first differ, briefly enough for a CI log even when lines are long.
+describe_difference() {
+  python3 - "$1" "$2" <<'PYEOF'
+import sys
+a, b = (open(p, "rb").read() for p in sys.argv[1:3])
+print(f"  committed {len(a)} bytes, regenerated {len(b)} bytes")
+i = next((k for k in range(min(len(a), len(b))) if a[k] != b[k]), min(len(a), len(b)))
+line = a.count(b"\n", 0, i) + 1
+start = a.rfind(b"\n", 0, i) + 1
+ta, tb = a[start:].split(b"\n", 1)[0].split(), b[start:].split(b"\n", 1)[0].split()
+tok = next((k for k in range(min(len(ta), len(tb))) if ta[k] != tb[k]), min(len(ta), len(tb)))
+print(f"  first difference at byte {i}, line {line}, token {tok}")
+print(f"  committed line: {len(ta)} tokens, starts {b' '.join(ta[:3]).decode(errors='replace')}")
+print(f"  regenerated line: {len(tb)} tokens, starts {b' '.join(tb[:3]).decode(errors='replace')}")
+lo = max(0, tok - 3)
+print(f"  committed tokens {lo}..: {b' '.join(ta[lo:tok + 4]).decode(errors='replace')}")
+print(f"  regenerated tokens {lo}..: {b' '.join(tb[lo:tok + 4]).decode(errors='replace')}")
+PYEOF
+}
+
 status=0
 if [ -n "$stdout_ref" ]; then
   if cmp -s "$work/.stdout" "$here/$stdout_ref"; then
@@ -57,6 +77,7 @@ for f in $outputs; do
     echo "scratch_run: regenerated $f is identical to $expect/$f"
   else
     echo "scratch_run: regenerated $f DIFFERS from $expect/$f" >&2; status=1
+    describe_difference "$here/$expect/$f" "$work/$f" >&2
   fi
 done
 exit $status
