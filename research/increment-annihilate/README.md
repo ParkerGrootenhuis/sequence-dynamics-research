@@ -15,6 +15,7 @@ Is the length bounded? **Unresolved.** The [full report](REPORT.md) has every re
 | Theorem | **Gap charge.** Σ = Σᵢ (xᵢ − xᵢ₊₁) mod 10 satisfies Σₙ₊₁ = Σₙ + βₙ − 10mₙ − ρₙ with mₙ ≥ 0, and L − 1 − Z ≤ Σ ≤ 9(L − 1). Charge enters only at the left end and is destroyed only in units of 10 (wraps). |
 | Finite (2×10⁷ steps) | ρ ≡ 0 and the left end fires exactly every 9 steps, so Σₙ = ⌊(n+1)/9⌋ − 10Mₙ. Bounded ⇔ the wrap count keeps up with n/90. |
 | Finite (2×10⁹ steps) | Length always ≥ 1, mean 384.4, maximum 568 (step 1,929,771,492); no cycle with period ≤ 9.26×10⁸ entered by step 2³⁰. The reported 549 at step 16,202,449 is confirmed. |
+| Finite (1.07×10¹² steps) | No cycle of period below 536,870,912,000 entered by step 536,870,912,000. Neither end of the word is erased. See the [fast solver](FAST_SOLVER.md). |
 | Empirical | Gaps ≈ 2⁻ᵍ; 98.7% of wraps are the pattern `0[11]0` (a wave eating a ramp while its left neighbour fires). Both ends are clocks (left period 5760, right period 1280); the middle (~230 digits) is chaotic and mean-reverting. |
 | Theorem + Finite | **Crystals** (periodic orbits on a circle) are exactly the wrap-free states. Charge 10: two (A, period 7; B, period 127). Charge 20: 43 primitive. Crystal A has all windows up to width 12 present in the real orbit, so no certificate on windows of width ≤ 12 can prove boundedness. |
 | Empirical | A-crystal domains lose exactly one block per 90 steps from their left edge, in every context tested, and never grow. |
@@ -24,6 +25,7 @@ Is the length bounded? **Unresolved.** The [full report](REPORT.md) has every re
 
 * [REPORT.md](REPORT.md): the full write-up (sections 1–15).
 * [COLLISION_LAW.md](COLLISION_LAW.md): the shift-register description, collision proofs and the right end.
+* [FAST_SOLVER.md](FAST_SOLVER.md): the fast base-10 solver and the search past one trillion steps.
 * [code/](code/): all programs.
 * [data/](data/): saved outputs (run logs, sweeps, crystal lists).
 * [handoff/](handoff/): the original handoff (inc.cpp, cycle.cpp, verify.py and their outputs).
