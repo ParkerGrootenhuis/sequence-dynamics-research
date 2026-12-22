@@ -1,0 +1,58 @@
+# Run the repository's verification checks.
+#
+# The fast tier runs on every push and pull request: Python standard library only,
+# no compiler, minutes at most. The slow tier needs a compiler and runs nightly and
+# on demand. Checks are declared in scripts/checks.tsv; add a row there rather than
+# editing this file. The manual tier (release downloads, pip installs, hours of
+# compute) is not automated.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Which tier to run"
+        type: choice
+        options: [fast, slow, all]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: Fast checks
+    if: github.event_name != 'schedule' && inputs.tier != 'slow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the fast tier
+        run: bash scripts/check_all.sh fast
+
+  slow:
+    name: Slow checks
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Show compiler versions
+        run: gcc --version | head -1 && g++ --version | head -1
+      - name: Run the slow tier
+        run: bash scripts/check_all.sh slow

@@ -1,0 +1,33 @@
+# Verification checks, one per line:  tier <TAB> name <TAB> working directory <TAB> command
+#
+# tier=fast    Python standard library only, no compiler, minutes at most. Runs on every push.
+# tier=slow    Needs a C/C++ compiler or takes longer. Runs nightly.
+# tier=manual  Needs pip installs, release downloads or hours of compute. Not automated;
+#              the command is recorded so it is not lost. Run it by hand before a release.
+#
+# Commands run with `bash -o pipefail -c` from the working directory, which is relative to
+# the repository root. Keep assertions enabled: do not add -O to python3.
+# Add a project here when you add its checker. See CONVENTIONS.md.
+
+fast	audit-links	.	python3 scripts/audit_links.py
+fast	audit-refs	.	python3 scripts/audit_refs.py
+fast	nc-min	research/nc-min	python3 code/verify.py
+fast	nc-median	research/nc-median	python3 code/verify.py
+fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
+fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py
+fast	triple-reduction-unit	research/triple-reduction	python3 -m unittest test_sequence
+fast	triple-reduction-growth	research/triple-reduction	python3 growth/verify_bounds.py
+fast	triple-reduction-stationarity	research/triple-reduction	python3 stationarity/verify.py --verify-only
+fast	triple-reduction-resets	research/triple-reduction	python3 resets/verify.py
+fast	kolakoski-certificates	research/kolakoski/data	python3 -B ../code/certify.py
+fast	nc4-certificate	research/nc4	python3 code/certify.py nc4 'data/factorisations/nc4_[0-9]*.log'
+fast	nc4-twice-certificate	research/nc4	python3 code/certify.py twice 'data/factorisations/nc4_twice_*.log'
+fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
+
+slow	kolakoski-checks	research/kolakoski	sh code/check.sh
+slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh
+slow	triple-reduction-enclosure	research/triple-reduction	python3 growth/verify.py
+slow	increment-annihilate-bases	research/increment-annihilate	python3 code/verify_bases.py
+
+manual	sporadic-geometry	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh geometry
+manual	sporadic-linear	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh linear

@@ -24,4 +24,25 @@ Each project has its own folder with a README that lists every file. Reports are
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 
+## Which results can be checked from a clone
+
+The repository's standard for **Theorem** is a proof written out in the reports, or a
+certificate together with the program that checks it ([conventions](../CONVENTIONS.md)).
+That program is in the tree for some projects and only in the release archive for others.
+This table says which, so a reader knows what a clone alone lets them verify. It is a
+statement about packaging, not about whether a result is believed.
+
+| Checks in the tree | Partly in the tree | Archive only |
+|---|---|---|
+| [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [nc4](nc4/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [sporadic-look-and-say](sporadic-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (pipeline needs the nc4 programs) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | [difference-and-say](difference-and-say/) · [minimal-rulebases](minimal-rulebases/) · [nc1-nc2](nc1-nc2/) · [nc-max](nc-max/) · [neighbour-sum](neighbour-sum/) · [stuttering-look-and-say](stuttering-look-and-say/) |
+
+The archive-only column holds several of the strongest claims, including the degree-489,
+752, 1533 and 415 growth polynomials. Their reports name the checkers and certificates
+(`check_graph.py`, `verify_poly.cpp`, `irreducibility_certificate.json`, `library1.json`
+and others), but those files live only in the working archives on the
+[v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2).
+Moving them into each project's `code/` and `data/` folders, as the newer projects already
+do, is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list`
+to see what each report still refers to.
+
 Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.

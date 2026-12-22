@@ -5,8 +5,7 @@ Closed reproductive grammars and exact growth polynomials for the neighbour-coun
 | File | Contents |
 |---|---|
 | [NC1_NC2_START_HERE.md](NC1_NC2_START_HERE.md) | Irreducibility certificates (start here) |
-| [NC1_NC2_closed_grammar.md](NC1_NC2_closed_grammar.md) | Closed grammar |
-| [NC_POLYNOMIALS.md](NC_POLYNOMIALS.md) | Grammar and polynomial derivation |
+| [NC1_NC2_closed_grammar.md](NC1_NC2_closed_grammar.md) | Closed grammar and polynomial derivation |
 | [NC1.csv](NC1.csv) | NC1 growth polynomial, degree 752 |
 | [NC2.csv](NC2.csv) | NC2 growth polynomial, degree 1533 |
 | [nc2-reductions/NC2.md](nc2-reductions/NC2.md) | Six later reports on smaller NC2 population models |
