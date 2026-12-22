@@ -14,6 +14,7 @@ Usage:
   python3 scripts/audit_refs.py             check against the baseline
   python3 scripts/audit_refs.py --list      print every missing reference
   python3 scripts/audit_refs.py --update    rewrite the baseline
+  python3 scripts/audit_refs.py --all       also count historical documents (see HISTORICAL)
 
 Shrinking the baseline is the goal: each entry removed is one more claim that a
 reader can check from a clone alone. Python standard library only.
@@ -27,6 +28,20 @@ MENTION = re.compile(r'((?:\.{1,2}/|[A-Za-z0-9_.\-]+/)*[A-Za-z0-9_][A-Za-z0-9_.\
 SKIP_DIRS = {".git"}
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_missing.txt")
 
+# Historical documents, kept verbatim for provenance. They name the working files of the
+# archives they came from, which nobody needs to restore, so their mentions are not counted
+# (pass --all to include them). Paths are relative to the repository root; a trailing slash
+# means everything under that folder.
+HISTORICAL = (
+    "research/PROJECT_INDEX.md",                 # original handoff index (marked historical)
+    "research/rg/proof_guides/",                 # one-sided RG checkpoint guides 1-40
+    "research/difference-and-say/reports/",      # earlier handoff reports the global proof cites
+)
+
+
+def historical(rel):
+    return any(rel == h or (h.endswith("/") and rel.startswith(h)) for h in HISTORICAL)
+
 
 def scope_of(rel):
     """The folder a document's mentions are resolved in: its project under research/,
@@ -37,7 +52,7 @@ def scope_of(rel):
     return ""
 
 
-def scan(root):
+def scan(root, include_historical=False):
     # Filenames present in each scope. A file listed in a SHA256SUMS or JSON_DIGESTS
     # (scripts/json_digest.py) counts as present:
     # it is rebuilt by the project's checks and verified against that hash rather than
@@ -59,7 +74,7 @@ def scan(root):
         for key in {scope, ""}:
             present.setdefault(key, set()).update(names)
 
-    found = set()
+    found, skipped = set(), set()
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for name in filenames:
@@ -68,6 +83,9 @@ def scan(root):
             path = os.path.join(dirpath, name)
             text = open(path, encoding="utf-8", errors="replace").read()
             rel = os.path.relpath(path, root).replace(os.sep, "/")
+            if not include_historical and historical(rel):
+                skipped.add(rel)
+                continue
             here = present.get(scope_of(rel), set())
             for match in MENTION.finditer(text):
                 mention = match.group(1)
@@ -79,7 +97,7 @@ def scan(root):
                         continue
                 if base not in here:
                     found.add(f"{rel}: {base}")
-    return found
+    return found, skipped
 
 
 def read_baseline():
@@ -110,9 +128,12 @@ def main():
     ap.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--update", action="store_true")
+    ap.add_argument("--all", action="store_true", help="also count historical documents")
     args = ap.parse_args()
 
-    found = scan(os.path.abspath(args.root))
+    found, skipped = scan(os.path.abspath(args.root), include_historical=args.all)
+    if skipped:
+        print(f"({len(skipped)} historical documents not counted; --all includes them)")
 
     if args.list:
         for entry in sorted(found):
