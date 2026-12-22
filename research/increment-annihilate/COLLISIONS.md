@@ -2,6 +2,8 @@
 
 **Result.** There is an event-to-event recursion for increment and annihilate. Between exceptional collisions the system is a shifted Pascal triangle calculation over bits. A row containing a sufficiently long unbroken run predicts when that description needs to be reset. The method retains the current configuration. I do not have a recurrence using only earlier collision times.
 
+**Update.** The [collision law](COLLISION_LAW.md) now proves the fourth and fifth timings conjectured below, from base 10 upward.
+
 **Convention.** Start at the digits [1,0,3] at time zero. Increment singletons in base b, writing 10 on overflow, and erase whole repeated runs simultaneously. Here a collision of interest is a wrap, a loss of b units of gap charge. Ordinary local erasures are handled inside the recurrence. The charge is the sum of (left digit minus right digit) modulo b over adjacent pairs, taking residues in 0,…,b−1. A leading overflow contributes one extra unit. Erasures touching either end are reported separately.
 
 ## How to picture the rule

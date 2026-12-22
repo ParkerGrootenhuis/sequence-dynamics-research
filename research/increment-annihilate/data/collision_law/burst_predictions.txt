@@ -1,0 +1,1 @@
+burst k: leading 2^k-1. Predict k=9: 80 events, second train starts at linear coeff 3*2^8-2=766 const 2; k=10: 160 events, second train starts 1534, const 2.

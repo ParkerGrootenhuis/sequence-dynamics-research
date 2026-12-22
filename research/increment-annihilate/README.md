@@ -23,6 +23,7 @@ Is the length bounded? **Unresolved.** The [full report](REPORT.md) has every re
 ## Layout
 
 * [REPORT.md](REPORT.md): the full write-up (sections 1–15).
+* [COLLISION_LAW.md](COLLISION_LAW.md): the shift-register description, collision proofs and the right end.
 * [code/](code/): all programs.
 * [data/](data/): saved outputs (run logs, sweeps, crystal lists).
 * [handoff/](handoff/): the original handoff (inc.cpp, cycle.cpp, verify.py and their outputs).
@@ -75,11 +76,25 @@ Run `sh code/check_bases.sh` from this directory with GNU C++17 and Python 3. To
 
 The [five-base study](FAMILY_103.md) starts the clock at `103` and proves the first wrap time. The [collision recursion](COLLISIONS.md) predicts the next wrap using shifted Pascal rows and the current word.
 
-**Theorem (computer-assisted).** For b = 2^m + 2 with m ≥ 2, the first three wrap times are 2b²−6b+2, 6b²−16b+6 and 6b²−16b+10. The fourth and fifth formulas remain conjectures. Boundedness for base 10 remains open.
+**Theorem (computer-assisted).** For b = 2^m + 2 with m ≥ 2, the first three wrap times are 2b²−6b+2, 6b²−16b+6 and 6b²−16b+10. The fourth and fifth formulas are proved in the [collision law](COLLISION_LAW.md) for m ≥ 3. Boundedness for base 10 remains open.
 
 **Finite.** Two predictors matched literal updates over 500,000 steps each in bases 6, 10, 18, 34 and 66. See the [timings through base 8,194](data/collisions/timings.csv) and [verification summaries](data/collisions/).
 
 Run `sh code/collisions/check.sh` here with Python 3 and GNU C++17 for the recursion checks. For just the proof certificate run `python3 -B code/collisions/proof.py`. For base 10 through step 2,000 run `python3 -B code/collisions/quick.py 10 2000`. The [earlier experiments](code/family103/) have separate instructions in the five-base study.
+
+## The collision law
+
+The [collision law report](COLLISION_LAW.md) describes the rule as a shift register over arithmetic modulo two, with collisions as fusions of neighbouring registers.
+
+| Status | Result |
+|---|---|
+| Theorem | One step is multiplication by X modulo X^b+X+1, apart from a correction when an erased run has odd length. In base 10 this explains the crystal periods 7 and 127. |
+| Theorem (computer-assisted) | For b = 2^m+2 the first nine collision times are explicit quadratics in b for m ≥ 3, the first 20 for m ≥ 4 and the first 40 for m ≥ 5. |
+| Theorem | In base 10 the last j+1 registers repeat every 10·2^⌈log₂(10(j+1))⌉ steps while no fusion reaches them. This explains the periods at the right end. |
+| Conjecture | Collisions arrive in bursts that double in size as the base grows. |
+| Open | Boundedness for base 10. |
+
+Run `sh code/collision_law/check.sh` (about a minute) and `sh code/collision_law/right_end/check.sh` (a few minutes). Both need GNU C++17 on a 64-bit machine. The first also needs Python 3. Programs are in [code/collision_law/](code/collision_law/) and saved results in [data/collision_law/](data/collision_law/).
 
 ## Variants (summary)
 
