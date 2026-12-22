@@ -39,7 +39,7 @@ Many reports were written against an extracted handoff archive and name programs
 certificates that are not in this tree. `known_missing.txt` records those so that CI can
 fail on a *new* broken reference without being blocked by the existing backlog. A mention
 counts as present only if the document's own project holds a file of that name, lists it in
-a `SHA256SUMS` or `JSON_DIGESTS`, or the mention is written as a path that resolves.
+a `SHA256SUMS` or `JSON_DIGESTS` (a compressed `X.xz` counts as `X`), or the mention is written as a path that resolves. Historical documents kept verbatim for provenance (listed in `HISTORICAL` in the script: the old project index, the RG proof guides, and the earlier Difference-and-Say reports) are not counted, since they name working files nobody needs to restore; `--all` counts them too.
 
 The backlog is not permanent furniture. Every entry removed is one more claim a reader can
 check from a clone alone, which is what [CONVENTIONS.md](../CONVENTIONS.md) asks of a

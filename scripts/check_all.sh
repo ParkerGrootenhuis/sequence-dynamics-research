@@ -13,6 +13,8 @@ set -u
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export REPO_ROOT="$root"
+# Checks must not write into the checkout; this includes Python bytecode caches.
+export PYTHONDONTWRITEBYTECODE=1
 manifest="$root/scripts/checks.tsv"
 [ -f "$manifest" ] || { echo "missing $manifest" >&2; exit 2; }
 
