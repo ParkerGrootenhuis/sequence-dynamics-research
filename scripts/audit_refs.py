@@ -4,7 +4,8 @@
 Many reports were written against an extracted handoff archive, so they name
 programs and certificates that are not in the tree. A mention in a document under
 research/<project>/ counts as present only if that project holds a file of that
-name (or lists it in a SHA256SUMS, meaning it is rebuilt and hash-checked);
+name (or lists it in a SHA256SUMS or JSON_DIGESTS, meaning it is rebuilt and
+hash-checked);
 documents elsewhere are resolved against the whole repository. Those are recorded in
 scripts/known_missing.txt as a baseline. This script fails only when a document
 gains a NEW missing reference, so the backlog can shrink without blocking work.
@@ -37,7 +38,8 @@ def scope_of(rel):
 
 
 def scan(root):
-    # Filenames present in each scope. A file listed in a SHA256SUMS counts as present:
+    # Filenames present in each scope. A file listed in a SHA256SUMS or JSON_DIGESTS
+    # (scripts/json_digest.py) counts as present:
     # it is rebuilt by the project's checks and verified against that hash rather than
     # committed (for example because it is over the data size limit).
     present = {}
@@ -46,8 +48,10 @@ def scan(root):
         rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
         rel_dir = "" if rel_dir == "." else rel_dir
         names = set(filenames)
-        if "SHA256SUMS" in filenames:
-            for line in open(os.path.join(dirpath, "SHA256SUMS"), encoding="utf-8"):
+        for manifest in ("SHA256SUMS", "JSON_DIGESTS"):
+            if manifest not in filenames:
+                continue
+            for line in open(os.path.join(dirpath, manifest), encoding="utf-8"):
                 fields = line.split()
                 if len(fields) == 2:
                     names.add(os.path.basename(fields[1].lstrip("*")))

@@ -10,7 +10,8 @@
 # the repository root; $REPO_ROOT is the absolute repository root. A checker that prints
 # its verdict but exits 0 either way should be piped through $REPO_ROOT/scripts/expect.sh,
 # so the verdict decides pass or fail. Keep assertions enabled: do not add -O to python3.
-# Add a project here when you add its checker. See CONVENTIONS.md.
+# Add a project here when you add its checker. See CONVENTIONS.md. A project whose checks
+# need more than one line each can keep them in scripts/checks/<project>.sh.
 
 fast	audit-links	.	python3 scripts/audit_links.py
 fast	audit-refs	.	python3 scripts/audit_refs.py
@@ -19,6 +20,9 @@ fast	nc-max	research/nc-max	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/explore
 fast	neighbour-sum	research/neighbour-sum	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/verify.py" -r "python3 verify.py" -e data -o "path_moments.csv" -s data/verification.txt
 fast	stuttering-verify	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/reconstruct.py code/verify_stutter.py Stuttering_look_and_say.csv data/SHA256SUMS" -r "python3 reconstruct.py >/dev/null && cp Stuttering_look_and_say.csv recurrence.csv && sha256sum --quiet -c SHA256SUMS && python3 verify_stutter.py" -s data/verified.log
 fast	stuttering-rederive	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/reconstruct.py code/recover_polynomial.py" -r "python3 reconstruct.py >/dev/null && python3 recover_polynomial.py" -e . -o "Stuttering_look_and_say.csv"
+fast	nc1-nc2-irreducibility	.	scripts/checks/nc1-nc2.sh irreducibility
+fast	nc1-nc2-intervals	.	scripts/checks/nc1-nc2.sh intervals
+fast	nc1-nc2-grammar	.	scripts/checks/nc1-nc2.sh grammar
 fast	nc-median	research/nc-median	python3 code/verify.py
 fast	nc-median-csv	research/nc-median	python3 code/recover.py | cmp data/NC_Median.csv -
 fast	extended-nc-max	.	python3 research/extended-nc-max/code/verify.py
@@ -31,6 +35,9 @@ fast	nc4-certificate	research/nc4	python3 code/certify.py nc4 'data/factorisatio
 fast	nc4-twice-certificate	research/nc4	python3 code/certify.py twice 'data/factorisations/nc4_twice_*.log' | "$REPO_ROOT/scripts/expect.sh" '^H of degree 10895: (IRREDUCIBLE|not yet certified; remaining candidate degrees \(first 20\): \[1\])$'
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
 
+slow	nc1-nc2-recurrence	.	scripts/checks/nc1-nc2.sh recurrence
+slow	nc1-nc2-rederive	.	scripts/checks/nc1-nc2.sh rederive
+slow	nc1-nc2-recompute	.	scripts/checks/nc1-nc2.sh recompute
 slow	kolakoski-checks	research/kolakoski	sh code/check.sh
 slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh
 slow	triple-reduction-enclosure	research/triple-reduction	python3 growth/verify.py

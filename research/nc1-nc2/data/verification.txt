@@ -1,0 +1,11 @@
+NC1 mod 5: [1, 6, 22, 44, 60, 61, 175, 383]; surviving proper degrees: 103
+NC1 mod 11: [3, 5, 32, 52, 54, 59, 68, 148, 331]; surviving proper degrees: 50
+NC1 mod 13: [1, 1, 5, 6, 7, 40, 192, 205, 295]; surviving proper degrees: 17
+NC1 mod 17: [2, 3, 14, 16, 52, 102, 157, 197, 209]; surviving proper degrees: 8
+NC1 mod 19: [1, 1, 2, 3, 7, 10, 20, 61, 80, 91, 476]; surviving proper degrees: 5
+NC1 mod 23: [1, 1, 7, 21, 44, 678]; surviving proper degrees: 0
+PASS NC1: exact multiplication, root signs [-1, 1], irreducible degree 752
+NC2 mod 2: [1, 7, 81, 238, 303, 903]; surviving proper degrees: 31
+NC2 mod 5: [1, 1, 24, 271, 569, 667]; surviving proper degrees: 1
+NC2 mod 17: [2, 4, 25, 153, 317, 1032]; surviving proper degrees: 0
+PASS NC2: exact multiplication, root signs [-1, 1], irreducible degree 1533

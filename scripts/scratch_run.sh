@@ -32,8 +32,13 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 for f in $copy; do cp "$here/$f" "$work/"; done
 
-( cd "$work" && bash -o pipefail -c "$run" ) > "$work/.stdout"
+run_status=0
+( cd "$work" && bash -o pipefail -c "$run" ) > "$work/.stdout" || run_status=$?
 cat "$work/.stdout"
+if [ "$run_status" -ne 0 ]; then
+  echo "scratch_run: command failed with exit $run_status" >&2
+  exit "$run_status"
+fi
 
 status=0
 if [ -n "$stdout_ref" ]; then
