@@ -38,7 +38,8 @@ fast	triple-reduction-resets	research/triple-reduction	python3 resets/verify.py
 fast	kolakoski-certificates	research/kolakoski/data	python3 -B ../code/certify.py
 fast	nc4-certificate	research/nc4	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/certify.py" -r "python3 certify.py nc4 '$PWD/data/factorisations/nc4_[0-9]*.log'" -e data -o "certificate_nc4.json" | "$REPO_ROOT/scripts/expect.sh" '^H of degree 8031: IRREDUCIBLE$'
 fast	nc4-twice-certificate	research/nc4	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/certify.py" -r "python3 certify.py twice '$PWD/data/factorisations/nc4_twice_*.log' && mv certificate_twice.json certificate_nc4_twice.json" -e data -o "certificate_nc4_twice.json" | "$REPO_ROOT/scripts/expect.sh" '^H of degree 10895: (IRREDUCIBLE|not yet certified; remaining candidate degrees \(first 20\): \[1\])$'
-fast	nc4-exact-factor	.	python3 scripts/checks/nc4_exact.py factor
+fast	nc-variants-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-variants factor
+fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
 
 slow	nc1-nc2-recurrence	.	scripts/checks/nc1-nc2.sh recurrence
@@ -51,12 +52,16 @@ slow	difference-and-say-recompute	.	scripts/checks/difference-and-say.sh recompu
 slow	kolakoski-checks	research/kolakoski	sh code/check.sh
 slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh
 slow	triple-reduction-enclosure	research/triple-reduction	python3 growth/verify.py
-slow	nc4-exact-inputs	.	python3 scripts/checks/nc4_exact.py inputs
-slow	nc4-exact-recurrence	.	python3 scripts/checks/nc4_exact.py recurrence
+slow	nc-variants-exact-inputs	.	python3 scripts/checks/exact_recurrence.py --project nc-variants inputs
+slow	nc-variants-exact-recurrence	.	python3 scripts/checks/exact_recurrence.py --project nc-variants recurrence
+slow	nc4-exact-inputs	.	python3 scripts/checks/exact_recurrence.py --project nc4 inputs
+slow	nc4-exact-recurrence	.	python3 scripts/checks/exact_recurrence.py --project nc4 recurrence
 slow	nc4-twice-rootcheck	research/nc4	t=$(mktemp -d) && trap 'rm -rf "$t"' EXIT && d=$PWD && cd "$t" && python3 "$d/code/strip.py" "$d/data/bm_nc4_twice.txt" twice | "$REPO_ROOT/scripts/expect.sh" 'stripped degree 10895' '!stripped degree ([^1]|1[^0]|10[^8]|108[^9]|1089[^5]|10895[0-9])' && python3 "$d/code/rootcheck.py" twice | "$REPO_ROOT/scripts/expect.sh" 'no integer root' '!POSSIBLE ROOT'
 slow	increment-annihilate-bases	research/increment-annihilate	python3 code/verify_bases.py
 
 manual	sporadic-geometry	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh geometry
 manual	sporadic-linear	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh linear
-manual	nc4-exact-rederive	.	python3 scripts/checks/nc4_exact.py rederive
-manual	nc4-exact-rebuild	.	python3 scripts/checks/nc4_exact.py rebuild
+manual	nc4-exact-rederive	.	python3 scripts/checks/exact_recurrence.py --project nc4 rederive
+manual	nc4-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project nc4 rebuild
+manual	nc-variants-exact-rederive	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rederive
+manual	nc-variants-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rebuild

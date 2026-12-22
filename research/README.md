@@ -12,7 +12,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
 | [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
 | [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
-| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved: rebellion degree 28. Conditional: blind max 476, blind sum 7,506 (one assumption open). Open: range, consensus |
+| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved: rebellion degree 28; blind max 476 and blind sum 7,506 (computer-assisted, given the grammar). Open: range, consensus |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
 | [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
@@ -34,7 +34,7 @@ statement about packaging, not about whether a result is believed.
 
 | Checks in the tree | Partly in the tree | Archive only |
 |---|---|---|
-| [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (pipeline needs the nc4 programs) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
+| [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
 
 "Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, Stuttering's degree-415 irreducibility is attributed to Comes (2022) rather than verified, and Difference-and-Say's verifiers check finite certificates that inductions written in its reports join together. Each README says which.
 

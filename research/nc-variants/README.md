@@ -15,8 +15,8 @@ These are five more neighbour-count rules in the NC family. Start from the seed 
 | Rule | Growth constant | Algebraic degree | Status |
 |---|---|---|---|
 | **Rebellion** | **1.2869367024** | **28** | **Theorem** (computer-assisted). The exact minimal polynomial is in [data/Rebellion.csv](data/Rebellion.csv); its constant term is −1, so the growth constant is an algebraic unit |
-| **Blind, max** | **1.3090312826** | **476** | **Theorem, given one assumption** (the same as [NC4](../nc4/README.md)) |
-| **Blind, sum** | **1.3955677757** | **7,506** | **Theorem, given one assumption** |
+| **Blind, max** | **1.3090312826** | **476** | **Theorem** (computer-assisted, given the grammar) |
+| **Blind, sum** | **1.3955677757** | **7,506** | **Theorem** (computer-assisted, given the grammar) |
 | NC Range | about 1.1675 | — | **Open.** The growth estimate is **Empirical** |
 | Consensus | about 1.2295 | — | **Open.** The growth estimate is **Empirical** |
 
@@ -26,7 +26,7 @@ For comparison, NC2 has degree 1,533 and Conway's constant has degree 71. Blind 
 |---|---|---|---|
 | Closed grammar: states / dominant component | 82 / 41 | 1,424 / 1,323 | 20,185 / 20,007 |
 | Grammar lengths agree with the real sequence | generations 0–24 | generations 0–24 | generations 0–24 |
-| Recurrence degree, same for all 12 primes | 32 | 489 | 7,513 |
+| Minimal recurrence over Q | degree 32 | degree 489, coefficients up to 9 digits (exact) | degree 7,513, up to 153 digits (exact) |
 | Cyclotomic part (exact) | Φ₁Φ₂Φ₄ | Φ₁Φ₃Φ₁₁ | Φ₁Φ₃Φ₅ |
 | Remaining factor H | degree 28 | degree 476 | degree 7,506 |
 | Irreducibility of H | modular certificate, 4 primes | modular certificate, 3 primes | 8 primes leave only degree 18, ruled out separately |
@@ -35,15 +35,29 @@ For comparison, NC2 has degree 1,533 and Conway's constant has degree 71. Blind 
 
 **[Theorem]** Rebellion. `code/exact_rebellion.py` rebuilds the integer polynomial H from its reductions modulo the primes. It then checks that H divides the exact characteristic polynomial of the 41-state matrix, and that ρ is a root of H. So H is an exact integer polynomial with ρ as a root, and the [modular certificate](data/certificate_rebellion.json) proves that it is irreducible. No assumption is needed.
 
-**[Theorem, given the assumption]** Blind max: the [certificate](data/certificate_blind_max.json) leaves no possible factor degree.
+**[Theorem]** Blind max: the [certificate](data/certificate_blind_max.json) leaves no possible factor degree.
 
-**[Theorem, given the assumption]** Blind sum.
+**[Theorem]** Blind sum.
 - The [certificate](data/certificate_blind_sum.json) leaves only a factor of degree 18. Every root of H is an eigenvalue of the nonnegative dominant-component matrix, so it has absolute value at most ρ. So a degree-18 factor has coefficients of size at most about 1.24 million.
 - Modulo 5,767,169 the factor degrees allow only one way to make 18: the single irreducible factor of degree 18. Every coefficient bound is below half the prime, so a true factor would equal that factor's centred lift. The lift breaks the bound at 15 of its 19 coefficients (`code/exclude_small_factors.py`), so no such factor exists.
 
-**Assumption (not proved) for blind max and blind sum.** It is the same assumption as for NC4: the rational minimal recurrence has the degree found modulo the primes. Removing it needs the exact integer polynomial, which was done here for rebellion only.
+**How the assumption was removed (December 2026).** The blind degrees were first conditional, as NC4's were, on the rational minimal recurrence having the degree found modulo primes. The [NC4 method](../nc4/README.md) removes it. For each rule, the integer recurrence P was reconstructed by CRT at 40 primes near 2⁶² (stable after 1 and 9 primes). Exact GMP arithmetic shows P annihilates the dominant component's length sequence for every t. A modular degree can never exceed the rational one, so P is the rational minimal recurrence. P equals its cyclotomic part times a monic integer H exactly, and H mod p equals the inputs of the saved factorisations at all 12 primes. So the certificates, and for blind sum the exclusion of degrees 2 and 18, apply to the true H. Blind sum's exact H(0) = −432, so that step no longer relies on modular evidence.
 
-**Also not done.** Every grammar transition has not been rechecked independently.
+**Scope.** As for NC4, the proofs are relative to the grammars. Each grammar matches the real sequence through generation 24, but every transition has not been rechecked independently.
+
+## Checking the blind rules
+
+Run from the repository root: `scripts/checks/exact_recurrence.py --project nc-variants <name>`. The programs are shared with [NC4](../nc4/README.md#checking); the data are in [data/exact/](data/exact/) (P for both rules and the two dominant-component matrices, xz-compressed, with `SHA256SUMS`).
+
+| Check | What it establishes | Needs | Time |
+|---|---|---|---|
+| `factor` | P matches all 12 saved modular polynomials and equals cyclotomic part × H exactly; both certificates regenerate byte for byte with their verdicts | sympy | 1 s |
+| `inputs` | H mod p equals the factored inputs at all 12 primes; blind sum's degree-2 and degree-18 exclusion passes on the true H | sympy, numpy | 3 min |
+| `recurrence` | P annihilates each component's length sequence for all t, exactly | g++, libgmp-dev | 1 min |
+| `rederive` | The CRT search at the 40 recorded primes gives the committed P | g++ | 4 min |
+| `rebuild` | `build.py` regenerates both dominant components byte for byte | numpy, scipy | 4 min |
+
+Rebellion's exact check (`code/exact_rebellion.py`) runs after a grammar build and is not yet registered in the check manifest.
 
 ## The two open rules
 

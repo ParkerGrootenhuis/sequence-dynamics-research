@@ -40,7 +40,7 @@ Changing any one coefficient of P makes step 2 fail at t = 0.
 
 ## Checking
 
-Run from the repository root (`scripts/checks/nc4_exact.py <name>`). Data are in `data/exact/`: P for both rules and the two dominant-component matrices, xz-compressed, with `SHA256SUMS`.
+Run from the repository root (`scripts/checks/exact_recurrence.py --project nc4 <name>`). Data are in `data/exact/`: P for both rules and the two dominant-component matrices, xz-compressed, with `SHA256SUMS`.
 
 | Check | What it establishes | Needs | Time |
 |---|---|---|---|
