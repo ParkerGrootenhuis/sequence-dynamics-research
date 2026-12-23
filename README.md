@@ -36,7 +36,8 @@ In the slipped rules every count is one larger, so that no count is 0. Away from
 
 - **Simple to state does not mean simple to solve.** The highest proved degree here, 13,697, belongs to one of the shortest rules.
 - **Using less information can make a rule harder.** Adding only the two neighbours' lengths gives degree 7,506. Including the run's own length as well gives 1,533.
-- **The growth factors show no hidden algebraic structure.** Eleven have been [tested](research/algebraic-profile/README.md), and each has the largest Galois group its degree allows.
+- **The growth factors show no hidden algebraic structure.** Twelve have been [tested](research/algebraic-profile/README.md), and each has the largest Galois group its degree allows.
+- **A complicated-looking sequence can have a fairly simple growth factor.** NC Range writes the largest of the three lengths minus the smallest. It needs thousands of building blocks to describe, but its growth factor has degree 73, close to look-and-say's 71.
 - **Not every simple rule is complicated.** NC Min stops, and Neighbour-Sum exactly doubles in the long run.
 
 Why some small changes matter so much, and others hardly at all, is open. There is no general theory here, only exact answers for particular rules.
@@ -50,7 +51,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states. **Open**: its exact degree | [Results](research/nc-closure/README.md#slipped-counts) |
 | NC1 and NC2 | Count this run plus the next, or plus both neighbours | **Proved**: degrees 752 and 1,533. **Open**: smallest positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
 | NC4 | What if runs see two neighbours on each side? | **Proved** (computer-assisted, given the grammar): degrees 8,031 and 10,895 | [Results](research/nc4/README.md) |
-| NC variants | Five more neighbour rules: range, two blind rules, consensus, rebellion | **Proved**: rebellion 28; blind max 476 and blind sum 7,506 (computer-assisted, given the grammar). **Open**: range and consensus | [Results](research/nc-variants/README.md) |
+| NC variants | Five more neighbour rules: range, two blind rules, consensus, rebellion | **Proved** (computer-assisted): rebellion 28 and range 73; blind max 476 and blind sum 7,506, given the grammar. **Open**: consensus | [Results](research/nc-variants/README.md) |
 | NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034, degree 149. **Open**: other seeds | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
 | Difference-and-Say | Exact growth | **Proved**: degree 489 | [Global proof](research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) |
 | Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree 415 | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
@@ -64,8 +65,8 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. The direction a rule looks matters; *self-consistent cuts* solve rules with frozen regions. **Open**: NC Range and several rules that look two runs away | [Findings](research/nc-closure/README.md) |
-| Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for eleven of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
+| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. The direction a rule looks matters; *self-consistent cuts* solve rules with frozen regions. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
+| Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for twelve of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
 | Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
 
 **Open and exploratory**
@@ -99,7 +100,7 @@ To run every in-tree check at once:
 
 ```sh
 python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
-scripts/check_all.sh          # fast tier: needs g++ for one check, about a minute
+scripts/check_all.sh          # fast tier: needs g++ for two checks, about a minute
 scripts/check_all.sh slow NAME   # one slow check by name; needs g++ and libgmp-dev
 scripts/check_all.sh slow     # every slow check; expect well over an hour
 scripts/check_all.sh --list   # every check and its tier

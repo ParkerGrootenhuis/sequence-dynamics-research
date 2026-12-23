@@ -14,4 +14,4 @@ Exploratory exact results: Mixed_difference_and_say.csv is x-2; Difference_red_p
 
 [Rebellion](nc-variants/data/Rebellion.csv) (an NC variant) has degree 28 for seed 1, reconstructed exactly and checked against the characteristic polynomial of its grammar. Its constant term is −1. The [blind max and blind sum results](nc-variants/README.md) give degrees 476 and 7,506; the exact recurrence polynomials are in [nc-variants/data/exact/](nc-variants/data/exact/).
 
-The eleven growth polynomials of degree 28 to 10,895 are profiled in [algebraic-profile](algebraic-profile/): each has the full symmetric group as Galois group.
+The twelve growth polynomials of degree 28 to 10,895 are profiled in [algebraic-profile](algebraic-profile/): each has the full symmetric group as Galois group.

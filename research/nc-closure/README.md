@@ -55,7 +55,7 @@ A self-consistent cut sits at a permanent boundary of a frozen periodic region. 
   - P divides exactly by Φ₅, and the factor degrees of H modulo 10 primes ([data/factorisations/](data/factorisations/)) leave no possible degree for a proper factor ([data/certificate_right_only.json](data/certificate_right_only.json)).
 - The mirror rule (left-only, value first) gives identical numbers. So do rebuilds with a different sampling seed, a larger sample, or 20 instead of 10 runs recognised on each side of a cut; the last adds 10 states, all outside the dominant component. Total state counts depend on such choices; the dominant component, growth constant and degree did not.
 
-**NC Range** [Finite + Empirical]: not closed. Its block is a fixed point up to a shift of 11 symbols, and three of its boundaries (after 1¹ and after each 0¹) are permanent, but the grammar with these cuts still exceeds 38,000 states. The leftover is 2³ runs separated by single 0 and 1 markers in a non-repeating order. A search of small blocks finds 82 blocks of this kind that Range maps to itself, so such stretches are probably frozen whatever the order of the markers: their *lengths* repeat (3, 1, 3, 1, …) even though their values do not. The self-consistency argument only uses lengths and the fact that values differ across the cut, so cutting wherever the lengths repeat is the natural next step. Not done.
+**NC Range** resisted this version of the cut, because its frozen stretches repeat in length but not in value: 2³ runs separated by single markers in a non-repeating order. Cutting on the lengths alone closes it, with a growth constant of degree 73. See [NC variants](../nc-variants/README.md#nc-range). The `range` option of `self_consistent_cuts.py` is the earlier attempt, kept for the record.
 
 Output of all three runs: [data/self_consistent_cuts.txt](data/self_consistent_cuts.txt).
 
@@ -114,6 +114,6 @@ Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degre
 
 [code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 
-Open questions: self-consistent cuts where only the lengths repeat, and whether NC Range then closes; why direction relative to output order controls grammar size; the exact degrees of the two new constants; Consensus.
+Open questions: why direction relative to output order controls grammar size; the exact degrees of the two new constants; Consensus.
 
 [Back to the research index](../README.md)
