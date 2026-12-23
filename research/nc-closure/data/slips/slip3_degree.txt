@@ -1,0 +1,15 @@
+Slip 3: modular recurrence degree of the dominant component (one run, 2026-12-23).
+
+grammar used            the one slip_search built (1,597,127 states; dominant component 1,596,384).
+                        cuts_3.txt gives a slightly smaller grammar of the same sequence (1,585,510
+                        states; dominant component 1,584,767), for which this was not repeated.
+growth constant         1.250717139749 (the same for both grammars)
+after merge_states      1,359,985 states
+modulus                 2147483647 (one prime)
+recurrence degree       618502 (stable for 2,002 further terms; 1,239,005 terms used)
+cyclotomic factors      {order: multiplicity} {1: 2, 2: 2, 4: 1, 7: 1, 8: 1, 14: 1, 16: 1, 19: 1, 28: 1, 32: 1, 38: 1}
+                        total degree 94, leaving 618408
+
+Controls, same programs:
+slip 1                  1780, leaving 1762 after cyclotomic factors; proved algebraic degree 1757
+slip 2                  13710, leaving 13701 after cyclotomic factors; proved algebraic degree 13697
