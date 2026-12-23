@@ -20,7 +20,7 @@ Put an endless supply of sand on one square of an infinite grid. At every step, 
 
 > (1/2π + o(1)) · n² ln n ≤ a(n) ≤ (14/π + o(1)) · n² ln n.
 
-**[Conjecture] Constant.** a(n) ~ C · n² ln n with C about 1.22. The number of grains on the board when the sand reaches distance n, divided by n², was 7.608, 7.651, 7.666 and 7.676 at n = 200, 400, 600 and 800 [Empirical]. If it tends to a limit L, then C = L/2π. The direct ratio a(n)/(n² ln n) is still 1.428 at n = 800, because the next term is only smaller by a factor of ln n.
+**[Conjecture] Constant.** a(n) ~ C · n² ln n with C between about 1.22 and 1.24. The number of grains on the board when the sand reaches distance n, divided by n², was 7.608, 7.651, 7.666 and 7.676 at n = 200, 400, 600 and 800 [Empirical]. If it tends to a limit L, then C = L/2π, which is 1.2217 at n = 800 and still rising slowly. A direct fit over n = 50 to 800 gives a(n) ≈ n² (1.243 ln n + 1.257) plus smaller terms. The direct ratio a(n)/(n² ln n) is still 1.428 at n = 800, because the next term is only smaller by a factor of ln n.
 
 **[Heuristic] Estimate.** If the pile were a uniform disc of radius n holding N grains, the identity would give
 
@@ -34,6 +34,8 @@ Put an endless supply of sand on one square of an infinite grid. At every step, 
 | 800 | 6,109,895 | 6,099,968 | −0.16% |
 
 The error settles near −0.16% rather than 0, as expected, since the pile is neither a disc nor uniform.
+
+**[Theorem and Finite] The flat sides are orderly.** Behind the middle of each flat side, the topple counts follow an exact formula that does not depend on n; see [the flat sides](#the-flat-sides).
 
 [data/b328506.txt](data/b328506.txt) lists a(1) to a(800). The first 52 agree with the OEIS entry.
 
@@ -73,10 +75,47 @@ When the sand reaches distance n, all grains lie in the box |x|, |y| ≤ n, whic
 
 *Lower bound.* When the sand reaches distance n ≥ 2, a square at distance m = n − 1 has just toppled. By Lemma 2 the diamond of radius m has toppled. Cut its rows into neighbouring pairs that avoid the source: this gives m² − O(m) pairs, and by Lemma 3 each holds at least one grain. All but o(n²) of them lie at distance at least n/ln n, where a(x) ≥ (2/π) ln n · (1 − o(1)). So 4t ≥ n² · (2/π) ln n · (1 − o(1)). ∎
 
+## The flat sides
+
+Take the moment the sand first reaches distance n along the positive x axis. Number the rows behind the edge: row j holds the squares with x = n − j, and y is the position along the row.
+
+**[Theorem] Every new ring is first reached on an axis.** *Proof.* The sand reaches distance n when a square (n−1, y) topples for the first time. By Lemma 1, (n−1, 0) has toppled at least as often, so it has toppled too, and it cannot have done so earlier. ∎
+
+**[Finite] Edge formula.** For every n from 124 to 800, and all rows j ≤ 10 and |y| ≤ 10, the number of times the square in row j at position y has toppled is
+
+> 3j(j−1)/2, plus 1 if |y| < j.
+
+On the axis this is 1, 4, 10, 19, 31, 46, 64, 85, 109, 136, … (the centred triangular numbers). For every n up to 800 the axis square is the only one that topples in row 1. The depth to which the axis counts hold varies with n and has been as large as 135 rows ([data/edge_depth.tsv](data/edge_depth.tsv)).
+
+**[Theorem] Why.** The formula holds whenever the edge is a solid patch of 3s and a wave comes in along the axis:
+
+1. *At rest.* Suppose rows 0 and 1 have not toppled for |y| ≤ Y, and in rows j = 1, 2, … every square with |y| ≤ Y − j holds exactly 3 grains. Then the square in row j at position y has toppled 3j(j−1)/2 times, for |y| ≤ Y − j + 1.
+2. *A wave.* Start from such a patch. Suppose that at some step the squares toppled by the wave so far are those with |y| < j − c, for some whole number c ≥ 1, each once. Then after the next step they are those with |y| < j − c + 1. After c steps the wave reaches row 1, at y = 0 only. The sand has then reached distance n, and the counts are those of the edge formula.
+
+*Proof of 1.* Write u(j, y) for the counts. The square (j, y) holds Δu = 3 grains, so u(j+1, y) = 3 + 4u(j, y) − u(j−1, y) − u(j, y−1) − u(j, y+1). Rows 0 and 1 are 0. If rows j−1 and j have counts b(j−1) and b(j) that do not depend on y, then u(j+1, y) = 3 + 2b(j) − b(j−1), and b(j) = 3j(j−1)/2 satisfies this. Each row loses one position at each end. ∎
+
+*Proof of 2.* Call the toppled set T. A square of T held 3 grains, lost 4 and gained at most one from each of its four neighbours, so it holds at most 3 and does not topple again. A square outside T holds 3 plus one for each neighbour in T. So exactly the squares next to T topple. These are the squares with |y| = j − c: for y ≠ 0 they touch T on two sides and hold 5 grains, and the tip (row c, y = 0) touches it on one side and holds 4. ∎
+
+What is not proved is that such a patch is there, with a wave of this shape, every time a ring is reached. That is the Finite statement above.
+
+**What it says about time.** Between one ring and the next, row j topples 3j times. In particular each new ring needs exactly three more waves that get as far as the edge. This part is as regular as clockwork. The irregular part is *when* waves arrive: near n = 300 they come in bursts 1,500 to 2,200 steps apart, sent out by the disordered middle of the pile. The times a(n) inherit that. Successive differences a(n+1) − a(n) jump by about 5%, with no sign of settling down up to n = 800 [Empirical].
+
+## The outline [Empirical]
+
+The outline is not a circle. Its distance from the source, divided by n, at n = 800:
+
+| Direction | 0° | 6° | 12° | 18° | 24° | 30° | 36° | 42° | 45° |
+|---|---|---|---|---|---|---|---|---|---|
+| Distance / n | 1.000 | 1.005 | 1.023 | 1.026 | 1.021 | 1.017 | 1.018 | 1.025 | 1.029 |
+
+There are four flat sides, facing the axes, each about 0.44n long and straighter as n grows. There are four blunt corners on the diagonals, of about 171°. The numbers agree to within 0.004 at n = 200, 400 and 800, so this looks like a limiting shape rather than an effect of small size. [data/outline_800.tsv](data/outline_800.tsv) gives the outline at n = 800.
+
 ## Open
 
 - Does a(n)/(n² ln n) converge, and to what? This needs the limiting number of grains.
-- What is the limiting outline? It is round in places and flat in others, with the same symmetries as the square.
+- Is the solid patch behind each flat side always there from some n on? With the theorem above, that would prove the edge formula.
+- Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
+- What is the limiting outline?
 
 Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). A short search did not find this endless-source version treated; it was not a thorough one.
 
@@ -86,7 +125,8 @@ Much is known about the related pile that starts with a fixed number of grains a
 |---|---|---|
 | `python3 research/sandpile-source/code/check_identity.py` | Checks the identity exactly, in rational arithmetic, along with the height limit and the three lemmas, over 1,500 steps | 1 s |
 | `g++ -O3 -march=native -std=c++17 -o sandpile code/sandpile.cpp && ./sandpile 800` | The terms, and grain counts every 50 rings | 4 min |
+| `g++ -O3 -march=native -std=c++17 -o edge code/edge.cpp && ./edge 800` | The edge formula for every ring, the depths and the outline | 5 min |
 
-In CI these are `sandpile-identity` and `sandpile-terms` (the first 200 terms), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms) and `sandpile-edge` (rings up to 200), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)

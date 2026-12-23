@@ -23,7 +23,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 · [Collision recursion](increment-annihilate/COLLISIONS.md) · [Collision law](increment-annihilate/COLLISION_LAW.md) |
 | [kolakoski/](kolakoski/) | Kolakoski density and recursive symmetries | Open. Five checkpoints covering symmetry, smoothness and [cross-scale consistency](kolakoski/CHECKPOINT_05.md) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
-| [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count. Open: the constant, about 1.22 |
+| [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count. Open: the constant, about 1.22 to 1.24 |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 
