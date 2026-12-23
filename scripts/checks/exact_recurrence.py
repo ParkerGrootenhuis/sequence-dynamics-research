@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Checks that make growth-constant degrees unconditional: the integer recurrence and its exact verification.
 
-Usage:  python3 scripts/checks/exact_recurrence.py --project nc4|nc-variants factor|inputs|recurrence|rederive|rebuild
+Usage:  python3 scripts/checks/exact_recurrence.py --project nc4|nc-variants|nc-closure factor|inputs|recurrence|rederive|rebuild
 
-Projects and rules: nc4 (NC4, NC4 own length twice) and nc-variants (blind max, blind sum).
+Projects and rules: nc4 (NC4, NC4 own length twice), nc-variants (blind max, blind sum) and
+nc-closure (right-only, whose grammar uses self-consistent cuts).
 For each rule, research/<project>/data/exact/ holds the integer recurrence polynomial P (leading
 coefficient first, as bm.cpp prints it) and the dominant-component matrix it was verified on.
 The programs are research/nc4/code/ (krylov_bm.cpp, crt.py, exact_factor.py, verify_poly.cpp,
 strip.py, certify.py); nc-variants builds its grammars with research/nc-variants/code/build.py
-on top of them. The argument:
+on top of them, and nc-closure with research/nc-closure/code/build_component.py. The argument:
 
   1. A modular minimal recurrence never has higher degree than the rational one, and the saved
-     bm.cpp results (2n+10 terms, data/bm_*.txt) give degrees 8043 and 10941. So the rational
+     bm.cpp results (2n+10 terms, data/bm_*.txt) give the degrees of P (8043 and 10941 for nc4). So the rational
      minimal recurrence has at least that degree.
   2. `recurrence`: P has exactly that degree and annihilates the component's scalar length
      sequence for every t (exact GMP arithmetic and Cayley-Hamilton, verify_poly.cpp). So P is the
@@ -28,8 +29,9 @@ on top of them. The argument:
   62-bit primes, then CRT) and requires the same P. `rebuild` regenerates the dominant components
   from the grammar code and requires them to match SHA256SUMS.
 
-  Times (nc4 / nc-variants): factor seconds / seconds; inputs 4 min / 3 min; recurrence 6.5 min /
-  1 min (g++, libgmp-dev); rederive 19 min / 4 min (g++); rebuild 21 min / 4 min (numpy, scipy).
+  Times (nc4 / nc-variants / nc-closure): factor seconds each; inputs 4 min / 3 min / 1 min;
+  recurrence 6.5 min / 1 min / seconds (g++, libgmp-dev); rederive 19 min / 4 min / seconds (g++);
+  rebuild 21 min / 4 min / 7 min (numpy, scipy).
 
 Written for this repository. Everything runs in a temporary directory.
 """
@@ -60,6 +62,10 @@ PROJECTS = {
          ("build.py", ["blind_max"], "blind_max"), "certificate_blind_max.json"),
         ("Blind sum", "blind_sum", "bm_blind_sum.txt", "cyclotomic_blind_sum.json", "blind_sum", 7513, 7506,
          ("build.py", ["blind_sum"], "blind_sum"), "certificate_blind_sum.json"),
+    ],
+    "nc-closure": [
+        ("Right-only", "right_only", "bm_right_only.txt", "cyclotomic_right_only.json", "right_only", 1761, 1757,
+         ("build_component.py", ["right-only"], "right_only"), "certificate_right_only.json"),
     ],
 }
 PROJECT = "nc4"
@@ -195,6 +201,8 @@ def rebuild(work):
     subprocess.run(["g++", "-O3", "-std=c++17", "bm.cpp", "-o", "bm"], cwd=work, check=True)
     want = dict(reversed(l.split()) for l in open(os.path.join(EXACT(), "SHA256SUMS")) if l.strip())
     for name, tag, _, _, _, _, _, (builder, bargs, btag), _ in RULES():
+        if PROJECT == "nc-closure":     # its code finds the NC4 pipeline by path, so run it in place
+            builder = os.path.join(RESEARCH, "nc-closure", "code", builder)
         subprocess.run([sys.executable, builder, *bargs], cwd=work, check=True, capture_output=True)
         got = hashlib.sha256(open(os.path.join(work, f"bm_{btag}.in"), "rb").read()).hexdigest()
         say(got == want[f"component_{tag}.in"], f"{name}: rebuilt dominant component matches component_{tag}.in")

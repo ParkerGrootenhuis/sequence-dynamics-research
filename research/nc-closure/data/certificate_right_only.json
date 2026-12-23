@@ -1,0 +1,89 @@
+{
+ "degree": 1757,
+ "verdict": "IRREDUCIBLE",
+ "steps": [
+  {
+   "prime": 65537,
+   "factor_degrees": [
+    1,
+    172,
+    180,
+    207,
+    1197
+   ],
+   "possible_proper_factor_degrees_remaining": 15
+  },
+  {
+   "prime": 786433,
+   "factor_degrees": [
+    1,
+    3,
+    9,
+    12,
+    14,
+    39,
+    69,
+    222,
+    688,
+    700
+   ],
+   "possible_proper_factor_degrees_remaining": 3
+  },
+  {
+   "prime": 5767169,
+   "factor_degrees": [
+    1,
+    2,
+    14,
+    126,
+    246,
+    511,
+    857
+   ],
+   "possible_proper_factor_degrees_remaining": 1
+  },
+  {
+   "prime": 7340033,
+   "factor_degrees": [
+    1,
+    3,
+    4,
+    17,
+    24,
+    26,
+    109,
+    1573
+   ],
+   "possible_proper_factor_degrees_remaining": 1
+  },
+  {
+   "prime": 23068673,
+   "factor_degrees": [
+    1,
+    18,
+    18,
+    34,
+    235,
+    516,
+    935
+   ],
+   "possible_proper_factor_degrees_remaining": 1
+  },
+  {
+   "prime": 104857601,
+   "factor_degrees": [
+    2,
+    2,
+    33,
+    38,
+    72,
+    94,
+    148,
+    173,
+    336,
+    859
+   ],
+   "possible_proper_factor_degrees_remaining": 0
+  }
+ ]
+}

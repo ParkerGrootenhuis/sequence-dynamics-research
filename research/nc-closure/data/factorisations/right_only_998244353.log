@@ -1,0 +1,14 @@
+p=998244353 degree 1757: gcd(F,F') has degree 0 (squarefree)
+  found 2 factor(s) of degree 1
+  found 1 factor(s) of degree 5
+  found 1 factor(s) of degree 7
+  found 1 factor(s) of degree 15
+  found 1 factor(s) of degree 36
+  found 1 factor(s) of degree 43
+  found 1 factor(s) of degree 47
+  found 1 factor(s) of degree 202
+  found 1 factor(s) of degree 235
+  found 1 factor(s) of degree 333
+  found 1 factor(s) of degree 348
+FACTOR DEGREES p=998244353: 1 1 5 7 15 36 43 47 202 235 333 348 484
+time 40s
