@@ -61,7 +61,7 @@ Output of all three runs: [data/self_consistent_cuts.txt](data/self_consistent_c
 
 **An explanation that was considered and dropped.** An earlier reading of the family table was that "away" rules pass information across every boundary, so fragments stay entangled. The periodic-region analysis contradicts this for the non-closing rules, so the reason behind the direction pattern is open again.
 
-## Slipped counts: the run after next
+## Slipped counts
 
 Look-and-say says how long *this* run is, then its digit. Suppose the count slips: say the length of the run S places ahead instead. (The rules here also add 1, which away from the ends only renames the digits.)
 
@@ -70,6 +70,7 @@ Look-and-say says how long *this* run is, then its digit. Suppose the count slip
 | this run (S = 0, look-and-say) | 1.3035772690 | 71 (Conway) |
 | the next run (S = 1, right-only) | 1.2124522620 | 1,757 |
 | the run after next (S = 2) | 1.2647670448 | **13,697** |
+| three runs ahead (S = 3) | 1.2507171397 | about 618,400 [Empirical, not proved] |
 
 **The run after next** (f = length two runs ahead + 1, count first, seed 1211312) [Theorem, computer-assisted]:
 
@@ -78,7 +79,19 @@ Look-and-say says how long *this* run is, then its digit. Suppose the count slip
 - Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
 - As a control, the same program run for S = 1 gives right-only's growth constant 1.2124522620 and, from a different set of cuts, the same modular recurrence degree 1,761.
 
-This is the highest degree in the repository, from one of its simplest rules. Why slipping raises the degree so much is open, and so is S = 3.
+This is the highest proved degree in the repository, from one of its simplest rules.
+
+**Three runs ahead** (S = 3, same seed):
+
+- [Theorem, computer-assisted] The grammar closes, with 1,585,510 states. It uses 2,598 ordinary cuts and one self-consistent cut, in a frozen region with block 3³ 2² 4² 2² 4² 2¹ 3³ 2¹. All 15 piece ends beside that cut pass the check. Lengths agree with the real sequence through generation 65. Growth constant 1.2507171397.
+- [Empirical] The recurrence degree of the dominant component is 618,502 modulo one prime, or 618,408 without cyclotomic factors. For S = 1 and 2 the same computation lands 5 and 4 above the proved algebraic degree, so about 618,400 is expected here. It is not proved: the polynomial has not been found over the integers or shown to be irreducible, and if it factors, the growth constant's degree is lower. Details: [data/slips/slip3_degree.txt](data/slips/slip3_degree.txt).
+- The method used for S = 1 and 2 will not prove it. If coefficients keep growing in proportion to the degree, the integer polynomial would take several gigabytes, and factoring it modulo primes is far out of reach of the programs here.
+
+The proof has two separate programs. [code/slip_search.cpp](code/slip_search.cpp) looks for cuts, and [code/slip_verify.cpp](code/slip_verify.cpp), written independently, trusts nothing it is given: it proves every cut again, rebuilds the grammar and checks it. It needs one minute and about 2 GB of memory for S = 3. It also verifies S = 1 and 2, and it rejected four deliberately damaged lists of cuts.
+
+The search finds cuts the earlier one could not, for two reasons. Each step writes a new count between the two sides of a cut, and it may go to **either** side; the earlier search always gave it to the right. And only the right side of the window has to recur, because these rules never read left. The same idea may help with the rules that are still open.
+
+The degree rises by factors of about 25, 8 and 45. Why is open, and so is S = 4.
 
 ## Two new growth constants [Empirical]
 
@@ -94,6 +107,9 @@ Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degre
 | [code/escalate.py](code/escalate.py) | The escalated search for both "away" rules, and the uncut-fragment diagnosis | 15 min |
 | [code/build_component.py](code/build_component.py) | Rebuilds the closed right-only grammar and writes its dominant component for the exact-recurrence checks | 6 min |
 | [code/slipped_counts.py](code/slipped_counts.py) | Closes the slipped-count grammars (`1` = right-only, `2` = run after next) and writes their dominant components | 4–9 min |
+| [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the slip 1, 2 and 3 grammars | 1 s, 2 s, 1 min |
+| [code/slip_search.cpp](code/slip_search.cpp) | Finds the cuts | 2 min; 25 min for slip 3 |
+| [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py) | Self-consistent cuts: the closed right-only grammar and its check (`right-only`, `left-only-vf`), and the NC Range attempt (`range`) | 7 min each |
 
 [code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
