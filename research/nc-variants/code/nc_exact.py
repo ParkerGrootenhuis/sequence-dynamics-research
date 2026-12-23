@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Prove that NC Range's growth constant is algebraic of degree exactly 73.
+"""Prove the exact algebraic degree of the growth constants of NC Range (73) and NC Consensus (127).
 
-Usage: python3 range_exact.py GRAPH       (GRAPH is written by range_verify; standard library only)
+Usage: python3 nc_exact.py range|consensus GRAPH   (GRAPH is written by nc_verify; standard library only)
 
-H is data/Range.csv (degree 73) and P is data/range/recurrence.json. All arithmetic is exact.
+H is data/Range.csv or data/Consensus.csv, and P is recurrence.json in data/range or data/consensus.
+All arithmetic is exact.
 
  1. The graph's dominant part is a strongly connected set of states. rho is its growth constant. A
     positive integer vector v gives min (Mv)_i/v_i <= rho <= max (Mv)_i/v_i (Collatz-Wielandt),
@@ -20,6 +21,7 @@ Written for this repository."""
 import csv, json, os, sys
 from fractions import Fraction
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+RULES = {"range": ("NC Range", "Range.csv", 73), "consensus": ("NC Consensus", "Consensus.csv", 127)}
 PRIMES = [65537, 786433, 5767169, 23068673, 167772161]
 
 
@@ -136,13 +138,16 @@ def factor_degrees(h, p):
 
 
 def main():
-    tok = iter(open(sys.argv[1]).read().split()); n, m = int(next(tok)), int(next(tok)); out = [{} for _ in range(n)]
+    if len(sys.argv) != 3 or sys.argv[1] not in RULES:
+        sys.exit(__doc__)
+    name, table, degree = RULES[sys.argv[1]]
+    tok = iter(open(sys.argv[2]).read().split()); n, m = int(next(tok)), int(next(tok)); out = [{} for _ in range(n)]
     for _ in range(m):
         i, j, c = int(next(tok)), int(next(tok)), int(next(tok)); out[i][j] = c
     length = [int(next(tok)) for _ in range(n)]
-    rows = {int(r[0]): int(r[1]) for r in list(csv.reader(open(os.path.join(DATA, "Range.csv"))))[1:]}
-    H = [rows.get(i, 0) for i in range(max(rows), -1, -1)]; P = json.load(open(os.path.join(DATA, "range", "recurrence.json")))
-    ok = H[0] == P[0] == 1 and len(H) == 74
+    rows = {int(r[0]): int(r[1]) for r in list(csv.reader(open(os.path.join(DATA, table))))[1:]}
+    H = [rows.get(i, 0) for i in range(max(rows), -1, -1)]; P = json.load(open(os.path.join(DATA, sys.argv[1], "recurrence.json")))
+    ok = H[0] == P[0] == 1 and len(H) == degree + 1
 
     comps = [c for c in components(n, out) if len(c) > 1 or c[0] in out[c[0]]]; comps.sort(key=len, reverse=True)
     comp = comps[0]; M = restrict(comp, out); lo, hi = enclose(M, 6000)
@@ -180,7 +185,7 @@ def main():
             s |= {a + k for a in s}
         left = s if left is None else left & s; print(f"     mod {p}: factor degrees {' '.join(map(str, d))}")
     good = left == {0, len(H) - 1}; ok &= good; print(f"{'PASS' if good else 'FAIL'} 4. H is irreducible")
-    print("NC Range: growth constant of degree 73 PROVED" if ok else "NOT PROVED"); sys.exit(not ok)
+    print(f"{name}: growth constant of degree {degree} PROVED" if ok else "NOT PROVED"); sys.exit(not ok)
 
 
 if __name__ == "__main__":

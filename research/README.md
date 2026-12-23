@@ -12,9 +12,9 @@ Each project has its own folder with a README that lists every file. Reports are
 | [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
 | [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
 | [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
-| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved (computer-assisted): rebellion degree 28 and range degree 73; blind max 476 and blind sum 7,506, given the grammar. Open: consensus |
+| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved (computer-assisted): rebellion degree 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar |
 | [nc-closure/](nc-closure/) | Which NC rules the cut method closes | Exploratory overall. Proved (computer-assisted): [slipped counts](nc-closure/README.md#slipped-counts), degrees 1,757 and 13,697 one and two runs ahead; three ahead closes with 1.6 million states. Open: rules that look two runs away |
-| [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for twelve of them, Galois group S_n, and none is Pisot or Salem |
+| [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for thirteen of them, Galois group S_n, and none is Pisot or Salem |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
 | [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
@@ -36,7 +36,7 @@ statement about packaging, not about whether a result is believed.
 
 | Checks in the tree | Partly in the tree | Archive only |
 |---|---|---|
-| [algebraic-profile](algebraic-profile/) · [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc-closure](nc-closure/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (range, blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
+| [algebraic-profile](algebraic-profile/) · [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc-closure](nc-closure/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (range, consensus, blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
 
 "Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, Stuttering's degree-415 irreducibility is checked in [algebraic-profile](algebraic-profile/) rather than in its own project, and Difference-and-Say's verifiers check finite certificates that inductions written in its reports join together. Each README says which.
 

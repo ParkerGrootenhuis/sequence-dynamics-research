@@ -1,0 +1,7 @@
+p=469762049 degree 127: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 3
+  found 2 factor(s) of degree 8
+  found 1 factor(s) of degree 10
+  found 1 factor(s) of degree 34
+FACTOR DEGREES p=469762049: 3 8 8 10 34 64
+time 0s
