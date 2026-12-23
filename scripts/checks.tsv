@@ -43,7 +43,9 @@ fast	nc-closure-walls	.	python3 research/nc-closure/code/walls.py | cmp - resear
 fast	nc-variants-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-variants factor
 fast	nc-range	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-variants/code/range_verify.cpp && "$d/v" research/nc-variants/data/range/cuts.txt "$d/g" | scripts/expect.sh "closed: 501 states" " 0 violations" "^VERIFIED" && python3 research/nc-variants/code/range_exact.py "$d/g" | scripts/expect.sh "growth constant of degree 73 PROVED"
 fast	nc-closure-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-closure factor
-fast	nc-closure-slips-1-2	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-closure/code/slip_verify.cpp && "$d/v" 1 research/nc-closure/data/slips/cuts_1.txt | scripts/expect.sh "closed: 6365 states" " 0 violations" "^VERIFIED" && "$d/v" 2 research/nc-closure/data/slips/cuts_2.txt | scripts/expect.sh "closed: 36135 states" " 0 violations" "^VERIFIED"
+fast	nc-closure-slips-1-2	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-closure/code/slip_verify.cpp && "$d/v" 1 research/nc-closure/data/slips/cuts_1.txt | scripts/expect.sh "closed: 6365 states" " 0 violations" "^VERIFIED" && "$d/v" 2 research/nc-closure/data/slips/cuts_2.txt | scripts/expect.sh "closed: 36135 states" " 0 violations" "^VERIFIED" && "$d/v" 1 research/nc-closure/data/slips/cuts_1_small.txt | scripts/expect.sh "closed: 3670 states" " 0 violations" "^VERIFIED" && "$d/v" 2 research/nc-closure/data/slips/cuts_2_small.txt | scripts/expect.sh "closed: 27098 states" " 0 violations" "^VERIFIED"
+fast	sandpile-identity	.	python3 research/sandpile-source/code/check_identity.py
+fast	sandpile-terms	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/s" research/sandpile-source/code/sandpile.cpp && "$d/s" 200 | cmp - <(head -n 200 research/sandpile-source/data/b328506.txt)
 fast	algebraic-profile-galois	.	python3 research/algebraic-profile/code/galois.py
 fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
@@ -70,6 +72,7 @@ slow	nc4-twice-rootcheck	research/nc4	t=$(mktemp -d) && trap 'rm -rf "$t"' EXIT 
 slow	increment-annihilate-bases	research/increment-annihilate	python3 code/verify_bases.py
 slow	nc-closure-self-consistent-cuts	.	d=$(mktemp -d) && g++ -O2 -o "$d/bm" research/nc4/code/bm.cpp && cd "$d" && python3 "$REPO_ROOT/research/nc-closure/code/self_consistent_cuts.py" right-only | "$REPO_ROOT/scripts/expect.sh" '0 violations' 'agrees with the real sequence through generation 60: True' 'RESULT: closed, self-consistent; 4528 states, dominant component 4271 \(period 1\), growth constant 1\.2124522620, recurrence degree 1761'
 slow	nc-closure-slip-3	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-closure/code/slip_verify.cpp && "$d/v" 3 research/nc-closure/data/slips/cuts_3.txt | scripts/expect.sh "closed: 1585510 states" " 0 violations" "^VERIFIED"
+slow	nc-closure-toward-side	.	python3 research/nc-closure/code/toward_side.py
 slow	algebraic-profile-roots	.	python3 research/algebraic-profile/code/roots_table.py small
 
 manual	sporadic-geometry	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh geometry

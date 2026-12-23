@@ -1,0 +1,73 @@
+
+look-and-say k  [line from 1: growth ~1.303677]
+     224 of 225  exponential (1.302743 to 1.304471)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 22
+   1 settled patterns (slowest settles at step 0): 22/p1
+
+left-only p+1  [line from 1: no exp growth, exponent 0.000000, length 2]
+     224 of 225  exponential (1.302866 to 1.304319)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 33
+   1 settled patterns (slowest settles at step 0): 33/p1
+
+right-only l+1  [line from 1: no exp growth, exponent 0.000000, length 2]
+     224 of 225  exponential (1.211264 to 1.213699)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 33
+   1 settled patterns (slowest settles at step 0): 33/p1
+
+left+self  [line from 1: growth ~1.438585]
+     223 of 225  exponential (1.438994 to 1.447119)   e.g. start 1
+       2 of 225  settles, period 1   e.g. start 2
+   1 settled patterns (slowest settles at step 3): 2444/p1
+
+NC1 k+l  [line from 1: growth ~1.422485]
+     223 of 225  exponential (1.420734 to 1.425124)   e.g. start 1
+       2 of 225  settles, period 1   e.g. start 2
+   1 settled patterns (slowest settles at step 3): 2444/p1
+
+blind sum  [line from 1: growth ~1.394707]
+     225 of 225  exponential (1.393655 to 1.396987)   e.g. start 1
+
+NC2  [line from 1: growth ~1.486143]
+     225 of 225  exponential (1.483069 to 1.488234)   e.g. start 1
+
+NC max  [line from 1: growth ~1.013906]
+      88 of 225  polynomial, exponent 1.0   e.g. start 1
+      25 of 225  settles, period 1   e.g. start 3
+     112 of 225  subexponential   e.g. start 113
+   8 settled patterns (slowest settles at step 3): 1333/p1 13331333/p1 133313331333/p1 13332233/p1 133323332333/p1 22/p1 2333/p1
+
+NC min  [line from 1: no exp growth, exponent 0.000000, length 4]
+     225 of 225  settles, period 1   e.g. start 1
+   26 settled patterns (slowest settles at step 4): 1112/p1 11121112/p1 111211121112/p1 111211121113/p1 11121113/p1 111211131113/p1 11121114/p1
+
+NC median  [line from 1: growth ~1.204901]
+     224 of 225  exponential (1.202267 to 1.207790)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 22
+   1 settled patterns (slowest settles at step 0): 22/p1
+
+blind max  [line from 1: growth ~1.309548]
+     224 of 225  exponential (1.307854 to 1.309950)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 22
+   1 settled patterns (slowest settles at step 0): 22/p1
+
+NC range  [line from 1: growth ~1.167269]
+     189 of 225  exponential (1.165717 to 1.170661)   e.g. start 1
+      12 of 225  polynomial, exponent 1.0   e.g. start 11132
+      24 of 225  settles, period 1   e.g. start 2
+   4 settled patterns (slowest settles at step 2): 0222/p1 1222/p1 12221222/p1 2223/p1
+
+consensus  [line from 1: growth ~1.229046]
+     224 of 225  exponential (1.228320 to 1.230505)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 22
+   1 settled patterns (slowest settles at step 0): 22/p1
+
+rebellion  [line from 1: growth ~1.286395]
+     224 of 225  exponential (1.283676 to 1.290389)   e.g. start 1
+       1 of 225  settles, period 1   e.g. start 22
+   1 settled patterns (slowest settles at step 0): 22/p1
+
+difference-and-say  [line from 1: growth ~1.105616]
+     208 of 225  exponential (1.104366 to 1.109544)   e.g. start 3
+      15 of 225  settles, period 1   e.g. start 1
+       2 of 225  settles, period 2   e.g. start 1113
+   4 settled patterns (slowest settles at step 3): 1113/p2 1122/p1 11221122/p1 112211221122/p1

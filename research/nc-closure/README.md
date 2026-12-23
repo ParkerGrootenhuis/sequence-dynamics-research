@@ -14,8 +14,8 @@ Reversing a word swaps left and right and the two output orders, so a rule and i
 
 | f reads | Toward the count's side | Away from the count's side |
 |---|---|---|
-| one neighbour | closes, about 150 states in the dominant component, recurrence degree ≤ 87, growth 1.3035772690 | closes only with [self-consistent cuts](#self-consistent-cuts): 4,271 states in the dominant component, degree 1,761 (exact), growth 1.2124522620 of algebraic degree 1,757 |
-| one neighbour + own length | closes, about 350 states, degree ≤ 69, growth 1.4415083428 | closes, 2,208 states, degree 752, growth 1.4229287787: this is NC1 |
+| one neighbour | closes, about 150 states in the dominant component, growth 1.3035772690 of algebraic degree 71: this is [look-and-say in disguise](#look-and-say-in-disguise) | closes only with [self-consistent cuts](#self-consistent-cuts): 4,271 states in the dominant component, degree 1,761 (exact), growth 1.2124522620 of algebraic degree 1,757 |
+| one neighbour + own length | closes, about 350 states, growth 1.4415083428 of algebraic degree 69 | closes, 2,208 states, degree 752, growth 1.4229287787: this is NC1 |
 | both neighbours | | blind sum: about 19,900 states, degree about 7,520 |
 | both neighbours + own length | | NC2: about 4,350 states, degree 1,536 |
 
@@ -79,7 +79,7 @@ Look-and-say says how long *this* run is, then its digit. Suppose the count slip
 - Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
 - As a control, the same program run for S = 1 gives right-only's growth constant 1.2124522620 and, from a different set of cuts, the same modular recurrence degree 1,761.
 
-This is the highest proved degree in the repository, from one of its simplest rules.
+This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md).
 
 **Three runs ahead** (S = 3, same seed):
 
@@ -93,9 +93,47 @@ The search finds cuts the earlier one could not, for two reasons. Each step writ
 
 The degree rises by factors of about 25, 8 and 45. Why is open, and so is S = 4.
 
-## Two new growth constants [Empirical]
+**Smaller grammars** [Finite]. The number of states depends on which cuts are used, so a search over cuts and their priorities was run for S = 1 and 2:
 
-Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degree at most 69. Left-only, count first (f = p + 1) grows by 1.3035772690 with recurrence degree at most 87 (78 to 87 depending on the seed and orientation; the bound includes seed-dependent cyclotomic factors). Their exact degrees and minimal polynomials can be determined with the [exact-recurrence checks](../../scripts/checks/exact_recurrence.py); not done.
+| S | Algebraic degree | States as published | Fewest states found |
+|---|---|---|---|
+| 1 | 1,757 | 4,528 (2.58 per degree) | 3,670 (2.09), in [cuts_1_small.txt](data/slips/cuts_1_small.txt) |
+| 2 | 13,697 | 35,644 (2.60 per degree) | 27,098 (1.98), in [cuts_2_small.txt](data/slips/cuts_2_small.txt) |
+
+No such grammar can have fewer states than the algebraic degree. The published grammar for S = 3 has 2.56 states per degree if the estimate of 618,400 is right, in line with the other two. That supports the estimate [Heuristic]; it does not prove it. For [NC Range](../nc-variants/README.md#nc-range), by contrast, a poor choice of cuts gave a grammar fifty times larger than its degree.
+
+The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2¹ 4² from 121 and 4² 2¹ 3³ 2² from 1211312. The growth constant is the same.
+
+## Look-and-say in disguise
+
+**[Theorem, computer-assisted]** The two rules that look towards the side their count is written on have growth constants of small degree:
+
+| Rule (count first) | Writes | Growth constant | Algebraic degree |
+|---|---|---|---|
+| Left-only | previous run's length + 1 | 1.3035772690 | **71** |
+| Left + self | previous run's length + this run's | 1.4415083428 | **69** |
+
+Left-only's constant is Conway's constant: its growth polynomial is the one found for ordinary look-and-say. The reason is visible in the word. For runs v₁^k₁ … vₙ^kₙ, left-only writes 1 v₁ (k₁+1) v₂ (k₂+1) … vₙ, so each count lands right after the run it describes. Apart from the ends, that is look-and-say with the value written first and every count one larger. Left + self writes k₁ v₁ (k₁+k₂) v₂ (k₂+k₃) … vₙ: each number stands between the two runs whose lengths it adds.
+
+So a count that lands next to what it describes gives a small grammar. A count that lands one run away, as in right-only, gives a large one [Empirical]. Why is open.
+
+[code/toward_side.py](code/toward_side.py) proves the degrees from two seeds each and checks the word identities; the polynomials are in [data/toward/](data/toward/). Both have the full symmetric group as Galois group, and each has 47 roots outside the unit circle, so neither constant is a Pisot or Salem number [Finite, from the algebraic-profile programs].
+
+## Rules that look two runs away [Empirical]
+
+Growth estimates from words of about 150 million symbols ([code/two_away_growth.cpp](code/two_away_growth.cpp)). Apart from the run after next, solved above, none has a closed grammar yet. An early search with one-sided cuts failed, but it also failed on a control that is known to close, so it says little. The [flexible search](code/slip_search.cpp) has not been tried on them.
+
+| Before each value, write | Growth per step |
+|---|---|
+| Previous run + run after next | about 1.4032 |
+| Runs two away on each side, added | about 1.3827 |
+| Run two back + next run | about 1.3814 |
+| Difference between the two neighbours (one run away) | about 1.2793 |
+| Largest of the four nearest runs, not counting this one | about 1.155 |
+
+## On a circle
+
+What happens to these rules when the word has no ends is described in [CIRCLES.md](CIRCLES.md).
 
 ## Reproducing
 
@@ -108,6 +146,8 @@ Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degre
 | [code/build_component.py](code/build_component.py) | Rebuilds the closed right-only grammar and writes its dominant component for the exact-recurrence checks | 6 min |
 | [code/slipped_counts.py](code/slipped_counts.py) | Closes the slipped-count grammars (`1` = right-only, `2` = run after next) and writes their dominant components | 4–9 min |
 | [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the slip 1, 2 and 3 grammars | 1 s, 2 s, 1 min |
+| [code/toward_side.py](code/toward_side.py) | Exact growth polynomials of the two toward-side rules | 3–6 min |
+| [code/two_away_growth.cpp](code/two_away_growth.cpp) | Growth estimates for rules that look two runs away | 2 min |
 | [code/slip_search.cpp](code/slip_search.cpp) | Finds the cuts | 2 min; 25 min for slip 3 |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py) | Self-consistent cuts: the closed right-only grammar and its check (`right-only`, `left-only-vf`), and the NC Range attempt (`range`) | 7 min each |
