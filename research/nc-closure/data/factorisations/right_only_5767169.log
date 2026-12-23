@@ -1,0 +1,10 @@
+p=5767169 degree 1757: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 1
+  found 1 factor(s) of degree 2
+  found 1 factor(s) of degree 14
+  found 1 factor(s) of degree 126
+  found 1 factor(s) of degree 246
+  found 1 factor(s) of degree 511
+  progress: degree 512 checked, remaining degree 857, 37s
+FACTOR DEGREES p=5767169: 1 2 14 126 246 511 857
+time 37s

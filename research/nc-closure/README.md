@@ -14,7 +14,7 @@ Reversing a word swaps left and right and the two output orders, so a rule and i
 
 | f reads | Toward the count's side | Away from the count's side |
 |---|---|---|
-| one neighbour | closes, about 150 states in the dominant component, recurrence degree ≤ 87, growth 1.3035772690 | closes only with [self-consistent cuts](#self-consistent-cuts): 4,271 states in the dominant component, degree ≤ 1,761, growth 1.2124522620 |
+| one neighbour | closes, about 150 states in the dominant component, recurrence degree ≤ 87, growth 1.3035772690 | closes only with [self-consistent cuts](#self-consistent-cuts): 4,271 states in the dominant component, degree 1,761 (exact), growth 1.2124522620 of algebraic degree 1,757 |
 | one neighbour + own length | closes, about 350 states, degree ≤ 69, growth 1.4415083428 | closes, 2,208 states, degree 752, growth 1.4229287787: this is NC1 |
 | both neighbours | | blind sum: about 19,900 states, degree about 7,520 |
 | both neighbours + own length | | NC2: about 4,350 states, degree 1,536 |
@@ -48,7 +48,11 @@ A self-consistent cut sits at a permanent boundary of a frozen periodic region. 
 
 - The grammar closes with 4,528 states; 31 of them have a self-consistent cut on one side and 1 on both sides (two copies of the block, which maps to itself). All 33 state ends beside the cuts pass the check.
 - The grammar's lengths agree with the real sequence through generation 60.
-- The dominant component has 4,271 states and period 1. Growth constant 1.2124522620; modular recurrence degree 1,761 (an upper bound for the algebraic degree; not yet proved exactly).
+- The dominant component has 4,271 states and period 1, with growth constant 1.2124522620.
+- [Theorem, computer-assisted] Its length sequence has minimal recurrence of degree exactly 1,761. The recurrence polynomial P has integer coefficients of at most 23 digits; it is Φ₅ (the 5th cyclotomic polynomial) times an irreducible polynomial H of degree 1,757. So the growth constant is an algebraic number of degree 1,757 with minimal polynomial H. The argument is the one used for NC4 and the NC variants (see [`scripts/checks/exact_recurrence.py`](../../scripts/checks/exact_recurrence.py)):
+  - modular minimal polynomials at 12 primes ([data/bm_right_only.txt](data/bm_right_only.txt)) show no shorter recurrence exists;
+  - P, found by CRT over 40 primes ([data/exact/](data/exact/)), annihilates the sequence for every t, checked in exact arithmetic by Cayley–Hamilton;
+  - P divides exactly by Φ₅, and the factor degrees of H modulo 10 primes ([data/factorisations/](data/factorisations/)) leave no possible degree for a proper factor ([data/certificate_right_only.json](data/certificate_right_only.json)).
 - The mirror rule (left-only, value first) gives identical numbers. So do rebuilds with a different sampling seed, a larger sample, or 20 instead of 10 runs recognised on each side of a cut; the last adds 10 states, all outside the dominant component. Total state counts depend on such choices; the dominant component, growth constant and degree did not.
 
 **NC Range** [Finite + Empirical]: not closed. Its block is a fixed point up to a shift of 11 symbols, and three of its boundaries (after 1¹ and after each 0¹) are permanent, but the grammar with these cuts still exceeds 38,000 states. The leftover is 2³ runs separated by single 0 and 1 markers in a non-repeating order. A search of small blocks finds 82 blocks of this kind that Range maps to itself, so such stretches are probably frozen whatever the order of the markers: their *lengths* repeat (3, 1, 3, 1, …) even though their values do not. The self-consistency argument only uses lengths and the fact that values differ across the cut, so cutting wherever the lengths repeat is the natural next step. Not done.
@@ -69,10 +73,11 @@ Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degre
 | [code/walls.py](code/walls.py) | Edge movement of the largest periodic region for right-only and NC Range | 10 s |
 | [code/family.py](code/family.py) | The twelve-run direction family | 30 min |
 | [code/escalate.py](code/escalate.py) | The escalated search for both "away" rules, and the uncut-fragment diagnosis | 15 min |
+| [code/build_component.py](code/build_component.py) | Rebuilds the closed right-only grammar and writes its dominant component for the exact-recurrence checks | 6 min |
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py) | Self-consistent cuts: the closed right-only grammar and its check (`right-only`, `left-only-vf`), and the NC Range attempt (`range`) | 7 min each |
 
-[code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`.
+[code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 
-Open questions: self-consistent cuts where only the lengths repeat, and whether NC Range then closes; the exact degree for right-only; why direction relative to output order controls grammar size; the exact degrees of the two new constants; Consensus.
+Open questions: self-consistent cuts where only the lengths repeat, and whether NC Range then closes; why direction relative to output order controls grammar size; the exact degrees of the two new constants; Consensus.
 
 [Back to the research index](../README.md)
