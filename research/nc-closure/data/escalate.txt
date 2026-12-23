@@ -1,0 +1,7 @@
+# Output of code/escalate.py (escalated cut search for both 'away' rules, then the uncut-fragment diagnosis).
+{"rule": "w=[0, 0, 1] d=1 (fv)", "certificates": 15, "periods": [[5, 5], [10, 10]], "closed": false, "states": 22416, "refinements": ["fragment 40020 symbols: 0 new"]}
+{"rule": "w=[1, 0, 0] d=1 (vf)", "certificates": 15, "periods": [[5, 5], [10, 10]], "closed": false, "states": 22416, "refinements": ["fragment 40020 symbols: 0 new"]}
+uncut fragment: 20439 runs; largest periodic region 17939 runs; periodic regions cover 87.8%; irregular runs at the ends: 2489 left, 11 right
+   1278 / 2000  sides merge across the cut
+    722 / 2000  known context ran out first
+  merges after a median of 2 steps, 90% within 3
