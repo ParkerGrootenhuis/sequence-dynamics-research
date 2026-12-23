@@ -37,7 +37,7 @@ In the slipped rules every count is one larger, so that no count is 0. Away from
 - **Simple to state does not mean simple to solve.** The highest proved degree here, 13,697, belongs to one of the shortest rules.
 - **Using less information can make a rule harder.** Adding only the two neighbours' lengths gives degree 7,506. Including the run's own length as well gives 1,533.
 - **The growth factors show no hidden algebraic structure.** Twelve have been [tested](research/algebraic-profile/README.md), and each has the largest Galois group its degree allows.
-- **A complicated-looking sequence can have a fairly simple growth factor.** NC Range writes the largest of the three lengths minus the smallest. It needs thousands of building blocks to describe, but its growth factor has degree 73, close to look-and-say's 71.
+- **A complicated-looking sequence can have a fairly simple growth factor.** NC Range writes the largest of the three lengths minus the smallest. It resisted this project's first methods, but a single kind of cut turned out to solve it, and its growth factor has degree 73, close to look-and-say's 71.
 - **Not every simple rule is complicated.** NC Min stops, and Neighbour-Sum exactly doubles in the long run.
 
 Why some small changes matter so much, and others hardly at all, is open. There is no general theory here, only exact answers for particular rules.

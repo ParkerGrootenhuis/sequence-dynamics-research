@@ -47,23 +47,23 @@ For comparison, NC2 has degree 1,533 and Conway's constant has degree 71. Blind 
 
 ## NC Range
 
-**[Theorem, computer-assisted]** From the seed 1, NC Range has a closed grammar of 3,637 states. Its growth constant is 1.1679656178, an algebraic number of degree exactly 73.
+**[Theorem, computer-assisted]** From the seed 1, NC Range has a closed grammar of 501 states, built from a single kind of cut. Its growth constant is 1.1679656178, an algebraic number of degree exactly 73.
 
 **What was in the way.** The word contains growing stretches 222x222y222z…, where x, y, z are single markers other than 2, mostly 0 and 1. The run lengths there are 3, 1, 3, 1, …, so every run writes 3 − 1 = 2, and the stretch maps to itself whatever the markers are. The markers follow no short repeating pattern, so neither ordinary cuts nor the [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) that expect a repeating block could split it.
 
-**The cut that works** is a self-consistent cut on lengths only. Cut after a marker with three blocks 222x on each side. Assume that the left side goes on ending in a single symbol other than 2, and that the right side goes on starting with exactly three 2s. Then the lengths passed across are always 1 and 3. The assumption is checked in every state of the finished grammar, and induction on time does the rest. All 897 piece ends beside these cuts pass. The other 334 cuts are ordinary ones, each proved separately.
+**The cut that works** is a self-consistent cut on lengths only. Cut after a marker with three blocks 222x on each side. Assume that the left side goes on ending in a single symbol other than 2, and that the right side goes on starting with exactly three 2s. Then the lengths passed across are always 1 and 3. The assumption is checked in every state of the finished grammar, and induction on time does the rest. All 926 piece ends beside these cuts pass. Nothing else is needed: no other cut is used anywhere.
 
 **The proof** has two parts, both short to run:
 
-- [code/range_verify.cpp](code/range_verify.cpp) takes the list of cuts in [data/range/cuts.txt](data/range/cuts.txt), trusts none of it, proves every ordinary cut, builds the grammar, checks the frozen cuts, and compares lengths with the real sequence through generation 75. It was written independently of [code/range_search.cpp](code/range_search.cpp), which found the cuts. It rejects a shortened cut, a shifted cut, and frozen cuts with only two blocks on each side, for which the grammar does give wrong lengths.
-- [code/range_exact.py](code/range_exact.py) uses exact arithmetic and only the standard library. It encloses the growth constant ρ in a short rational interval, proves that a polynomial P of degree 963 annihilates the dominant component's lengths for every t, and shows that H divides P exactly while the cofactor has no root in the interval. So H(ρ) = 0. Factor degrees 28 + 45 modulo one prime and 2 + 71 modulo another leave no degree for a proper factor of H.
+- [code/range_verify.cpp](code/range_verify.cpp) builds the grammar, checks the cuts, and compares lengths with the real sequence through generation 75. With only two blocks on each side the check fails, and rightly: a grammar built that way was seen to give wrong lengths. With no cut at all the word never splits.
+- [code/range_exact.py](code/range_exact.py) uses exact arithmetic and only the standard library. It encloses the growth constant ρ in a short rational interval, proves that a polynomial P of degree 77 annihilates the dominant component's lengths for every t, and shows that H divides P exactly while the cofactor has no root in the interval. So H(ρ) = 0. Factor degrees 28 + 45 modulo one prime and 2 + 71 modulo another leave no degree for a proper factor of H.
 
-**A large grammar can hide a small degree.** The dominant component has 3,110 states and P has degree 963, but only 73 of that belongs to the growth constant. For the slipped rules the degree is close to 40% of the number of states; here it is 2%. One difference is that Range's grammar reuses words: its 3,637 states contain only 1,553 different words, the rest being the same words with different neighbours, while in the slip-1 and slip-2 grammars almost every state is a different word. That does not explain all of the gap.
+**The number of states depends on the cuts, not only on the rule.** [code/range_search.cpp](code/range_search.cpp) finds ordinary cuts as well. Adding ones that take up to 40 steps to repeat gives a correct grammar of 3,637 states with a recurrence of degree 963, for the same growth constant of degree 73. The extra states only track where each cut is in its cycle. So the size of a grammar, and the degree of its recurrence, are upper bounds that can be far too large; only the irreducible factor belongs to the rule. [Finite] The 501 states are the fewest found with equal margins on both sides; four blocks on the left and three on the right give 491. Smaller grammars may exist.
 
 ```sh
 g++ -O2 -std=c++17 -o range_verify code/range_verify.cpp
 ./range_verify data/range/cuts.txt /tmp/range_graph   # under a second
-python3 code/range_exact.py /tmp/range_graph             # about 20 seconds
+python3 code/range_exact.py /tmp/range_graph             # a few seconds
 ```
 
 These run in CI as `nc-range` on every push.
@@ -115,8 +115,8 @@ Use `blind_max` or `blind_sum` in place of `rebellion`.
 | [code/build.py](code/build.py) | Build and check the grammar with the NC4 pipeline; write the dominant component for `bm` and the cut certificates |
 | [code/exact_rebellion.py](code/exact_rebellion.py) | Exact degree-28 polynomial, divisibility of the exact characteristic polynomial, `Rebellion.csv` |
 | [code/exclude_small_factors.py](code/exclude_small_factors.py) | Rules out factors of degree 2 and 18 for blind sum |
-| [code/range_verify.cpp](code/range_verify.cpp), [range_exact.py](code/range_exact.py), [range_search.cpp](code/range_search.cpp) | NC Range: verify the grammar, prove the degree, find the cuts |
-| [data/Range.csv](data/Range.csv), [data/range/](data/range/) | NC Range: minimal polynomial, list of cuts, recurrence polynomial P |
+| [code/range_verify.cpp](code/range_verify.cpp), [range_exact.py](code/range_exact.py), [range_search.cpp](code/range_search.cpp) | NC Range: build and verify the grammar, prove the degree, search for ordinary cuts |
+| [data/Range.csv](data/Range.csv), [data/range/](data/range/) | NC Range: minimal polynomial, the cut, recurrence polynomial P |
 | [data/Rebellion.csv](data/Rebellion.csv) | Minimal polynomial of rebellion's growth constant, in descending degree ([conventions](../POLYNOMIALS.md)) |
 | [data/](data/) | Modular recurrences for 12 primes (`bm_*.txt`), cut certificates, cyclotomic parts, irreducibility certificates, factor-degree logs and seed-1 lengths to generation 40 |
 

@@ -23,7 +23,9 @@
 //
 // Exit status 0: every cut is justified, the set of states reachable from the seed is finite and
 // complete, and the grammar's lengths equal the real sequence's as far as checked.
-// Written for this repository, independently of range_search.cpp, which finds the cuts.
+// The proof of NC Range needs only the single line "frozen 3" (data/range/cuts.txt). Ordinary cuts are
+// supported so that lists found by range_search.cpp, written independently, can be checked too.
+// Written for this repository.
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>

@@ -1,5 +1,6 @@
 // Search for cuts that close a neighbour-count grammar (count f(p,k,l) first, then the value; seed 1).
-// For NC Range it writes the list that range_verify.cpp proves afresh; nothing here is trusted.
+// For NC Range it writes a list that range_verify.cpp can prove afresh; nothing here is trusted. The
+// published proof of NC Range turned out to need none of these cuts, only the frozen one.
 //
 // Usage: ./range_search RULE MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS FROZEN_MARGIN [GRAPH]
 //   RULE: 0 range, 1 NC1 (k+l), 2 NC2 (p+k+l), 3 blind sum (p+l), 4 blind max.
