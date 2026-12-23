@@ -2,7 +2,7 @@
 
 **Status: exploratory.** The NC grammars (NC1, NC2, NC4, the [NC variants](../nc-variants/)) are built by the cut-certificate method in [`../nc4/code/ncgen2.py`](../nc4/code/ncgen2.py): find places where the word provably splits into pieces that evolve independently forever, then close the set of pieces into a finite grammar. This project asks why it closes for some rules and not others, and why the closed grammars differ so much in size (blind sum's grammar is about five times NC2's).
 
-The answer so far has three parts. **Direction matters** (Empirical): within a small family of rules, what a rule reads relative to where it writes its count decides grammar size. **The rules that did not close failed for a fixable reason** (Finite and Empirical): they contain growing periodic regions that are fixed points of the rule. Cuts inside them are permanent, but the certificate check can only confirm cuts in regions that expand. **A new kind of cut fixes it for the one-sided rule** (Theorem, computer-assisted): a *self-consistent cut* assumes what its neighbour looks like and checks that every reachable state keeps the assumption true. With it, right-only and its mirror close.
+The answer so far has three parts. **Distance matters** (Empirical): within a small family of rules, how far a count is written from the runs it describes decides grammar size. For one-sided rules, looking the other way changes that distance. **The rules that did not close failed for a fixable reason** (Finite and Empirical): they contain growing periodic regions that are fixed points of the rule. Cuts inside them are permanent, but the certificate check can only confirm cuts in regions that expand. **A new kind of cut fixes it for the one-sided rule** (Theorem, computer-assisted): a *self-consistent cut* assumes what its neighbour looks like and checks that every reachable state keeps the assumption true. With it, right-only and its mirror close.
 
 ## The direction family [Empirical]
 
@@ -72,6 +72,27 @@ Look-and-say says how long *this* run is, then its digit. Suppose the count slip
 | the run after next (S = 2) | 1.2647670448 | **13,697** |
 | three runs ahead (S = 3) | 1.2507171397 | about 618,400 [Empirical, not proved] |
 
+### What matters is the distance
+
+Slipping the count **back** gives nothing new. Say the length of the run S places back, and the rule is the mirror image of slipping S − 1 places ahead:
+
+| How far the count lands from the run it describes | Slipping ahead | Slipping back | Algebraic degree |
+|---|---|---|---|
+| 0 (right beside it) | this run | 1 back | 71 |
+| 1 run away | 1 ahead | 2 back | 1,757 |
+| 2 runs away | 2 ahead | 3 back | 13,697 |
+| 3 runs away | 3 ahead | 4 back | about 618,400 [Empirical, not proved] |
+
+**[Theorem]** For every word w and S ≥ 1, the S-back rule applied to w, without its first symbol, is the reversal of the (S−1)-ahead rule applied to the reversal of w, without its first symbol.
+
+*Proof.* Each rule keeps the values v₁ … vₙ of the runs in order and writes one count before each. Look at the count between vᵢ₋₁ and vᵢ. Seen from that gap, run i − 1 is the first run on the left and run i is the first on the right. The S-back rule writes the length of run i − S, the S-th run on the left. The (S−1)-ahead rule writes the length of run i + S − 1, the S-th run on the right. Reversing the word swaps left and right, so the two agree in every gap. Only the count before v₁, which stands in no gap, is left over. ∎
+
+The two rules differ only in one symbol at an end of the word, and in the growing words the growth comes from the interior, so the growth constants should be equal. That last step is not proved here in general. For 2 back and 3 back, direct simulation gives 1.2122 and 1.2640 [Empirical], in line with 1 and 2 ahead. [code/slip_mirror.py](code/slip_mirror.py) tests the theorem on random words.
+
+So there is one family of slipped counts, ordered by how far the count lands from the run it describes. In the [direction family](#the-direction-family-empirical), looking "toward" or "away" matters for the one-sided rule because it changes this distance from 0 to 1.
+
+### The proofs
+
 **The run after next** (f = length two runs ahead + 1, count first, seed 1211312) [Theorem, computer-assisted]:
 
 - It has a frozen region too: the block 3³ 2² 4² 3² 2¹ covers 18,714 of the 20,350 runs of the ordinary grammar's largest piece. A self-consistent cut after 2¹ closes the grammar with 35,644 states. Two runs of information cross each cut, so the check covers two runs on the right of it; all 29 state ends pass. Lengths agree with the real sequence through generation 45.
@@ -115,7 +136,7 @@ The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2
 
 Left-only's constant is Conway's constant: its growth polynomial is the one found for ordinary look-and-say. The reason is visible in the word. For runs v₁^k₁ … vₙ^kₙ, left-only writes 1 v₁ (k₁+1) v₂ (k₂+1) … vₙ, so each count lands right after the run it describes. Apart from the ends, that is look-and-say with the value written first and every count one larger. Left + self writes k₁ v₁ (k₁+k₂) v₂ (k₂+k₃) … vₙ: each number stands between the two runs whose lengths it adds.
 
-So a count that lands next to what it describes gives a small grammar. A count that lands one run away, as in right-only, gives a large one [Empirical]. Why is open.
+So a count that lands next to what it describes gives a small grammar, and one that lands a run away, as in right-only, gives a large one. [Slipped counts](#what-matters-is-the-distance) follows this further. Why the degree grows so fast with the distance is open.
 
 [code/toward_side.py](code/toward_side.py) proves the degrees from two seeds each and checks the word identities; the polynomials are in [data/toward/](data/toward/). Both have the full symmetric group as Galois group, and each has 47 roots outside the unit circle, so neither constant is a Pisot or Salem number [Finite, from the algebraic-profile programs].
 
@@ -146,6 +167,7 @@ What happens to these rules when the word has no ends is described in [CIRCLES.m
 | [code/build_component.py](code/build_component.py) | Rebuilds the closed right-only grammar and writes its dominant component for the exact-recurrence checks | 6 min |
 | [code/slipped_counts.py](code/slipped_counts.py) | Closes the slipped-count grammars (`1` = right-only, `2` = run after next) and writes their dominant components | 4–9 min |
 | [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the slip 1, 2 and 3 grammars | 1 s, 2 s, 1 min |
+| [code/slip_mirror.py](code/slip_mirror.py) | Tests that slipping back is the mirror image of slipping ahead | 1 s |
 | [code/toward_side.py](code/toward_side.py) | Exact growth polynomials of the two toward-side rules | 3–6 min |
 | [code/two_away_growth.cpp](code/two_away_growth.cpp) | Growth estimates for rules that look two runs away | 2 min |
 | [code/slip_search.cpp](code/slip_search.cpp) | Finds the cuts | 2 min; 25 min for slip 3 |
@@ -154,6 +176,6 @@ What happens to these rules when the word has no ends is described in [CIRCLES.m
 
 [code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 
-Open questions: why direction relative to output order controls grammar size; the exact degrees of the two new constants; rules that look two runs away.
+Open questions: why the degree grows so fast with the distance between a count and the run it describes; rules that look two runs away.
 
 [Back to the research index](../README.md)

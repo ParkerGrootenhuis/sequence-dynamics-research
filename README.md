@@ -19,6 +19,8 @@ Nothing in these rules mentions the numbers that come out of them. Two experimen
 | the run after next | `311211` | 1.2647670448 | 13,697 |
 | the run three ahead | `111211` | 1.2507171397 | about 618,400 (estimate, not proved) |
 
+Slipping the count *back* gives the same rules in a mirror, one step further along: two back matches the next run, three back the run after next.
+
 In the slipped rules every count is one larger, so that no count is 0. Away from the ends this only renames the digits. They also start from a longer word, because short ones stall. See [slipped counts](research/nc-closure/README.md#slipped-counts).
 
 **Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of the runs beside it, and writes one number computed from the three. A missing neighbour counts as 0. Starting from the single symbol 1:
@@ -66,7 +68,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. The direction a rule looks matters; *self-consistent cuts* solve rules with frozen regions. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
+| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
 | Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
 
