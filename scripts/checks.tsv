@@ -38,6 +38,8 @@ fast	triple-reduction-resets	research/triple-reduction	python3 resets/verify.py
 fast	kolakoski-certificates	research/kolakoski/data	python3 -B ../code/certify.py
 fast	nc4-certificate	research/nc4	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/certify.py" -r "python3 certify.py nc4 '$PWD/data/factorisations/nc4_[0-9]*.log'" -e data -o "certificate_nc4.json" | "$REPO_ROOT/scripts/expect.sh" '^H of degree 8031: IRREDUCIBLE$'
 fast	nc4-twice-certificate	research/nc4	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/certify.py" -r "python3 certify.py twice '$PWD/data/factorisations/nc4_twice_*.log' && mv certificate_twice.json certificate_nc4_twice.json" -e data -o "certificate_nc4_twice.json" | "$REPO_ROOT/scripts/expect.sh" '^H of degree 10895: (IRREDUCIBLE|not yet certified; remaining candidate degrees \(first 20\): \[1\])$'
+fast	nc-closure-fixed-points	.	python3 research/nc-closure/code/fixed_points.py
+fast	nc-closure-walls	.	python3 research/nc-closure/code/walls.py | cmp - research/nc-closure/data/walls.txt
 fast	nc-variants-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-variants factor
 fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py

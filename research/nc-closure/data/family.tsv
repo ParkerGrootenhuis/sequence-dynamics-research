@@ -1,0 +1,14 @@
+# Direction family from the seed (1,2,1); written by code/family.py. 'open grammar' = did not close within the default search limits.
+rule	output order	grammar	simulated growth	states	dominant component	growth constant (Perron root)	recurrence degree (upper bound)	cut certificates
+left-only	count-first	closed	1.3027	183	148	1.3035772690	87	93
+left-only	value-first	open grammar	1.2120	22416				
+right-only	count-first	open grammar	1.2120	22416				
+right-only	value-first	closed	1.3027	180	145	1.3035772690	78	99
+left+self	count-first	closed	1.4397	388	354	1.4415083428	69	62
+left+self	value-first	closed	1.4220	2353	2208	1.4229287787	758	7
+right+self	count-first	closed	1.4220	2353	2208	1.4229287787	752	7
+right+self	value-first	closed	1.4397	373	339	1.4415083428	69	53
+blind-sum	count-first	closed	1.3952	20025	19843	1.3955677757	7520	62
+blind-sum	value-first	closed	1.3952	20136	19944	1.3955677757	7517	62
+NC2	count-first	closed	1.4869	4452	4346	1.4863439644	1536	44
+NC2	value-first	closed	1.4869	4470	4376	1.4863439644	1536	35
