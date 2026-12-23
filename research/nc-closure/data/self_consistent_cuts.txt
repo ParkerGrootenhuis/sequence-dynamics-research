@@ -1,0 +1,31 @@
+# Output of code/self_consistent_cuts.py (timings vary from run to run).
+
+## right-only
+[    23s] right-only: 72 generations simulated; 15 ordinary certificates
+[   331s] ordinary grammar: 22416 states, closed=False
+[   331s] largest piece 20439 runs; periodic stretch of 17939 runs with block 3^3 2^2 3^2 2^1 4^2
+[   331s] block is a fixed point up to a shift of 0 symbols; permanent boundaries after block runs ['4^2', '2^1']
+[   346s] grammar with self-consistent cuts (margin 10 runs): 4528 states, closed=True
+[   348s] states beside self-consistent cuts: 31 with one on one side, 1 with one on both sides
+[   348s] self-consistency: 33 state ends beside the cuts checked, 0 violations
+[   348s] grammar agrees with the real sequence through generation 60: True
+[   386s] RESULT: closed, self-consistent; 4528 states, dominant component 4271 (period 1), growth constant 1.2124522620, recurrence degree 1761 (dominant component, mod 1000000007)
+
+## left-only-vf
+[    15s] left-only-vf: 72 generations simulated; 15 ordinary certificates
+[   292s] ordinary grammar: 22416 states, closed=False
+[   293s] largest piece 20439 runs; periodic stretch of 17939 runs with block 2^1 3^2 2^2 3^3 4^2
+[   293s] block is a fixed point up to a shift of 0 symbols; permanent boundaries after block runs ['4^2', '3^3']
+[   308s] grammar with self-consistent cuts (margin 10 runs): 4528 states, closed=True
+[   311s] states beside self-consistent cuts: 31 with one on one side, 1 with one on both sides
+[   311s] self-consistency: 33 state ends beside the cuts checked, 0 violations
+[   311s] grammar agrees with the real sequence through generation 60: True
+[   346s] RESULT: closed, self-consistent; 4528 states, dominant component 4271 (period 1), growth constant 1.2124522620, recurrence degree 1761 (dominant component, mod 1000000007)
+
+## range
+[    20s] range: 59 generations simulated; 19 ordinary certificates
+[    64s] ordinary grammar: 11853 states, closed=False
+[    64s] largest piece 20270 runs; periodic stretch of 284 runs with block 1^1 2^3 0^1 2^3 0^1 2^3
+[    64s] block is a fixed point up to a shift of 11 symbols; permanent boundaries after block runs ['1^1', '0^1', '0^1']
+[   399s] grammar with self-consistent cuts (margin 12 runs): 38554 states, closed=False
+[   399s] largest piece now 40002 symbols

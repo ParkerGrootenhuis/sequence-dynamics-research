@@ -60,6 +60,7 @@ slow	nc4-exact-inputs	.	python3 scripts/checks/exact_recurrence.py --project nc4
 slow	nc4-exact-recurrence	.	python3 scripts/checks/exact_recurrence.py --project nc4 recurrence
 slow	nc4-twice-rootcheck	research/nc4	t=$(mktemp -d) && trap 'rm -rf "$t"' EXIT && d=$PWD && cd "$t" && python3 "$d/code/strip.py" "$d/data/bm_nc4_twice.txt" twice | "$REPO_ROOT/scripts/expect.sh" 'stripped degree 10895' '!stripped degree ([^1]|1[^0]|10[^8]|108[^9]|1089[^5]|10895[0-9])' && python3 "$d/code/rootcheck.py" twice | "$REPO_ROOT/scripts/expect.sh" 'no integer root' '!POSSIBLE ROOT'
 slow	increment-annihilate-bases	research/increment-annihilate	python3 code/verify_bases.py
+slow	nc-closure-self-consistent-cuts	.	d=$(mktemp -d) && g++ -O2 -o "$d/bm" research/nc4/code/bm.cpp && cd "$d" && python3 "$REPO_ROOT/research/nc-closure/code/self_consistent_cuts.py" right-only | "$REPO_ROOT/scripts/expect.sh" '0 violations' 'agrees with the real sequence through generation 60: True' 'RESULT: closed, self-consistent; 4528 states, dominant component 4271 \(period 1\), growth constant 1\.2124522620, recurrence degree 1761'
 
 manual	sporadic-geometry	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh geometry
 manual	sporadic-linear	research/sporadic-look-and-say	python3 -m pip install -r code/requirements.txt && bash code/reproduce.sh linear
