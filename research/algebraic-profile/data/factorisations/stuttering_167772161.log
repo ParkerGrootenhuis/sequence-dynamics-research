@@ -1,0 +1,7 @@
+p=167772161 degree 415: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 3
+  found 1 factor(s) of degree 19
+  found 1 factor(s) of degree 47
+  found 1 factor(s) of degree 132
+FACTOR DEGREES p=167772161: 3 19 47 132 214
+time 3s

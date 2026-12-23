@@ -17,7 +17,7 @@ Reconstruction of Comes's result. **Status: reconstructed** (degree-415 growth p
 
 **Checked.** The 714-state grammar is regenerated and must hash to the archived copy. The degree-415 polynomial annihilates the length sequence: 1,014 consecutive zero residuals, with all later ones forced by Cayley–Hamilton. Separately, `recover_polynomial.py` rediscovers the polynomial from the sequence alone and must reproduce `Stuttering_look_and_say.csv` byte for byte.
 
-**Not checked.** That the polynomial is irreducible, and so is the minimal polynomial of the growth constant, is attributed to Comes (2022) and is not independently verified in this repository. The decimal root that `verify_stutter.py` prints is a numerical display, not an interval certificate.
+**Checked elsewhere.** That the polynomial is irreducible, and so is the minimal polynomial of the growth constant, is due to Comes (2022). The checks in this folder do not cover it; [algebraic-profile](../algebraic-profile/) verifies it independently. The decimal root that `verify_stutter.py` prints is a numerical display, not an interval certificate.
 
 ## Checking
 

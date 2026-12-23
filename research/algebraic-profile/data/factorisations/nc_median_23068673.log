@@ -1,0 +1,5 @@
+p=23068673 degree 149: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 25
+  found 1 factor(s) of degree 45
+FACTOR DEGREES p=23068673: 25 45 79
+time 0s
