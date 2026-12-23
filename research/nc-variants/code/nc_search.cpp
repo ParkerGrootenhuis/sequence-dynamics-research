@@ -1,11 +1,12 @@
 // Search for cuts that close a neighbour-count grammar (count f(p,k,l) first, then the value; seed 1).
-// For NC Range it writes a list that range_verify.cpp can prove afresh; nothing here is trusted. The
+// For NC Range it writes a list that nc_verify.cpp can prove afresh; nothing here is trusted. The
 // published proof of NC Range turned out to need none of these cuts, only the frozen one.
 //
-// Usage: ./range_search RULE MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS FROZEN_MARGIN [GRAPH]
-//   RULE: 0 range, 1 NC1 (k+l), 2 NC2 (p+k+l), 3 blind sum (p+l), 4 blind max.
-//   NC Range:  ./range_search 0 40 400000 cuts.txt 60 40 3     (about a minute on two cores)
-//   Controls:  ./range_search 1 12 400000 nc1.txt 40 10 0      (likewise rules 2 and 4)
+// Usage: ./nc_search RULE MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS FROZEN_MARGIN [GRAPH]
+//   RULE: 0 range, 1 NC1 (k+l), 2 NC2 (p+k+l), 3 blind sum (p+l), 4 blind max, 5 consensus.
+//   NC Range:  ./nc_search 0 40 400000 cuts.txt 60 40 3     (about a minute on two cores)
+//   Consensus: ./nc_search 5 12 400000 cuts.txt 90 15 0
+//   Controls:  ./nc_search 1 12 400000 nc1.txt 40 10 0      (likewise rules 2 and 4)
 // FROZEN_MARGIN 0 turns the frozen cuts off; they are only meaningful for NC Range. If CUTS already
 // exists its ordinary cuts are the starting point. Time limits make runs differ slightly.
 // The two-sided counterpart of ../../nc-closure/code/slip_search.cpp. Written for this repository.
@@ -28,6 +29,8 @@ static inline int f(int p, int k, int l) {
             return p + l;
         case 4:
             return max(p, l);
+        case 5:
+            return p == l ? p : k;
     }
     return 0;
 }
@@ -331,7 +334,7 @@ static string show(const W& a) {
 }
 int main(int c, char** v) {
     if (c < 8) {
-        puts("usage: range_search RULE MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS FROZEN_MARGIN [GRAPH]");
+        puts("usage: nc_search RULE MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS FROZEN_MARGIN [GRAPH]");
         return 2;
     }
     rule = atoi(v[1]);

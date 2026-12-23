@@ -114,6 +114,6 @@ Left + self, count first (f = p + k) grows by 1.4415083428 with recurrence degre
 
 [code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 
-Open questions: why direction relative to output order controls grammar size; the exact degrees of the two new constants; Consensus.
+Open questions: why direction relative to output order controls grammar size; the exact degrees of the two new constants; rules that look two runs away.
 
 [Back to the research index](../README.md)

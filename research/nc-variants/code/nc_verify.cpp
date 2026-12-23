@@ -1,9 +1,11 @@
-// Verify the closed grammar of NC Range from a list of cuts.
+// Verify the closed grammar of NC Range or NC Consensus from a list of cuts.
 //
-// Rule: replace each run v^k by (max(p,k,l) - min(p,k,l), v), where p and l are the lengths of the
-// runs before and after it, 0 beyond the ends. Seed 1.
+// Rule: replace each run v^k by (f, v), where p and l are the lengths of the runs before and after it,
+// 0 beyond the ends. Seed 1.
+//   range      f = max(p,k,l) - min(p,k,l)
+//   consensus  f = p if p = l, otherwise k
 //
-// Usage: ./range_verify CUTS [GRAPH_OUT]
+// Usage: ./nc_verify range|consensus CUTS [GRAPH_OUT]
 //
 // Nothing in CUTS is trusted. Its lines are
 //
@@ -12,7 +14,7 @@
 //                 each other. Proved here by following the window LEFT RIGHT until it recurs around a
 //                 descendant of the cut. The count written between the sides goes to whichever side
 //                 keeps their touching symbols different.
-//   frozen M      self-consistent cuts, for stretches 222x222y222z... with single markers x, y, z
+//   frozen M      (range only) self-consistent cuts, for stretches 222x222y222z... with single markers x, y, z
 //                 other than 2. The rule maps such a stretch to itself whatever the markers are,
 //                 because only the lengths 3,1,3,1,... matter. Cut after a marker that has M blocks
 //                 222x on its left (its own included) and M on its right. ASSUMED: the left side goes
@@ -23,8 +25,9 @@
 //
 // Exit status 0: every cut is justified, the set of states reachable from the seed is finite and
 // complete, and the grammar's lengths equal the real sequence's as far as checked.
-// The proof of NC Range needs only the single line "frozen 3" (data/range/cuts.txt). Ordinary cuts are
-// supported so that lists found by range_search.cpp, written independently, can be checked too.
+// The proof of NC Range needs only the line "frozen 3" (data/range/cuts.txt), and the proof of NC
+// Consensus only one ordinary cut (data/consensus/cuts.txt). Longer lists found by nc_search.cpp,
+// written independently, can be checked too.
 // Written for this repository.
 #include <algorithm>
 #include <cstdint>
@@ -48,7 +51,11 @@ static vector<Run> get_runs(const string& a) {
     }
     return r;
 }
-static int rule(int p, int k, int l) { return max(p, max(k, l)) - min(p, min(k, l)); }
+static bool consensus = false;
+static int rule(int p, int k, int l) {
+    if (consensus) return p == l ? p : k;
+    return max(p, max(k, l)) - min(p, min(k, l));
+}
 
 // what crosses a cut in one step: the lengths of the runs touching it, and the count written there
 struct Info {
@@ -137,13 +144,15 @@ static string step(const State& s) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2) { cerr << "usage: range_verify CUTS [GRAPH_OUT]\n"; return 2; }
+    const string name = argc > 2 ? argv[1] : "";
+    if (name != "range" && name != "consensus") { cerr << "usage: nc_verify range|consensus CUTS [GRAPH_OUT]\n"; return 2; }
+    consensus = name == "consensus";
     int edge = driver({Signal(0, 0, 0)}, false);      // beyond the ends of the word: length 0, no count
     frozen_for_right = driver({Signal(1, 0, 0)}, true); frozen_for_left = driver({Signal(3, 0, 0)}, true);
-    ifstream in(argv[1]); string l, r; size_t longest_period = 0;
-    if (!in) { cerr << "cannot read " << argv[1] << "\n"; return 2; }
+    ifstream in(argv[2]); string l, r; size_t longest_period = 0;
+    if (!in) { cerr << "cannot read " << argv[2] << "\n"; return 2; }
     while (in >> l >> r) {
-        if (l == "frozen") { margin = atoi(r.c_str()); if (margin < 1) { puts("bad margin"); return 1; } continue; }
+        if (l == "frozen") { margin = atoi(r.c_str()); if (margin < 1 || consensus) { puts("bad margin"); return 1; } continue; }
         for (string* s : {&l, &r}) for (char& c : *s) { if (c < '0' || c > '9') { puts("bad digit"); return 1; } c -= '0'; }
         vector<Info> path; vector<Signal> to_left, to_right;
         if (!prove(l, r, path)) { printf("CUT NOT PROVED (number %zu)\n", cuts.size() + 1); return 1; }
@@ -205,8 +214,8 @@ int main(int argc, char** argv) {
         n.swap(m); get<0>(real) = step(real);
     }
     printf("lengths agree with the real sequence through generation %d\nVERIFIED\n", t);
-    if (argc > 2) {
-        ofstream f(argv[2]); size_t count = 0; for (auto& e : edges) count += e.size();
+    if (argc > 3) {
+        ofstream f(argv[3]); size_t count = 0; for (auto& e : edges) count += e.size();
         f << states.size() << " " << count << "\n";
         for (size_t i = 0; i < edges.size(); i++) for (auto& e : edges[i]) f << i << " " << e.first << " " << e.second << "\n";
         for (auto& s : states) f << get<0>(s).size() << " ";
