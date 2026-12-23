@@ -41,6 +41,7 @@ fast	nc4-twice-certificate	research/nc4	"$REPO_ROOT/scripts/scratch_run.sh" -c "
 fast	nc-closure-fixed-points	.	python3 research/nc-closure/code/fixed_points.py
 fast	nc-closure-walls	.	python3 research/nc-closure/code/walls.py | cmp - research/nc-closure/data/walls.txt
 fast	nc-variants-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-variants factor
+fast	nc-range	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-variants/code/range_verify.cpp && "$d/v" research/nc-variants/data/range/cuts.txt "$d/g" | scripts/expect.sh "closed: 501 states" " 0 violations" "^VERIFIED" && python3 research/nc-variants/code/range_exact.py "$d/g" | scripts/expect.sh "growth constant of degree 73 PROVED"
 fast	nc-closure-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc-closure factor
 fast	nc-closure-slips-1-2	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" research/nc-closure/code/slip_verify.cpp && "$d/v" 1 research/nc-closure/data/slips/cuts_1.txt | scripts/expect.sh "closed: 6365 states" " 0 violations" "^VERIFIED" && "$d/v" 2 research/nc-closure/data/slips/cuts_2.txt | scripts/expect.sh "closed: 36135 states" " 0 violations" "^VERIFIED"
 fast	algebraic-profile-galois	.	python3 research/algebraic-profile/code/galois.py

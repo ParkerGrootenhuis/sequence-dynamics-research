@@ -1,8 +1,8 @@
 # Algebraic profile of the growth constants
 
-What kind of numbers are the growth constants in this repository? This project proves the same facts about eleven of them. It leaves out a few very small cases, and the degree-13,697 constant of the [run after next](../nc-closure/README.md#slipped-counts), which was found later.
+What kind of numbers are the growth constants in this repository? This project proves the same facts about twelve of them. It leaves out a few very small cases, and the degree-13,697 constant of the [run after next](../nc-closure/README.md#slipped-counts), which was found later.
 
-**Theorem** (computer-assisted, given each project's minimal polynomial H). For all eleven:
+**Theorem** (computer-assisted, given each project's minimal polynomial H). For all twelve:
 
 - the Galois group of H is the full symmetric group S_n, where n is the degree;
 - the growth constant is neither a Pisot number nor a Salem number;
@@ -11,6 +11,7 @@ What kind of numbers are the growth constants in this repository? This project p
 | Constant | Degree n | Value | Galois group | Roots outside the unit circle | Share | Second-largest modulus |
 |---|---|---|---|---|---|---|
 | Rebellion | 28 | 1.2869367024 | S_28 | 16 | 57% | 1.209028 |
+| NC Range | 73 | 1.1679656178 | S_73 | 38 | 52% | 1.097525 |
 | NC Median | 149 | 1.2040340310 | S_149 | 81 | 54% | 1.149356 |
 | Stuttering look-and-say | 415 | 1.4453300117 | S_415 | 285 | 69% | 1.370768 |
 | Blind max | 476 | 1.3090312826 | S_476 | 290 | 61% | 1.164613 |
@@ -34,7 +35,7 @@ The root counts are exact. The decimals are rounded. Machine-readable table: [da
 
 **Not Pisot or Salem.** A Pisot number is an algebraic integer above 1 whose other conjugates all lie strictly inside the unit circle; for a Salem number they lie inside or on it, with at least one on it. If ρ were Pisot, the length formula C·ρ^t would be off by an error that dies out. Here many conjugates lie outside the circle, and the coefficients of conjugate roots are themselves conjugate, so none is zero: the error keeps growing, though more slowly than the length.
 
-**A contrast.** [Extended NC Max](../extended-nc-max/REPORT.md) with window (2,1) grows by the fifth root of the tribonacci constant: its polynomial x¹⁵ − x¹⁰ − x⁵ − 1 is x³ − x² − x − 1 with x⁵ in place of x. That number is built in stages, so its Galois group is not S₁₅, and its fifth power is a Pisot number. The eleven constants here have no such structure.
+**A contrast.** [Extended NC Max](../extended-nc-max/REPORT.md) with window (2,1) grows by the fifth root of the tribonacci constant: its polynomial x¹⁵ − x¹⁰ − x⁵ − 1 is x³ − x² − x − 1 with x⁵ in place of x. That number is built in stages, so its Galois group is not S₁₅, and its fifth power is a Pisot number. The twelve constants here have no such structure.
 
 **Pattern** [Empirical]. In every case more than half the conjugates lie outside the circle, and from degree 415 up the share stays between 61% and 69%. No explanation is offered.
 
@@ -47,7 +48,7 @@ The root counts are exact. The decimals are rounded. Machine-readable table: [da
 3. A power of some permutation is a single cycle of prime length q ≤ n−3. By Jordan's theorem the group contains the alternating group A_n.
 4. Some permutation is odd, so the group is S_n.
 
-This uses the factorisations already saved for the irreducibility certificates of six polynomials, and new ones for the other five ([data/factorisations/](data/factorisations/)), all made with [`research/nc4/code/ddf.c`](../nc4/code/ddf.c). Step 1 also gives an in-tree irreducibility proof for Stuttering's degree-415 polynomial, previously attributed to Comes (2022).
+This uses the factorisations already saved for the irreducibility certificates of six polynomials, and new ones for the others ([data/factorisations/](data/factorisations/)), all made with [`research/nc4/code/ddf.c`](../nc4/code/ddf.c). Step 1 also gives an in-tree irreducibility proof for Stuttering's degree-415 polynomial, previously attributed to Comes (2022).
 
 **Root counts** ([code/roots.cpp](code/roots.cpp)). Approximate roots are found numerically, then certified with exact integers: for any point z, H has a root within n·|H(z)/H′(z)| of z. The n discs obtained this way have radius below 10⁻⁴³, are pairwise disjoint and do not touch the unit circle, so each holds exactly one root and its side of the circle is certain.
 
@@ -61,6 +62,6 @@ The irreducible factor H is what each project established; this project does not
 | `python3 research/algebraic-profile/code/roots_table.py small` | g++, libgmp-dev | 1–2 min |
 | `python3 research/algebraic-profile/code/roots_table.py large` | g++, libgmp-dev | 25 min on two cores |
 
-[code/polynomials.py](code/polynomials.py) loads the eleven polynomials from the projects that establish them. In CI these are `algebraic-profile-galois` (every push), `algebraic-profile-roots` and `algebraic-profile-roots-large` (manual).
+[code/polynomials.py](code/polynomials.py) loads the twelve polynomials from the projects that establish them. In CI these are `algebraic-profile-galois` (every push), `algebraic-profile-roots` and `algebraic-profile-roots-large` (manual).
 
 [Back to the research index](../README.md)

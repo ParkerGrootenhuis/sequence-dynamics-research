@@ -1,4 +1,4 @@
-"""The eleven growth polynomials in this repository, loaded from the projects that establish them.
+"""The twelve growth polynomials in this repository, loaded from the projects that establish them.
 
     python3 polynomials.py              list them
     python3 polynomials.py NAME         print "n" and the coefficients, leading first (for ./roots)
@@ -12,6 +12,7 @@ if hasattr(sys, "set_int_max_str_digits"):
 # name: (label, degree, project, source); source is a CSV, or (tag, cyclotomic file) for data/exact
 SOURCES = {
     "rebellion": ("Rebellion", 28, "nc-variants", "data/Rebellion.csv"),
+    "range": ("NC Range", 73, "nc-variants", "data/Range.csv"),
     "nc_median": ("NC Median", 149, "nc-median", "data/NC_Median.csv"),
     "stuttering": ("Stuttering look-and-say", 415, "stuttering-look-and-say", "Stuttering_look_and_say.csv"),
     "blind_max": ("Blind max", 476, "nc-variants", ("blind_max", "cyclotomic_blind_max.json")),

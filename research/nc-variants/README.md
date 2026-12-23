@@ -17,7 +17,7 @@ These are five more neighbour-count rules in the NC family. Start from the seed 
 | **Rebellion** | **1.2869367024** | **28** | **Theorem** (computer-assisted). The exact minimal polynomial is in [data/Rebellion.csv](data/Rebellion.csv); its constant term is −1, so the growth constant is an algebraic unit |
 | **Blind, max** | **1.3090312826** | **476** | **Theorem** (computer-assisted, given the grammar) |
 | **Blind, sum** | **1.3955677757** | **7,506** | **Theorem** (computer-assisted, given the grammar) |
-| NC Range | about 1.1675 | — | **Open.** The growth estimate is **Empirical** |
+| **NC Range** | **1.1679656178** | **73** | **Theorem** (computer-assisted); see [NC Range](#nc-range). Minimal polynomial: [data/Range.csv](data/Range.csv) |
 | Consensus | about 1.2295 | — | **Open.** The growth estimate is **Empirical** |
 
 For comparison, NC2 has degree 1,533 and Conway's constant has degree 71. Blind sum is the largest degree among radius-1 rules so far. It comes from a rule that never looks at the run's own length. Its algebraic degree is about five times NC2's.
@@ -43,7 +43,30 @@ For comparison, NC2 has degree 1,533 and Conway's constant has degree 71. Blind 
 
 **How the assumption was removed (December 2026).** The blind degrees were first conditional, as NC4's were, on the rational minimal recurrence having the degree found modulo primes. The [NC4 method](../nc4/README.md) removes it. For each rule, the integer recurrence P was reconstructed by CRT at 40 primes near 2⁶² (stable after 1 and 9 primes). Exact GMP arithmetic shows P annihilates the dominant component's length sequence for every t. A modular degree can never exceed the rational one, so P is the rational minimal recurrence. P equals its cyclotomic part times a monic integer H exactly, and H mod p equals the inputs of the saved factorisations at all 12 primes. So the certificates, and for blind sum the exclusion of degrees 2 and 18, apply to the true H. Blind sum's exact H(0) = −432, so that step no longer relies on modular evidence.
 
-**Scope.** As for NC4, the proofs are relative to the grammars. Each grammar matches the real sequence through generation 24, but every transition has not been rechecked independently.
+**Scope.** As for NC4, the proofs for the blind rules are relative to the grammars. Each grammar matches the real sequence through generation 24, but every transition has not been rechecked independently.
+
+## NC Range
+
+**[Theorem, computer-assisted]** From the seed 1, NC Range has a closed grammar of 501 states, built from a single kind of cut. Its growth constant is 1.1679656178, an algebraic number of degree exactly 73.
+
+**What was in the way.** The word contains growing stretches 222x222y222z…, where x, y, z are single markers other than 2, mostly 0 and 1. The run lengths there are 3, 1, 3, 1, …, so every run writes 3 − 1 = 2, and the stretch maps to itself whatever the markers are. The markers follow no short repeating pattern, so neither ordinary cuts nor the [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) that expect a repeating block could split it.
+
+**The cut that works** is a self-consistent cut on lengths only. Cut after a marker with three blocks 222x on each side. Assume that the left side goes on ending in a single symbol other than 2, and that the right side goes on starting with exactly three 2s. Then the lengths passed across are always 1 and 3. The assumption is checked in every state of the finished grammar, and induction on time does the rest. All 926 piece ends beside these cuts pass. Nothing else is needed: no other cut is used anywhere.
+
+**The proof** has two parts, both short to run:
+
+- [code/range_verify.cpp](code/range_verify.cpp) builds the grammar, checks the cuts, and compares lengths with the real sequence through generation 75. With only two blocks on each side the check fails, and rightly: a grammar built that way was seen to give wrong lengths. With no cut at all the word never splits.
+- [code/range_exact.py](code/range_exact.py) uses exact arithmetic and only the standard library. It encloses the growth constant ρ in a short rational interval, proves that a polynomial P of degree 77 annihilates the dominant component's lengths for every t, and shows that H divides P exactly while the cofactor has no root in the interval. So H(ρ) = 0. Factor degrees 28 + 45 modulo one prime and 2 + 71 modulo another leave no degree for a proper factor of H.
+
+**The number of states depends on the cuts, not only on the rule.** [code/range_search.cpp](code/range_search.cpp) finds ordinary cuts as well. Adding ones that take up to 40 steps to repeat gives a correct grammar of 3,637 states with a recurrence of degree 963, for the same growth constant of degree 73. The extra states only track where each cut is in its cycle. So the size of a grammar, and the degree of its recurrence, are upper bounds that can be far too large; only the irreducible factor belongs to the rule. [Finite] The 501 states are the fewest found with equal margins on both sides; four blocks on the left and three on the right give 491. Smaller grammars may exist.
+
+```sh
+g++ -O2 -std=c++17 -o range_verify code/range_verify.cpp
+./range_verify data/range/cuts.txt /tmp/range_graph   # under a second
+python3 code/range_exact.py /tmp/range_graph             # a few seconds
+```
+
+These run in CI as `nc-range` on every push.
 
 ## Checking the blind rules
 
@@ -59,16 +82,13 @@ Run from the repository root: `scripts/checks/exact_recurrence.py --project nc-v
 
 Rebellion's exact check (`code/exact_rebellion.py`) runs after a grammar build and is not yet registered in the check manifest.
 
-## The two open rules
+## The open rule: Consensus
 
-* **NC Range [Empirical]:** the length grows by a factor of about 1.1675 per step, measured over generations 55–75, with 3.4 million symbols at generation 75.
-  - The cut method finds cuts, but one fragment of about 40,000 symbols is never split.
-  - A wider search (60,000 samples, windows of 24 runs, 60 steps ahead) found only 8 cuts, all of period 3, and the grammar still did not close.
 * **Consensus [Empirical]:** growth is about 1.2295, measured over generations 44–64.
   - No cut certificate exists in any sample: out of 3,000 random positions, none repeats even when followed for 200 steps.
   - Consensus probably needs a different kind of argument.
 
-The boundary convention does not change the growth estimates. With end runs seeing only the neighbour they have, Range gives about 1.165 and Consensus about 1.229 over shorter runs. Rebellion and the two blind rules don't depend on this convention away from the ends (`python3 code/rules.py`).
+The boundary convention does not change the growth estimates. With end runs seeing only the neighbour they have, Range gives about 1.165 and Consensus about 1.229 over shorter runs (Empirical). Rebellion and the two blind rules don't depend on this convention away from the ends (`python3 code/rules.py`).
 
 ## Reproducing
 
@@ -95,6 +115,8 @@ Use `blind_max` or `blind_sum` in place of `rebellion`.
 | [code/build.py](code/build.py) | Build and check the grammar with the NC4 pipeline; write the dominant component for `bm` and the cut certificates |
 | [code/exact_rebellion.py](code/exact_rebellion.py) | Exact degree-28 polynomial, divisibility of the exact characteristic polynomial, `Rebellion.csv` |
 | [code/exclude_small_factors.py](code/exclude_small_factors.py) | Rules out factors of degree 2 and 18 for blind sum |
+| [code/range_verify.cpp](code/range_verify.cpp), [range_exact.py](code/range_exact.py), [range_search.cpp](code/range_search.cpp) | NC Range: build and verify the grammar, prove the degree, search for ordinary cuts |
+| [data/Range.csv](data/Range.csv), [data/range/](data/range/) | NC Range: minimal polynomial, the cut, recurrence polynomial P |
 | [data/Rebellion.csv](data/Rebellion.csv) | Minimal polynomial of rebellion's growth constant, in descending degree ([conventions](../POLYNOMIALS.md)) |
 | [data/](data/) | Modular recurrences for 12 primes (`bm_*.txt`), cut certificates, cyclotomic parts, irreducibility certificates, factor-degree logs and seed-1 lengths to generation 40 |
 
