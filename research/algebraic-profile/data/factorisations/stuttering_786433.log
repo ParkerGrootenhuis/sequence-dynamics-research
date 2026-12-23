@@ -1,0 +1,5 @@
+p=786433 degree 415: gcd(F,F') has degree 0 (squarefree)
+  found 2 factor(s) of degree 1
+  found 2 factor(s) of degree 10
+FACTOR DEGREES p=786433: 1 1 10 10 393
+time 3s

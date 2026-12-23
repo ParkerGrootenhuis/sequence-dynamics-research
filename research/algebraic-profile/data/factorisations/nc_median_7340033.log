@@ -1,0 +1,6 @@
+p=7340033 degree 149: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 2
+  found 1 factor(s) of degree 14
+  found 1 factor(s) of degree 64
+FACTOR DEGREES p=7340033: 2 14 64 69
+time 0s

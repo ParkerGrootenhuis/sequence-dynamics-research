@@ -1,0 +1,5 @@
+p=65537 degree 752: gcd(F,F') has degree 0 (squarefree)
+  found 1 factor(s) of degree 9
+  found 1 factor(s) of degree 13
+FACTOR DEGREES p=65537: 9 13 730
+time 8s
