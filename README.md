@@ -59,7 +59,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | NC Max | Exact growth | **Proved**: cubic, with a periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | Extended NC Max | NC Max with any window, from seed 1 | **Proved** for every finite window. **Open**: other seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
 | NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
-| Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. **Open**: the constant, about 1.22 | [Results and proof](research/sandpile-source/README.md) |
+| Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. **Open**: the constant, about 1.22 to 1.24 | [Results and proof](research/sandpile-source/README.md) |
 | Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
 
 **Across rules**
