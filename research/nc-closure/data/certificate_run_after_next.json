@@ -1,0 +1,67 @@
+{
+ "degree": 13697,
+ "verdict": "IRREDUCIBLE",
+ "steps": [
+  {
+   "prime": 7,
+   "factor_degrees": [
+    1,
+    2,
+    2,
+    19,
+    235,
+    2548,
+    3861,
+    7029
+   ],
+   "possible_proper_factor_degrees_remaining": 95
+  },
+  {
+   "prime": 11,
+   "factor_degrees": [
+    3,
+    10,
+    18,
+    97,
+    685,
+    1033,
+    11851
+   ],
+   "possible_proper_factor_degrees_remaining": 2
+  },
+  {
+   "prime": 13,
+   "factor_degrees": [
+    1,
+    2,
+    2,
+    7,
+    12,
+    30,
+    30,
+    173,
+    239,
+    504,
+    607,
+    694,
+    11396
+   ],
+   "possible_proper_factor_degrees_remaining": 2
+  },
+  {
+   "prime": 17,
+   "factor_degrees": [
+    16,
+    17,
+    25,
+    38,
+    58,
+    610,
+    803,
+    1072,
+    11058
+   ],
+   "possible_proper_factor_degrees_remaining": 0
+  }
+ ]
+}
