@@ -1,30 +1,82 @@
 # Sequence dynamics research
 
-How does a change in a local counting rule affect the growth of the entire sequence? **NC** stands for **neighbour-count**. For a run with left, current and right lengths $p,k,l$, NC2 emits their sum and keeps the run value. NC Max, NC Median and NC Min take the largest, middle and smallest lengths respectively. Starting from the single symbol 1 with zero at missing neighbours, NC2 and NC Median grow exponentially, NC Max grows cubically and NC Min reaches a fixed word in two steps.
+**How much complexity can come out of a very simple rule?**
+
+Take a string of digits, read off its runs, write down what you see, and repeat. That is Conway's look-and-say sequence: 1, 11, 21, 1211, 111221, … Its rule fits in one sentence. Its long-run growth factor, 1.303577…, is a root of a polynomial of degree 71, and of nothing simpler.
+
+This repository makes small changes to rules like that one and works out, as exactly as possible, what happens to the growth.
+
+## Emergent complexity
+
+Nothing in these rules mentions the numbers that come out of them. Two experiments show how sharply the outcome can turn on a small change.
+
+**Say the count of a different run.** Look-and-say writes the length of each run, then its digit. Suppose the count slips, so that it describes a run further ahead instead:
+
+| Before each digit, write the length of | `1211` becomes | Growth factor | Degree of the growth factor |
+|---|---|---|---|
+| this run (look-and-say) | `111221` | 1.3035772690 | 71 (Conway) |
+| the next run | `213211` | 1.2124522620 | 1,757 |
+| the run after next | `311211` | 1.2647670448 | 13,697 |
+| the run three ahead | `111211` | 1.2507171397 | about 618,400 (estimate, not proved) |
+
+In the slipped rules every count is one larger, so that no count is 0. Away from the ends this only renames the digits. They also start from a longer word, because short ones stall. See [slipped counts](research/nc-closure/README.md#slipped-counts).
+
+**Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of the runs beside it, and writes one number computed from the three. A missing neighbour counts as 0. Starting from the single symbol 1:
+
+| Each run writes the | Rule | What happens |
+|---|---|---|
+| smallest | NC Min | Stops changing after two steps |
+| largest | NC Max | Grows like t³ |
+| middle one | NC Median | Grows exponentially; growth factor of degree 149 |
+| sum | NC2 | Grows exponentially; growth factor of degree 1,533 |
+
+**What "degree" measures.** The growth factor is the number the length is multiplied by at each step, in the long run. Its degree is the degree of the simplest polynomial with whole-number coefficients that has it as a root. Degree 1 is an ordinary fraction and degree 2 involves a square root. A degree in the thousands means that no shorter exact description of that kind exists. It is one measure of complexity, not the only one.
+
+**What seems to be true so far**
+
+- **Simple to state does not mean simple to solve.** The highest proved degree here, 13,697, belongs to one of the shortest rules.
+- **Using less information can make a rule harder.** Adding only the two neighbours' lengths gives degree 7,506. Including the run's own length as well gives 1,533.
+- **The growth factors show no hidden algebraic structure.** Eleven have been [tested](research/algebraic-profile/README.md), and each has the largest Galois group its degree allows.
+- **Not every simple rule is complicated.** NC Min stops, and Neighbour-Sum exactly doubles in the long run.
+
+Why some small changes matter so much, and others hardly at all, is open. There is no general theory here, only exact answers for particular rules.
 
 ## Projects
 
+**Growth results**
+
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Difference-and-Say | Exact growth | **Proved**: degree-489 growth polynomial | [Global proof](research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) |
-| NC1 and NC2 | Exact growth; smallest positive model | **Proved**: polynomials of degree 752 and 1533. **Open**: minimal positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
-| NC4 (wider neighbour counts) | Degree of the growth constant when runs see two neighbours each side | **Proved** (computer-assisted, given the grammar): degrees 8,031 and 10,895 | [Results](research/nc4/README.md) |
-| NC Max | Exact growth | **Proved**: cubic growth with periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
-| Extended NC Max | All left and right radii from seed 1 | **Proved** for every finite window. **Open** for general seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
-| NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034. **Open**: general seed classification | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
-| NC variants (range, blind, consensus, rebellion) | Degrees of the growth constants for five more neighbour rules | **Proved**: rebellion degree 28; blind max degree 476 and blind sum degree 7,506 (computer-assisted, given the grammar). **Open**: range and consensus | [Results](research/nc-variants/README.md) |
-| NC closure | Which neighbour-count rules close under the cut method, and why grammar sizes differ | **Exploratory**. Output direction decides grammar size; a new *self-consistent cut* closes the one-sided rule that failed (degree 1,757, proved). Saying the length of the run two ahead gives degree 13,697 (proved); three ahead closes with 1.6 million states; NC Range is still open | [Findings](research/nc-closure/README.md) |
-| Algebraic profile | What kind of numbers are the growth constants? | **Proved** (computer-assisted): all eleven with known minimal polynomials have Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
+| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states. **Open**: its exact degree | [Results](research/nc-closure/README.md#slipped-counts) |
+| NC1 and NC2 | Count this run plus the next, or plus both neighbours | **Proved**: degrees 752 and 1,533. **Open**: smallest positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
+| NC4 | What if runs see two neighbours on each side? | **Proved** (computer-assisted, given the grammar): degrees 8,031 and 10,895 | [Results](research/nc4/README.md) |
+| NC variants | Five more neighbour rules: range, two blind rules, consensus, rebellion | **Proved**: rebellion 28; blind max 476 and blind sum 7,506 (computer-assisted, given the grammar). **Open**: range and consensus | [Results](research/nc-variants/README.md) |
+| NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034, degree 149. **Open**: other seeds | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
+| Difference-and-Say | Exact growth | **Proved**: degree 489 | [Global proof](research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) |
+| Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree 415 | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
+| Neighbour-Sum | Exact growth | **Proved**: exponential, factor exactly 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
+| NC Max | Exact growth | **Proved**: cubic, with a periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
+| Extended NC Max | NC Max with any window, from seed 1 | **Proved** for every finite window. **Open**: other seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
 | NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
-| Neighbour-Sum | Exact growth | **Proved**: exponential, factor 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
-| Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree-415 polynomial | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
 | Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
-| Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. Concat appears to double, alternate grows by about 1.886, expand grows linearly | [Overview](research/recursive-look-and-say/README.md) |
-| Increment-and-annihilate | Is the length bounded? | **Open**; reduced to a wrap-counting statement | [Summary](research/increment-annihilate/README.md) · [Across bases](research/increment-annihilate/ACROSS_BASES.md) · [Report](research/increment-annihilate/REPORT.md) · [Base comparison](research/increment-annihilate/BASES.md) · [Collision recursion](research/increment-annihilate/COLLISIONS.md) · [Collision law](research/increment-annihilate/COLLISION_LAW.md) · [Fast solver](research/increment-annihilate/FAST_SOLVER.md) |
+
+**Across rules**
+
+| Project | Question | Status | Start here |
+|---|---|---|---|
+| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. The direction a rule looks matters; *self-consistent cuts* solve rules with frozen regions. **Open**: NC Range and several rules that look two runs away | [Findings](research/nc-closure/README.md) |
+| Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for eleven of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
+| Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
+
+**Open and exploratory**
+
+| Project | Question | Status | Start here |
+|---|---|---|---|
 | Kolakoski | Does the proportion of ones tend to 1/2? | **Open**. Adjacent levels checked through depth 21, longer windows at depth 12 | [Report](research/kolakoski/CHECKPOINT_05.md) · [Handoff](research/kolakoski/HANDOFF.md) · [Checks](research/kolakoski/) |
+| Increment-and-annihilate | Is the length bounded? | **Open**; reduced to a wrap-counting statement | [Summary](research/increment-annihilate/README.md) · [Across bases](research/increment-annihilate/ACROSS_BASES.md) · [Report](research/increment-annihilate/REPORT.md) |
 | One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
-| Minimal rulebases | Survey of small rule sets | Exploratory | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
+| Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.887, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
 | Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
 
 Every project folder has a README listing its files. See the [research index](research/README.md).
@@ -47,14 +99,15 @@ To run every in-tree check at once:
 
 ```sh
 python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
-scripts/check_all.sh          # fast tier: no compiler, about a minute
-scripts/check_all.sh slow     # needs g++ and libgmp-dev, about seven minutes
+scripts/check_all.sh          # fast tier: needs g++ for one check, about a minute
+scripts/check_all.sh slow NAME   # one slow check by name; needs g++ and libgmp-dev
+scripts/check_all.sh slow     # every slow check; expect well over an hour
 scripts/check_all.sh --list   # every check and its tier
 ```
 
 The checks are declared in [scripts/checks.tsv](scripts/checks.tsv); the fast tier runs on every push and pull request; the slow tier runs when started by hand from the Actions tab (Checks → Run workflow) ([workflow](.github/workflows/checks.yml)). Which projects ship their checkers in the tree, and which keep them only in the release archive, is listed in the [research index](research/README.md#which-results-can-be-checked-from-a-clone). Working archives for each project, and the complete handoff with all historical dependencies and the full NC2 working tree, are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); see the [archive instructions](archive/).
 
-Ordinary Conway Look-and-Say appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
+Conway's own look-and-say sequence appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
 
 ## How this research was produced
 
