@@ -1,0 +1,14 @@
+gaps between rings 100-800: irregular by 3.3% around a smooth curve
+strongest beats, as fractions 1 - f of a square per ring: 0.7217, 0.7279, 0.6122, 0.5161, 0.5372
+variance explained by the first 2: 26%, by 10: 48%
+two random frequencies explain more than 14% once in 1,000 tries
+six beats fitted on rings 100-450: correlation with rings 451-799 is 0.41
+
+share of each beat by region (distance/n, angle from the axis), from the exact identity
+  0.7278: distance 0.70: 85%; direction 45 degrees: -6%; largest: (0.700, 7.5): 52%, (0.700, 15.0): 42%, (0.650, 15.0): 14%, (0.525, 22.5): 10%
+  0.7218: distance 0.70: 68%; direction 45 degrees: 2%; largest: (0.700, 0.0): 47%, (0.950, 22.5): 21%, (0.700, 7.5): 18%, (1.025, 22.5): 18%
+
+gateway on the axis: moves 0.7224 squares per ring over rings 120-700
+  rings during which it stays: 162, taking +1.51% (+- 0.23) against the smooth curve
+  rings during which it moves one square: 419, taking -0.58% (+- 0.16) against the smooth curve
+  forecast from earlier moves only, fitted on rings 120-399: correlation with rings 400-694 is 0.33

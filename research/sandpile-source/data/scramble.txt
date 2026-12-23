@@ -1,0 +1,8 @@
+middle 21x21 scrambled: identity predicts shift 369.6; measured n=20: 341 n=110: 349 n=165: 353 n=219: 351
+   shift over n=110..219: mean 351.7, spread 2.5 steps; gaps between rings there about 2707, irregular by about 111
+middle 61x61 scrambled: identity predicts shift 4086.5; measured n=40: 3579 n=110: 4008 n=165: 4021 n=219: 4036
+   shift over n=110..219: mean 4019.6, spread 21.3 steps; gaps between rings there about 2707, irregular by about 111
+middle 121x121 scrambled: identity predicts shift 18816.2; measured n=70: 16362 n=110: 18271 n=165: 18696 n=219: 18443
+   shift over n=110..219: mean 18541.6, spread 143.1 steps; gaps between rings there about 2707, irregular by about 111
+middle 61x61 scrambled: identity predicts shift 4191.3; measured n=40: 3651 n=110: 4127 n=165: 4152 n=219: 4157
+   shift over n=110..219: mean 4137.6, spread 21.0 steps; gaps between rings there about 2707, irregular by about 111

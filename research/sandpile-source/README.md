@@ -98,7 +98,7 @@ On the axis this is 1, 4, 10, 19, 31, 46, 64, 85, 109, 136, … (the centred tri
 
 What is not proved is that such a patch is there, with a wave of this shape, every time a ring is reached. That is the Finite statement above.
 
-**What it says about time.** Between one ring and the next, row j topples 3j times. In particular each new ring needs exactly three more waves that get as far as the edge. This part is as regular as clockwork. The irregular part is *when* waves arrive: near n = 300 they come in bursts 1,500 to 2,200 steps apart, sent out by the disordered middle of the pile. The times a(n) inherit that. Successive differences a(n+1) − a(n) jump by about 5%, with no sign of settling down up to n = 800 [Empirical].
+**What it says about time.** Between one ring and the next, row j topples 3j times. In particular each new ring needs exactly three more waves that get as far as the edge. This part is as regular as clockwork. The irregular part is *when* waves arrive: near n = 300 they come in bursts 1,500 to 2,200 steps apart. The successive differences a(n+1) − a(n) jump by a few percent around a smooth curve, with no sign of settling down up to n = 800 [Empirical]. An earlier version of this page blamed the disordered middle of the pile. That was wrong; see [middle and edge](#middle-and-edge).
 
 ## The outline [Empirical]
 
@@ -110,12 +110,77 @@ The outline is not a circle. Its distance from the source, divided by n, at n = 
 
 There are four flat sides, facing the axes, each about 0.44n long and straighter as n grows. There are four blunt corners on the diagonals, of about 171°. The numbers agree to within 0.004 at n = 200, 400 and 800, so this looks like a limiting shape rather than an effect of small size. [data/outline_800.tsv](data/outline_800.tsv) gives the outline at n = 800.
 
+## Middle and edge
+
+### Small disturbances do not grow
+
+The rule can be written with topple counts alone. If s₀ is the initial number of grains, a square's count goes up by 1 in a step exactly when s₀(x) + Σ u(y) − 4u(x) ≥ 4, summing over its neighbours y; that is, when the average of its neighbours' counts, plus s₀(x)/4, is at least 1 larger than its own.
+
+**[Theorem]** Take two histories u and v with the same initial grains.
+1. If u ≤ v everywhere at some step, then u ≤ v at every later step. Adding initial grains also never lowers a count.
+2. The largest difference |u(x) − v(x)| never increases.
+
+*Proof.* 1. Suppose u ≤ v. Counts rise by at most 1, so only a square with u(x) = v(x) could cause trouble, and only if x rises in u but not in v. But then Σ v(y) ≥ Σ u(y), and so the condition holds in v too. Extra initial grains only make the condition easier. The source always rises in both. 2. Let D be the largest difference, so u ≤ v + D. Adding the constant D to all counts does not change which squares topple, so v + D is also a history, and by part 1 u ≤ v + D for ever. The same holds with u and v exchanged. ∎
+
+So this is not a chaotic system, in which small differences grow. The middle of the pile looks random but is stable.
+
+### The edge remembers one number [Empirical]
+
+Fill a central box with 0 to 3 random grains per square before starting. Rings are then reached earlier, by an amount that settles to nearly a constant. The exact identity predicts it: a quarter of the sum of (extra grains × potential kernel).
+
+| Scrambled box | Predicted shift | Mean shift, rings 110–219 | Spread |
+|---|---|---|---|
+| 21 × 21 | 370 | 352 | 2.5 |
+| 61 × 61 | 4,087 | 4,020 | 21 |
+| 121 × 121 | 18,816 | 18,542 | 143 |
+
+Rings are about 2,700 steps apart there and irregular by about 110. So for the smaller boxes the edge keeps its timetable, irregularities included, and only the total weight of the disturbance survives. ([data/scramble.txt](data/scramble.txt))
+
+### The irregularity has a beat [Empirical]
+
+Between rings 100 and 800 the gaps vary by 3.3% around a smooth curve. Part of this is regular. The two strongest beats correspond to 0.7217 and 0.7279 of a square per ring, or about one beat every 3.6 rings, at every size examined. Together they explain 26% of the variance, where two random frequencies pass 14% once in 1,000 tries. Six beats fitted on rings 100–450 have a correlation of 0.41 with the gaps of rings 451–799. Ten explain 48%; the rest is unexplained.
+
+The identity splits each ring's time exactly among the regions of the pile, and so shows where a beat is made. Both come from about 0.70 of the radius: the first mostly on the axis, the second 7 to 15 degrees to either side. The corners on the diagonals contribute almost nothing.
+
+![The gateway at n = 800](data/gateway.png)
+
+*The region from 0.66 to 0.80 of the radius at n = 800; the flat side is beyond the top.*
+
+On the axis there is a **gateway**, where two curved wings pinch together and waves pass into the solid patch behind the flat side. It sits at the outer end of a line of 2s. Over rings 120 to 700 it moved 0.7224 squares per ring, in steps of one square with regular pauses. Rings during which it pauses take 1.5% longer than the smooth curve, and the others 0.6% less. A forecast from its earlier moves alone, fitted on rings 120–399, has a correlation of 0.33 with rings 400–694.
+
+[Heuristic] The picture this suggests: a landmark of the pattern wants to sit at a fixed fraction α of the radius, but has to sit on a whole square, so it moves with a pattern of pauses that repeats with frequency α. Each landmark leaves its own small beat in the times. ([data/rhythm.txt](data/rhythm.txt))
+
+## One picture, a clock, and rounding
+
+**[Empirical] The picture is fixed.** Shrunk to the same scale, piles of different sizes agree more and more. Compared with n = 440, the topple counts divided by n² differ by 5% in the outer fifth at n = 100 and by 2% at n = 200, and by less further in. In one ring, a spot at a fixed fraction of the radius topples a fixed multiple of n times:
+
+| n | at 0.2 | at 0.5 | at 0.72 | at 0.9 | source |
+|---|---|---|---|---|---|
+| 100 | 3.96 | 1.71 | 0.83 | 0.29 | 15.4 |
+| 200 | 3.94 | 1.72 | 0.84 | 0.29 | 17.0 |
+| 400 | 3.96 | 1.73 | 0.84 | 0.30 | 18.7 |
+
+**Only the source changes**, by a fixed amount for each doubling. That is the ln n in the growth law: about n (2.486 ln n + 3.76) steps per ring. ([data/scales.txt](data/scales.txt))
+
+**[Theorem] Stopped, the pile becomes a classic one.** Stop the source after any number of steps, when N grains lie outside the centre. Put 4 grains on the centre and let every square, the centre included, topple as usual until nothing moves. The result is exactly the classic pile made by dropping N + 4 grains on one square.
+
+*Proof.* Start instead with N + 4 grains on the centre of an empty grid and carry out the same topplings. The number of grains outside the centre never falls: in each step the centre gives away 4 and gets back at most one from each of its 4 neighbours. So before each of its topplings the centre still holds at least (N + 4) − N = 4 grains, and all the topplings are allowed. They lead to the pile in question with 4 grains on the centre. The final result of allowed topplings does not depend on their order (the Abelian property), so letting it settle gives the classic pile. ∎
+
+![Endless source and classic pile](data/classic_side_by_side.png)
+
+*Left: the endless source at n = 300. Right: the classic pile with the same 687,020 grains.*
+
+**[Conjecture] The limit is the classic one.** Shrunk to size 1, the endless-source pile converges to the same picture as the classic pile. In support [Empirical]: with equal numbers of grains, the classic pile reaches 101, 302 and 604 where this one has reached 100, 300 and 600, and the average grains in 40 × 40 blocks have correlation 0.40, 0.88 and 0.95 at those sizes. A square at a fixed fraction of the radius topples less and less often as n grows, so less and less is left to settle.
+
+The classic limit exists and is described by an equation: [Pegden and Smart](https://arxiv.org/abs/1105.0111) proved convergence to the solution of an elliptic obstacle problem, and [Levine, Pegden and Smart](https://annals.math.princeton.edu/2017/186-1/p01) showed that the set of curvatures which defines that problem has the structure of an Apollonian circle packing. If the conjecture holds, and the distance reached converges as well, the constant C of the growth law exists and equals L/2π, where L is the limit of (number of grains)/(distance reached)² for the classic pile.
+
 ## Open
 
-- Does a(n)/(n² ln n) converge, and to what? This needs the limiting number of grains.
+- Is the limit the classic one? That would settle whether a(n)/(n² ln n) converges.
+- Which landmark makes the beat at 0.7279, and what makes the unexplained half of the irregularity?
 - Is the solid patch behind each flat side always there from some n on? With the theorem above, that would prove the edge formula.
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
-- What is the limiting outline?
+- What is the limiting outline, and why is the gateway near 0.72?
 
 Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). A short search did not find this endless-source version treated; it was not a thorough one.
 
@@ -126,7 +191,9 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `python3 research/sandpile-source/code/check_identity.py` | Checks the identity exactly, in rational arithmetic, along with the height limit and the three lemmas, over 1,500 steps | 1 s |
 | `g++ -O3 -march=native -std=c++17 -o sandpile code/sandpile.cpp && ./sandpile 800` | The terms, and grain counts every 50 rings | 4 min |
 | `g++ -O3 -march=native -std=c++17 -o edge code/edge.cpp && ./edge 800` | The edge formula for every ring, the depths and the outline | 5 min |
+| `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
+| [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms) and `sandpile-edge` (rings up to 200), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200) and `sandpile-structure`, on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)

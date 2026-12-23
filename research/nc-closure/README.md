@@ -91,6 +91,16 @@ The two rules differ only in one symbol at an end of the word, and in the growin
 
 So there is one family of slipped counts, ordered by how far the count lands from the run it describes. In the [direction family](#the-direction-family-empirical), looking "toward" or "away" matters for the one-sided rule because it changes this distance from 0 to 1.
 
+### Slipping further [Empirical]
+
+The growth constant does not follow the degree. Simulated on a circle, from two random starts each, it swings for small slips and then levels off:
+
+| S | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 10 | 20 | 30–200 | counts shuffled |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Growth per step | 1.3037 | 1.2125 | 1.2650 | 1.2507 | 1.2655 | 1.2654 | 1.2671 | 1.2666 | 1.2656 | 1.2653–1.2655 | 1.2675 |
+
+The last column replaces the slip by a random shuffle of all the counts at every step. The limit for large slips, about 1.2654, is close to it but lower. A possible reason [Heuristic]: counts from far away still arrive in their original order, and that order is not random. The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with [code/slip_growth.cpp](code/slip_growth.cpp); the two starts agree to about 0.0002.
+
 ### The proofs
 
 **The run after next** (f = length two runs ahead + 1, count first, seed 1211312) [Theorem, computer-assisted]:
