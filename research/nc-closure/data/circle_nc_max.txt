@@ -1,0 +1,96 @@
+line 1 t=478 length 3975472 exponents 3.08 3.03 3.01
+1      t=6000 length 12008 exponents 1.00 1.00 1.00
+2      t=6000 length 12010 exponents 1.00 1.00 1.00
+3      settles at length 4
+11     t=6000 length 12010 exponents 1.00 1.00 1.00
+12     t=6000 length 12012 exponents 0.99 1.00 1.00
+13     settles at length 4
+22     settles at length 2
+23     t=6000 length 12012 exponents 0.99 1.00 1.00
+33     t=6000 length 12010 exponents 1.00 1.00 1.00
+111    settles at length 4
+112    t=6000 length 12012 exponents 0.99 1.00 1.00
+113    t=4288 length 3999170 exponents 1.92 1.96 1.98
+122    t=6000 length 12012 exponents 0.99 1.00 1.00
+123    t=6000 length 6008 exponents 0.99 1.00 1.00
+132    t=515 length 3985764 exponents 2.45 2.62 2.76
+133    t=4288 length 3999170 exponents 1.92 1.96 1.98
+222    t=6000 length 12010 exponents 1.00 1.00 1.00
+223    settles at length 4
+233    settles at length 4
+333    t=6000 length 12008 exponents 1.00 1.00 1.00
+1111   t=4312 length 3998544 exponents 1.98 1.99 1.99
+1112   t=6000 length 12014 exponents 0.99 1.00 1.00
+1113   settles at length 4
+1122   t=6000 length 12012 exponents 0.99 1.00 1.00
+1123   t=2977 length 3997370 exponents 2.02 2.01 2.01
+1132   t=3457 length 3999722 exponents 1.98 1.99 2.00
+1133   t=4288 length 3999170 exponents 1.92 1.96 1.98
+1212   t=6000 length 24024 exponents 0.99 1.00 1.00
+1213   t=6000 length 12014 exponents 0.99 1.00 1.00
+1222   t=6000 length 12014 exponents 0.99 1.00 1.00
+1223   t=2977 length 3997370 exponents 2.02 2.01 2.01
+1232   t=4287 length 3999170 exponents 1.92 1.96 1.98
+1233   t=2977 length 3997370 exponents 2.02 2.01 2.01
+1313   settles at length 8
+1322   t=3457 length 3999722 exponents 1.98 1.99 2.00
+1323   t=6000 length 12016 exponents 0.99 1.00 1.00
+1332   t=3457 length 3999722 exponents 1.98 1.99 2.00
+1333   settles at length 4
+2222   t=4309 length 3999766 exponents 1.97 1.99 1.99
+2223   settles at length 4
+2233   settles at length 4
+2323   t=6000 length 24024 exponents 0.99 1.00 1.00
+2333   settles at length 4
+3333   t=4310 length 3998540 exponents 1.98 1.99 1.99
+11111  t=4312 length 3998544 exponents 1.98 1.99 1.99
+11112  t=519 length 3982146 exponents 2.60 2.69 2.80
+11113  t=511 length 3996986 exponents 2.49 2.61 2.74
+11122  t=6000 length 12014 exponents 0.99 1.00 1.00
+11123  t=6000 length 6006 exponents 0.99 1.00 1.00
+11132  t=6000 length 10290 exponents 1.00 1.00 1.00
+11133  settles at length 4
+11212  t=2543 length 3999192 exponents 2.01 2.01 2.00
+11213  t=2250 length 3997370 exponents 1.97 1.99 1.99
+11222  t=6000 length 12014 exponents 0.99 1.00 1.00
+11223  t=2977 length 3997370 exponents 2.02 2.01 2.01
+11232  t=3457 length 3999876 exponents 1.98 1.99 2.00
+11233  t=2977 length 3997370 exponents 2.02 2.01 2.01
+11312  t=6000 length 42030 exponents 1.00 1.00 1.00
+11313  t=3028 length 3998682 exponents 1.91 1.95 1.98
+11322  t=3457 length 3999722 exponents 1.98 1.99 2.00
+11323  t=2046 length 3998538 exponents 1.99 1.99 2.00
+11332  t=3457 length 3999722 exponents 1.98 1.99 2.00
+11333  settles at length 4
+12122  t=2543 length 3999192 exponents 2.01 2.01 2.00
+12123  t=6000 length 18020 exponents 0.99 1.00 1.00
+12132  t=515 length 3986806 exponents 2.44 2.62 2.76
+12133  t=522 length 3989642 exponents 2.60 2.71 2.81
+12213  t=6000 length 24024 exponents 0.99 1.00 1.00
+12222  t=519 length 3982146 exponents 2.60 2.69 2.80
+12223  t=6000 length 6006 exponents 0.99 1.00 1.00
+12232  t=6000 length 10296 exponents 0.99 1.00 1.00
+12233  t=2977 length 3997370 exponents 2.02 2.01 2.01
+12313  t=6000 length 6012 exponents 0.99 0.99 1.00
+12322  t=520 length 3985684 exponents 2.54 2.66 2.79
+12323  t=4314 length 3999408 exponents 1.98 1.99 2.00
+12332  settles at length 12
+12333  t=6000 length 6006 exponents 0.99 1.00 1.00
+13132  t=519 length 3982894 exponents 2.60 2.69 2.80
+13133  t=1993 length 3996168 exponents 1.97 1.98 1.99
+13222  t=6000 length 10290 exponents 1.00 1.00 1.00
+13223  t=6000 length 6028 exponents 0.97 0.99 0.99
+13232  t=509 length 3991208 exponents 2.47 2.58 2.73
+13233  t=6000 length 10292 exponents 1.00 1.00 1.00
+13322  t=3457 length 3999722 exponents 1.98 1.99 2.00
+13323  t=6000 length 50594 exponents 1.00 1.00 1.00
+13332  t=6000 length 10290 exponents 1.00 1.00 1.00
+13333  t=511 length 3996986 exponents 2.49 2.61 2.74
+22222  t=4309 length 3999766 exponents 1.97 1.99 1.99
+22223  t=3044 length 3998626 exponents 1.97 1.98 1.99
+22233  settles at length 4
+22323  t=6000 length 6028 exponents 0.97 0.99 0.99
+22333  settles at length 4
+23233  t=6000 length 10292 exponents 1.00 1.00 1.00
+23333  t=3044 length 3998626 exponents 1.97 1.98 1.99
+33333  t=4310 length 3998540 exponents 1.98 1.99 1.99

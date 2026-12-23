@@ -23,6 +23,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 · [Collision recursion](increment-annihilate/COLLISIONS.md) · [Collision law](increment-annihilate/COLLISION_LAW.md) |
 | [kolakoski/](kolakoski/) | Kolakoski density and recursive symmetries | Open. Five checkpoints covering symmetry, smoothness and [cross-scale consistency](kolakoski/CHECKPOINT_05.md) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
+| [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count. Open: the constant, about 1.22 |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 
@@ -37,6 +38,8 @@ statement about packaging, not about whether a result is believed.
 | Checks in the tree | Partly in the tree | Archive only |
 |---|---|---|
 | [algebraic-profile](algebraic-profile/) · [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc-closure](nc-closure/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (range, consensus, blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
+
+[sandpile-source](sandpile-source/) also has its checks in the tree; its proofs are written by hand.
 
 "Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, Stuttering's degree-415 irreducibility is checked in [algebraic-profile](algebraic-profile/) rather than in its own project, and Difference-and-Say's verifiers check finite certificates that inductions written in its reports join together. Each README says which.
 

@@ -1,13 +1,20 @@
 // Verify a closed grammar for look-and-say with slipped counts, from a list of cuts.
 //
 // Rule (slip S): replace each run v^k by the pair (c, v), where c is 1 + the length of the run S
-// places ahead (0 past the end of the word). Seed 1211312.
+// places ahead (0 past the end of the word). Seed 1211312 unless CUTS says otherwise.
 //
 // Usage: ./slip_verify S CUTS [GRAPH_OUT]
 //
 // CUTS holds one pattern per line (digits). A pattern asserts that whenever it occurs in a word, the
 // word can be cut after the pattern's first symbol and the two sides evolve separately for ever.
-// Nothing in the file is trusted. A line is either
+// Nothing in the file is trusted. Two optional lines come first:
+//
+//   seed DIGITS           start from this word instead of 1211312.
+//   listed                where several cuts apply at one place, use the one listed first. Otherwise
+//                         ordinary cuts come first, then short periods. Any choice is valid; it only
+//                         changes how many states there are.
+//
+// Every other line is either
 //
 //   PATTERN               an ordinary cut. Proved here by following the pattern. The count written
 //                         between the two sides goes to the left or to the right side, whichever
@@ -115,6 +122,7 @@ struct Cut {
     int left_value = 0; vector<Run> right_runs;      // frozen cuts: what the check requires
 };
 static vector<Cut> cuts;
+static bool listed = false;
 
 // Drivers: phases of cyclic sequences. Ordinary ones are shared when equal up to rotation. Every
 // frozen cut gets drivers of its own, so that the states beside it can be recognised.
@@ -147,7 +155,8 @@ static int find_cut(const string& a, size_t j) {     // best cut before position
         x = trie[x].child[(int)a[i]];
         if (!x) break;
         int d = trie[x].cut;
-        if (d >= 0 && (best < 0 || make_pair(cuts[d].frozen, cuts[d].period) < make_pair(cuts[best].frozen, cuts[best].period))) best = d;
+        if (d >= 0 && listed && (best < 0 || d < best)) best = d;
+        if (d >= 0 && !listed && (best < 0 || make_pair(cuts[d].frozen, cuts[d].period) < make_pair(cuts[best].frozen, cuts[best].period))) best = d;
     }
     return best;
 }
@@ -178,7 +187,14 @@ int main(int argc, char** argv) {
     int no_left = left_drivers.add({0}, false), no_right = right_drivers.add({Info()}, false);
 
     ifstream in(argv[2]); string token; size_t ordinary = 0, longest_period = 0;
+    string seed{1, 2, 1, 1, 3, 1, 2};
     while (in >> token) {
+        if (token == "listed") { listed = true; continue; }
+        if (token == "seed") {
+            in >> seed;
+            for (char& x : seed) { if (x < '0' || x > '9') { puts("bad seed"); return 1; } x -= '0'; }
+            continue;
+        }
         Cut c; c.frozen = token == "frozen"; int bit = 0;
         if (c.frozen) in >> bit >> token;
         for (char x : token) { if (x < '0' || x > '9') { puts("bad pattern"); return 1; } c.pattern += char(x - '0'); }
@@ -212,7 +228,6 @@ int main(int argc, char** argv) {
         if (!r.second) states.pop_back();
         return *r.first;
     };
-    const string seed{1, 2, 1, 1, 3, 1, 2};
     id({seed, no_left, no_right});
     vector<vector<pair<int, int>>> edges; size_t longest = 0;
     for (size_t i = 0; i < states.size(); i++) {
