@@ -199,6 +199,8 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
 - What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?
 
+**In one dimension** the same question has a complete answer: a₁(n) ~ (2 − √2) n², and the running pile stays about 7.6% short of the settled one for ever. See [the endless source on a line](ONE_DIMENSION.md) [Theorem, draft proof].
+
 Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). The closest earlier result found is by [Sadhu and Dhar](https://arxiv.org/abs/0909.3192): with a sink beside the point where grains are added, and full settling after every grain, the diameter grows like √(N/ln N), which is the same law as n² ln n here. A search did not find the endless-source version, which never settles; [more on related work](LIMIT_PROOF.md#related-work).
 
 ## Reproducing
@@ -211,10 +213,11 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
 | `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
 | [code/local_settling.cpp](code/local_settling.cpp), [code/check_walk_estimates.py](code/check_walk_estimates.py) | The settling-time bound and the random-walk estimates used in the limit proof | seconds |
+| [code/one_dimension.cpp](code/one_dimension.cpp) | Every claim of the [one-dimensional page](ONE_DIMENSION.md) | 1 min |
 | [code/remaining_topples.cpp](code/remaining_topples.cpp) | The most topples any square still owes, and the inequality behind the corollary | 5 min |
 | `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates` and `sandpile-remaining-topples` (rings up to 100), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100) and `sandpile-one-dimension`, on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)
