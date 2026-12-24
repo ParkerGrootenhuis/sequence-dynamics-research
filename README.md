@@ -24,7 +24,7 @@ digits         1   2   3   4        1123334444 becomes 2 11 32 43 4
 | 2 | the run after next | `21314234` | 1.2647670448 | 13,697 |
 | 3 | the run three ahead | `21341234` | 1.2507171397 | about 618,400 (estimate, not proved) |
 
-Every rule starts from the single digit 1. Sliding the digits to the *left* gives the same rules in a mirror, one step further along. Joining the ends of the word into a circle leaves the growth factors unchanged. See [slipped counts](research/nc-closure/SLIPPED_COUNTS.md).
+Every rule starts from the single digit 1. Sliding the digits to the *left* gives the same rules in a mirror, one step further along. Joining the ends of the word into a circle leaves the growth factors unchanged. See [slipped counts](research/slipped-counts/README.md).
 
 **Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of the runs beside it, and writes one number computed from the three. A missing neighbour counts as 0. Starting from the single symbol 1:
 
@@ -53,7 +53,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/nc-closure/SLIPPED_COUNTS.md) · [Very large slips](research/nc-closure/LARGE_SLIPS.md) |
+| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/slipped-counts/README.md) · [Very large slips](research/slipped-counts/LARGE_SLIPS.md) |
 | Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
 | Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped counts. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |

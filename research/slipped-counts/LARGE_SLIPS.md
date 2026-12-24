@@ -1,6 +1,6 @@
 # Very large slips
 
-What happens to [slipped counts](SLIPPED_COUNTS.md) when the slip S is huge? The answer depends on the order of two limits. If S is infinite from the start, the length grows by exactly 6 per step. If S is large but fixed and the word runs for ever, it grows by about 26.5% per step, close to 1.2654 for every large S measured.
+What happens to [slipped counts](README.md) when the slip S is huge? The answer depends on the order of two limits. If S is infinite from the start, the length grows by exactly 6 per step. If S is large but fixed and the word runs for ever, it grows by about 26.5% per step, close to 1.2654 for every large S measured.
 
 The theorem of part 1 and the model of part 3 were proposed by ChatGPT, in issues [58](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/58) and [59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). Claude checked the proof line by line, rebuilt the model and the experiments with separate programs, and added part 2, the tests with random slips and small slips, and the exact constant for shuffled counts. None of it has been independently reviewed.
 
@@ -118,7 +118,7 @@ Different starting tables lead to the same values. [The limit rule](SLIP_LIMIT.m
 | Growth − 1.26541 | +0.0381 | −0.0532 | −0.0008 | −0.0147 | +0.0002 | −0.0001 | +0.0017 | +0.0008 | +0.0011 | +0.0009 | +0.0005 | +0.0002 | 0 | 0 | 0 |
 | Dependence (nats) | 0.83 | 0.39 | 0.18 | 0.06 | 0.03 | 0.007 | 0.002 | 4·10⁻⁴ | 1.6·10⁻⁴ | 9·10⁻⁵ | 3·10⁻⁵ | 7·10⁻⁶ | 2·10⁻⁶ | 2·10⁻⁷ | not seen |
 
-The growth differences are measured over 12 steps at about 7 × 10⁷ runs and are uncertain by about 0.0001; for S = 0 to 3 the exact constants are on the [main page](SLIPPED_COUNTS.md). The dependence falls roughly exponentially, by about a quarter for each further place. This explains why the growth constant swings for small slips and then levels off.
+The growth differences are measured over 12 steps at about 7 × 10⁷ runs and are uncertain by about 0.0001; for S = 0 to 3 the exact constants are on the [main page](README.md). The dependence falls roughly exponentially, by about a quarter for each further place. This explains why the growth constant swings for small slips and then levels off.
 
 ### The shuffled constant is an exact number, but not one of ours
 
@@ -126,7 +126,7 @@ The growth differences are measured over 12 steps at about 7 × 10⁷ runs and a
 
     18x¹² − 87x¹¹ + 56x¹⁰ + 341x⁹ − 464x⁸ − 928x⁷ + 3652x⁶ − 7712x⁵ + 14208x⁴ − 18816x³ + 14848x² − 6144x + 1024.
 
-*Proof.* Eliminate the unknowns with exact arithmetic: [code/shuffled_constant.py](code/shuffled_constant.py). ∎ Its first coefficient is 18, not 1, so the number is not an algebraic integer. The growth constant of a finite grammar always is one, being an eigenvalue of a matrix of whole numbers. So shuffled counts cannot grow at the rate of any finite grammar like those of the [main page](SLIPPED_COUNTS.md).
+*Proof.* Eliminate the unknowns with exact arithmetic: [code/shuffled_constant.py](code/shuffled_constant.py). ∎ Its first coefficient is 18, not 1, so the number is not an algebraic integer. The growth constant of a finite grammar always is one, being an eigenvalue of a matrix of whole numbers. So shuffled counts cannot grow at the rate of any finite grammar like those of the [main page](README.md).
 
 ## Open
 
@@ -144,6 +144,6 @@ The growth differences are measured over 12 steps at about 7 × 10⁷ runs and a
 | [code/slip_dependence.cpp](code/slip_dependence.cpp) | Growth and dependence on circles | seconds per run |
 | [code/shuffled_constant.py](code/shuffled_constant.py) | The polynomial | seconds |
 
-CI runs `nc-closure-infinite-slip` and `nc-closure-slip-model` on every push.
+CI runs `slipped-counts-infinite` and `slipped-counts-model` on every push.
 
-[Back to slipped counts](SLIPPED_COUNTS.md) · [Research index](../README.md)
+[Back to slipped counts](README.md) · [Research index](../README.md)

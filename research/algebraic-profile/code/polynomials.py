@@ -20,7 +20,7 @@ SOURCES = {
     "difference_and_say": ("Difference-and-say", 489, "difference-and-say", "Difference_and_say.csv"),
     "nc1": ("NC1", 752, "nc1-nc2", "NC1.csv"),
     "nc2": ("NC2", 1533, "nc1-nc2", "NC2.csv"),
-    "right_only": ("Right-only", 1757, "nc-closure", ("right_only", "cyclotomic_right_only.json")),
+    "right_only": ("Right-only", 1757, "slipped-counts", ("right_only", "cyclotomic_right_only.json")),
     "blind_sum": ("Blind sum", 7506, "nc-variants", ("blind_sum", "cyclotomic_blind_sum.json")),
     "nc4": ("NC4", 8031, "nc4", ("nc4", "cyclotomic_nc4.json")),
     "nc4_twice": ("NC4, own length twice", 10895, "nc4", ("nc4_twice", "cyclotomic_nc4_twice.json")),

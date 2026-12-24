@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Checks that make growth-constant degrees unconditional: the integer recurrence and its exact verification.
 
-Usage:  python3 scripts/checks/exact_recurrence.py --project nc4|nc-variants|nc-closure factor|inputs|recurrence|rederive|rebuild
+Usage:  python3 scripts/checks/exact_recurrence.py --project nc4|nc-variants|slipped-counts factor|inputs|recurrence|rederive|rebuild
 
 Projects and rules: nc4 (NC4, NC4 own length twice), nc-variants (blind max, blind sum) and
-nc-closure (right-only and run after next, whose grammars use self-consistent cuts).
+slipped-counts (right-only and run after next, whose grammars use self-consistent cuts).
 For each rule, research/<project>/data/exact/ holds the integer recurrence polynomial P (leading
 coefficient first, as bm.cpp prints it) and the dominant-component matrix it was verified on.
 The programs are research/nc4/code/ (krylov_bm.cpp, crt.py, exact_factor.py, verify_poly.cpp,
 strip.py, certify.py); nc-variants builds its grammars with research/nc-variants/code/build.py
-on top of them, and nc-closure with research/nc-closure/code/build_component.py and slipped_counts.py. The argument:
+on top of them, and slipped-counts with research/slipped-counts/code/build_component.py and slipped_counts.py. The argument:
 
   1. A modular minimal recurrence never has higher degree than the rational one, and the saved
      bm.cpp results (2n+10 terms, data/bm_*.txt) give the degrees of P (8043 and 10941 for nc4). So the rational
@@ -29,7 +29,7 @@ on top of them, and nc-closure with research/nc-closure/code/build_component.py 
   62-bit primes, then CRT) and requires the same P. `rebuild` regenerates the dominant components
   from the grammar code and requires them to match SHA256SUMS.
 
-  Times (nc4 / nc-variants / nc-closure): factor seconds each; inputs 4 min / 3 min / 1 min;
+  Times (nc4 / nc-variants / slipped-counts): factor seconds each; inputs 4 min / 3 min / 1 min;
   recurrence 6.5 min / 1 min / seconds (g++, libgmp-dev); rederive 19 min / 4 min / seconds (g++);
   rebuild 21 min / 4 min / 7 min (numpy, scipy).
 
@@ -63,7 +63,7 @@ PROJECTS = {
         ("Blind sum", "blind_sum", "bm_blind_sum.txt", "cyclotomic_blind_sum.json", "blind_sum", 7513, 7506,
          ("build.py", ["blind_sum"], "blind_sum"), "certificate_blind_sum.json"),
     ],
-    "nc-closure": [
+    "slipped-counts": [
         ("Right-only", "right_only", "bm_right_only.txt", "cyclotomic_right_only.json", "right_only", 1761, 1757,
          ("build_component.py", ["right-only"], "right_only"), "certificate_right_only.json"),
         ("Run after next", "run_after_next", "bm_run_after_next.txt", "cyclotomic_run_after_next.json", "run_after_next", 13701, 13697,
@@ -203,8 +203,8 @@ def rebuild(work):
     subprocess.run(["g++", "-O3", "-std=c++17", "bm.cpp", "-o", "bm"], cwd=work, check=True)
     want = dict(reversed(l.split()) for l in open(os.path.join(EXACT(), "SHA256SUMS")) if l.strip())
     for name, tag, _, _, _, _, _, (builder, bargs, btag), _ in RULES():
-        if PROJECT == "nc-closure":     # its code finds the NC4 pipeline by path, so run it in place
-            builder = os.path.join(RESEARCH, "nc-closure", "code", builder)
+        if PROJECT == "slipped-counts":     # its code finds the NC4 pipeline by path, so run it in place
+            builder = os.path.join(RESEARCH, "slipped-counts", "code", builder)
         subprocess.run([sys.executable, builder, *bargs], cwd=work, check=True, capture_output=True)
         built = "slip2.in" if builder.endswith("slipped_counts.py") else f"bm_{btag}.in"
         got = hashlib.sha256(open(os.path.join(work, built), "rb").read()).hexdigest()

@@ -2,7 +2,7 @@
 
 Many of the rules in this repository can be solved exactly by one method: find places where the word splits for good into independent pieces, and list all the pieces that ever occur. If the list is finite, the growth constant follows from it. This page asks **which rules the method solves, and why some answers are so much larger than others.**
 
-The main example is **[slipped counts](SLIPPED_COUNTS.md)**: look-and-say in which the counts slide past the digits. That page has the results and its own proofs. This page explains the cuts behind them and compares other rules.
+The main example is **[slipped counts](../slipped-counts/README.md)**: look-and-say in which the counts slide past the digits. That page has the results and its own proofs. This page explains the cuts behind them and compares other rules.
 
 **What we know**
 
@@ -12,15 +12,15 @@ The main example is **[slipped counts](SLIPPED_COUNTS.md)**: look-and-say in whi
 
 | Page | Contents |
 |---|---|
-| **[Slipped counts](SLIPPED_COUNTS.md)** | The rule, the growth constants and degrees, line and circle |
-| [Very large slips](LARGE_SLIPS.md) | What happens as the slip grows |
-| [Conway's theorem on a circle](CIRCLE_THEOREM.md) | Slip 0 when the ends are joined |
+| **[Slipped counts](../slipped-counts/README.md)** | The rule, the growth constants and degrees, line and circle |
+| [Very large slips](../slipped-counts/LARGE_SLIPS.md) | What happens as the slip grows |
+| [Conway's theorem on a circle](../slipped-counts/CIRCLE_THEOREM.md) | Slip 0 when the ends are joined |
 | [Rules on a circle](CIRCLES.md) | Other neighbour-count rules without ends |
 | [The first searches](FIRST_SEARCHES.md) | Why the earlier method failed, in detail |
 
 ## Cuts
 
-A **cut** is a place where the word can be split for good: from then on the two sides evolve independently. Conway used such places to split look-and-say into his 92 elements. Here a program finds them ([`../nc4/code/ncgen2.py`](../nc4/code/ncgen2.py) for the older rules, [code/slip_search.cpp](code/slip_search.cpp) for slips).
+A **cut** is a place where the word can be split for good: from then on the two sides evolve independently. Conway used such places to split look-and-say into his 92 elements. Here a program finds them ([`../nc4/code/ncgen2.py`](../nc4/code/ncgen2.py) for the older rules, [code/slip_search.cpp](../slipped-counts/code/slip_search.cpp) for slips).
 
 To prove an ordinary cut, evolve a window around it until the same window appears again on both sides. From then on everything repeats. That needs the word around the cut to grow.
 
@@ -52,16 +52,16 @@ If every piece passes, induction on time shows that the assumption holds for eve
 - The lengths agree with the real sequence through generation 60.
 - The growing part has 4,271 states and period 1, with growth constant 1.2124522620.
 - Its length sequence has minimal recurrence of degree exactly 1,761. The recurrence polynomial P has integer coefficients of at most 23 digits; it is Φ₅ (the 5th cyclotomic polynomial) times an irreducible polynomial H of degree 1,757. So **the growth constant is an algebraic number of degree 1,757**, with minimal polynomial H. The argument is the one used for NC4 and the NC variants (see [`scripts/checks/exact_recurrence.py`](../../scripts/checks/exact_recurrence.py)):
-  - modular minimal polynomials at 12 primes ([data/bm_right_only.txt](data/bm_right_only.txt)) show no shorter recurrence exists;
-  - P, found by CRT over 40 primes ([data/exact/](data/exact/)), annihilates the sequence for every t, checked in exact arithmetic by Cayley–Hamilton;
-  - P divides exactly by Φ₅, and the factor degrees of H modulo 10 primes ([data/factorisations/](data/factorisations/)) leave no possible degree for a proper factor ([data/certificate_right_only.json](data/certificate_right_only.json)).
+  - modular minimal polynomials at 12 primes ([data/bm_right_only.txt](../slipped-counts/data/bm_right_only.txt)) show no shorter recurrence exists;
+  - P, found by CRT over 40 primes ([data/exact/](../slipped-counts/data/exact/)), annihilates the sequence for every t, checked in exact arithmetic by Cayley–Hamilton;
+  - P divides exactly by Φ₅, and the factor degrees of H modulo 10 primes ([data/factorisations/](../slipped-counts/data/factorisations/)) leave no possible degree for a proper factor ([data/certificate_right_only.json](../slipped-counts/data/certificate_right_only.json)).
 - The mirror rule gives identical numbers. So do rebuilds with a different sampling seed, a larger sample, or 20 instead of 10 runs recognised on each side of a cut; the last adds 10 states, all outside the growing part. The total number of states depends on such choices. The growing part, growth constant and degree did not.
 
-This first proof used an older form of the rule at the ends of the word. The [slipped counts page](SLIPPED_COUNTS.md#on-a-circle) carries the growth constant over to the overhang rule from 1, to circles and to thousands of other starts. Output of the runs: [data/self_consistent_cuts.txt](data/self_consistent_cuts.txt).
+This first proof used an older form of the rule at the ends of the word. The [slipped counts page](../slipped-counts/README.md#on-a-circle) carries the growth constant over to the overhang rule from 1, to circles and to thousands of other starts. Output of the runs: [data/self_consistent_cuts.txt](../slipped-counts/data/self_consistent_cuts.txt).
 
 ### Other rules
 
-**S = 2 and S = 3** close in the same way, with one self-consistent cut each: see [the proofs](SLIPPED_COUNTS.md#the-proofs-for-s--1-2-and-3).
+**S = 2 and S = 3** close in the same way, with one self-consistent cut each: see [the proofs](../slipped-counts/README.md#the-proofs-for-s--1-2-and-3).
 
 **NC Range** resisted at first, because its frozen stretches repeat in length but not in value: runs 222 separated by single markers in an order that does not repeat. Cutting on the lengths alone closes it, with a growth constant of degree 73. See [NC variants](../nc-variants/README.md#nc-range).
 
@@ -90,7 +90,7 @@ An earlier idea, that a count landing a run away passes information across every
 
     0 v₁ k₁ v₂ k₂ v₃ … kₙ₋₁ vₙ
 
-Each count stands right after the run it describes. Apart from the ends this is look-and-say with the digit written first, and its constant is Conway's. In the language of slipped counts it is a slip of one *back*, which is [the mirror of slip 0](SLIPPED_COUNTS.md#what-matters-is-the-distance).
+Each count stands right after the run it describes. Apart from the ends this is look-and-say with the digit written first, and its constant is Conway's. In the language of slipped counts it is a slip of one *back*, which is [the mirror of slip 0](../slipped-counts/README.md#what-matters-is-the-distance).
 
 *Degree 69.* Add the run's own length: k₁ v₁ (k₁+k₂) v₂ (k₂+k₃) v₃ …. Each number stands between the two runs whose lengths it adds.
 
@@ -98,7 +98,7 @@ Each count stands right after the run it describes. Apart from the ends this is 
 
 ## Rules that look two runs away [Empirical]
 
-Growth estimates from words of about 150 million symbols ([code/two_away_growth.cpp](code/two_away_growth.cpp)). Except for slipped counts, none has a finite list of pieces yet. An early search with one-sided cuts failed, but it also failed on a control that is known to work, so it says little. The [flexible search](code/slip_search.cpp) has not been tried on them.
+Growth estimates from words of about 150 million symbols ([code/two_away_growth.cpp](code/two_away_growth.cpp)). Except for slipped counts, none has a finite list of pieces yet. An early search with one-sided cuts failed, but it also failed on a control that is known to work, so it says little. The [flexible search](../slipped-counts/code/slip_search.cpp) has not been tried on them.
 
 | Before each digit, write | Growth per step |
 |---|---|
@@ -112,7 +112,7 @@ Growth estimates from words of about 150 million symbols ([code/two_away_growth.
 
 ## Older names in the programs
 
-The first programs were written before the overhang rule was chosen. They call the rules by which neighbour they read, and they add 1 to every count of a one-neighbour rule so that no digit is 0. That [only renames the digits](SLIPPED_COUNTS.md#older-files): subtract 1 from every symbol to get the words on this page.
+The first programs were written before the overhang rule was chosen. They call the rules by which neighbour they read, and they add 1 to every count of a one-neighbour rule so that no digit is 0. That [only renames the digits](../slipped-counts/README.md#older-files): subtract 1 from every symbol to get the words on this page.
 
 | In code and data | On this page |
 |---|---|
@@ -128,16 +128,16 @@ The first programs were written before the overhang rule was chosen. They call t
 
 | Script | What it shows | Time |
 |---|---|---|
-| [code/self_consistent_cuts.py](code/self_consistent_cuts.py) | S = 1 and its mirror by self-consistent cuts, with the check (`right-only`, `left-only-vf`); `range` is an early attempt at NC Range, kept for the record | 7 min each |
-| [code/build_component.py](code/build_component.py) | Rebuilds the S = 1 grammar and writes its growing part for the exact-recurrence checks | 6 min |
+| [code/self_consistent_cuts.py](../slipped-counts/code/self_consistent_cuts.py) | S = 1 and its mirror by self-consistent cuts, with the check (`right-only`, `left-only-vf`); `range` is an early attempt at NC Range, kept for the record | 7 min each |
+| [code/build_component.py](../slipped-counts/code/build_component.py) | Rebuilds the S = 1 grammar and writes its growing part for the exact-recurrence checks | 6 min |
 | [code/toward_side.py](code/toward_side.py) | Exact growth polynomials of degrees 71 and 69 | 3–6 min |
 | [code/family.py](code/family.py) | The six rules and their mirrors | 30 min |
 | [code/two_away_growth.cpp](code/two_away_growth.cpp) | Growth estimates for rules that look two runs away | 2 min |
 
-The programs for slipped counts are listed on [their page](SLIPPED_COUNTS.md#reproducing), and those for frozen regions with [the first searches](FIRST_SEARCHES.md#reproducing).
+The programs for slipped counts are listed on [their page](../slipped-counts/README.md#reproducing), and those for frozen regions with [the first searches](FIRST_SEARCHES.md#reproducing).
 
-[code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from.
+[code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and the programs for S = 1 need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from.
 
-The S = 1 proof is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
+The S = 1 proof is the manual-run check `slipped-counts-self-consistent-cuts`. Its exact recurrence is checked by `slipped-counts-exact-factor` (every push) and `slipped-counts-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 
 [Back to the research index](../README.md)
