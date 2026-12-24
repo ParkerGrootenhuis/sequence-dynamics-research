@@ -1,6 +1,6 @@
 # The endless source in one dimension
 
-**Status: draft proof, not independently reviewed.** The limit and the proof route were proposed by ChatGPT in [issue 56](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/56); Claude tried to falsify them, completed the proof and wrote the tests. Unlike the [two-dimensional proof](LIMIT_PROOF.md), this one uses no published theorem.
+**Status: a new proof of a known result; draft, not independently reviewed.** The leading formula and the two regions were found by Jérôme Durand-Lose in the 1990s; see [related work](#related-work). An earlier version of this page did not know that. The limit in this form and the proof route were proposed by ChatGPT in [issue 56](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/56); Claude tried to falsify them, completed the proof and wrote the tests. Unlike the [two-dimensional proof](LIMIT_PROOF.md), this one uses no published theorem.
 
 ## Statement
 
@@ -22,7 +22,7 @@ and
 
 **It never catches up with the settled pile.** Stop the source after `t` steps and let everything settle. The result reaches `√(2t)`, up to a bounded error. So the running pile reaches only `A/√2 = cos(π/8) ≈ 92.4%` as far, for ever. In two dimensions the ratio tends to 1. The difference is the clock: in two dimensions sites away from the source topple ever more rarely, like 1/ln n, and small patches have time to settle. In one dimension a site at a given fraction of the reach goes on toppling at a fixed average rate, and patches never have that time.
 
-**[Empirical] Much closer than proved.** For every `n` up to 5,000, `a₁(n)` differs from `(2 − √2)n²` by less than 3; for example a₁(5000) = 14,644,662, against 14,644,660.9. Whether the difference stays bounded is open. The proof gives only the leading term.
+**[Empirical] Much closer than proved.** For every `n` up to 5,000, `a₁(n)` differs from `(2 − √2)n²` by less than 3; for example a₁(5000) = 14,644,662, against 14,644,660.9. The proof on this page gives only the leading term. **The arrival times have since been found exactly**, and the difference grows like ln n, without bound: see [exact arrival times](LINE_EXACT.md).
 
 ## 1. The rule in terms of topple counts
 
@@ -157,6 +157,8 @@ These are finite tests. They support the theorem and do not prove it.
 
 ## Related work
 
-Densities 1 and 2 are known to be special for parallel toppling on a ring: there the activity jumps between 0, ½ and 1 ([Dall'Asta, *Exact solution of the one-dimensional deterministic fixed-energy sandpile*](https://arxiv.org/abs/cond-mat/0601267)). The two regions here sit exactly at those densities. Two searches found no earlier statement of the limit with a source, and no OEIS entry for a₁(n); they were not exhaustive, and no priority is claimed.
+**Durand-Lose** studied stacks of sand that receive one grain on the first stack at every step ([1996](https://www.complex-systems.com/abstracts/v10_i03_a03/), [1998](https://doi.org/10.1016/S0304-3975(97)00073-X)). The differences between neighbouring stacks follow exactly the rule of this page ([shown here](LINE_EXACT.md#what-was-known-before)). He found the two regions, with lengths in the ratio √2, and the length √((2+√2)n/2) after n grains, which is `A√t`. So the theorem above is his in substance. His papers sketch the proof and refer to his thesis for the rest; they were read through automated summaries, and the thesis not at all. The comparison with the settled pile is not known to be in his papers.
+
+Densities 1 and 2 are known to be special for parallel toppling on a ring: there the activity jumps between 0, ½ and 1 ([Dall'Asta, *Exact solution of the one-dimensional deterministic fixed-energy sandpile*](https://arxiv.org/abs/cond-mat/0601267)). The two regions here sit exactly at those densities. The searches made found no OEIS entry for a₁(n); they were not exhaustive.
 
 [Back to the sandpile page](README.md)

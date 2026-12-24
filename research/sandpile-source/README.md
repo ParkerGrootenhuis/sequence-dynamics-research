@@ -199,7 +199,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
 - What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?
 
-**In one dimension** the same question has a complete answer: a₁(n) ~ (2 − √2) n², and the running pile stays about 7.6% short of the settled one for ever. See [the endless source on a line](ONE_DIMENSION.md) [Theorem, draft proof].
+**In one dimension** the same question has a complete answer. The leading term, a₁(n) ~ (2 − √2) n², goes back to Durand-Lose in the 1990s, and the running pile stays about 7.6% short of the settled one for ever: see [the endless source on a line](ONE_DIMENSION.md). There is even an [exact formula for every arrival time](LINE_EXACT.md), governed by Pell's equation [Theorem, draft proof].
 
 **In three or more dimensions** the running pile has the classic pile's limit, as in two, and a_d(n) grows like a constant times nᵈ. See [every dimension d ≥ 2](ALL_DIMENSIONS.md) [Theorem, draft proof].
 
@@ -216,11 +216,12 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
 | [code/local_settling.cpp](code/local_settling.cpp), [code/check_walk_estimates.py](code/check_walk_estimates.py) | The settling-time bound and the random-walk estimates used in the limit proof | seconds |
 | [code/three_dimensions.cpp](code/three_dimensions.cpp) | The [all-dimensions page](ALL_DIMENSIONS.md) in three dimensions | 2 min |
+| [code/line_exact.py](code/line_exact.py), [code/line_walkers.cpp](code/line_walkers.cpp) | The [exact arrival times](LINE_EXACT.md) on a line | 3 s; 2 min |
 | [code/one_dimension.cpp](code/one_dimension.cpp) | Every claim of the [one-dimensional page](ONE_DIMENSION.md) | 1 min |
 | [code/remaining_topples.cpp](code/remaining_topples.cpp) | The most topples any square still owes, and the inequality behind the corollary | 5 min |
 | `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100), `sandpile-one-dimension` and `sandpile-three-dimensions` (distances up to 20), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100), `sandpile-one-dimension`, `sandpile-line-exact` and `sandpile-three-dimensions` (distances up to 20), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)
