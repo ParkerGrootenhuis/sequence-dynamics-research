@@ -179,7 +179,7 @@ On the axis there is a **gateway**, where two curved wings pinch together and wa
 **[Theorem, draft proof] The limit is the classic one.** Shrunk to size 1, the endless-source pile converges to the same picture as the classic pile. The [proof](LIMIT_PROOF.md) in brief:
 
 1. The endless-source pile is never ahead of the classic one, because settling only adds topples.
-2. A patch of fixed size has finitely many arrangements, so it settles within a time that does not depend on the size of the whole pile.
+2. A patch of radius K settles within a constant times K⁴ steps, however large the whole pile is.
 3. Away from the source, topples get rarer as the pile grows, like 1/ln n. A patch that stayed far from settled would have to topple at a fixed rate. So in the limit every patch is settled.
 4. The classic limit is the least one in which every patch is settled. The endless-source limit is therefore at least the classic one, and by 1 at most.
 5. The classic pile has no long thin arms, so the distance reached converges as well as the picture.
@@ -197,7 +197,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
 - What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?
 
-Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). A short search did not find this endless-source version treated; it was not a thorough one.
+Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). The closest earlier result found is by [Sadhu and Dhar](https://arxiv.org/abs/0909.3192): with a sink beside the point where grains are added, and full settling after every grain, the diameter grows like √(N/ln N), which is the same law as n² ln n here. A search did not find the endless-source version, which never settles; [more on related work](LIMIT_PROOF.md#related-work).
 
 ## Reproducing
 
@@ -208,9 +208,10 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `g++ -O3 -march=native -std=c++17 -o edge code/edge.cpp && ./edge 800` | The edge formula for every ring, the depths and the outline | 5 min |
 | `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
 | `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
+| [code/local_settling.cpp](code/local_settling.cpp), [code/check_walk_estimates.py](code/check_walk_estimates.py) | The settling-time bound and the random-walk estimates used in the limit proof | seconds |
 | `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling` and `sandpile-walk-estimates`, on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)

@@ -1,0 +1,11 @@
+K=2 sites=13 longest settle 12 (from all 7s: 9) most topplings 59 bound 205  J/K^2=3.00
+K=4 sites=49 longest settle 37 (from all 7s: 29) most topplings 596 bound 2144  J/K^2=2.31
+K=6 sites=113 longest settle 81 (from all 7s: 56) most topplings 2787 bound 9690  J/K^2=2.25
+K=8 sites=197 longest settle 141 (from all 7s: 92) most topplings 7771 bound 27925  J/K^2=2.20
+K=12 sites=441 longest settle 303 (from all 7s: 198) most topplings 36421 bound 130426  J/K^2=2.10
+K=16 sites=797 longest settle 514 (from all 7s: 348) most topplings 113842 bound 403083  J/K^2=2.01
+K=24 sites=1793 longest settle 1130 (from all 7s: 765) most topplings 554475 bound 1961094  J/K^2=1.96
+K=32 sites=3209 longest settle 2041 (from all 7s: 1355) most topplings 1747132 bound 6115552  J/K^2=1.99
+K=48 sites=7213 longest settle 4196 (from all 7s: 3016) most topplings 8660706 bound 30307223  J/K^2=1.82
+violations 0
+PASSED

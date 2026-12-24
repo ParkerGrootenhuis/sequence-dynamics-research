@@ -2,7 +2,9 @@
 
 **Status: draft proof, not independently reviewed.** Written and tested by the same AI agent. It relies on two
 published results, listed under "Inputs", which were consulted through summaries rather than read line by line.
-Step 4 is the part most in need of a second reader.
+Step 4 is the part most in need of a second reader. Revised after the review notes in
+[issue 48](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/48), which contributed the bound in Lemma 3
+and pointed out where Steps 6 and 7 were too brief.
 
 ## Statement
 
@@ -22,14 +24,18 @@ Equivalently, if `N` grains dropped on one square reach distance `n`, then `C = 
 
 ## Inputs
 
-- **(I1)** Pegden–Smart, *Convergence of the Abelian sandpile* (arXiv:1105.0111), in the form (1.3) of
-  Levine–Pegden–Smart, *Apollonian structure in the Abelian sandpile* (arXiv:1208.4839). With
-  `Φ(x) = −(1/2π) ln|x|`, the scaled classic topple counts converge locally uniformly off 0 to
-  `V¹ = w + Φ`, where `w` is the least continuous function on R² with `w ≥ −Φ` and `D²(w+Φ) ∈ Γ̄`
-  in the viscosity sense. Here `Γ` is the set of symmetric `A` for which some `g: Z² → Z` has
-  `Δg ≤ 3` and `g(y) ≥ ½ yᵀAy`. `Γ` is closed downward.
-  At the origin `Φ = +∞`, so no smooth function touches `w+Φ` from below there, and the condition is only a
-  condition off 0.
+- **(I1)** *The classic limit.* Put `Φ(x) = −(1/2π) ln|x|`.
+  - *Convergence.* Pegden–Smart, *Convergence of the Abelian sandpile* (arXiv:1105.0111), Theorem 4.2: after the
+    discrete fundamental solution is subtracted, the scaled topple counts converge **locally uniformly**, for the
+    full sequence, to some `w ∈ C(R²)`. So the scaled counts converge locally uniformly off 0 to `V¹ = w + Φ`.
+    The scaled *heights* converge only weak-*, that is, as local averages. This proof uses only the topple counts.
+  - *Description.* Levine–Pegden–Smart, *Apollonian structure in the Abelian sandpile* (arXiv:1208.4839), (1.3):
+    `w` is the least continuous function on R² with `w ≥ −Φ` and `D²(w+Φ) ∈ Γ̄`. By their Section 2.3 the last
+    condition means: whenever a smooth `φ` touches `w+Φ` from below at `x`, `D²φ(x) ∈ Γ̄`.
+  - *The set.* By their (1.1), `Γ` is the set of symmetric `A` for which some `g: Z² → Z` has `Δg ≤ 3` and
+    `g(y) ≥ ½ yᵀAy` at **every** `y`, with no linear or error term. `Γ` is closed downward.
+  - *At the origin* `Φ = +∞`, so no smooth function touches `w+Φ` from below there, and the condition is only a
+    condition off 0. The paper does not say this in so many words.
 - **(I2)** Levine–Peres, *Strong spherical asymptotics* (arXiv:0704.0688), Theorem 4.1 with no holes. The
   classic pile of `πr²` grains covers the ball of radius `r/√3 − c` and stays in the ball of radius
   `r/√(2−ε) + c`.
@@ -110,25 +116,48 @@ about `x₀`, not containing 0, the difference is at least `2η > 0` on `∂B`.
 So for large `M` the minimum of `U_M − ψ` over `B × [τ₁,τ₂]` is at a lattice point `x_M` a fixed distance
 inside `B`, at a time `t_M` whose `τ` exceeds `τ₁` by a fixed amount.
 
-*One small patch.* Fix `K`. Let `J = J(K)` be the longest time a disc of radius `K`, with heights in `0..7` and
-nothing toppling outside it, takes to settle. There are finitely many starting heights and each settles, so
-`J` is finite and **does not depend on `M`**. Let `t' = t_M − J`. From `u_{t'}` topple only in the disc of
-radius `K` about `x_M`, until it settles at a function `g`. Then `u_{t'} ≤ g`, `Δg ≤ 3` in the disc, and Lemma 1
-gives `g ≤ u_{t_M}`. Since `(x_M,t_M)` is a minimum over space and time,
+(The minimum is taken over lattice points and whole steps, so no interpolation is involved.)
+
+**Lemma 3 (a patch settles quickly).** Let `B_K` be the lattice disc `|y| ≤ K`, with heights at most 7, and let
+only sites of `B_K` topple, in parallel. Then it settles within
+
+    J(K) ≤ (7/4) |B_K| (K+1)² = O(K⁴)   steps.
+
+*Proof.* Let `P(s) = Σ_{y∈B_K} s(y) ((K+1)² − |y|²)`. The weight has discrete Laplacian exactly −4, and it is
+nonnegative at every neighbour of `B_K`, since those have `|y| ≤ K+1`. A topple at `y ∈ B_K` changes `P` by −4 if all
+four neighbours are counted, and by at most −4 when those outside `B_K` are left out. Topples in one step add up.
+At the start `P ≤ 7 |B_K| (K+1)²`, and `P ≥ 0` always. So there are at most `P/4` topples, and each step before the
+end has at least one. ∎
+
+*One small patch.* Let `K = K_M = ⌊(ln M)^{1/5}⌋`, so `K → ∞` slowly, and `t' = t_M − J(K)`. For large `M` this is
+still after `τ₁T(M)`, since `J(K)/T(M) → 0`. From `u_{t'}`, topple only in the disc of radius `K` about `x_M`, until it
+settles at a function `g`. Then `u_{t'} ≤ g`, `Δg ≤ 3` in the disc, and Lemma 1 gives `g ≤ u_{t_M}`. Since
+`(x_M,t_M)` is a minimum over space and time, for `|y| ≤ K+1`
 
     g(x_M+y) ≥ u_{t'}(x_M+y)
-             ≥ u_{t_M}(x_M) + M[φ((x_M+y)/√M) − φ(x_M/√M)] − M J k'/T(M)
-             ≥ g(x_M) + p·y + ½ yᵀA_M y − o(1),      |y| ≤ K.                     (2)
+             ≥ u_{t_M}(x_M) + M[φ((x_M+y)/√M) − φ(x_M/√M)] − M J(K) k'/T(M)
+             ≥ g(x_M) + p·y + ½ yᵀA_M y − o(1),                                  (2)
 
-(`x_M` is in lattice units, `A_M = D²φ(x_M/√M)`, `p` depends on `M`.) **The time term is
-`O(M/T(M)) = O(1/ln M)`, so it vanishes.** This is the one place where the slow clock is used.
+where `A_M = D²φ(x_M/√M)` (`x_M` is in lattice units) and `p` depends on `M`. The `o(1)` has two parts. Taylor's
+formula for `φ` costs `O(K³/√M)`. **The time term costs `O(M K⁴/T(M)) = O(K⁴/ln M)`, which tends to 0 by the
+choice of `K`.** This is the one place where the slow clock is used.
 
-*Passing to the plane.* `h(y) = g(x_M+y) − g(x_M) − ⌊p⌋·y` is integer valued, `h(0) = 0`, `Δh ≤ 3`, and is
-bounded below by (2). It is bounded above at each `y` too: if `h(y)` is bounded, `Δh(y) ≤ 3` and the lower
-bounds at three neighbours bound the fourth. So we may let `M → ∞` and then `K → ∞` along a subsequence and
-get `h: Z² → Z` with `Δh ≤ 3` and `h(y) ≥ q·y + ½ yᵀAy`, `q ∈ [0,1]²`, `A = D²φ(x*)` for some `x* ∈ B`. For
-`ε > 0`, `h` plus a large integer constant is at least `½ yᵀ(A−εI)y`, so `A − εI ∈ Γ` and `A ∈ Γ̄`. Shrinking
-`B` to `x₀` gives `D²φ(x₀) ∈ Γ̄`. ∎
+*Passing to the plane.* Put `h_M(y) = g(x_M+y) − g(x_M) − ⌊p⌋·y`, rounding `p` down in each coordinate. It is integer
+valued, `h_M(0) = 0`, `Δh_M ≤ 3` for `|y| ≤ K`, and by (2)
+
+    h_M(y) ≥ {p}·y + ½ yᵀA_M y − o(1),    {p} ∈ [0,1)².
+
+At each fixed `y` these numbers are bounded below, uniformly in `M`. They are bounded above too, by induction on the
+distance from 0: `Δh_M(y) ≤ 3` says that the four neighbours of `y` add up to at most `3 + 4h_M(y)`, and three of them
+are bounded below. So along a subsequence `h_M(y)` is eventually constant for every `y`, `{p} → q`, and
+`x_M/√M → x* ∈ B`. The limit `h: Z² → Z` satisfies, at **every** `y ∈ Z²`,
+
+    Δh(y) ≤ 3    and    h(y) ≥ q·y + ½ yᵀAy,    A = D²φ(x*).
+
+*Matching the definition of `Γ`.* That definition allows no linear term. Let `ε > 0`. For all `y`,
+`q·y + ½ε|y|² ≥ −|q|²/(2ε) ≥ −1/ε`. So the integer function `h + ⌈1/ε⌉` is at least `½ yᵀ(A−εI)y` everywhere, and its
+Laplacian is still at most 3. Hence `A − εI ∈ Γ` for every `ε > 0`, and `A ∈ Γ̄`. Shrinking `B` to `x₀` gives
+`D²φ(x₀) ∈ Γ̄`. ∎
 
 ## Step 5. Identifying the limit
 
@@ -142,34 +171,67 @@ for the whole sequence. This is the first part of the Theorem.
 Convergence of the picture does not by itself give convergence of the classic pile's *reach*: thin arms
 where the topple count is `o(M)` must be excluded.
 
-**Lemma 3.** Let `A = {V_M ≥ 1}`, `F ⊂ A` finite. The final pile holds at least `2|F|` grains on `F` and its
+**Lemma 4.** Let `A = {V_M ≥ 1}`, `F ⊂ A` finite. The final pile holds at least `2|F|` grains on `F` and its
 neighbours.
 
 *Proof.* Put the topples in an order. Each edge `{x,y}` meeting `F` has an endpoint that stopped first (or never
 toppled). The other endpoint's last topple sends it a grain along that edge, which stays. Different edges
 give different grains, and at least `4|F|/2` edges meet `F`. ∎
 
-**Lemma 4.** There is `c > 0` such that if `V_M(z) ≥ 1` and `1 ≤ r ≤ |z|/2`, then `max V_M ≥ c r²` over the
-sites within `r` of `z`.
+**Lemma 5 (two standard estimates).** Let `B_ρ = {y : |y| < ρ}`, let `∂B_ρ` be its outer neighbours (so
+`ρ ≤ |y| < ρ+1`), and stop simple random walk from 0 when it first steps onto `∂B_ρ`. Let `H_ρ(w)` be the chance that
+it stops at `w`, and `G_ρ(y)` the expected number of visits to `y` before that. There are `C₀, c₀ > 0` such that for
+all `ρ ≥ 1`: (a) `H_ρ(w) ≤ C₀/ρ`; (b) `G_ρ(y) ≥ c₀` for `|y| ≤ ρ/2`.
 
-*Proof.* `V = V_M` is subharmonic off 0, since heights are nonnegative and the ground starts empty. Suppose
-`V(z') = h ≥ 1` and `V < 2h` on the ball `B_ρ(z')`, which omits 0. The mean value inequality on
-`B_{ρ/3}(z')` bounds `h` by a constant times the average of `V`, so `V ≥ 1` on at least `c₁ρ²` of its sites. By
-Lemma 3 there are at least `2c₁ρ²` grains in `B_{ρ/2}(z')`. The Green function of `B_ρ(z')` is bounded below
-there, so `max_{B_ρ} V ≥ h + c₂ρ²`, which forces `ρ² < h/c₂`. (Bounded `ρ` is absorbed in the constant, as
-`h ≥ 1`.) So `V` doubles within distance `C√h`. Starting from `h = 1`, it reaches `H` within distance
-`C(1 + √2 + √4 + … + √H) ≤ C'√H`. ∎
+*Proof.* `G_ρ(y)` is also the expected number of visits to 0 by the walk from `y`, by symmetry. Since `a` is harmonic
+off 0 and jumps by one visit at 0, `G_ρ(y) = E_y[a(stopping point)] − a(y)`. All stopping points
+have norm in `[ρ, ρ+1)`, and `a(x) = (2/π) ln|x| + κ + O(|x|⁻²)`. (a) The walk reaches `w` from a neighbour `y` with
+`|y| ≥ ρ−1`, where `G_ρ(y) = O(1/ρ)`, and `H_ρ(w)` is a quarter of the sum of `G_ρ` over such `y`. (b) For
+`ρ/2 − 1 ≤ |y| ≤ ρ/2`, `G_ρ(y) ≥ (2/π) ln 2 − O(1/ρ)`. Inside, `G_ρ` is superharmonic, so its minimum over
+`|y| ≤ ρ/2` is taken at a site with a neighbour outside, which lies in that layer. The finitely many small `ρ` only change the constants. ∎
 
-So if the classic pile reached `(r̄+ε)√M` for infinitely many `M`, Lemma 4 with `r = ε√M/4` would give points of
-sup norm at least `r̄ + ε/2` where `V¹ > 0`, against the definition of `r̄`. Points with `V¹ > 0` are reached
-for large `M`. So the classic reach is `(r̄ + o(1))√M`.
+**Lemma 6 (doubling).** There is `C₁` such that if `V = V_M` has `V(z) = h ≥ 1`, and the origin is farther than `C₁√h`
+from `z`, then `V ≥ 2h` at some site within `C₁√h` of `z`.
+
+*Proof.* Let `ρ ≥ 8` be an integer with `|z| > ρ+1`, and suppose `V < 2h` at every site within `ρ+1` of `z`. Off 0,
+`V` is subharmonic, since heights are nonnegative and the ground starts empty.
+
+- *Many toppled sites.* Let `σ = ⌊ρ/2⌋ − 2 ≥ 2`. For each whole `r` with `σ/2 ≤ r ≤ σ`, subharmonicity and Lemma 5(a)
+  give `r h ≤ C₀ Σ V(w)`, summed over sites with `r ≤ |w−z| < r+1`. Adding up over `r`, `h σ²/4 ≤ C₀ Σ V(w)` over
+  `|w−z| < σ+1`. Each term is below `2h`, so `V ≥ 1` on at least `σ²/(8C₀)` of these sites.
+- *Many grains.* By Lemma 4 at least `σ²/(4C₀)` grains lie on those sites and their neighbours, all within `ρ/2` of `z`.
+- *So `V` rises.* Stop the walk from `z` on `∂B_ρ(z)`. Then
+  `E[V(stopping point)] = h + ¼ Σ_y G_ρ(y−z) s(y) ≥ h + c₀σ²/(16C₀)`. The left side is below `2h`.
+
+So `c₀σ²/(16C₀) < h`. Since `σ` is at least a fixed fraction of `ρ`, this gives `ρ ≤ C√h`, where we may take `C ≥ 8`.
+Now let `C₁ = C + 2` and `ρ = ⌊C√h⌋ + 1`. Then `ρ ≥ 8` and, as `h ≥ 1`, `ρ + 1 ≤ C₁√h`. This `ρ` breaks the
+inequality, so `V ≥ 2h` somewhere within `ρ+1` of `z`. ∎
+
+**Lemma 7 (no thin arms).** There is `c > 0` such that if `V_M(z) ≥ 1` and `1 ≤ r ≤ |z|/2`, then `V_M ≥ c r²` at some
+site within `r` of `z`.
+
+*Proof.* Let `C₂ = C₁/(1 − 2^{−1/2})` and `H = (r/C₂)²`. Start at `z₀ = z` and apply Lemma 6 repeatedly, giving sites
+`z₁, z₂, …` with heights `h_{i+1} ≥ 2h_i`. Stop at the first `h_m ≥ H`. The heights before it, read backwards, are below
+`H, H/2, H/4, …`, however much each step overshoots. So all steps together have length at most
+`C₁(√H + √(H/2) + √(H/4) + …) = C₂√H = r`. In particular every disc searched stays within `r` of `z`, so it misses the
+origin, which is at distance at least `2r`. The process stops, because `V_M` is bounded. So `V_M(z_m) ≥ H = r²/C₂²`. ∎
+
+**The reach.** Say that the classic pile *reaches* `n` if some site of sup norm `n` receives sand, which is the same as
+some site of sup norm `n−1` toppling. Suppose it reached `(r̄+ε)√M` for infinitely many `M`. Lemma 7 with `r = ε√M/4`,
+about a toppled site next to the farthest one, gives a site of sup norm at least `(r̄ + ε/2)√M` with `V_M ≥ c'M`. By
+uniform convergence `V¹ > 0` at some point of sup norm at least `r̄ + ε/2`, against the definition of `r̄`. In the other
+direction, points with `V¹ > 0` topple for large `M`. So the classic reach is `(r̄ + o(1))√M`.
 
 ## Step 7. The growth law
 
-- *Lower bound.* `u_t ≤ v_t`, so when the source pile reaches `n`, the classic pile does too:
-  `M ≥ (1−o(1)) n²/r̄²`.
-- *Upper bound.* Let `M = (1+ε)n²/r̄²`. By Step 5 `U_M(·,1) > 0` near some point of sup norm over `n/√M`. So the
-  source pile has reached `n` by time `T(M)`.
+`T(M)` is nondecreasing and unbounded, so for each `n` there is an `M` with `T(M) ≤ a(n) < T(M+1)`.
+
+- *Lower bound.* At step `a(n)` some site of sup norm `n` holds sand, so a site of sup norm `n−1` has toppled. Since
+  `u_{a(n)} ≤ v_{a(n)} ≤ v_{T(M+1)} = V_{M+1}` (Lemmas 1 and 2), that site has toppled in the classic pile of `M+1` grains
+  too, which therefore reaches `n`. By Step 6, `M+1 ≥ (1−o(1)) n²/r̄²`, and `a(n) ≥ T(M)`.
+- *Upper bound.* Let `ε > 0` and now `M = ⌈(1+ε)n²/r̄²⌉`. Then `n/√M ≤ r̄/√(1+ε) < r̄`, so `V¹ > 0` at some point of sup
+  norm larger than `n/√M`. By Step 5 a site of sup norm at least `n` has toppled in the source pile by step `T(M)`. So
+  `a(n) ≤ T(M)`.
 
 With `T(M) = (M/4π) ln M + O(M)` and `ln M = 2 ln n + O(1)`, `a(n) ~ n² ln n / (2π r̄²)`. Finally (I2) with
 `M = πr²` gives `1/(3π) ≤ r̄² ≤ 1/(2π)`, that is `1 ≤ C ≤ 3/2`. ∎
@@ -183,9 +245,11 @@ With `T(M) = (M/4π) ln M + O(M)` and `ln M = 2 ln n + O(1)`, `a(n) ~ n² ln n /
 |---|---|---|
 | Heights ≤ 7, `u ≤ v` | n = 50, 100, 200, 300 | 0 |
 | Lemma 2 | 60 piles, up to 3,000 grains | 0 |
+| Lemma 3 (patches settle) | 1,440 patches, K = 2 to 48 | 0 |
+| Lemma 5 | every radius up to 60: `ρH ≤ 0.30`, `G ≥ 0.44` | 0 |
 | Patch comparison (Step 4) | 60 patches for each K = 6, 12, 24 at each n with room for them | 0 |
-| Lemma 3 | 10,682 random discs; least ratio 2.200 | 0 |
-| Lemma 4 | all rim sites with count 1 to 3 in one eighth; least ratio 1.07 | 0 |
+| Lemma 4 | 10,682 random discs; least ratio 2.200 | 0 |
+| Lemma 7 | all rim sites with count 1 to 3 in one eighth; least ratio 1.07 | 0 |
 
 Expected trends, also seen from n = 100 to n = 300:
 
@@ -193,13 +257,32 @@ Expected trends, also seen from n = 100 to n = 300:
 - largest gap `v − u` over the mass, beyond 0.1n: 0.0039 → 0.0034 → 0.0030;
 - mass of `u` over mass of `v`: 1.0067 → 1.0049 → 1.0041.
 
+Lemma 3 is generous: the slowest patches found settled in about `2K²` steps for larger `K`, not `K⁴`
+([data/local_settling.txt](data/local_settling.txt)).
+
 These are finite tests. They support the lemmas and prove nothing about the limit.
 
 ## Not shown
 
 - The value of `C`. The classic pile of 2,097,152 grains reaches 526, giving 1.206, still rising
   ([data/classic_reach.txt](data/classic_reach.txt)).
-- Any rate of convergence. `J(K)` is only known to be finite, so the proof gives none.
+- Any rate of convergence. Lemma 3 bounds how long a patch takes, but passing to the limit in Step 4 and the classic
+  limit itself come with no rate.
 - The time for the whole pile to settle. The proof does not need it.
+
+## Related work
+
+A search for this result found no earlier proof of it. The search was not exhaustive. The nearest work found:
+
+- **Sadhu and Dhar**, *Pattern formation in growing sandpiles with multiple sources or sinks* (J. Stat. Phys. 138,
+  2010, [arXiv:0909.3192](https://arxiv.org/abs/0909.3192)), study piles that settle fully after every added grain. With a sink site next to
+  the point of addition, they find that the diameter grows like `√(N/ln N)` for `N` added grains. Stopping our source
+  gives a pile of that kind: `v_t` is what `t` grains dropped on each of the four neighbours of a sink settle to. So the order
+  `n² ln n` for the *settled* pile is in essence theirs, and the `ln n` has the same cause. New here, as far as the
+  search shows, is the pile that is never given time to settle, and the limit theorem with its constant.
+- **Bou-Rabee**, *A shape theorem for exploding sandpiles* ([arXiv:2102.04422](https://arxiv.org/abs/2102.04422)), also follows parallel
+  toppling while it is under way, and also compares it with toppling in which some sites are frozen, as in Step 4. The
+  setting is different: a background so full that the pile spreads at a constant speed.
+- **Pegden and Smart**, and **Levine, Pegden and Smart**, as under Inputs. Their results concern the settled pile.
 
 [Back to the sandpile page](README.md)
