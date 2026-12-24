@@ -28,18 +28,44 @@ def shares():
     return p, [x/(L - 1 + 2*x) for x in p]
 
 
-def pairs_from_curve():
-    """The shares x of 11 and y of 22 among neighbouring counts, for a mirror-symmetric steady state."""
-    x, y = sp.symbols('x y')
-    p, q = shares()
+def pairs():
+    """Shares of 11 and 22 among neighbouring counts at any steady state (formulas: ChatGPT, issue 76)."""
+    q = shares()[1]
+    x = (L*s*(1 - 2*q[1]) + (L - 1)*q[1])/(q[0] + (L - 1)*q[1])
+    return x, (L - 1)*(x - 1) + 2*L*s
+
+
+def two_count_model():
+    """The one equation that holds only in the model with two counts tracked: 22 by the Markov rule.
+    Counts are taken mirror-symmetric, as they are in the model's steady state."""
+    p, _ = shares()
+    x, y = pairs()
     c13 = (p[0] - x - p[1] + y + s)/2
     c = [[x, p[0] - x - c13, c13], [p[0] - x - c13, y, s - c13], [c13, s - c13, 0]]
     gap = [(L - 1)/(L - 1 + 2*z) for z in p]          # share of neighbouring digits {a, b} missing this symbol
-    e3 = L*s - x*q[0] - y*q[1]
-    e11 = L*x - sum(gap[3-a-b]*(p[3-a-b] - c[a][3-a-b]) for a, b in PAIRS)
-    sol = sp.solve([sp.numer(sp.together(e3)), sp.numer(sp.together(e11))], [x, y], dict=True)[0]
-    markov = L*y - sum(gap[3-a-b]*(p[a] - c[a][a])*c[a][b]/p[a] for a, b in PAIRS)   # only this one is a model
-    return sol[x], sol[y], markov.subs(sol)
+    return L*y - sum(gap[3-a-b]*(p[a] - c[a][a])*c[a][b]/p[a] for a, b in PAIRS)
+
+
+def count_and_digit_pairs(C, V, K):
+    dense = np.zeros(3**K)
+    dense[(sl.digit_words(K) * sl.code(K)).sum(1)] = V
+    return [z.reshape(9, -1).sum(1).reshape(3, 3) for z in (C, dense)]
+
+
+def lopsided(starts=60, K=4):
+    """Largest errors over random starts: digit pairs unsymmetric after one step; the equations for 11 and for 3
+    in the step after that; and how unsymmetric the count pairs were."""
+    rng, worst = np.random.default_rng(5), np.zeros(4)
+    for n in range(starts):
+        step = sl.Step(K)
+        C, V, _ = step(*sl.random_start(K, rng, (.1, .5, 1)[n % 3]))
+        c, d = count_and_digit_pairs(C, V, K)
+        C, V, g = step(C, V)
+        new = count_and_digit_pairs(C, V, K)[0]
+        p, q, both = c.sum(1), d.sum(1), np.diag(c)
+        worst = np.maximum(worst, [abs(d - d.T).max(), abs(g*new[0, 0] - ((1 - 2*q)*(p + both)).sum()),
+                                   abs(g*new[2].sum() - (q*both).sum()), abs(c - c.T).max()])
+    return worst
 
 
 def growth_root(poly, near):
@@ -58,20 +84,21 @@ def check():
     test('the curve follows from the mean count and the digit shares',
          sp.expand(sp.numer(sp.together(sum(q) - 1)) - CURVE) == 0 or sp.expand(sp.numer(sp.together(sum(q) - 1)) + CURVE) == 0)
     test('the curve is irreducible over the rationals', len(sp.factor_list(CURVE)[1]) == 1)
-    X, Y, markov = pairs_from_curve()
+    X, Y = pairs()
+    markov = two_count_model()
     for K in (4, 6):
         C, V, g = sl.steady(K)
-        dense = np.zeros(3**K)
-        dense[(sl.digit_words(K) * sl.code(K)).sum(1)] = V
-        c, v = [z.reshape(9, -1).sum(1).reshape(3, 3) for z in (C, dense)]
+        c, v = count_and_digit_pairs(C, V, K)
         pc, qc, at = c.sum(1), v.sum(1), {L: g, s: c[2].sum()}
-        third = lambda a, b: 3 - a - b
         errors = [pc @ [1, 2, 3] - 2/g, (pc/(g - 1 + 2*pc)).sum() - 1, float(CURVE.subs(at)), c[2, 2],
                   g*pc[2] - sum(c[a, a]*qc[a] for a in range(3)),
-                  g*c[0, 0] - 2*sum(v[a, b]*(pc[third(a, b)] - c[a, third(a, b)]) for a, b in PAIRS),
+                  abs(v - v.T).max(),
                   float(X.subs(at)) - c[0, 0], float(Y.subs(at)) - c[1, 1]]
         test('exact equations at the steady state, windows of %d' % K, max(map(abs, errors)) < 1e-11,
              '(largest error %.0e)' % max(map(abs, errors)))
+    e = lopsided()
+    test('pair equations from 60 lopsided starts', e[:3].max() < 1e-12 < 1e-2 < e[3],
+         '(largest error %.0e, counts up to %.3f from symmetric)' % (e[:3].max(), e[3]))
     # one count tracked: neighbouring counts independent
     one = sp.numer(sp.together(L*s - sum(p[i]**2*q[i] for i in range(3))))
     fac = [f for f, _ in sp.factor_list(sp.resultant(one, CURVE, s))[1] if abs(complex(growth_root(f, 1.2674851237627)) - 1.2674851237627) < 1e-10]
@@ -94,7 +121,7 @@ def eliminate():
     import cypari
     pari = cypari.pari
     t = lambda e: pari(str(sp.expand(e)).replace('**', '^'))
-    R = pari.polresultant(t(sp.numer(sp.together(pairs_from_curve()[2]))), t(CURVE), 's')
+    R = pari.polresultant(t(sp.numer(sp.together(two_count_model()))), t(CURVE), 's')
     for f, e in zip(*pari.factor(R)):
         print('degree', pari.poldegree(f), 'multiplicity', e)
         if pari.poldegree(f) == 28:
