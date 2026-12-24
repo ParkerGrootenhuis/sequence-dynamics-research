@@ -201,7 +201,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 
 **In one dimension** the same question has a complete answer. The leading term, a₁(n) ~ (2 − √2) n², goes back to Durand-Lose in the 1990s, and the running pile stays about 7.6% short of the settled one for ever: see [the endless source on a line](ONE_DIMENSION.md). There is even an [exact formula for every arrival time](LINE_EXACT.md), governed by Pell's equation [Theorem, draft proof].
 
-[Watch the two walkers](media/two-walkers.mp4) or [download the interactive simulation](media/two-walkers.html) and open it in a browser.
+[Run the interactive simulation](https://parkergrootenhuis.github.io/sequence-dynamics-research/research/sandpile-source/media/two-walkers.html), which also works on a phone, or [watch the video](media/two-walkers.mp4). The simulation is one [self-contained file](media/two-walkers.html), so it can also be downloaded and opened offline.
 
 **In three or more dimensions** the running pile has the classic pile's limit, as in two, and a_d(n) grows like a constant times nᵈ. See [every dimension d ≥ 2](ALL_DIMENSIONS.md) [Theorem, draft proof].
 
