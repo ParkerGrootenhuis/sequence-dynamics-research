@@ -1,6 +1,6 @@
 # Algebraic profile of the growth constants
 
-What kind of numbers are the growth constants in this repository? This project proves the same facts about thirteen of them. It leaves out a few very small cases, and the degree-13,697 constant of the [run after next](../nc-closure/README.md#slipped-counts), which was found later.
+What kind of numbers are the growth constants in this repository? This project proves the same facts about thirteen of them. It leaves out a few very small cases, and the degree-13,697 constant of the [run after next](../nc-closure/SLIPPED_COUNTS.md), which was found later.
 
 **Theorem** (computer-assisted, given each project's minimal polynomial H). For all thirteen:
 
