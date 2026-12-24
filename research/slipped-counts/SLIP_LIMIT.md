@@ -12,7 +12,8 @@ The numerical value of the steady growth is
 | A piece of range k affects only ranges k − 1 and up (counts) or k and up (digits) | **Theorem, draft proof** |
 | The 15 digits above | **Numerical**, no guaranteed error bound |
 | Nearby states come 0.5145 times closer per step | **Numerical** |
-| There is only one steady state | **Conjecture**, all random starts tried agree |
+| Every steady state grows by a factor between 1.2644 and 1.2662 | **Theorem, draft proof**, computer-assisted, [on its own page](TRAPPED.md) |
+| There is only one steady state | **Conjecture**, all random starts tried agree; [a partial proof](LADDER.md) |
 | The growth of slip S tends to this number as S → ∞ | **Conjecture**, measured to about 5 decimals |
 | No finite machine produces the digit patterns of the limit rule | **Theorem, draft proof** by ChatGPT, [on its own page](INFINITE_RANK.md) |
 | Is the number algebraic? | **Open**, see [what is known](WHAT_KIND_OF_NUMBER.md) |

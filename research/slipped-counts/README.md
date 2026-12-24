@@ -27,6 +27,8 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
 | [The limit rule](SLIP_LIMIT.md) | The constant that very large slips seem to share |
 | [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
+| [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
+| [A ladder towards uniqueness](LADDER.md) | An unfinished proof that no second steady state is near |
 | [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
