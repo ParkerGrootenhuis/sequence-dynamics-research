@@ -1,0 +1,31 @@
+# Minimal polynomial of the growth when pairs of neighbouring counts are tracked (degree 28), leading coefficient first.
+# Written by: python3 code/limit_curve.py eliminate
+162
+-918
+2142
+-3417
+5960
+-9849
+15779
+-36723
+71245
+-66640
+11664
+-17569
+149192
+-369883
+707049
+-869377
+-127997
+2825892
+-6107732
+7882316
+-6107616
+-165504
+8422656
+-13073664
+11267072
+-6095872
+2052096
+-393216
+32768

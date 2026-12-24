@@ -104,6 +104,14 @@ def steady(K):
     return C, V, growth
 
 
+def steady_markov2(state=False):
+    """The steady state when only pairs of neighbouring counts and digits are tracked."""
+    C, V, step = np.full(9, 1 / 9), np.full(6, 1 / 6), Step(2)
+    for _ in range(120):
+        C, V, growth = step(C, V)
+    return (C, V, growth) if state else growth
+
+
 def random_start(k, rng, spread):
     """A random Markov chain of counts, and one of digits."""
     A = rng.dirichlet([spread] * 3, 3) + 1e-6
