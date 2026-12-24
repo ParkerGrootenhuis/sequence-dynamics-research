@@ -29,6 +29,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
 | [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
 | [The ladder](LADDER.md) | No second steady state is close to the computed one |
+| [The first digits, proved](PROVEN_DIGITS.md) | A true steady state lies there, and its growth is 1.26541 to five decimals |
 | [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
@@ -60,15 +61,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 
 The lower row can also slide to the **left**. Call that a negative slip: S = −1 is one place left. The slips then form mirror pairs around the point **−½**:
 
-```
-          mirror
-             |
- -3  -2  -1  |  0   1   2
-  |   |   └──┼──┘   |   |     look-and-say and its reflection
-  |   └──────┼──────┘   |     degree 1,757
-  └──────────┼──────────┘     degree 13,697
-            -½
-```
+![A number line of slips from −3 to 2 with a mirror at −½. Arcs join 0 with −1 (look-and-say), 1 with −2 (degree 1,757) and 2 with −3 (degree 13,697).](media/mirror.svg)
 
 **Slip S and slip −1 − S are the same rule in a mirror.** From 1, one gives the other's words written backwards, at every step. So they share their growth constant and degree, and negative slips bring no new constants.
 

@@ -8,7 +8,7 @@ Does [the limit rule](SLIP_LIMIT.md) for very large slips have only one steady s
 
 So a steady state there is isolated. It is not one of a continuous family with varying growth.
 
-It is not proved that a true steady state lies within these distances. The numbers suggest it strongly. Comparing solutions that track 13 and 14 places, and following the trend, the stored numbers should be off by about 10⁻⁸ at 13 counts, 10⁻¹¹ at 14 digits, 3·10⁻⁵ at 14 counts and 0.003 at 16 digits [Numerical].
+A true steady state next to the computed one is now proved to exist, on [its own page](PROVEN_DIGITS.md), in a slightly larger box in which it is also the only one. Comparing solutions that track 13 and 14 places, and following the trend, the stored numbers should be off by about 10⁻⁸ at 13 counts, 10⁻¹¹ at 14 digits, 3·10⁻⁵ at 14 counts and 0.003 at 16 digits [Numerical].
 
 **Correction.** The first version of this page called rungs 3 to 9 proved, for pairs of states within 0.00025 of its stored numbers. Those numbers tracked only 8 places. For words of 9 and 10 letters they were off by about 0.03 and 0.05, so for rungs 8 and 9 the statement was probably about nothing. Now 14 places are tracked, and all rungs have been redone.
 
@@ -81,7 +81,7 @@ The averages C, V, λ are not known, only close to the stored numbers. [code/lad
 ## What is still open
 
 1. **A second steady state farther away.** The [trapped range](TRAPPED.md) allows only growth between 1.2644 and 1.2662, but controls only short words, and far less tightly than the distances here.
-2. **A true steady state next to the computed one.** This would turn the computed digits of the growth into proved ones. The same estimates may be enough for it.
+2. **A true steady state next to the computed one.** Done since: [the first digits, proved](PROVEN_DIGITS.md).
 
 ## Reproducing
 
@@ -98,4 +98,4 @@ All programs use a scratch folder `LADDER_DIR`. The results of the long runs are
 
 CI runs the closing step and rungs 3 to 5 (`slipped-counts-ladder`), and as a slow check rungs 3 to 8 and the comparison (`slipped-counts-ladder-all`). The runs of an hour are not in CI.
 
-[Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
+[The first digits, proved](PROVEN_DIGITS.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
