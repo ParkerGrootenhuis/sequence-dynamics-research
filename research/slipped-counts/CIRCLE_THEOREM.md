@@ -14,6 +14,8 @@ Write look-and-say around a circle: replace each run by its length and its digit
 
 The circle `22` really is an exception: it is the element hydrogen, but closing it joins 2 to 2, so it has no permanent cut. The number 24 cannot be lowered: the circle `1131333222` needs all 24 [Finite].
 
+From the famous start 1 the circle is quick: 1, 11, 21. Read around the circle, 21 is 12, which is Conway's element calcium. So on a circle the sequence from 1 is, from step 2 on, nothing but the descendants of calcium. On a line the start 1 needs 7 steps to become elements. (On average neither is faster: over all 94,176 starts of length 11 covered by the theorem, both need about 8.5 steps [Finite].)
+
 ## What is used
 
 T is look-and-say on a line and C on a circle. A **permanent cut** of a word XY is a place where, for every n, the last symbol of Tⁿ(X) differs from the first symbol of Tⁿ(Y), so that Tⁿ(XY) = Tⁿ(X)Tⁿ(Y) for ever. An **atom** is a nonempty word without a permanent cut inside.
