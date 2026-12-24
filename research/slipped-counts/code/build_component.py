@@ -14,6 +14,7 @@ import collections, os, sys
 import numpy as np, scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(sys.path[0], "..", "..", "nc-closure", "code"))
 import seeded
 import self_consistent_cuts as scc
 

@@ -37,6 +37,7 @@ Written for this repository.
 """
 import argparse, collections, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(sys.path[0], "..", "..", "nc-closure", "code"))
 import seeded
 
 RULES = {  # name: (seed, how to build the rule on module nc)

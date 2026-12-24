@@ -25,6 +25,7 @@ import re
 import sys
 
 MENTION = re.compile(r'((?:\.{1,2}/|[A-Za-z0-9_.\-]+/)*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:py|cpp|c|sh|json|jsonl|csv|txt|md))\b')
+LINK = re.compile(r'\[[^\]]*\]\(([^)\s#:]+)(?:#[^)]*)?\)')
 SKIP_DIRS = {".git"}
 BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_missing.txt")
 
@@ -87,6 +88,9 @@ def scan(root, include_historical=False):
                 skipped.add(rel)
                 continue
             here = present.get(scope_of(rel), set())
+            # A link to a file that exists is not a missing mention, even in another project
+            # (scripts/audit_links.py checks the links themselves).
+            text = LINK.sub(lambda m: "" if os.path.exists(os.path.join(dirpath, m[1])) else m[0], text)
             for match in MENTION.finditer(text):
                 mention = match.group(1)
                 base = os.path.basename(mention)

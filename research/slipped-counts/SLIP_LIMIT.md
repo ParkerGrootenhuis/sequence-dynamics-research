@@ -1,6 +1,6 @@
 # The limit rule for very large slips
 
-[Slipped counts](SLIPPED_COUNTS.md) with a very large slip S all seem to grow by about 1.26541 per step ([measurements and model](LARGE_SLIPS.md)). Is there one constant behind this, and what kind of number is it? This page takes the limit first, studies the rule that is left, and keeps apart what is proved and what is not.
+[Slipped counts](README.md) with a very large slip S all seem to grow by about 1.26541 per step ([measurements and model](LARGE_SLIPS.md)). Is there one constant behind this, and what kind of number is it? This page takes the limit first, studies the rule that is left, and keeps apart what is proved and what is not.
 
 The numerical value of the steady growth is
 
@@ -98,9 +98,9 @@ For **the slips themselves**:
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 slip_limit.py check` | Tests, including the rule against a random word of 800,000 symbols; run by CI as `nc-closure-slip-limit` | 1 s |
+| `python3 slip_limit.py check` | Tests, including the rule against a random word of 800,000 symbols; run by CI as `slipped-counts-limit` | 1 s |
 | `python3 slip_limit.py digits 9` | The last entry of the table in part 3 | 35 s |
 | `python3 slip_limit.py starts 5 40` | 40 random starts | seconds |
 | `python3 slip_limit.py blocks 7` | The table in part 4 | seconds |
 
-[Very large slips](LARGE_SLIPS.md) · [Slipped counts](SLIPPED_COUNTS.md) · [Research index](../README.md)
+[Very large slips](LARGE_SLIPS.md) · [Slipped counts](README.md) · [Research index](../README.md)

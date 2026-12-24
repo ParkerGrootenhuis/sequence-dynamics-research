@@ -187,4 +187,3 @@ research/sporadic-look-and-say/CHECKPOINT_28.md: search.json
 research/sporadic-look-and-say/README.md: monster.json
 research/sporadic-look-and-say/README.md: scores.json
 research/sporadic-look-and-say/README.md: search.json
-research/triple-reduction/variants/README.md: las3b.c

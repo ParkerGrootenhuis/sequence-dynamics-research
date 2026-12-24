@@ -1,6 +1,6 @@
 # Conway's cosmological theorem on a circle
 
-**Status: draft proof, not independently reviewed.** The argument was proposed by ChatGPT in [issue 51](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/51) and checked, corrected and completed by Claude. It is a corollary of the known theorem on a line. It covers ordinary look-and-say only: S = 0 in [slipped counts](SLIPPED_COUNTS.md).
+**Status: draft proof, not independently reviewed.** The argument was proposed by ChatGPT in [issue 51](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/51) and checked, corrected and completed by Claude. It is a corollary of the known theorem on a line. It covers ordinary look-and-say only: S = 0 in [slipped counts](README.md).
 
 ## Statement
 
@@ -68,12 +68,12 @@ Let the circle have at least two different symbols, and open it as u above. The 
 | 59,913 other circles: digits up to 9, long runs, single runs | split into elements by generation 24 |
 | Closing joins, followed for six more steps in every case | never merge |
 
-CI runs a shorter version as `nc-closure-circle-elements`.
+CI runs a shorter version as `slipped-counts-circle-elements`.
 
 ## Not covered
 
-- **S ≥ 1.** Steps 1 to 4 pass a theorem from the line to the circle. For slipped counts there is no such theorem on the line yet, and its statement would have to allow for the other [loops](SLIPPED_COUNTS.md#loops).
+- **S ≥ 1.** Steps 1 to 4 pass a theorem from the line to the circle. For slipped counts there is no such theorem on the line yet, and its statement would have to allow for the other [loops](README.md#loops).
 - **Novelty.** One search found no earlier statement for circles. No claim of priority is made.
 - **The published theorem** was consulted through an automated summary, not read line by line.
 
-[Back to slipped counts](SLIPPED_COUNTS.md) · [Research index](../README.md)
+[Back to slipped counts](README.md) · [Research index](../README.md)

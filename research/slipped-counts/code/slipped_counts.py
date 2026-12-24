@@ -24,6 +24,7 @@ Exits non-zero unless the grammar closes, the check passes and the grammar agree
 sequence through generation 45. Written for this repository."""
 import collections, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(sys.path[0], "..", "..", "nc-closure", "code"))
 import seeded
 import self_consistent_cuts as scc
 

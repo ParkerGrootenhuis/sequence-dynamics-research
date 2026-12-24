@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much does the number of states depend on the cuts chosen? Slip 1, 30 random choices.  [Finite]
 
-Usage (from the repository root): python3 research/nc-closure/code/cut_choice.py > /tmp/cut_choice.txt
+Usage (from the repository root): python3 research/slipped-counts/code/cut_choice.py > /tmp/cut_choice.txt
 Every choice is verified by slip_verify, so all of them are valid grammars of the same sequence (the line 1).
 Needs g++; under a minute. Output: data/slips/cut_choice.txt.
 """
