@@ -20,7 +20,13 @@ Put an endless supply of sand on one square of an infinite grid. At every step, 
 
 > (1/2π + o(1)) · n² ln n ≤ a(n) ≤ (14/π + o(1)) · n² ln n.
 
-**[Conjecture] Constant.** a(n) ~ C · n² ln n with C between about 1.22 and 1.24. The number of grains on the board when the sand reaches distance n, divided by n², was 7.608, 7.651, 7.666 and 7.676 at n = 200, 400, 600 and 800 [Empirical]. If it tends to a limit L, then C = L/2π, which is 1.2217 at n = 800 and still rising slowly. A direct fit over n = 50 to 800 gives a(n) ≈ n² (1.243 ln n + 1.257) plus smaller terms. The direct ratio a(n)/(n² ln n) is still 1.428 at n = 800, because the next term is only smaller by a factor of ln n.
+**[Theorem, draft proof] The limit.** As n grows, the pile's scaled picture becomes that of the classic sandpile, and
+
+> a(n) ~ C · n² ln n for a true constant C, with 1 ≤ C ≤ 3/2.
+
+C = L/2π, where L is the limit of (number of grains)/(distance reached)² for the classic pile. The [full proof](LIMIT_PROOF.md) has not been independently reviewed. It uses published theorems of Pegden–Smart, Levine–Pegden–Smart and Levine–Peres. The two weaker bounds above are proved on this page from scratch and do not depend on it.
+
+**[Empirical] The constant.** C is between about 1.22 and 1.24. The number of grains on the board when the sand reaches distance n, divided by n², was 7.608, 7.651, 7.666 and 7.676 at n = 200, 400, 600 and 800 [Empirical]. Divided by 2π, this is 1.2217 at n = 800 and still rising slowly. A direct fit over n = 50 to 800 gives a(n) ≈ n² (1.243 ln n + 1.257) plus smaller terms. The direct ratio a(n)/(n² ln n) is still 1.428 at n = 800, because the next term is only smaller by a factor of ln n.
 
 **[Heuristic] Estimate.** If the pile were a uniform disc of radius n holding N grains, the identity would give
 
@@ -170,17 +176,26 @@ On the axis there is a **gateway**, where two curved wings pinch together and wa
 
 *Left: the endless source at n = 300. Right: the classic pile with the same 687,020 grains.*
 
-**[Conjecture] The limit is the classic one.** Shrunk to size 1, the endless-source pile converges to the same picture as the classic pile. In support [Empirical]: with equal numbers of grains, the classic pile reaches 101, 302 and 604 where this one has reached 100, 300 and 600, and the average grains in 40 × 40 blocks have correlation 0.40, 0.88 and 0.95 at those sizes. A square at a fixed fraction of the radius topples less and less often as n grows, so less and less is left to settle.
+**[Theorem, draft proof] The limit is the classic one.** Shrunk to size 1, the endless-source pile converges to the same picture as the classic pile. The [proof](LIMIT_PROOF.md) in brief:
 
-The classic limit exists and is described by an equation: [Pegden and Smart](https://arxiv.org/abs/1105.0111) proved convergence to the solution of an elliptic obstacle problem, and [Levine, Pegden and Smart](https://annals.math.princeton.edu/2017/186-1/p01) showed that the set of curvatures which defines that problem has the structure of an Apollonian circle packing. If the conjecture holds, and the distance reached converges as well, the constant C of the growth law exists and equals L/2π, where L is the limit of (number of grains)/(distance reached)² for the classic pile.
+1. The endless-source pile is never ahead of the classic one, because settling only adds topples.
+2. A patch of fixed size has finitely many arrangements, so it settles within a time that does not depend on the size of the whole pile.
+3. Away from the source, topples get rarer as the pile grows, like 1/ln n. A patch that stayed far from settled would have to topple at a fixed rate. So in the limit every patch is settled.
+4. The classic limit is the least one in which every patch is settled. The endless-source limit is therefore at least the classic one, and by 1 at most.
+5. The classic pile has no long thin arms, so the distance reached converges as well as the picture.
+
+The simulations agree [Empirical]: with equal numbers of grains, the classic pile reaches 101, 302 and 604 where this one has reached 100, 300 and 600, and the average grains in 40 × 40 blocks have correlation 0.40, 0.88 and 0.95 at those sizes.
+
+Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](https://arxiv.org/abs/1105.0111) proved convergence to the solution of an elliptic obstacle problem, and Levine, Pegden and Smart [described it](https://arxiv.org/abs/1208.4839) and [showed](https://annals.math.princeton.edu/2017/186-1/p01) that the set of curvatures which defines it has the structure of an Apollonian circle packing.
 
 ## Open
 
-- Is the limit the classic one? That would settle whether a(n)/(n² ln n) converges.
+- What is the exact value of C, and how fast does a(n)/(n² ln n) approach it? The proof gives no rate.
+- After the source stops, how long does the whole pile take to settle? The proof does not need to know.
 - Which landmark makes the beat at 0.7279, and what makes the unexplained half of the irregularity?
 - Is the solid patch behind each flat side always there from some n on? With the theorem above, that would prove the edge formula.
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
-- What is the limiting outline, and why is the gateway near 0.72?
+- What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?
 
 Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). A short search did not find this endless-source version treated; it was not a thorough one.
 
@@ -192,8 +207,10 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `g++ -O3 -march=native -std=c++17 -o sandpile code/sandpile.cpp && ./sandpile 800` | The terms, and grain counts every 50 rings | 4 min |
 | `g++ -O3 -march=native -std=c++17 -o edge code/edge.cpp && ./edge 800` | The edge formula for every ring, the depths and the outline | 5 min |
 | `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
+| `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
+| `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200) and `sandpile-structure`, on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)

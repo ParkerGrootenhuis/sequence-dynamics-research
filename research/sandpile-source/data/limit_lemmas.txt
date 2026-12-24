@@ -1,0 +1,20 @@
+Lemma 2: classic pile = stopped-source pile: 60 tested, 0 failures
+n=50 t=14861 max height 6; u<=v failures 0; mass u/v 1.0080; sup(v-u)/mass: |x|>.1n 0.0041, |x|>.3n 0.0036; t/(m ln m/4pi)=1.022
+   Lemma 3: 2658 balls, 0 failures, least grains per toppled site 2.478 (proof needs 2)
+   Lemma 4: topples within r of the rim: at least 1.172 r^2
+n=100 t=68527 max height 7; u<=v failures 0; mass u/v 1.0067; sup(v-u)/mass: |x|>.1n 0.0039, |x|>.3n 0.0034; t/(m ln m/4pi)=1.019
+   Lemma 3: 2665 balls, 0 failures, least grains per toppled site 2.299 (proof needs 2)
+   Lemma 4: topples within r of the rim: at least 1.125 r^2
+   patches K=6: longest settle 30 steps, topples owed at centre: mean 1.60 max 4 (scaled by K^2: 0.0444); comparison failures 0
+n=200 t=311099 max height 7; u<=v failures 0; mass u/v 1.0049; sup(v-u)/mass: |x|>.1n 0.0034, |x|>.3n 0.0029; t/(m ln m/4pi)=1.017
+   Lemma 3: 2668 balls, 0 failures, least grains per toppled site 2.230 (proof needs 2)
+   Lemma 4: topples within r of the rim: at least 1.102 r^2
+   patches K=6: longest settle 41 steps, topples owed at centre: mean 1.45 max 4 (scaled by K^2: 0.0403); comparison failures 0
+   patches K=12: longest settle 104 steps, topples owed at centre: mean 4.20 max 11 (scaled by K^2: 0.0292); comparison failures 0
+n=300 t=746851 max height 7; u<=v failures 0; mass u/v 1.0041; sup(v-u)/mass: |x|>.1n 0.0030, |x|>.3n 0.0025; t/(m ln m/4pi)=1.016
+   Lemma 3: 2691 balls, 0 failures, least grains per toppled site 2.200 (proof needs 2)
+   Lemma 4: topples within r of the rim: at least 1.070 r^2
+   patches K=6: longest settle 33 steps, topples owed at centre: mean 1.18 max 4 (scaled by K^2: 0.0329); comparison failures 0
+   patches K=12: longest settle 108 steps, topples owed at centre: mean 3.58 max 9 (scaled by K^2: 0.0249); comparison failures 0
+   patches K=24: longest settle 460 steps, topples owed at centre: mean 10.30 max 33 (scaled by K^2: 0.0179); comparison failures 0
+PASSED
