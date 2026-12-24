@@ -33,6 +33,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | Degree about 618,400 for S = 3 | **Empirical** |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
+| Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
 ## Simple facts
@@ -132,7 +133,9 @@ The growth constant does not follow the degree. Simulated on a circle, where no 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Growth per step | 1.3037 | 1.2125 | 1.2650 | 1.2507 | 1.2655 | 1.2654 | 1.2671 | 1.2666 | 1.2656 | 1.2653–1.2655 | 1.2675 |
 
-The last column replaces the slip by a random shuffle of all the counts at every step. The limit for large slips, about 1.2654, is close to it but lower. A possible reason [Heuristic]: counts from far away still arrive in their original order, and that order is not random. The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with [code/slip_growth.cpp](code/slip_growth.cpp); the two starts agree to about 0.0002.
+The last column replaces the slip by a random shuffle of all the counts at every step. A model without fitted numbers gives 1.26541 for large slips and 1.26749 for shuffled counts, and explains the difference: counts from far away are independent of the digits they land beside, but keep their own order. If the slip is infinite from the start, the word instead grows by exactly 6 symbols per step. See **[very large slips](LARGE_SLIPS.md)**.
+
+The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with [code/slip_growth.cpp](code/slip_growth.cpp); the two starts agree to about 0.0002.
 
 ## The proofs for S = 1, 2 and 3
 
