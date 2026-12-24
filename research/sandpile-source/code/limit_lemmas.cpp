@@ -18,10 +18,10 @@ int main(int c,char**a){
   int bad=0,tot=0;double mr=9;for(int k=0;k<3000;k++){int x0=rng()%(2*n)-n,y0=rng()%(2*n)-n,q=1+rng()%(n/4);if(hypot(x0,y0)<q+2)continue;long e=0,m=0,F=0;for(int y=max(-R+2,y0-q-1);y<=min(R-2,y0+q+1);y++)for(int x=max(-R+2,x0-q-1);x<=min(R-2,x0+q+1);x++){int i=id(x,y);auto in=[&](int X,int Y){return (X-x0)*(X-x0)+(Y-y0)*(Y-y0)<=q*q&&v[id(X,Y)]>0;};bool f=in(x,y);F+=f;if(f||in(x+1,y)||in(x-1,y)||in(x,y+1)||in(x,y-1))m+=g[i];e+=(f||in(x+1,y));e+=(f||in(x,y+1));}
    // the box covers every edge except those leaving its left/bottom side, which touch no F site
    if(F){tot++;bad+=m<e;mr=min(mr,(double)m/F);}}
-  fails+=bad+(mr<2);printf("   Lemma 3: %d balls, %d failures, least grains per toppled site %.3f (proof needs 2)\n",tot,bad,mr);
+  fails+=bad+(mr<2);printf("   Lemma 4: %d balls, %d failures, least grains per toppled site %.3f (proof needs 2)\n",tot,bad,mr);
   // nondegeneracy
   double c0=1e9;for(int y=0;y<=n;y+=1)for(int x=y;x<=n;x+=1){if(v[id(x,y)]<1||v[id(x,y)]>3)continue;for(int q=4;q<hypot(x,y)/2;q*=2){int m=0;for(int Y=y-q;Y<=y+q;Y++)for(int X=x-q;X<=x+q;X++)if((X-x)*(X-x)+(Y-y)*(Y-y)<=q*q&&abs(X)<R&&abs(Y)<R)m=max(m,v[id(X,Y)]);c0=min(c0,(double)m/q/q);}}
-  fails+=c0<=0;printf("   Lemma 4: topples within r of the rim: at least %.3f r^2\n",c0);
+  fails+=c0<=0;printf("   Lemma 7: topples within r of the rim: at least %.3f r^2\n",c0);
   // patches
   for(int K:{6,12,24}){if(2.5*K>.2*n)continue;double sum=0;int J=0,cnt=0,viol=0,mx=0;struct P{int x,y;V w;};vector<P>ps;for(int k=0;k<60;k++){double th=rng()*2*M_PI/4294967296.,q=n*(.25+.5*(rng()/4294967296.));int X=lround(q*cos(th)),Y=lround(q*sin(th));V w=s.u,h=s.g;int st=0;while(true){vector<int>T;for(int y=Y-K;y<=Y+K;y++)for(int x=X-K;x<=X+K;x++)if((x-X)*(x-X)+(y-Y)*(y-Y)<K*K&&h[id(x,y)]>=4)T.push_back(id(x,y));if(T.empty())break;st++;for(int i:T){w[i]++;h[i]-=4;h[i+1]++;h[i-1]++;h[i+W]++;h[i-W]++;}}J=max(J,st);int d=w[id(X,Y)]-s.u[id(X,Y)];sum+=d;mx=max(mx,d);cnt++;ps.push_back({X,Y,w});}
    Src z=s;for(int j=0;j<J;j++)z.step();for(auto&p:ps)for(int y=p.y-K;y<=p.y+K;y++)for(int x=p.x-K;x<=p.x+K;x++)viol+=p.w[id(x,y)]>z.u[id(x,y)];
