@@ -63,77 +63,7 @@ Output of all three runs: [data/self_consistent_cuts.txt](data/self_consistent_c
 
 ## Slipped counts
 
-Look-and-say says how long *this* run is, then its digit. Suppose the count slips: say the length of the run S places ahead instead. (The rules here also add 1, which away from the ends only renames the digits.)
-
-| Say the length of | Growth constant | Algebraic degree |
-|---|---|---|
-| this run (S = 0, look-and-say) | 1.3035772690 | 71 (Conway) |
-| the next run (S = 1, right-only) | 1.2124522620 | 1,757 |
-| the run after next (S = 2) | 1.2647670448 | **13,697** |
-| three runs ahead (S = 3) | 1.2507171397 | about 618,400 [Empirical, not proved] |
-
-### What matters is the distance
-
-Slipping the count **back** gives nothing new. Say the length of the run S places back, and the rule is the mirror image of slipping S − 1 places ahead:
-
-| How far the count lands from the run it describes | Slipping ahead | Slipping back | Algebraic degree |
-|---|---|---|---|
-| 0 (right beside it) | this run | 1 back | 71 |
-| 1 run away | 1 ahead | 2 back | 1,757 |
-| 2 runs away | 2 ahead | 3 back | 13,697 |
-| 3 runs away | 3 ahead | 4 back | about 618,400 [Empirical, not proved] |
-
-**[Theorem]** For every word w and S ≥ 1, the S-back rule applied to w, without its first symbol, is the reversal of the (S−1)-ahead rule applied to the reversal of w, without its first symbol.
-
-*Proof.* Each rule keeps the values v₁ … vₙ of the runs in order and writes one count before each. Look at the count between vᵢ₋₁ and vᵢ. Seen from that gap, run i − 1 is the first run on the left and run i is the first on the right. The S-back rule writes the length of run i − S, the S-th run on the left. The (S−1)-ahead rule writes the length of run i + S − 1, the S-th run on the right. Reversing the word swaps left and right, so the two agree in every gap. Only the count before v₁, which stands in no gap, is left over. ∎
-
-The two rules differ only in one symbol at an end of the word, and in the growing words the growth comes from the interior, so the growth constants should be equal. That last step is not proved here in general. For 2 back and 3 back, direct simulation gives 1.2122 and 1.2640 [Empirical], in line with 1 and 2 ahead. [code/slip_mirror.py](code/slip_mirror.py) tests the theorem on random words.
-
-So there is one family of slipped counts, ordered by how far the count lands from the run it describes. In the [direction family](#the-direction-family-empirical), looking "toward" or "away" matters for the one-sided rule because it changes this distance from 0 to 1.
-
-### Slipping further [Empirical]
-
-The growth constant does not follow the degree. Simulated on a circle, from two random starts each, it swings for small slips and then levels off:
-
-| S | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 10 | 20 | 30–200 | counts shuffled |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Growth per step | 1.3037 | 1.2125 | 1.2650 | 1.2507 | 1.2655 | 1.2654 | 1.2671 | 1.2666 | 1.2656 | 1.2653–1.2655 | 1.2675 |
-
-The last column replaces the slip by a random shuffle of all the counts at every step. The limit for large slips, about 1.2654, is close to it but lower. A possible reason [Heuristic]: counts from far away still arrive in their original order, and that order is not random. The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with [code/slip_growth.cpp](code/slip_growth.cpp); the two starts agree to about 0.0002.
-
-### The proofs
-
-**The run after next** (f = length two runs ahead + 1, count first, seed 1211312) [Theorem, computer-assisted]:
-
-- It has a frozen region too: the block 3³ 2² 4² 3² 2¹ covers 18,714 of the 20,350 runs of the ordinary grammar's largest piece. A self-consistent cut after 2¹ closes the grammar with 35,644 states. Two runs of information cross each cut, so the check covers two runs on the right of it; all 29 state ends pass. Lengths agree with the real sequence through generation 45.
-- The dominant component has 35,437 states. Its minimal recurrence has degree exactly 13,701 and factors as Φ₅ times an irreducible polynomial H of degree 13,697, the minimal polynomial of the growth constant. Right-only's recurrence has the same extra factor Φ₅. The argument is the one above, with coefficients of at most 191 digits.
-- Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
-- As a control, the same program run for S = 1 gives right-only's growth constant 1.2124522620 and, from a different set of cuts, the same modular recurrence degree 1,761.
-
-This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md).
-
-**Three runs ahead** (S = 3, same seed):
-
-- [Theorem, computer-assisted] The grammar closes, with 1,585,510 states. It uses 2,598 ordinary cuts and one self-consistent cut, in a frozen region with block 3³ 2² 4² 2² 4² 2¹ 3³ 2¹. All 15 piece ends beside that cut pass the check. Lengths agree with the real sequence through generation 65. Growth constant 1.2507171397.
-- [Empirical] The recurrence degree of the dominant component is 618,502 modulo one prime, or 618,408 without cyclotomic factors. For S = 1 and 2 the same computation lands 5 and 4 above the proved algebraic degree, so about 618,400 is expected here. It is not proved: the polynomial has not been found over the integers or shown to be irreducible, and if it factors, the growth constant's degree is lower. Details: [data/slips/slip3_degree.txt](data/slips/slip3_degree.txt).
-- The method used for S = 1 and 2 will not prove it. If coefficients keep growing in proportion to the degree, the integer polynomial would take several gigabytes, and factoring it modulo primes is far out of reach of the programs here.
-
-The proof has two separate programs. [code/slip_search.cpp](code/slip_search.cpp) looks for cuts, and [code/slip_verify.cpp](code/slip_verify.cpp), written independently, trusts nothing it is given: it proves every cut again, rebuilds the grammar and checks it. It needs one minute and about 1 GB of memory for S = 3. It also verifies S = 1 and 2, and it rejected four deliberately damaged lists of cuts.
-
-The search finds cuts the earlier one could not, for two reasons. Each step writes a new count between the two sides of a cut, and it may go to **either** side; the earlier search always gave it to the right. And only the right side of the window has to recur, because these rules never read left. The same idea may help with the rules that are still open.
-
-The degree rises by factors of about 25, 8 and 45. Why is open, and so is S = 4.
-
-**Smaller grammars** [Finite]. The number of states depends on which cuts are used, so a search over cuts and their priorities was run for S = 1 and 2:
-
-| S | Algebraic degree | States as published | Fewest states found |
-|---|---|---|---|
-| 1 | 1,757 | 4,528 (2.58 per degree) | 3,670 (2.09), in [cuts_1_small.txt](data/slips/cuts_1_small.txt) |
-| 2 | 13,697 | 35,644 (2.60 per degree) | 27,098 (1.98), in [cuts_2_small.txt](data/slips/cuts_2_small.txt) |
-
-No such grammar can have fewer states than the algebraic degree. The published grammar for S = 3 has 2.56 states per degree if the estimate of 618,400 is right, in line with the other two. That supports the estimate [Heuristic]; it does not prove it. For [NC Range](../nc-variants/README.md#nc-range), by contrast, a poor choice of cuts gave a grammar fifty times larger than its degree.
-
-The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2¹ 4² from 121 and 4² 2¹ 3³ 2² from 1211312. The growth constant is the same.
+What if look-and-say writes the length of the run S places ahead instead? The degree of the growth constant goes from 71 to 1,757, 13,697 and about 618,400 (estimated) for S = 0, 1, 2, 3. S = 1 is right-only, solved above. This has its own page: **[Slipped counts](SLIPPED_COUNTS.md)**.
 
 ## Look-and-say in disguise
 
@@ -146,7 +76,7 @@ The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2
 
 Left-only's constant is Conway's constant: its growth polynomial is the one found for ordinary look-and-say. The reason is visible in the word. For runs v₁^k₁ … vₙ^kₙ, left-only writes 1 v₁ (k₁+1) v₂ (k₂+1) … vₙ, so each count lands right after the run it describes. Apart from the ends, that is look-and-say with the value written first and every count one larger. Left + self writes k₁ v₁ (k₁+k₂) v₂ (k₂+k₃) … vₙ: each number stands between the two runs whose lengths it adds.
 
-So a count that lands next to what it describes gives a small grammar, and one that lands a run away, as in right-only, gives a large one. [Slipped counts](#what-matters-is-the-distance) follows this further. Why the degree grows so fast with the distance is open.
+So a count that lands next to what it describes gives a small grammar, and one that lands a run away, as in right-only, gives a large one. [Slipped counts](SLIPPED_COUNTS.md#what-matters-is-the-distance) follows this further. Why the degree grows so fast with the distance is open.
 
 [code/toward_side.py](code/toward_side.py) proves the degrees from two seeds each and checks the word identities; the polynomials are in [data/toward/](data/toward/). Both have the full symmetric group as Galois group, and each has 47 roots outside the unit circle, so neither constant is a Pisot or Salem number [Finite, from the algebraic-profile programs].
 
@@ -175,14 +105,11 @@ What happens to these rules when the word has no ends is described in [CIRCLES.m
 | [code/family.py](code/family.py) | The twelve-run direction family | 30 min |
 | [code/escalate.py](code/escalate.py) | The escalated search for both "away" rules, and the uncut-fragment diagnosis | 15 min |
 | [code/build_component.py](code/build_component.py) | Rebuilds the closed right-only grammar and writes its dominant component for the exact-recurrence checks | 6 min |
-| [code/slipped_counts.py](code/slipped_counts.py) | Closes the slipped-count grammars (`1` = right-only, `2` = run after next) and writes their dominant components | 4–9 min |
-| [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the slip 1, 2 and 3 grammars | 1 s, 2 s, 1 min |
-| [code/slip_mirror.py](code/slip_mirror.py) | Tests that slipping back is the mirror image of slipping ahead | 1 s |
 | [code/toward_side.py](code/toward_side.py) | Exact growth polynomials of the two toward-side rules | 3–6 min |
 | [code/two_away_growth.cpp](code/two_away_growth.cpp) | Growth estimates for rules that look two runs away | 2 min |
-| [code/slip_search.cpp](code/slip_search.cpp) | Finds the cuts | 2 min; 25 min for slip 3 |
-| [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py) | Self-consistent cuts: the closed right-only grammar and its check (`right-only`, `left-only-vf`), and the NC Range attempt (`range`) | 7 min each |
+
+The programs for slipped counts are listed on [their page](SLIPPED_COUNTS.md#reproducing).
 
 [code/seeded.py](code/seeded.py) loads the NC4 pipeline with a chosen seed (it patches the three hard-coded seeds in memory; `../nc4/code/ncgen2.py` is unchanged on disk). `family.py`, `escalate.py` and `self_consistent_cuts.py` need a compiled `research/nc4/code/bm.cpp` as `./bm` in the directory they run from. `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`; the right-only closure is the manual-run check `nc-closure-self-consistent-cuts`. Its exact recurrence is checked by `nc-closure-exact-factor` (every push) and `nc-closure-exact-inputs`, `-recurrence`, `-rederive` and `-rebuild` (manual).
 

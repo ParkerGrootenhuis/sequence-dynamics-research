@@ -13,7 +13,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
 | [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
 | [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved (computer-assisted): rebellion degree 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar |
-| [nc-closure/](nc-closure/) | Which NC rules the cut method closes | Exploratory overall. Proved (computer-assisted): [slipped counts](nc-closure/README.md#slipped-counts), degrees 1,757 and 13,697 one and two runs ahead; three ahead closes with 1.6 million states. Open: rules that look two runs away |
+| [nc-closure/](nc-closure/) | Which NC rules the cut method closes | Exploratory overall. Proved (computer-assisted): [slipped counts](nc-closure/SLIPPED_COUNTS.md), degrees 1,757 and 13,697 one and two runs ahead; three ahead closes with 1.6 million states. Open: rules that look two runs away |
 | [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for thirteen of them, Galois group S_n, and none is Pisot or Salem |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
 | [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |

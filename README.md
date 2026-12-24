@@ -12,16 +12,16 @@ Nothing in these rules mentions the numbers that come out of them. Two experimen
 
 **Say the count of a different run.** Look-and-say writes the length of each run, then its digit. Suppose the count slips, so that it describes a run further ahead instead:
 
-| Before each digit, write the length of | `1211` becomes | Growth factor | Degree of the growth factor |
+| Before each digit, write the length of | The circle `1222332` becomes | Growth factor | Degree of the growth factor |
 |---|---|---|---|
-| this run (look-and-say) | `111221` | 1.3035772690 | 71 (Conway) |
-| the next run | `213211` | 1.2124522620 | 1,757 |
-| the run after next | `311211` | 1.2647670448 | 13,697 |
-| the run three ahead | `111211` | 1.2507171397 | about 618,400 (estimate, not proved) |
+| this run (look-and-say) | `11322312` | 1.3035772690 | 71 (Conway) |
+| the next run | `31221312` | 1.2124522620 | 1,757 |
+| the run after next | `21121332` | 1.2647670448 | 13,697 |
+| the run three ahead | `11123322` | 1.2507171397 | about 618,400 (estimate, not proved) |
 
-Slipping the count *back* gives the same rules in a mirror, one step further along: two back matches the next run, three back the run after next.
+The word is written around a circle, so that there is always a run ahead to count. Every rule here can then start from the single digit 1. On a line the growth factors are the same, but the start 1 stalls.
 
-In the slipped rules every count is one larger, so that no count is 0. Away from the ends this only renames the digits. They also start from a longer word, because short ones stall. See [slipped counts](research/nc-closure/README.md#slipped-counts).
+Slipping the count *back* gives the same rules in a mirror, one step further along: two back matches the next run, three back the run after next. See [slipped counts](research/nc-closure/SLIPPED_COUNTS.md).
 
 **Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of the runs beside it, and writes one number computed from the three. A missing neighbour counts as 0. Starting from the single symbol 1:
 
@@ -50,7 +50,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states. **Open**: its exact degree | [Results](research/nc-closure/README.md#slipped-counts) |
+| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a circle, for 3,681 starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/nc-closure/SLIPPED_COUNTS.md) |
 | NC1 and NC2 | Count this run plus the next, or plus both neighbours | **Proved**: degrees 752 and 1,533. **Open**: smallest positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
 | NC4 | What if runs see two neighbours on each side? | **Proved** (computer-assisted, given the grammar): degrees 8,031 and 10,895 | [Results](research/nc4/README.md) |
 | NC variants | Five more neighbour rules: range, two blind rules, consensus, rebellion | **Proved** (computer-assisted): rebellion 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar | [Results](research/nc-variants/README.md) |
