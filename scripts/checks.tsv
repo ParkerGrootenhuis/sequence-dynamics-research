@@ -56,6 +56,7 @@ fast	sandpile-structure	.	python3 research/sandpile-source/code/check_structure.
 fast	sandpile-limit-lemmas	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/limit_lemmas.cpp && "$d/l" 100 50 100 | scripts/expect.sh "^PASSED"
 fast	sandpile-local-settling	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/local_settling.cpp && "$d/l" 24 | scripts/expect.sh "^PASSED"
 fast	sandpile-walk-estimates	.	python3 research/sandpile-source/code/check_walk_estimates.py | scripts/expect.sh "^PASSED"
+fast	sandpile-remaining-topples	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/r" research/sandpile-source/code/remaining_topples.cpp && "$d/r" 25 50 100 | scripts/expect.sh "at most 295 owed" "^PASSED"
 fast	algebraic-profile-galois	.	python3 research/algebraic-profile/code/galois.py
 fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py

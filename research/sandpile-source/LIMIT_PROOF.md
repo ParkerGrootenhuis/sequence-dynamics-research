@@ -4,7 +4,8 @@
 published results, listed under "Inputs", which were consulted through summaries rather than read line by line.
 Step 4 is the part most in need of a second reader. Revised after the review notes in
 [issue 48](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/48), which contributed the bound in Lemma 3
-and pointed out where Steps 6 and 7 were too brief.
+and pointed out where Steps 6 and 7 were too brief, and [issue 52](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/52),
+which contributed the corollary after Step 5 and pointed out gaps in Step 1.
 
 ## Statement
 
@@ -15,12 +16,17 @@ first step at which sand reaches sup-norm distance `n` (OEIS A328506, up to the 
 Let `V¹` be the scaling limit of the classic pile's topple counts (one grain of mass), and
 `r̄ = sup{ |x|_∞ : V¹(x) > 0 }`.
 
-**Theorem.** After scaling, the topple counts of the source pile converge to `V¹`, locally uniformly away
-from the origin, and
+**Theorem.** Let `u_t(x)` be the number of topples at `x` in the first `t` steps, and `T(M)` the number of topples at the
+centre when `M` grains dropped on one square settle. As `M → ∞`,
+
+    M⁻¹ u_{T(M)}(⌊√M x⌋) → V¹(x),    locally uniformly for x ≠ 0,
+
+and
 
     a(n) ~ C n² ln n,     C = 1 / (2π r̄²),     1 ≤ C ≤ 3/2.
 
-Equivalently, if `N` grains dropped on one square reach distance `n`, then `C = lim N / (2π n²)`.
+For any other time `t`, use the `M` with `T(M) ≤ t < T(M+1)` as the scale. Equivalently, let `n(N)` be the **greatest**
+sup-norm distance reached when `N` grains dropped on one square settle. Then `C = lim N / (2π n(N)²)`.
 
 ## Inputs
 
@@ -52,21 +58,34 @@ meant: `Δa = 4δ₀`, `a(x) = (2/π) ln|x| + κ + O(|x|⁻²)`.
 
 ## Step 1. Comparison
 
-**Lemma 1.** If `U ≤ U'` everywhere and both take one parallel step (`U'` possibly toppling at more sites
-than its rule requires, `U` possibly at fewer), then still `U ≤ U'`.
+All counts below are functions `Z² → {0,1,2,…}`.
 
-*Proof.* Where `U < U'`, adding at most 1 keeps the order. Where `U(x) = U'(x)` and `x` topples in `U`,
-`ΔU'(x) ≥ ΔU(x) ≥ 4`, so `x` topples in `U'` too. ∎
+**Lemma 1.** Let `U ≤ U'` everywhere, and let both take one parallel step. Off the origin, `U` topples only at sites
+with `ΔU ≥ 4` (perhaps not at all of them), and `U'` at least at all sites with `ΔU' ≥ 4`. At the origin, where topples
+are forced and not decided by the height, assume that the order still holds after the step. Then `U ≤ U'` everywhere
+after the step.
+
+*Proof.* Let `x ≠ 0`. If `U(x) < U'(x)`, then `U(x) + 1 ≤ U'(x)`, since the counts are whole numbers, and one topple keeps
+the order. If `U(x) = U'(x)` and `x` topples in `U`, then `ΔU'(x) ≥ ΔU(x) ≥ 4`, so `x` topples in `U'` too. ∎
+
+**The stopped pile settles.** The classic pile's count `V_M` has finite support and `ΔV_M ≤ 3` off 0. Its final height at
+the origin is `M − 4T(M) + Σ_{y~0} V_M(y) ≤ 3`, so `4T(M) ≥ M − 3`, and for each `t` there is an `M` with `T(M) ≥ t`. Apply
+Lemma 1 with `U' = V_M`, which never topples off 0. At the origin the source pile's count is at most `t ≤ T(M)`, both while
+the source runs and after it is stopped at time `t`. So the counts stay below `V_M` throughout. Every step before the
+pile is settled adds at least one topple, so it settles after finitely many steps, and `v_t` exists.
+
+**Least action.** `v_t` is the least function `f: Z² → {0,1,2,…}` with `f(0) ≥ t` and `Δf ≤ 3` off 0. It is one such `f`,
+and Lemma 1 with `U' = f` shows that the counts leading to `v_t` stay below every other. In particular `v_t` is
+nondecreasing in `t`.
 
 So `u_t ≤ v_t`. Also, if from time `t'` we topple only inside a set `B` that omits the origin, the result
 after `J` steps is at most `u_{t'+J}`.
 
 **Lemma 2.** `V_M = v_{T(M)}`.
 
-*Proof.* Both are least-action odometers. `v_T` is the least `f ≥ 0` with `f(0) = T` and `Δf ≤ 3` off 0, and
-`V_M` is one such `f`, so `v_T ≤ V_M`. Then the height left at the origin by `v_T`,
-`M − 4T + Σ_{y~0} v_T(y)`, is at most the one left by `V_M`, hence at most 3. So `v_T` stabilises the classic
-pile, and `V_M ≤ v_T`. ∎
+*Proof.* Write `T = T(M)`. `V_M` is one of the functions `f` for `t = T`, so `v_T ≤ V_M`, with equality at the origin. Then
+the height left at the origin by `v_T`, `M − 4T + Σ_{y~0} v_T(y)`, is at most the one left by `V_M`, hence at most 3. So
+`v_T` stabilises the classic pile everywhere, and `V_M ≤ v_T` by the least action principle for the classic pile. ∎
 
 For general `t` choose `M` with `T(M) ≤ t < T(M+1)`. Then `u_{T(M)} ≤ u_t ≤ v_t ≤ V_{M+1}`. By Step 2
 `T(M+1)/T(M) → 1`, so it is enough to treat `t = T(M)`.
@@ -164,7 +183,28 @@ Laplacian is still at most 3. Hence `A − εI ∈ Γ` for every `ε > 0`, and `
 By scaling, (I1) for mass `τ` has least element `V^τ(x) = τV¹(x/√τ)`. By Steps 3 and 4, `U(·,τ⁻)` has the form
 `W + τΦ` with `W` continuous, is nonnegative, and has `D² ∈ Γ̄` off 0. So `U(·,τ⁻) ≥ V^τ`. Letting `τ → 1`,
 `liminf U_M(·,1) ≥ V¹`. On the other side `u_{T(M)} ≤ V_M`, so `limsup U_M(·,1) ≤ V¹`. Hence `U_M(·,1) → V¹`,
-for the whole sequence. This is the first part of the Theorem.
+for the whole sequence, locally uniformly off 0. This is the first part of the Theorem. For general `t`, with
+`T(M) ≤ t < T(M+1)`, both `u_t` and `v_t` lie between `u_{T(M)}` and `V_{M+1}`, so both have the same limit at scale `M`.
+
+**Corollary (what one site still owes).** Stop the source at time `t` and let `D_t = v_t − u_t ≥ 0` be the topples still to
+come. With `T(M) ≤ t < T(M+1)`,
+
+    M⁻¹ max_{x ∈ Z²} D_t(x) → 0    as t → ∞.
+
+The maximum is over **all** sites, however close to the source.
+
+*Proof.* `D_t(0) = 0`. Off the origin `ΔD_t` is a final height minus a present height, so `ΔD_t ≥ −7`. Since `Δ|x|² = 4`, the
+function `D_t + (7/4)|x|²` is subharmonic off 0. Let `ε > 0`, `R = ε√M`, and let `B_R` and `∂B_R` be as in Lemma 5 below. By the
+maximum principle on `B_R` without the origin, where the value at the origin is 0,
+
+    max_{B_R} D_t ≤ max_{∂B_R} D_t + (7/4)(R+1)².                                  (3)
+
+Both counts vanish beyond `c√M` for some fixed `c`. On `ε ≤ |x|/√M ≤ c+1` both have the same uniform limit at scale `M`. So `D_t = o(M)`
+outside `B_R`, including on `∂B_R`. By (3), `limsup M⁻¹ max D_t ≤ (7/4)ε²`, and `ε` was arbitrary. ∎
+
+This controls the difference at the centre, where both counts are far larger, of order `M ln M`. It says little about how
+*long* settling takes. Each step before the end has at least one topple, so the time is at most `Σ_x D_t(x) = o(M²)`, which
+is far more than `t` itself.
 
 ## Step 6. No long tentacles
 
@@ -260,6 +300,15 @@ Expected trends, also seen from n = 100 to n = 300:
 Lemma 3 is generous: the slowest patches found settled in about `2K²` steps for larger `K`, not `K⁴`
 ([data/local_settling.txt](data/local_settling.txt)).
 
+**What one site still owes** ([data/remaining_topples.txt](data/remaining_topples.txt)): the maximum over all sites, and its
+share of the grains. The largest debt sits about an eighth of the way out, not beside the source. Inequality (3) held
+at every radius tried, also when the source was stopped at random times.
+
+| n | 50 | 100 | 200 | 300 | 400 |
+|---|---|---|---|---|---|
+| Most topples owed | 75 | 295 | 1,019 | 2,045 | 3,411 |
+| Share of the grains | 0.41% | 0.40% | 0.34% | 0.30% | 0.28% |
+
 These are finite tests. They support the lemmas and prove nothing about the limit.
 
 ## Not shown
@@ -268,7 +317,7 @@ These are finite tests. They support the lemmas and prove nothing about the limi
   ([data/classic_reach.txt](data/classic_reach.txt)).
 - Any rate of convergence. Lemma 3 bounds how long a patch takes, but passing to the limit in Step 4 and the classic
   limit itself come with no rate.
-- The time for the whole pile to settle. The proof does not need it.
+- A useful bound on the time for the whole pile to settle. The proof does not need one.
 
 ## Related work
 

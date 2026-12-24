@@ -24,7 +24,7 @@ Put an endless supply of sand on one square of an infinite grid. At every step, 
 
 > a(n) ~ C · n² ln n for a true constant C, with 1 ≤ C ≤ 3/2.
 
-C = L/2π, where L is the limit of (number of grains)/(distance reached)² for the classic pile. The [full proof](LIMIT_PROOF.md) has not been independently reviewed. It uses published theorems of Pegden–Smart, Levine–Pegden–Smart and Levine–Peres. The two weaker bounds above are proved on this page from scratch and do not depend on it.
+C = L/2π, where L is the limit of (number of grains)/(greatest distance reached)² for the classic pile. The [full proof](LIMIT_PROOF.md) has not been independently reviewed. It uses published theorems of Pegden–Smart, Levine–Pegden–Smart and Levine–Peres. The two weaker bounds above are proved on this page from scratch and do not depend on it.
 
 **[Empirical] The constant.** C is between about 1.22 and 1.24. The number of grains on the board when the sand reaches distance n, divided by n², was 7.608, 7.651, 7.666 and 7.676 at n = 200, 400, 600 and 800 [Empirical]. Divided by 2π, this is 1.2217 at n = 800 and still rising slowly. A direct fit over n = 50 to 800 gives a(n) ≈ n² (1.243 ln n + 1.257) plus smaller terms. The direct ratio a(n)/(n² ln n) is still 1.428 at n = 800, because the next term is only smaller by a factor of ln n.
 
@@ -180,9 +180,11 @@ On the axis there is a **gateway**, where two curved wings pinch together and wa
 
 1. The endless-source pile is never ahead of the classic one, because settling only adds topples.
 2. A patch of radius K settles within a constant times K⁴ steps, however large the whole pile is.
-3. Away from the source, topples get rarer as the pile grows, like 1/ln n. A patch that stayed far from settled would have to topple at a fixed rate. So in the limit every patch is settled.
-4. The classic limit is the least one in which every patch is settled. The endless-source limit is therefore at least the classic one, and by 1 at most.
+3. Away from the source, topples get rarer as the pile grows, like 1/ln n. A patch that stayed far from settled would have to topple at a fixed rate. So the *limiting* topple counts obey the condition for a settled pile. This does not say that any actual patch stops: patches keep toppling for ever, more and more rarely.
+4. The classic limit is the least one that obeys this condition. The endless-source limit is therefore at least the classic one, and by 1 at most.
 5. The classic pile has no long thin arms, so the distance reached converges as well as the picture.
+
+A consequence: whenever the source is stopped, no single square, however close to the source, still owes more than a vanishing fraction of the number of grains in topples. The largest share measured was 0.41% at n = 50 and 0.28% at n = 400 [Empirical].
 
 The simulations agree [Empirical]: with equal numbers of grains, the classic pile reaches 101, 302 and 604 where this one has reached 100, 300 and 600, and the average grains in 40 × 40 blocks have correlation 0.40, 0.88 and 0.95 at those sizes.
 
@@ -209,9 +211,10 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
 | `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
 | [code/local_settling.cpp](code/local_settling.cpp), [code/check_walk_estimates.py](code/check_walk_estimates.py) | The settling-time bound and the random-walk estimates used in the limit proof | seconds |
+| [code/remaining_topples.cpp](code/remaining_topples.cpp) | The most topples any square still owes, and the inequality behind the corollary | 5 min |
 | `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling` and `sandpile-walk-estimates`, on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates` and `sandpile-remaining-topples` (rings up to 100), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)
