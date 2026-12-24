@@ -51,6 +51,8 @@ fast	slipped-counts-reject	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" rese
 fast	slipped-counts-infinite	.	python3 research/slipped-counts/code/infinite_slip.py | scripts/expect.sh "^PASSED"
 fast	slipped-counts-model	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/b" research/slipped-counts/code/slip_blocks.cpp && "$d/b" 1 | scripts/expect.sh "growth 1.26748512376" && "$d/b" 4 3 | scripts/expect.sh "growth 1.26540960102" && python3 research/slipped-counts/code/shuffled_constant.py | scripts/expect.sh "^PASSED"
 fast	slipped-counts-limit	.	python3 research/slipped-counts/code/slip_limit.py check | scripts/expect.sh "all checks passed"
+fast	slipped-counts-infinite-rank	.	python3 research/slipped-counts/code/support_check.py | scripts/expect.sh "^8 1852 760$" "^All four starting words forced" && python3 research/slipped-counts/code/support_check_2.py | scripts/expect.sh "^all checks passed"
+fast	slipped-counts-limit-curve	.	python3 research/slipped-counts/code/limit_curve.py check | scripts/expect.sh "all checks passed"
 fast	slipped-counts-circle-elements	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/c" research/slipped-counts/code/circle_elements.cpp && "$d/c" 8 2000 | scripts/expect.sh "splits at generation 24" "^PASSED"
 fast	sandpile-identity	.	python3 research/sandpile-source/code/check_identity.py
 fast	sandpile-terms	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/s" research/sandpile-source/code/sandpile.cpp && "$d/s" 200 | cmp - <(head -n 200 research/sandpile-source/data/b328506.txt)

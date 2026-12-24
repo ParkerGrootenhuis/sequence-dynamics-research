@@ -14,9 +14,10 @@ The numerical value of the steady growth is
 | Nearby states come 0.5145 times closer per step | **Numerical** |
 | There is only one steady state | **Conjecture**, all random starts tried agree |
 | The growth of slip S tends to this number as S → ∞ | **Conjecture**, measured to about 5 decimals |
-| Is the number algebraic? | **Open** |
+| No finite machine produces the digit patterns of the limit rule | **Theorem, draft proof** by ChatGPT, [on its own page](INFINITE_RANK.md) |
+| Is the number algebraic? | **Open**, see [what is known](WHAT_KIND_OF_NUMBER.md) |
 
-Written by Claude and not independently reviewed. The model behind the limit rule was proposed by ChatGPT in [issue 59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). No search for earlier work on this rule has been made, and no priority is claimed.
+Written by Claude and not independently reviewed, except that the theorem on finite machines and its proof are ChatGPT's. The model behind the limit rule was proposed by ChatGPT in [issue 59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). No search for earlier work on this rule has been made, and no priority is claimed.
 
 ## 1. The rule
 
@@ -51,7 +52,7 @@ The program follows windows of K counts and K digits and extends them by one cou
 
 At the steady state the shares of 1, 2, 3 are 0.542, 0.335, 0.123 among the counts and 0.402, 0.358, 0.240 among the digits.
 
-**Algebraic or not?** For each K the growth solves a finite system of polynomial equations, but nothing follows for the limit K → ∞. An integer-relation search with these digits found no polynomial of degree 2 with coefficients up to 10,000, of degree 4 up to 199, or of degree 8 up to 13. That excludes only simple candidates: a number like Conway's constant, of degree 71, could not be recognised this way. For S = 0 to 3 the constants are algebraic because a finite grammar exists. No finite grammar is known for the limit rule.
+**Algebraic or not?** For each K the growth solves a finite system of polynomial equations, but nothing follows for the limit K → ∞. An integer-relation search with these digits found no polynomial of degree 2 with coefficients up to 10,000, of degree 4 up to 199, or of degree 8 up to 13. That excludes only simple candidates: a number like Conway's constant, of degree 71, could not be recognised this way. For S = 0 to 3 the constants are algebraic because a finite grammar exists. The limit rule has no finite grammar of this kind: [no finite machine gives its digit patterns](INFINITE_RANK.md). The growth and the share of 3s among the counts lie on one explicit curve, which leaves the question [one equation short](WHAT_KIND_OF_NUMBER.md).
 
 ## 4. Why differences die out
 
