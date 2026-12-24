@@ -49,11 +49,19 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 ## Projects
 
-**Growth results**
+**Main threads.** Where most of the current work is.
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/nc-closure/SLIPPED_COUNTS.md) |
+| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/nc-closure/SLIPPED_COUNTS.md) · [Very large slips](research/nc-closure/LARGE_SLIPS.md) |
+| Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
+| Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped counts. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
+| Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
+
+**Solved rules.** Other rules whose main question is answered.
+
+| Project | Question | Status | Start here |
+|---|---|---|---|
 | NC1 and NC2 | Count this run plus the next, or plus both neighbours | **Proved**: degrees 752 and 1,533. **Open**: smallest positive NC2 model | [Certificates](research/nc1-nc2/NC1_NC2_START_HERE.md) · [NC2 reductions](research/nc1-nc2/nc2-reductions/NC2.md) |
 | NC4 | What if runs see two neighbours on each side? | **Proved** (computer-assisted, given the grammar): degrees 8,031 and 10,895 | [Results](research/nc4/README.md) |
 | NC variants | Five more neighbour rules: range, two blind rules, consensus, rebellion | **Proved** (computer-assisted): rebellion 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar | [Results](research/nc-variants/README.md) |
@@ -64,18 +72,9 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | NC Max | Exact growth | **Proved**: cubic, with a periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | Extended NC Max | NC Max with any window, from seed 1 | **Proved** for every finite window. **Open**: other seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
 | NC Min | How soon does every finite seed settle? | **Proved**: at most six steps with zero padding, four with missing neighbours omitted | [Proof](research/nc-min/REPORT.md) · [Checks](research/nc-min/) |
-| Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proof, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md), [limit proof](research/sandpile-source/LIMIT_PROOF.md) |
 | Triple-reduction Look-and-Say | Growth rates | **Proved**: linear growth in order. **Open**: limiting rates | [Overview](research/triple-reduction/README.md) · [Variants](research/triple-reduction/variants/README.md) |
 
-**Across rules**
-
-| Project | Question | Status | Start here |
-|---|---|---|---|
-| NC closure | Which rules can be solved by cutting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
-| Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
-| Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
-
-**Open and exploratory**
+**Earlier explorations.** Older projects with partial results. Their main questions are open.
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
@@ -85,6 +84,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
 | Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.887, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
 | Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
+| Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
 
 Every project folder has a README listing its files. See the [research index](research/README.md).
 

@@ -4,28 +4,40 @@
 
 Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. Working archives are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); for the complete 17 December 2026 handoff, see the [archive instructions](../archive/).
 
+**Main threads**
+
 | Folder | Project | Status |
 |---|---|---|
-| [difference-and-say/](difference-and-say/) | Difference-and-Say | Proved: growth polynomial of degree 489 |
+| [nc-closure/](nc-closure/) | **[Slipped counts](nc-closure/SLIPPED_COUNTS.md)**, and [solving rules by cutting](nc-closure/README.md) | Proved (computer-assisted): degrees 1,757 and 13,697 for S = 1 and 2; a finite grammar of 1.6 million states for S = 3. Open: why the degrees grow so fast; rules that look two runs away |
+| [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count; small disturbances never grow. Draft proof, not yet reviewed: the limit is the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time; the same limit in every dimension d ≥ 2. Open: the exact constant, about 1.22 to 1.24 |
+| [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for thirteen of them, Galois group S_n, and none is Pisot or Salem |
+
+**Solved rules**
+
+| Folder | Project | Status |
+|---|---|---|
 | [nc1-nc2/](nc1-nc2/) | NC1 and NC2, with the later NC2 reductions | Proved: growth polynomials of degree 752 and 1533. Open: minimal positive NC2 model |
 | [nc4/](nc4/) | NC4, wider neighbour counts | Proved (computer-assisted, given the grammar): growth-constant degrees 8,031 and 10,895 |
+| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved (computer-assisted): rebellion degree 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar |
+| [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
+| [difference-and-say/](difference-and-say/) | Difference-and-Say | Proved: growth polynomial of degree 489 |
+| [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
+| [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
 | [nc-max/](nc-max/) | NC Max | Proved: cubic growth with periodic correction |
 | [extended-nc-max/](extended-nc-max/) | Extended NC Max | Proved for all finite radii from seed 1. Open for general seeds |
-| [nc-median/](nc-median/) | NC Median | Proved for seed 1, degree-149 growth polynomial. Open for general seeds |
-| [nc-variants/](nc-variants/) | NC Range, Blind, Consensus, Rebellion | Proved (computer-assisted): rebellion degree 28, range 73 and consensus 127; blind max 476 and blind sum 7,506, given the grammar |
-| [nc-closure/](nc-closure/) | Which NC rules the cut method closes | Exploratory overall. Proved (computer-assisted): [slipped counts](nc-closure/SLIPPED_COUNTS.md), degrees 1,757 and 13,697 one and two runs ahead; three ahead closes with 1.6 million states. Open: rules that look two runs away |
-| [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for thirteen of them, Galois group S_n, and none is Pisot or Salem |
 | [nc-min/](nc-min/) | NC Min | Proved for all nonempty finite seeds of nonnegative integers. Sharp bound of six steps with zero padding |
-| [neighbour-sum/](neighbour-sum/) | Neighbour-Sum | Proved: exponential growth, factor 2 |
-| [stuttering-look-and-say/](stuttering-look-and-say/) | Stuttering Look-and-Say | Reconstructed: Comes's result, degree-415 polynomial |
 | [triple-reduction/](triple-reduction/) | Triple-reduction Look-and-Say, with [variants](triple-reduction/variants/) | Proved: linear growth in order. Open: the limiting rates |
-| [recursive-look-and-say/](recursive-look-and-say/) | Recursive Look-and-Say | **Exploratory**. Concat appears to double, alternate grows by about 1.886, expand grows linearly |
-| [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 · [Collision recursion](increment-annihilate/COLLISIONS.md) · [Collision law](increment-annihilate/COLLISION_LAW.md) |
+
+**Earlier explorations**
+
+| Folder | Project | Status |
+|---|---|---|
 | [kolakoski/](kolakoski/) | Kolakoski density and recursive symmetries | Open. Five checkpoints covering symmetry, smoothness and [cross-scale consistency](kolakoski/CHECKPOINT_05.md) |
+| [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 · [Collision recursion](increment-annihilate/COLLISIONS.md) · [Collision law](increment-annihilate/COLLISION_LAW.md) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
-| [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count; small disturbances never grow. Draft proof, not yet reviewed: the limit is the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time; the same limit in every dimension d ≥ 2. Open: the exact constant, about 1.22 to 1.24 |
-| [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
+| [recursive-look-and-say/](recursive-look-and-say/) | Recursive Look-and-Say | **Exploratory**. Concat appears to double, alternate grows by about 1.886, expand grows linearly |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
+| [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 
 ## Which results can be checked from a clone
 
