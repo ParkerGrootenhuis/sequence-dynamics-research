@@ -1,4 +1,4 @@
-// Search for cuts that close look-and-say with slipped counts (count = 1 + length of the run S places
+// Search for cuts that close look-and-say with slipped counts (the count is the length of the run S places
 // ahead). Writes a list of cuts for slip_verify.cpp, which proves everything afresh; nothing here
 // needs to be trusted. (It does check its own frozen cuts, and drops any that fail.)
 //
@@ -64,7 +64,7 @@ static bool cert(const W& pat, int h, vector<Ph>& res, int cap = 6000) {  // bou
         nb.clear();
         size_t b = 0;
         for (int i = 0; i + S <= n - 2; i++) {
-            int c = r.k[i + S] + 1;
+            int c = r.k[i + S];
             while (b < B.size() && B[b].first < r.st[i]) b++;
             if (b < B.size() && B[b].first == r.st[i]) {
                 Ph p;
@@ -221,7 +221,7 @@ static void step(const St& s, W& o) {
     for (int i = 0; i < m; i++) {
         int q = i + S;
         int k = q < m ? r.k[q] : p.len[q - m];
-        if (i || !lb) o.push_back(k + 1);
+        if (i || !lb) o.push_back(k);
         o.push_back(r.v[i]);
     }
     if (p.bit) o.push_back(p.c);
@@ -363,7 +363,7 @@ static int frozen(const W& a) {
     int q = off[bp];
     W o;
     for (int i = 0; i < bp; i++) {
-        o += (char)(B[(i + S) % bp].second + 1);
+        o += (char)(B[(i + S) % bp].second);
         o += (char)B[i].first;
     }
     if ((int)o.size() != q) {
@@ -383,7 +383,7 @@ static int frozen(const W& a) {
     }
     printf(" ; fixed up to shift; permanent boundaries before runs");
     for (int j = 0; j < bp; j++) {
-        int c = B[(j + S) % bp].second + 1;
+        int c = B[(j + S) % bp].second;
         for (int bit = 0; bit < 2; bit++) {
             int pos = 2 * j + bit;
             bool ok = false;
@@ -418,7 +418,8 @@ static int frozen(const W& a) {
     fflush(stdout);
     return added;
 }
-static W seedw() { return W({1, 2, 1, 1, 3, 1, 2}); }
+// Searches along the padded line from 0100201. Any source of typical words would do: cuts are local.
+static W seedw() { return W({0, 1, 0, 0, 2, 0, 1}); }
 int main(int c, char** v) {
     if (c < 7) {
         puts("usage: slip_search S MAX_PERIOD MAX_STATES CUTS WINDOW_RUNS SECONDS");

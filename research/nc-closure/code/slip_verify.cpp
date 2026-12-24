@@ -1,20 +1,24 @@
 // Verify a closed grammar for look-and-say with slipped counts, from a list of cuts.
 //
-// Rule (slip S): replace each run v^k by the pair (c, v), where c is 1 + the length of the run S
-// places ahead (0 past the end of the word). Seed 1211312 unless CUTS says otherwise.
+// The rule (slip S). Split a word into runs with lengths k0 k1 ... and values v0 v1 ... Write the lengths
+// in a row, the values in a row below, S places further right, and read down the columns, skipping gaps.
+// So before the value v(i) stands the length k(i+S). Counts are written as they are.
 //
-// Usage: ./slip_verify S CUTS [GRAPH_OUT] [--circles FILE]
+//   line     as just described: both rows may stick out ("overhang"). This is the main version.
+//   circle   the word is read around a circle, so k(i+S) always exists and nothing sticks out.
+//   padded   no overhang on the left; a missing length on the right is written as 0. This is the older
+//            version, in which the exact degrees were first proved.
+//
+// Usage: ./slip_verify S CUTS [STARTS [GRAPH_OUT]]
+//
+// STARTS holds lines "line WORD", "circle WORD", "both WORD" (line and circle) or "padded WORD". Without
+// it (or with "-") the only start is "line 1". All starts go into one grammar.
 //
 // CUTS holds one pattern per line (digits). A pattern asserts that whenever it occurs in a word, the
 // word can be cut after the pattern's first symbol and the two sides evolve separately for ever.
-// Nothing in the file is trusted. Two optional lines come first:
-//
-//   seed DIGITS           start from this word instead of 1211312.
-//   listed                where several cuts apply at one place, use the one listed first. Otherwise
-//                         ordinary cuts come first, then short periods. Any choice is valid; it only
-//                         changes how many states there are.
-//
-// Every other line is either
+// Nothing in the file is trusted. An optional first line "listed" means: where several cuts apply at one
+// place, use the one listed first. Otherwise ordinary cuts come first, then short periods. Any choice
+// is valid; it only changes how many states there are. Every other line is either
 //
 //   PATTERN               an ordinary cut. Proved here by following the pattern. The count written
 //                         between the two sides goes to the left or to the right side, whichever
@@ -27,20 +31,25 @@
 //                         state beside such a cut must satisfy the assumption. By induction on time
 //                         it then holds for ever. If any state fails, verification fails.
 //
-// A state is (word, left driver, right driver). The rule reads only to the right, so the right
-// driver of a piece gives, for each step, the lengths of the S runs beyond its right end and the
-// count it receives there, if any; the left driver says only whether the piece's first count is
-// given away.
+// A state is (word, left driver, right driver). The rule reads only to the right, so the right driver of
+// a piece gives, for each step, the lengths of the S runs beyond its right end and the count it receives
+// there, if any; the left driver says whether the piece's first count is given away. The two ends of a
+// line have drivers of their own: the left one adds the first S lengths in front, the right one leaves
+// out counts that do not exist (line) or writes them as 0 (padded). Cuts are not affected by this,
+// because a cut is only proved from runs that are present in its pattern.
 //
-// With --circles, FILE holds one circular word per line. Each is followed until it repeats (it is then
-// a loop and never grows) or contains an ordinary cut. A cut depends only on the symbols near it, so
-// the circle can be opened there without changing anything, and becomes a state like any other. The
-// program then checks that exactly one component of the grammar grows, that the seed and every opened
-// circle lead to it, and that each circle's lengths equal the real ones up to 20,000 symbols.
+// A start is followed until it repeats (it is then a loop and never grows). Otherwise a line is a state,
+// and a circle becomes one as soon as it contains an ordinary cut: it can be opened there without
+// changing anything, since a cut depends only on the symbols near it. The program then checks that
+//   - exactly one component of the grammar grows exponentially, and its period is 1;
+//   - every start that is not a loop leads to it;
+//   - each start's lengths equal those of a separate direct implementation up to 20,000 symbols, and
+//     up to 3,000,000 symbols for the first start.
+// So the lengths of all these starts grow like constants times the same rho^t (Perron-Frobenius).
 //
-// Exit status 0 means: every cut is justified, the set of states reachable from the seed
-// is finite and complete, and the grammar's lengths equal the real sequence's as far as checked.
-// Written for this repository, independently of slip_search.cpp, which finds the cuts.
+// Exit status 0 means that all of this holds, every cut is justified, and the set of states reachable
+// from the starts is finite and complete. Written independently of slip_search.cpp, which finds the cuts.
+// Until December 2026 this program added 1 to every count; see SLIPPED_COUNTS.md, "Older files".
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -50,6 +59,7 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <numeric>
 #include <string>
 #include <set>
 #include <unordered_set>
@@ -72,11 +82,13 @@ static void get_runs(const string& a, vector<Run>& r) {
 // what crosses a cut in one step
 struct Info {
     array<int8_t, 6> ahead{};   // lengths of the S runs right of the cut
+    int8_t end = 0;             // 0: more runs follow; 1: the word ends here; 2: it ends, and missing counts are 0
     int8_t to_left = 0;         // does the count between the sides go to the left side?
     int8_t count = 0;           // that count, if so
-    bool operator==(const Info& o) const { return ahead == o.ahead && to_left == o.to_left && count == o.count; }
+    bool operator==(const Info& o) const { return ahead == o.ahead && end == o.end && to_left == o.to_left && count == o.count; }
     bool operator<(const Info& o) const {
         if (ahead != o.ahead) return ahead < o.ahead;
+        if (end != o.end) return end < o.end;
         return to_left != o.to_left ? to_left < o.to_left : count < o.count;
     }
 };
@@ -95,7 +107,7 @@ static bool prove(const string& pattern, vector<Info>& path) {
         get_runs(word, r);
         string next; map<int, int> next_cuts;
         for (size_t i = 0; i + S + 1 < r.size(); i++) {          // run i+S must not be the last
-            int c = r[i + S].length + 1, at = next.size();
+            int c = r[i + S].length, at = next.size();
             auto it = cuts.find(r[i].start);
             if (it != cuts.end() && i > 0) {
                 Info x;
@@ -171,13 +183,25 @@ static int find_cut(const string& a, size_t j) {     // best cut before position
     return best;
 }
 
-// ---- circles ----
-struct Circle { string start; int state = -1, steps = 0; };  // state it became when opened; -2: a loop
+// ---- starts ----
+enum Kind { LINE, CIRCLE, PADDED };
+struct Start { Kind kind; string word; int state = -1, steps = 0; };   // -2: a loop
+// Direct implementation, column by column, used only for comparison.
+static string line_step(const string& a, bool overhang) {
+    vector<pair<int, char>> runs;
+    for (char x : a) if (!runs.empty() && runs.back().second == x) runs.back().first++; else runs.push_back({1, x});
+    string out; const size_t n = runs.size();
+    for (size_t j = overhang ? 0 : S; j < n + S; j++) {
+        if (j < n) out += char(runs[j].first); else if (!overhang) out += char(0);
+        if (j >= size_t(S)) out += runs[j - S].second;
+    }
+    return out;
+}
 static string circle_step(const string& a) {
     static vector<Run> r; get_runs(a, r);
     if (r.size() > 1 && r[0].value == r.back().value) { r[0].length += r.back().length; r.pop_back(); }
     string out;
-    for (size_t i = 0; i < r.size(); i++) { out += char(1 + r[(i + S) % r.size()].length); out += char(r[i].value); }
+    for (size_t i = 0; i < r.size(); i++) { out += char(r[(i + S) % r.size()].length); out += char(r[i].value); }
     return out;
 }
 static string least_rotation(const string& a) {
@@ -191,14 +215,16 @@ static deque<State> states;
 struct Hash { size_t operator()(int i) const { const State& s = states[i]; return hash<string>()(s.word) ^ (s.left * 0x9e3779b97f4a7c15ull) ^ (s.right * 0xc2b2ae3d27d4eb4full); } };
 struct Same { bool operator()(int i, int j) const { const State &a = states[i], &b = states[j]; return a.left == b.left && a.right == b.right && a.word == b.word; } };
 
+static int LEFT_END;                                  // the driver at the left end of a line
 static string step(const State& s) {
     static vector<Run> r; get_runs(s.word, r);
     const Info& beyond = right_drivers.now[s.right];
     string out;
+    auto length = [&](size_t q) { return q < r.size() ? r[q].length : int(beyond.ahead[q - r.size()]); };
+    auto exists = [&](size_t q) { return q < r.size() || beyond.end != 1; };
+    if (s.left == LEFT_END) for (int q = 0; q < S; q++) if (exists(q)) out += char(length(q));
     for (size_t i = 0; i < r.size(); i++) {
-        size_t q = i + S;
-        int c = 1 + (q < r.size() ? r[q].length : beyond.ahead[q - r.size()]);
-        if (i > 0 || !left_drivers.now[s.left]) out += char(c);
+        if (exists(i + S) && (i > 0 || !left_drivers.now[s.left])) out += char(length(i + S));
         out += char(r[i].value);
     }
     if (beyond.to_left) out += char(beyond.count);
@@ -206,25 +232,17 @@ static string step(const State& s) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 3) { cerr << "usage: slip_verify S CUTS [GRAPH_OUT] [--circles FILE]\n"; return 2; }
-    const char *graph_out = nullptr, *circle_file = nullptr;
-    for (int i = 3; i < argc; i++) {
-        if (string(argv[i]) == "--circles" && i + 1 < argc) circle_file = argv[++i];
-        else graph_out = argv[i];
-    }
+    if (argc < 3) { cerr << "usage: slip_verify S CUTS [STARTS [GRAPH_OUT]]\n"; return 2; }
     S = atoi(argv[1]);
     if (S < 0 || S > 6) { cerr << "S must be 0..6\n"; return 2; }
-    int no_left = left_drivers.add({0}, false), no_right = right_drivers.add({Info()}, false);
+    const int no_left = left_drivers.add({0}, false);         // keeps its first count
+    LEFT_END = left_drivers.add({0}, true);
+    Info open_end, padded_end; open_end.end = 1; padded_end.end = 2;
+    const int right_end = right_drivers.add({open_end}, true), right_padded = right_drivers.add({padded_end}, true);
 
     ifstream in(argv[2]); string token; size_t ordinary = 0, longest_period = 0;
-    string seed{1, 2, 1, 1, 3, 1, 2};
     while (in >> token) {
         if (token == "listed") { listed = true; continue; }
-        if (token == "seed") {
-            in >> seed;
-            for (char& x : seed) { if (x < '0' || x > '9') { puts("bad seed"); return 1; } x -= '0'; }
-            continue;
-        }
         Cut c; c.frozen = token == "frozen"; int bit = 0;
         if (c.frozen) in >> bit >> token;
         for (char x : token) { if (x < '0' || x > '9') { puts("bad pattern"); return 1; } c.pattern += char(x - '0'); }
@@ -233,7 +251,7 @@ int main(int argc, char** argv) {
             vector<Run> r; get_runs(c.pattern, r);
             if ((int)r.size() < S + 3 || r[0].length != 1) { puts("bad frozen pattern"); return 1; }
             Info x; for (int j = 0; j < S; j++) x.ahead[j] = r[1 + j].length;
-            x.to_left = bit; x.count = bit ? r[1 + S].length + 1 : 0; path = {x};
+            x.to_left = bit; x.count = bit ? r[1 + S].length : 0; path = {x};
             c.left_value = r[0].value; c.right_runs.assign(r.begin() + 1, r.begin() + 2 + S);
         } else {
             if (!prove(c.pattern, path)) { printf("CUT NOT PROVED: %s\n", token.c_str()); return 1; }
@@ -258,38 +276,52 @@ int main(int argc, char** argv) {
         if (!r.second) states.pop_back();
         return *r.first;
     };
-    id({seed, no_left, no_right});
-    vector<Circle> circles; map<string, int> loops;
-    if (circle_file) {
-        ifstream f(circle_file); string line; int latest = 0; size_t opened = 0;
-        while (f >> line) {
-            Circle c; c.start = line;
-            for (char& x : c.start) { if (x < '0' || x > '9') { puts("bad circle"); return 1; } x -= '0'; }
-            set<string> seen;
-            for (string a = c.start; c.state == -1; a = circle_step(a), c.steps++) {
-                size_t n = a.size();
-                if (n > 20000 || c.steps > 400 || *max_element(a.begin(), a.end()) > 99) { printf("UNDECIDED circle %s\n", line.c_str()); return 1; }
-                string around = a;                               // enough turns to read a pattern across the join
-                while (around.size() < 2 * n + 400) around += a;
-                for (size_t j = 1; j <= n && c.state == -1; j++) {
-                    if (around[j] == around[j - 1]) continue;
-                    int d = find_cut(around, j);
-                    if (d >= 0 && !cuts[d].frozen) c.state = id({around.substr(j, n), cuts[d].left_driver, cuts[d].right_driver});
-                }
-                if (c.state >= 0) break;
-                if (n < 500) { string k = least_rotation(a); if (!seen.insert(k).second) { c.state = -2; loops[k]++; } }
-            }
-            if (c.state >= 0) { opened++; latest = max(latest, c.steps); }
-            circles.push_back(c);
+    vector<Start> starts; map<string, int> loops;
+    if (argc > 3 && string(argv[3]) != "-") {
+        ifstream f(argv[3]); string kind, word;
+        while (f >> kind >> word) {
+            for (char& x : word) { if (x < '0' || x > '9') { puts("bad start"); return 1; } x -= '0'; }
+            if (kind == "line" || kind == "both") starts.push_back({LINE, word});
+            if (kind == "circle" || kind == "both") starts.push_back({CIRCLE, word});
+            if (kind == "padded") starts.push_back({PADDED, word});
+            if (kind != "line" && kind != "both" && kind != "circle" && kind != "padded") { puts("bad start"); return 1; }
         }
-        printf("circles: %zu, opened at a cut %zu (after at most %d steps), loops %zu\n", circles.size(), opened, latest, circles.size() - opened);
-        for (auto& l : loops) { printf("  loop "); for (char x : l.first) putchar('0' + x); printf("  reached by %d\n", l.second); }
-        fflush(stdout);
+    } else starts.push_back({LINE, string(1, 1)});
+    auto advance = [&](const Start& s, const string& a) { return s.kind == CIRCLE ? circle_step(a) : line_step(a, s.kind == LINE); };
+    size_t total_of[3] = {0, 0, 0}, loops_of[3] = {0, 0, 0}; int latest = 0;
+    for (auto& s : starts) {
+        total_of[s.kind]++;
+        set<string> seen;
+        // a start that repeats does so at once or never within these small limits; longer cycles would be caught below
+        string a = s.word;
+        for (int t = 0; t < 60 && a.size() < 500; t++, a = advance(s, a))
+            if (!seen.insert(s.kind == CIRCLE ? least_rotation(a) : a).second) { s.state = -2; loops_of[s.kind]++; if (s.kind == CIRCLE) loops[least_rotation(a)]++; break; }
+        if (s.state == -2) continue;
+        if (s.kind != CIRCLE) { s.state = id({s.word, s.kind == LINE ? LEFT_END : no_left, s.kind == LINE ? right_end : right_padded}); continue; }
+        a = s.word;
+        for (; s.state == -1; a = circle_step(a), s.steps++) {
+            const size_t n = a.size();
+            if (n > 20000 || s.steps > 400 || *max_element(a.begin(), a.end()) > 98) { puts("UNDECIDED circle"); return 1; }
+            string around = a;                               // enough turns to read a pattern across the join
+            while (around.size() < 2 * n + 400) around += a;
+            for (size_t j = 1; j <= n && s.state == -1; j++) {
+                if (around[j] == around[j - 1]) continue;
+                int d = find_cut(around, j);
+                if (d >= 0 && !cuts[d].frozen) s.state = id({around.substr(j, n), cuts[d].left_driver, cuts[d].right_driver});
+            }
+            if (s.state >= 0) break;
+        }
+        latest = max(latest, s.steps);
     }
+    printf("starts: %zu lines (%zu loops), %zu circles (%zu loops; the others open at a cut within %d steps), %zu padded lines (%zu loops)\n",
+           total_of[LINE], loops_of[LINE], total_of[CIRCLE], loops_of[CIRCLE], latest, total_of[PADDED], loops_of[PADDED]);
+    for (auto& l : loops) { printf("  circular loop "); for (char x : l.first) putchar('0' + x); puts(""); }
+    if (states.empty()) { puts("every start is a loop"); return 1; }
+    fflush(stdout);
     vector<vector<pair<int, int>>> edges; size_t longest = 0;
     for (size_t i = 0; i < states.size(); i++) {
         longest = max(longest, states[i].word.size());
-        if (states.size() > MAX_STATES || longest > MAX_WORD) { printf("NOT CLOSED: %zu states, longest word %zu\n", states.size(), longest); return 1; }
+        if (states.size() > MAX_STATES || longest > MAX_WORD) { printf("NOT CLOSED: %zu states, longest word %zu\n", states.size(), longest); if (getenv("SLIP_DUMP")) { for (char x : states.back().word) putchar('0' + x); puts(""); } return 1; }
         string b = step(states[i]);
         int left = left_drivers.next[states[i].left], right = right_drivers.next[states[i].right];
         map<int, int> children; size_t from = 0;
@@ -320,7 +352,7 @@ int main(int argc, char** argv) {
     printf("frozen cuts: %zu piece ends checked, %zu violations\n", checked, bad);
     if (bad) return 1;
 
-    if (circle_file) {                                           // strongly connected components
+    {                                                            // strongly connected components
         int n = states.size(); vector<vector<int>> back(n);
         for (int i = 0; i < n; i++) for (auto& e : edges[i]) back[e.first].push_back(i);
         vector<int> order, comp(n, -1); vector<char> seen(n, 0); vector<pair<int, size_t>> path;
@@ -345,46 +377,44 @@ int main(int argc, char** argv) {
         // a component with more arrows than states grows exponentially; otherwise it is one cycle or one state
         int growing = 0, main = -1;
         for (size_t k = 0; k < size.size(); k++) if (arrows[k] > size[k]) { growing++; main = k; }
-        printf("components that grow: %d", growing);
-        if (growing != 1) { puts(""); return 1; }
+        if (growing != 1) { printf("components that grow: %d\n", growing); return 1; }
+        int period = 0; vector<int> depth(n, -1), queue;           // gcd of all cycle lengths of the main component
+        for (int i = 0; i < n && queue.empty(); i++) if (comp[i] == main) { depth[i] = 0; queue.push_back(i); }
+        for (size_t h = 0; h < queue.size(); h++) for (auto& e : edges[queue[h]]) {
+            if (comp[e.first] != main) continue;
+            if (depth[e.first] < 0) { depth[e.first] = depth[queue[h]] + 1; queue.push_back(e.first); }
+            period = gcd(period, abs(depth[queue[h]] + 1 - depth[e.first]));
+        }
+        printf("components that grow: 1, with %ld states and period %d\n", size[main], period);
+        if (period != 1) return 1;
         vector<char> leads(n, 0); todo.clear();
         for (int i = 0; i < n; i++) if (comp[i] == main) { leads[i] = 1; todo.push_back(i); }
         while (!todo.empty()) { int x = todo.back(); todo.pop_back(); for (int y : back[x]) if (!leads[y]) { leads[y] = 1; todo.push_back(y); } }
-        size_t lead = 0, opened = 0, wrong = 0;
-        for (auto& c : circles) {
-            if (c.state < 0) continue;
-            opened++; lead += leads[c.state];
-            string a = c.start; for (int t = 0; t < c.steps; t++) a = circle_step(a);
-            map<int, uint64_t> now{{c.state, 1}};
+        size_t lead[3] = {0, 0, 0}, wrong = 0;
+        for (size_t z = 0; z < starts.size(); z++) {
+            const Start& s = starts[z];
+            if (s.state < 0) continue;
+            lead[s.kind] += leads[s.state];
+            string a = s.word; for (int t = 0; t < s.steps; t++) a = advance(s, a);
+            map<int, uint64_t> now{{s.state, 1}};
             for (;;) {
                 uint64_t total = 0; for (auto& x : now) total += x.second * states[x.first].word.size();
                 if (total != a.size()) { wrong++; break; }
-                if (total > 20000) break;
+                if (total > (z ? 20000 : 3000000)) break;
                 map<int, uint64_t> then; for (auto& x : now) for (auto& e : edges[x.first]) then[e.first] += x.second * e.second;
-                now.swap(then); a = circle_step(a);
+                now.swap(then); a = advance(s, a);
             }
         }
-        printf(" (%ld states); the seed leads to it: %s; circles leading to it: %zu of %zu opened; circles with wrong lengths: %zu\n",
-               size[main], leads[0] ? "yes" : "no", lead, opened, wrong); fflush(stdout);
-        if (!leads[0] || lead != opened || wrong) return 1;
+        bool all = true; for (int k = 0; k < 3; k++) all &= lead[k] + loops_of[k] == total_of[k];
+        printf("starts that lead to it: %zu lines, %zu circles, %zu padded lines; %s; wrong lengths: %zu\n", lead[LINE], lead[CIRCLE], lead[PADDED],
+               all ? "all others are loops" : "SOME START NEITHER GROWS NOR LOOPS", wrong); fflush(stdout);
+        if (!all || wrong) return 1;
     }
+    puts("VERIFIED");
 
-    // compare total lengths with the real sequence
-    vector<uint64_t> n(states.size(), 0), m; n[0] = 1; State real{seed, no_left, no_right}; int t = 0;
-    for (;; t++) {
-        uint64_t total = 0;
-        for (size_t i = 0; i < n.size(); i++) total += n[i] * states[i].word.size();
-        if (total != real.word.size()) { printf("LENGTH MISMATCH at generation %d\n", t); return 1; }
-        if (total > 3000000) break;
-        m.assign(n.size(), 0);
-        for (size_t i = 0; i < n.size(); i++) if (n[i]) for (auto& e : edges[i]) m[e.first] += n[i] * e.second;
-        n.swap(m); real.word = step(real);
-    }
-    printf("lengths agree with the real sequence through generation %d\nVERIFIED\n", t);
-
-    if (graph_out) {
+    if (argc > 4) {
         size_t count = 0; for (auto& e : edges) count += e.size();
-        FILE* f = fopen(graph_out, "w"); fprintf(f, "%zu %zu\n", states.size(), count);
+        FILE* f = fopen(argv[4], "w"); fprintf(f, "%zu %zu\n", states.size(), count);
         for (size_t i = 0; i < edges.size(); i++) for (auto& e : edges[i]) fprintf(f, "%zu %d %d\n", i, e.first, e.second);
         for (auto& s : states) fprintf(f, "%zu ", s.word.size());
         fprintf(f, "\n0\n"); fclose(f);

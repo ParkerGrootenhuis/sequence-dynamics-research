@@ -63,7 +63,7 @@ Output of all three runs: [data/self_consistent_cuts.txt](data/self_consistent_c
 
 ## Slipped counts
 
-What if look-and-say writes the length of the run S places ahead instead? The degree of the growth constant goes from 71 to 1,757, 13,697 and about 618,400 (estimated) for S = 0, 1, 2, 3. S = 1 is right-only, solved above. This has its own page: **[Slipped counts](SLIPPED_COUNTS.md)**.
+What if the counts in look-and-say slip, so that before each digit stands the length of the run S places ahead? The degree of the growth constant goes from 71 to 1,757, 13,697 and about 618,400 (estimated) for S = 0, 1, 2, 3. S = 1 is right-only, solved above. This has its own page: **[Slipped counts](SLIPPED_COUNTS.md)**.
 
 ## Look-and-say in disguise
 
