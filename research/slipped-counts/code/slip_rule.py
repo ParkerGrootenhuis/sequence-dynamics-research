@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look-and-say with slipped counts: the rule itself, and tests of the elementary claims of SLIPPED_COUNTS.md.
+"""Look-and-say with slipped counts: the rule itself, and tests of the elementary claims of ../README.md.
 
 The rule: write the run lengths in a row and the run values below them, S places further right, and read
 down the columns, skipping gaps. `overhang` does this on a line, for S of either sign. `circle` does it
@@ -70,10 +70,19 @@ def main():
         assert sorted(out) == sorted(conway(w))                                 # every count and value once
         assert max(k for k, _ in runs(out)) <= s + 3
         assert overhang(w, -(s + 1)) == overhang(w[::-1], s)[::-1]              # back S+1 mirrors ahead S
+        assert overhang(w, -1) == [x for k, d in runs(w) for x in (d, k)]        # slip -1 says the digit first
         assert turned(circle(w, -(s + 1))) == turned(circle(w[::-1], s)[::-1])
         assert padded([x + 1 for x in w], s, plus=1) == [x + 1 for x in padded(w, s)]   # the older encoding
     print(f"{len(words)} words: slip 0 is look-and-say; every count and value is written once; no run is longer")
     print("than S + 3; slipping back S + 1 mirrors slipping ahead S; the older encoding only renames digits")
+
+    a, b, table = [1], [1], []
+    while len(a) < 50000:                                                       # look-and-say and its shadow
+        table.append((text(a), text(b)))
+        a, b = overhang(a, 0), overhang(b, -1)
+        assert a == b[::-1]
+    assert table[6] == ("13112221", "12221131")
+    print("slip -1 says the digit first, then how many; from 1 it gives look-and-say's words backwards")
 
     print("from the single symbol 1:")
     for name in (overhang, circle, padded):

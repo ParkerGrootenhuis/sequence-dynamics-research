@@ -40,7 +40,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | From 1, the lengths grow like a constant times ρᵗ, with ρ as in the table, for S = 0 to 3 | **Theorem**, computer-assisted |
 | The degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
 | The same ρ on a circle, and from thousands of other starts | **Theorem**, computer-assisted |
-| Slipping back S + 1 is slipping ahead S in a mirror | **Theorem** |
+| Slip −1 − S is slip S in a mirror; slip −1 is the [shadow of look-and-say](#the-shadow-of-look-and-say) | **Theorem** |
 | Degree about 618,400 for S = 3 | **Empirical** |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
@@ -58,16 +58,48 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 
 ## What matters is the distance
 
-Slide the lower row left instead, and before each digit stands the length of a run further **back**. This gives nothing new:
+The lower row can also slide to the **left**. Call that a negative slip: S = −1 is one place left. The slips then form mirror pairs around the point **−½**:
 
-| How far the count lands from the run it describes | Slipping ahead | Slipping back | Algebraic degree |
+```
+          mirror
+             |
+ -3  -2  -1  |  0   1   2
+  |   |   └──┼──┘   |   |     look-and-say and its shadow
+  |   └──────┼──────┘   |     degree 1,757
+  └──────────┼──────────┘     degree 13,697
+            -½
+```
+
+**Slip S and slip −1 − S are the same rule in a mirror.** From 1, one gives the other's words written backwards, at every step. So they share their growth constant and degree, and negative slips bring no new constants.
+
+### The shadow of look-and-say
+
+Slip 0 is look-and-say. Its mirror image sits one step to the left, at slip −1:
+
+| Step | Slip 0: look-and-say | Slip −1: its shadow |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 11 | 11 |
+| 3 | 21 | 12 |
+| 4 | 1211 | 1121 |
+| 5 | 111221 | 122111 |
+| 6 | 312211 | 112213 |
+| 7 | 13112221 | 12221131 |
+
+The shadow has a simple meaning of its own: **say the digit first, then how many.** Look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The shadow reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
+
+### Why −½
+
+Write a step as one line and give digit j the position j. Look-and-say puts each count half a place *before* its digit, the shadow half a place *after* it. In general slip S puts the count of run j at position j − (S + ½). The mirror turns before into after, so it changes the sign of S + ½, and S becomes −1 − S. The centre is S = −½, where each count would sit exactly on its own digit. No whole number of steps lands there, so every slip has a partner and none is its own mirror image.
+
+| Distance of a count from its digit | Slips | Before each digit stands the length of | Degree |
 |---|---|---|---|
-| 0 (right beside it) | this run | 1 back | 71 |
-| 1 run away | 1 ahead | 2 back | 1,757 |
-| 2 runs away | 2 ahead | 3 back | 13,697 |
-| 3 runs away | 3 ahead | 4 back | about 618,400 (estimate) |
+| ½ | 0 and −1 | this run, or 1 back | 71 |
+| 1½ | 1 and −2 | 1 ahead, or 2 back | 1,757 |
+| 2½ | 2 and −3 | 2 ahead, or 3 back | 13,697 |
+| 3½ | 3 and −4 | 3 ahead, or 4 back | about 618,400 (estimate) |
 
-**[Theorem]** For S ≥ 0 and every word w, slipping back S + 1 on w gives the reversal of slipping ahead S on the reversal of w.
+**[Theorem]** For S ≥ 0 and every word w, slipping back S + 1 (slip −1 − S) on w gives the reversal of slipping ahead S on the reversal of w. The word 1 is its own reversal, so from 1 the two slips give mirrored words for ever.
 
 *Proof.* Look at the output as one line in which the digits stand in order and the lengths stand in order. Slipping ahead S puts length j + S directly before digit j; slipping back S + 1 puts length j − S directly after digit j, since it stands directly before digit j + 1. Reversing the word reverses both orders and turns "before" into "after" and "ahead" into "back". ∎
 
