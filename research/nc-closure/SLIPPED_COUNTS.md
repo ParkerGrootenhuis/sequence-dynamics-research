@@ -19,7 +19,8 @@ With S = 0 this is look-and-say, on a circle. For example, take the circle `1222
 | The circle and the line have the same constants, for 3,681 starting circles | **Theorem**, computer-assisted |
 | Slipping back S is slipping ahead S − 1 in a mirror | **Theorem** |
 | Degree about 618,400 for S = 3 | **Empirical** |
-| Every circle either grows at the usual rate or becomes a loop | **Conjecture** |
+| S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
+| S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
 The line-version proofs came first, so the programs use a line, and add 1 to every count so that no digit is 0. The next section shows why neither matters.
@@ -144,7 +145,7 @@ The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2
 
 1. Measure the reach of a rule that is still unsolved, write down the degree it suggests, then solve it.
 2. Explain why Consensus and blind sum, with the same reach, differ so much in degree.
-3. Prove the conjecture that every circle either grows at the usual rate or becomes a loop. This would be the counterpart of Conway's "Cosmological Theorem".
+3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture that every circle grows at the usual rate or becomes a loop.
 
 ## Reproducing
 
@@ -153,6 +154,7 @@ The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2
 | [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the grammars. With `--circles`, the circle theorem | seconds; 2 min for slip 3 |
 | [code/slip_circle.py](code/slip_circle.py) | The renaming, the mirror, the start 1, the loops | 1 s |
 | [code/slip_mirror.py](code/slip_mirror.py) | The mirror rule on a line | 1 s |
+| [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
 | [code/cut_choice.py](code/cut_choice.py), [code/graph_degree.cpp](code/graph_degree.cpp) | States and recurrence degrees for thirty choices of cuts | 1 min |
 | [code/slip_growth.cpp](code/slip_growth.cpp) | Growth rates for any slip | minutes |
@@ -160,6 +162,6 @@ The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2
 | [code/slipped_counts.py](code/slipped_counts.py) | The first closed grammars for S = 1 and 2, used by the exact proofs | 4–9 min |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `nc-closure-slips-1-2`, `nc-closure-slip-circles` (S = 0, 1, 2), `nc-closure-slip-circle-claims` and `nc-closure-slip-mirror`. `nc-closure-slip-3`, which includes its circles, is run by hand.
+On every push, CI runs `nc-closure-slips-1-2`, `nc-closure-slip-circles` (S = 0, 1, 2), `nc-closure-slip-circle-claims`, `nc-closure-circle-elements` and `nc-closure-slip-mirror`. `nc-closure-slip-3`, which includes its circles, is run by hand.
 
 [Back to NC closure](README.md) · [Research index](../README.md)
