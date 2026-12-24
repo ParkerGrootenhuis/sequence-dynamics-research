@@ -13,7 +13,8 @@ The numerical value of the steady growth is
 | The 15 digits above | **Numerical**, no guaranteed error bound |
 | Nearby states come 0.5145 times closer per step | **Numerical** |
 | Every steady state grows by a factor between 1.2644 and 1.2662 | **Theorem, draft proof**, computer-assisted, [on its own page](TRAPPED.md) |
-| There is only one steady state | **Conjecture**, all random starts tried agree; [a partial proof](LADDER.md) |
+| No second steady state is close to the computed one | **Theorem, draft proof**, computer-assisted, [on its own page](LADDER.md) |
+| There is only one steady state | **Conjecture**, all random starts tried agree |
 | The growth of slip S tends to this number as S → ∞ | **Conjecture**, measured to about 5 decimals |
 | No finite machine produces the digit patterns of the limit rule | **Theorem, draft proof** by ChatGPT, [on its own page](INFINITE_RANK.md) |
 | Is the number algebraic? | **Open**, see [what is known](WHAT_KIND_OF_NUMBER.md) |
@@ -86,9 +87,9 @@ All ranges together give 0.5145 per step. A direct run of the rule from a random
 
 For **one well-defined constant**:
 
-1. *Long ranges.* The table covers ranges up to 6. A rough estimate by hand handles only ranges from about 27 on, so the ranges between need a sharper estimate or a larger computation.
-2. *Distant states.* Item 1 would show that no second steady state is near the first. That none is far away rests on random starts.
-3. *Error bounds.* The computation uses ordinary floating point. A proof needs interval arithmetic.
+1. *Distant states.* [No second steady state is close to the computed one](LADDER.md) (draft proof), and [the growth of every steady state](TRAPPED.md) lies between 1.2644 and 1.2662. That there is no other steady state farther away rests on random starts.
+2. *A true state next to the computed one.* That a steady state lies where the computation puts it, so that the digits of the growth are certain, is not proved.
+3. *Error bounds for this page.* The numbers in parts 3 and 4 use ordinary floating point.
 
 For **the slips themselves**:
 

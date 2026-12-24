@@ -1,75 +1,101 @@
-# A ladder towards uniqueness
+# No second steady state is close: the ladder
 
-**Status: incomplete.** By Claude, not reviewed. Rungs 3 to 9 are proved with computer assistance. Rungs 10 to 13 are missing. This page is written so that someone else can take over.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. No search for earlier work has been made.
 
-Does [the limit rule](SLIP_LIMIT.md) have only one steady state? [Every steady state grows by nearly the same factor](TRAPPED.md), but that does not make it unique. This page tries to show that no second one is close to the computed one.
+Does [the limit rule](SLIP_LIMIT.md) for very large slips have only one steady state? This page proves that there is no second one *close to the computed one*. Whether there is one farther away is still open.
+
+> **[Theorem, draft proof]** At most one steady state of the limit rule lies within these distances of the computed numbers: 0.00001 for its growth, for its shares of words of 13 counts and of words of 14 digits, and 0.02 for words of 14 counts and of 16 digits. (Distance: the sum of all absolute differences.)
+
+So a steady state there is isolated. It is not one of a continuous family with varying growth.
+
+It is not proved that a true steady state lies within these distances. The numbers suggest it strongly. Comparing solutions that track 13 and 14 places, and following the trend, the stored numbers should be off by about 10⁻⁸ at 13 counts, 10⁻¹¹ at 14 digits, 3·10⁻⁵ at 14 counts and 0.003 at 16 digits [Numerical].
+
+**Correction.** The first version of this page called rungs 3 to 9 proved, for pairs of states within 0.00025 of its stored numbers. Those numbers tracked only 8 places. For words of 9 and 10 letters they were off by about 0.03 and 0.05, so for rungs 8 and 9 the statement was probably about nothing. Now 14 places are tracked, and all rungs have been redone.
 
 ## The idea
 
-Let X and Y be two steady states. Let Dₙ be the larger of two numbers: the total difference between their shares of words of n counts, and the same for words of n digits. Two facts are free: Dₙ never falls as n grows, and it is at most 2.
+Let X and Y be two steady states. Write aₙ for the total difference between their shares of words of n counts, and bₙ for words of n digits. Both are at most 2, and neither falls as n grows.
 
-A **rung** is an inequality Dₙ ≤ cₙ Dₙ₊₁ with cₙ < 1. If all rungs from some n on hold, with cₙ below one fixed number smaller than 1, then climbing gives Dₙ ≤ 2·cₙcₙ₊₁cₙ₊₂… = 0, so X = Y.
+A **rung** is an inequality aₙ ≤ cₙaₙ₊₁ with cₙ < 1. If all rungs from some n on hold, with cₙ below one fixed number smaller than 1, then climbing gives aₙ ≤ 2·cₙcₙ₊₁cₙ₊₂… = 0. Then all differences vanish and X = Y.
 
-## Where rungs come from
-
-Write B(C, V) for one step of the rule before dividing by the growth. It is linear in the law C of the counts and in the law V of the digits. For two steady states with differences δC, δV and δλ, and averages C, V, λ, there is an exact identity:
+Rungs come from an exact identity. Write B(C, V) for one step of the rule before dividing by the growth; it is linear in the law C of the counts and in the law V of the digits. With differences δC, δV, δλ and averages C, V, λ of the two states,
 
     λδ + δλ·(C, V) = B(δC, V) + B(C, δV).
 
-New words of length n need at most n digits and n + 1 counts, and n + 1 only if nothing is inserted. So on words of length n this is a finite linear system δₙ = Aδₙ + Eδₙ₊₁, and δₙ = (1 − A)⁻¹E δₙ₊₁. The rung is the norm of (1 − A)⁻¹E.
+## Rungs 3 to 9: a finite linear system
 
-**Balance.** The norm may be taken over real differences only. Those sum to 0, and the total over words that begin with u equals the total over words that end with u. So any matrix of the form H·S, with S these conditions, can be subtracted first without changing the result. A good H lowers the rungs by up to 70%.
+New words of length n need at most n digits and n + 1 counts. So on words of length n the identity is a finite system δₙ = Aδₙ + Eδₙ₊₁, and δₙ = (1 − A)⁻¹E δₙ₊₁. The rung is the norm of (1 − A)⁻¹E.
 
-## Proved rungs
-
-**[Theorem, draft proof, computer-assisted]** Let X and Y be two steady states whose average lies within a distance r of the stored numbers (total difference, for the words used and for the growth). For r → 0, and including all rounding errors, Dₙ ≤ cₙDₙ₊₁ with cₙ as below. For r up to the value in the last row the factor is still below 1. So for r = 0.00025 all seven rungs hold together.
+**Balance.** The norm may be taken over real differences only. Those sum to 0, and the total over words that begin with u equals the total over words that end with u. So any matrix H·S, with S these conditions, may be subtracted first. A good H lowers the numbers by up to 70%.
 
 | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|
-| cₙ | 0.85 | 0.86 | 0.79 | 0.69 | 0.60 | 0.58 | 0.51 |
-| below 1 up to r = | 0.00027 | 0.00025 | 0.0004 | 0.0007 | 0.0008 | 0.001 | 0.0013 |
+| cₙ | 0.85 | 0.88 | 0.80 | 0.69 | 0.60 | 0.54 | 0.53 |
 
-The stored numbers are the windows of the K = 8 state, extended by the Markov rule. It is not proved that a true steady state lies next to them, which is why the statement is about pairs. [code/limit_ladder.py](code/limit_ladder.py) bounds every rounding error: the inverse is checked by its residual, sums and products by standard error bounds.
+## Rungs 10 to 13: eliminate the short words exactly
 
-## What is missing
+The direct calculation grows about sixfold per rung and stops at n = 9. For longer words, split each contribution by the exact number of places it uses.
 
-**Rungs 10 to 13.** The direct calculation grows about sixfold in memory per rung.
+- **At most 9 places.** Such a contribution depends on δ₉ only, and δ₉ = (1 − A)⁻¹E δ₁₀ is known exactly. So all of them together form one explicit operator Lₙ on differences of 10 counts. Its norm is taken after balancing.
+- **10 places or more.** For each length take the worst word: the largest expected number of outputs, given that word, over the random other row. There are few such lengths, and long words are rarely used in full.
 
-| n | Size of the system | Inputs | Memory, roughly |
-|---|---|---|---|
-| 9 | 6,189 | 13,668 | 5 GB |
-| 10 | 15,000 | 33,000 | 30 GB |
-| 11 | 37,000 | 81,000 | 180 GB |
+The first part is what makes it work. Bounded length by length it comes to about 1 at n = 10. As one operator it is 0.18.
 
-Sizes for 10 and 11 are extrapolated. With a program that works in pieces, 10 should fit an ordinary large desktop and 11 perhaps too. 12 and 13 need another idea.
+| n | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|
+| Norm of Lₙ onto counts | 0.181 | 0.188 | 0.091 | 0.028 |
+| Norm of Lₙ onto digits | 0.221 | 0.298 | 0.258 | 0.182 |
 
-**Rungs 14 and up** [Estimates]. For long words a simple bound is enough. Split the inputs by how many places they use, and take the worst word for each length. [code/ladder_links.cpp](code/ladder_links.cpp) computes these links and [code/ladder_close.py](code/ladder_close.py) combines them:
+(Length 10 was balanced with 8 rounds, the others with 1.) For each n this gives aₙ ≤ tₙaₙ + eₙaₙ₊₁, where eₙ is the worst chance of no insertion at all, so cₙ = eₙ/(1 − tₙ).
 
-| Rungs assumed | Next rungs from the simple bound |
-|---|---|
-| 3 to 9 | 10 fails (1.75) |
-| 3 to 10 | 11 fails |
-| 3 to 11 | 12 fails |
-| 3 to 12 | 13 fails |
-| 3 to 13 | 14: 0.20, 15: 0.06 |
+| n | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|
+| tₙ | 0.654 | 0.675 | 0.534 | 0.354 | 0.269 | 0.220 |
+| cₙ | 0.291 | 0.244 | 0.135 | 0.078 | 0.055 | 0.052 |
 
-Here rungs 10 to 13 are assumed to go on as 0.45, 0.40, 0.36, 0.32. A proof for all n from 14 on is not written. It should follow from the fact that long words almost surely contain many insertions, so that they shorten when traced back.
+For n = 14 and 15 the contributions of at most 9 places are bounded length by length, using rungs 3 to 9.
 
-**Then still:** states farther away than such a distance. For rungs up to n the distance is measured on words of up to n + 1 counts. The [trapped range](TRAPPED.md) controls words of up to four counts, and not nearly that well.
+## All rungs from 16 on
 
-### Ideas
+Suppose aₙ₋₁ ≤ 0.1·aₙ and bₙ₋₁ ≤ 0.03·aₙ. This holds for n = 16. Split the contributions to words of length n:
 
-- Group rare words. Most of the 33,000 inputs at n = 10 have tiny probability, but the norm treats them like the others.
-- A better general bound. The simple one takes the worst word separately for each length, and these words differ. A bound that uses one word throughout, or the balance condition, might work from 10 on. Applying balance to each length separately does not help [Numerical].
-- Sort differences by range, as on [the limit-rule page](SLIP_LIMIT.md#4-why-differences-die-out). There, information moves to shorter ranges only one place per step, and the links of a range to itself have long-run factors below 0.25 for counts.
+- *At most n − 1 places used.* Each word starts at most two outputs, so these add at most (2/λ)(aₙ₋₁ + bₙ₋₁).
+- *All n counts used.* Then at most one insertion happens in the n − 2 inner gaps. The chance only falls with the number of gaps, so its worst value for 13 gaps is a bound for all n ≥ 16.
+- *All n digits used.* Then nothing is inserted in the n − 3 inner gaps. The worst value for 12 gaps is a bound.
+- *n + 1 counts used.* Nothing is inserted in n − 1 gaps. The worst value for 12 gaps is a bound.
+- *The change of the growth.* It is at most (2/λ) times the difference in words of 3 letters, which is far smaller.
+
+Together tₙ ≤ 0.454, so aₙ ≤ 0.092·aₙ₊₁ and bₙ ≤ 0.024·aₙ₊₁. That is the assumption for n + 1. By induction every rung from 16 on is below 0.1. ∎
+
+Only words of bounded length were used, and this is why closeness on words of bounded length is enough.
+
+## Error terms
+
+The averages C, V, λ are not known, only close to the stored numbers. [code/ladder_close.py](code/ladder_close.py) adds the effect of the allowed distances to every link, to the elimination and to the operators Lₙ. The largest is 0.003 for the elimination. The inverse is checked by its residual, sums and products by standard bounds for floating point. The figures in the tables from n = 10 on include all of this.
+
+## Checks on the programs
+
+- [code/steady_long.cpp](code/steady_long.cpp), which computes the accurate shares, agrees with the older [slip_limit.py](code/slip_limit.py) at 8 places to 15 digits.
+- [code/ladder_test.py](code/ladder_test.py) compares the two programs that split a step into pieces, and a plain enumeration, word by word. They agree, and the pieces add up to 1. This test matters: before it existed, some contributions were missed between the two programs and the ladder seemed to close too easily.
+
+## What is still open
+
+1. **A second steady state farther away.** The [trapped range](TRAPPED.md) allows only growth between 1.2644 and 1.2662, but controls only short words, and far less tightly than the distances here.
+2. **A true steady state next to the computed one.** This would turn the computed digits of the growth into proved ones. The same estimates may be enough for it.
 
 ## Reproducing
 
-| Command | What it does | Time |
+All programs use a scratch folder `LADDER_DIR`. The results of the long runs are stored in [data/ladder/](data/ladder/).
+
+| Command | What it does | Time, two cores |
 |---|---|---|
-| `python3 limit_ladder.py 25 3 4 5` | Rungs 3 to 5; run by CI as `slipped-counts-ladder` | 25 s |
-| `python3 limit_ladder.py 25 3 4 5 6 7`, then `14 8`, then `5 9` | All proved rungs; the slow check `slipped-counts-ladder-all` | 1 min, 40 s, 3 min |
-| `python3 limit_ladder.py 5 10` | Rung 10; not tried, needs about 30 GB | |
-| `python3 ladder_close.py laws`, `./ladder_links 0 16 > links_C`, `./ladder_links 1 17 > links_V`, `python3 ladder_close.py close` | The estimates for the higher rungs | 10 min |
+| `python3 ladder_close.py` | The whole ladder from the stored results | 1 s |
+| `python3 ladder_laws.py 14` | Accurate shares of long words | 5 min |
+| `python3 limit_ladder.py 25 3 4 5 6 7` and `20 8` | Rungs 3 to 8 | 2 min |
+| `python3 ladder_feed.py 8 9 10`, then `1 9 11 12 13` | Rung 9 and the operators Lₙ; for `feed.json` the smaller value for each n is kept | 1 h, 5 GB |
+| `./ladder_links 0 15`, `./ladder_links 1 14` ([code/ladder_links.cpp](code/ladder_links.cpp)) | The worst words for each length | 35 min |
+| `python3 ladder_test.py` | The comparison of the programs | 1 min |
+
+CI runs the closing step and rungs 3 to 5 (`slipped-counts-ladder`), and as a slow check rungs 3 to 8 and the comparison (`slipped-counts-ladder-all`). The runs of an hour are not in CI.
 
 [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
