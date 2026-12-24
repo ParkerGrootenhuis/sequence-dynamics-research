@@ -77,7 +77,7 @@ def main():
     print("than S + 3; slipping back S + 1 mirrors slipping ahead S; the older encoding only renames digits")
 
     a, b, table = [1], [1], []
-    while len(a) < 50000:                                                       # look-and-say and its shadow
+    while len(a) < 50000:                                                       # look-and-say and its reflection
         table.append((text(a), text(b)))
         a, b = overhang(a, 0), overhang(b, -1)
         assert a == b[::-1]

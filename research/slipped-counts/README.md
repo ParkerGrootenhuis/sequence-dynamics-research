@@ -40,7 +40,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | From 1, the lengths grow like a constant times ρᵗ, with ρ as in the table, for S = 0 to 3 | **Theorem**, computer-assisted |
 | The degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
 | The same ρ on a circle, and from thousands of other starts | **Theorem**, computer-assisted |
-| Slip −1 − S is slip S in a mirror; slip −1 is the [shadow of look-and-say](#the-shadow-of-look-and-say) | **Theorem** |
+| Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
 | Degree about 618,400 for S = 3 | **Empirical** |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
@@ -64,7 +64,7 @@ The lower row can also slide to the **left**. Call that a negative slip: S = −
           mirror
              |
  -3  -2  -1  |  0   1   2
-  |   |   └──┼──┘   |   |     look-and-say and its shadow
+  |   |   └──┼──┘   |   |     look-and-say and its reflection
   |   └──────┼──────┘   |     degree 1,757
   └──────────┼──────────┘     degree 13,697
             -½
@@ -72,11 +72,11 @@ The lower row can also slide to the **left**. Call that a negative slip: S = −
 
 **Slip S and slip −1 − S are the same rule in a mirror.** From 1, one gives the other's words written backwards, at every step. So they share their growth constant and degree, and negative slips bring no new constants.
 
-### The shadow of look-and-say
+### The reflection of look-and-say
 
 Slip 0 is look-and-say. Its mirror image sits one step to the left, at slip −1:
 
-| Step | Slip 0: look-and-say | Slip −1: its shadow |
+| Step | Slip 0: look-and-say | Slip −1: its reflection |
 |---|---|---|
 | 1 | 1 | 1 |
 | 2 | 11 | 11 |
@@ -86,11 +86,11 @@ Slip 0 is look-and-say. Its mirror image sits one step to the left, at slip −1
 | 6 | 312211 | 112213 |
 | 7 | 13112221 | 12221131 |
 
-The shadow has a simple meaning of its own: **say the digit first, then how many.** Look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The shadow reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
+The reflection has a simple meaning of its own: **say the digit first, then how many.** Look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The reflection reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
 
 ### Why −½
 
-Write a step as one line and give digit j the position j. Look-and-say puts each count half a place *before* its digit, the shadow half a place *after* it. In general slip S puts the count of run j at position j − (S + ½). The mirror turns before into after, so it changes the sign of S + ½, and S becomes −1 − S. The centre is S = −½, where each count would sit exactly on its own digit. No whole number of steps lands there, so every slip has a partner and none is its own mirror image.
+Write a step as one line and give digit j the position j. Look-and-say puts each count half a place *before* its digit, the reflection half a place *after* it. In general slip S puts the count of run j at position j − (S + ½). The mirror turns before into after, so it changes the sign of S + ½, and S becomes −1 − S. The centre is S = −½, where each count would sit exactly on its own digit. No whole number of steps lands there, so every slip has a partner and none is its own mirror image.
 
 | Distance of a count from its digit | Slips | Before each digit stands the length of | Degree |
 |---|---|---|---|
