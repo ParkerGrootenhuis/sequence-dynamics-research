@@ -96,7 +96,7 @@ To close the equations one has to follow blocks of k neighbouring counts and k n
 |---|---|---|---|---|---|---|---|
 | Growth per step | 1.2674851 | 1.2655083 | 1.2653974 | 1.2654096 | 1.2654103 | 1.2654103 | 1.2654103 |
 
-Different starting tables lead to the same values.
+Different starting tables lead to the same values. [The limit rule](SLIP_LIMIT.md) studies k → ∞: it has a steady state (draft proof), with growth 1.26541030380713 (numerical).
 
 ### Tests
 

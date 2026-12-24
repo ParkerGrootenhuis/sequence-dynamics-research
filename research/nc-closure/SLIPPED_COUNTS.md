@@ -34,6 +34,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
+| Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
 ## Simple facts
