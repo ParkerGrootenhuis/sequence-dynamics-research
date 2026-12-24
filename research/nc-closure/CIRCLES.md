@@ -6,7 +6,7 @@ What changes if the word has no ends, so that its last run sits next to its firs
 
 **Exponential rules hardly notice.** From all 225 starts of length up to 6 over 1, 2, 3 (counted up to rotation), look-and-say, left-only, right-only, NC1, NC2, blind sum, blind max, NC Median, Consensus and Rebellion grow at about their usual rate from all but one or two starts. The exceptions are small patterns that map to themselves, such as 22 and 2444. Larger circles can map to themselves too, such as 11331222 for right-only without its added 1; see the [loops of slipped counts](SLIPPED_COUNTS.md#loops), which also proves the growth rates of look-and-say and right-only on a circle.
 
-**Look-and-say** breaks into independent pieces at Conway's split points, and once a circle has such a point it can be cut open there without changing anything. Left-only on a circle is exactly look-and-say with every digit one larger, read with the value first; the only start of theirs that settled is 22 for one and 33 for the other.
+**Look-and-say** breaks into independent pieces at Conway's split points, and once a circle has such a point it can be cut open there without changing anything. Every circle except 22 gets there within 28 steps: see [Conway's theorem on a circle](CIRCLE_THEOREM.md) [Theorem, draft proof]. Left-only on a circle is exactly look-and-say with every digit one larger, read with the value first; the only start of theirs that settled is 22 for one and 33 for the other.
 
 **NC Max depends on the start.** On a line it grows cubically from the seed 1. On a circle the 95 starts of length up to 5 fall into four groups:
 
