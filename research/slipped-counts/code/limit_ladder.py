@@ -1,8 +1,8 @@
 """Rungs of the ladder with guaranteed error bounds. See ../LADDER.md.
 
-  python3 limit_ladder.py ROUNDS n [n ...]     e.g. 25 3 4 5 6 7  (a minute), 14 8 (40 s), 5 9 (3 min, 5 GB)
-ROUNDS is the number of tries at a good correction H; any H is valid, more rounds give smaller bounds.
-Memory grows about sixfold per n: expect some 30 GB for n = 10. Written for this repository.
+  LADDER_DIR=DIR python3 limit_ladder.py ROUNDS n [n ...]     e.g. 25 3 4 5 6 7 (a minute), 20 8
+DIR holds the numbers written by ladder_laws.py. ROUNDS is the number of tries at a good correction H; any H is valid,
+more rounds give smaller bounds. Written for this repository.
 
 Claim for one n: let X, Y be two steady states whose laws of n+1 counts and n digits, and growths, have an average within
 ETA (l1 distance) of the stored numbers. Then  max(|dC_n|, |dV_n|) <= c * |dC_(n+1)|  for their differences.
@@ -11,19 +11,10 @@ All floating-point errors are bounded: a product of k terms has error at most 1.
 """
 import sys,time
 import numpy as np,slip_limit as sl
+import ladder_laws as LW
+from ladder_laws import possible
 U=2.0**-53
 gam=lambda k:1.1*k*U
-def possible(n):
-    """A set of n-words of counts that contains every n-word any steady state can have (exact, combinatorial)."""
-    ok=np.ones(9,bool)                          # words of length 2
-    for m in range(2,n+1):
-        w=np.arange(3**m);S=ok if m==2 else ok[w//3]&ok[w%3**(m-1)]
-        e=np.arange(3**(m+1));cand=np.nonzero(S[e//3]&S[e%3**m])[0]
-        a=np.unique(sl.transitions(cand[:,None]//sl.code(m+1)%3,m)[2]) if m<=7 else None
-        if a is not None:
-            T=np.zeros(3**m,bool);T[a]=True;S&=T
-        ok=S
-    return np.nonzero(ok)[0]
 def need_counts(c,v,ins,n):
     N=len(c);size=np.zeros(N,int);need=np.zeros(N,int)
     for j in range(n):
@@ -33,9 +24,7 @@ def need_counts(c,v,ins,n):
             e=(c[:,j+1]!=v[:,j])&(c[:,j+1]!=v[:,j+1]);size=size+e;need[(size==n)&(need==0)&e]=j+2
     return need
 def build(n):
-    K=8;C,V,L=sl.steady(K);k=K;d=np.zeros(3**k);d[(sl.digit_words(k)*sl.code(k)).sum(1)]=V
-    while k<n+1:C=sl.extend(C);d=sl.extend(d);k+=1
-    C=C.reshape(3**(n+1),-1).sum(1);W=sl.digit_words(n);wk=(W*sl.code(n)).sum(1);V=d.reshape(3**n,-1).sum(1)[wk]
+    C=LW.counts(n+1);W=sl.digit_words(n);wk=(W*sl.code(n)).sum(1);V=LW.digits(n)[wk];L=LW.GROWTH
     s1=possible(n+1);s0=np.unique(np.r_[s1//3,s1%3**n]);Cs=C[s1];lost=C.sum()-Cs.sum()
     nC,nV=len(s0),len(V);N=nC+nV;p0=np.searchsorted(s0,s1//3);rep=np.zeros(len(s1),bool);rep[np.unique(p0,return_index=True)[1]]=True
     c=s1[:,None]//sl.code(n+1)%3;A=np.zeros((N,N));E=np.zeros((N,len(s1)));terms=0
