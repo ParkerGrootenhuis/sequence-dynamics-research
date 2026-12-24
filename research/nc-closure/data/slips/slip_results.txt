@@ -1,0 +1,55 @@
+$ slip_verify 0 cuts_0.txt STARTS      (STARTS: slip_starts.py all)
+slip 0: 129 ordinary cuts proved (longest period 12), 0 frozen cuts to check
+starts: 3681 lines (1 loops), 3681 circles (1 loops; the others open at a cut within 8 steps), 2 padded lines (0 loops)
+  circular loop 22
+closed: 37016 states, longest word 126
+frozen cuts: 0 piece ends checked, 0 violations
+components that grow: 1, with 378 states and period 1
+starts that lead to it: 3680 lines, 3680 circles, 2 padded lines; all others are loops; wrong lengths: 0
+VERIFIED
+
+$ slip_verify 1 cuts_1.txt STARTS      (STARTS: slip_starts.py all)
+slip 1: 55 ordinary cuts proved (longest period 22), 2 frozen cuts to check
+starts: 3681 lines (1 loops), 3681 circles (8 loops; the others open at a cut within 27 steps), 2 padded lines (0 loops)
+  circular loop 1122133222
+  circular loop 11221332221122133222
+  circular loop 112213322211221332221122133222
+  circular loop 11331222
+  circular loop 1133122211331222
+  circular loop 113312221133122211331222
+  circular loop 22
+closed: 200657 states, longest word 2322
+frozen cuts: 4277 piece ends checked, 0 violations
+components that grow: 1, with 3645 states and period 1
+starts that lead to it: 3680 lines, 3673 circles, 2 padded lines; all others are loops; wrong lengths: 0
+VERIFIED
+
+$ slip_verify 2 cuts_2.txt STARTS      (STARTS: slip_starts.py all)
+slip 2: 69 ordinary cuts proved (longest period 30), 1 frozen cuts to check
+starts: 3681 lines (1 loops), 3681 circles (8 loops; the others open at a cut within 26 steps), 2 padded lines (1 loops)
+  circular loop 11222133
+  circular loop 1122213311222133
+  circular loop 112221331122213311222133
+  circular loop 1133221222
+  circular loop 11332212221133221222
+  circular loop 113322122211332212221133221222
+  circular loop 22
+closed: 275947 states, longest word 4602
+frozen cuts: 7452 piece ends checked, 0 violations
+components that grow: 1, with 27565 states and period 1
+starts that lead to it: 3680 lines, 3673 circles, 1 padded lines; all others are loops; wrong lengths: 0
+VERIFIED
+
+$ slip_verify 3 cuts_3.txt STARTS      (STARTS: slip_starts.py slip3)
+slip 3: 2598 ordinary cuts proved (longest period 40), 1 frozen cuts to check
+starts: 60 lines (1 loops), 3681 circles (4 loops; the others open at a cut within 27 steps), 2 padded lines (1 loops)
+  circular loop 1133113312221222
+  circular loop 11331133122212221133113312221222
+  circular loop 113311331222122211331133122212221133113312221222
+  circular loop 22
+closed: 2444095 states, longest word 3534
+frozen cuts: 82 piece ends checked, 0 violations
+components that grow: 1, with 1584767 states and period 1
+starts that lead to it: 59 lines, 3677 circles, 1 padded lines; all others are loops; wrong lengths: 0
+VERIFIED
+

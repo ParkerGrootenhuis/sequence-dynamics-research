@@ -1,52 +1,85 @@
 # Slipped counts
 
-> **The rule.** Write the runs around a circle. Before each run's digit, write the length of the run S places ahead. Start from 1 and repeat.
+Look-and-say writes the length of each run and then its digit. What if the counts slip?
 
-With S = 0 this is look-and-say, on a circle. For example, take the circle `1222332`, whose runs are 1, 222, 33, 2:
+> **The rule.** Write the run lengths in a row, and the run digits in a row below, S places further right. Read down the columns, from left to right, skipping gaps. Start from 1 and repeat.
 
-| S | Before each digit, write the length of | `1222332` becomes | Growth constant | Algebraic degree |
+For `1123334444` the runs are 11, 2, 333, 4444. With S = 1:
+
+```
+lengths    2   1   3   4
+digits         1   2   3   4
+
+read       2   11  32  43  4        so 1123334444 becomes 21132434
+```
+
+Before each digit now stands the length of the *next* run. At the ends the rows stick out: the first S lengths and the last S digits stand alone. Nothing is lost or added. With S = 0 this is exactly Conway's look-and-say.
+
+| S | Before each digit stands the length of | From 1 | Growth constant | Algebraic degree |
 |---|---|---|---|---|
-| 0 | this run | `11322312` | 1.3035772690 | 71 (Conway) |
-| 1 | the next run | `31221312` | 1.2124522620 | **1,757** |
-| 2 | the run after next | `21121332` | 1.2647670448 | **13,697** |
-| 3 | the run three ahead | `11123322` | 1.2507171397 | about 618,400 (estimate, not proved) |
+| 0 | this run | 1, 11, 21, 1211, 111221, 312211, … | 1.3035772690 | 71 (Conway) |
+| 1 | the next run | 1, 11, 21, 1121, 211121, 13211121, … | 1.2124522620 | **1,757** |
+| 2 | the run after next | 1, 11, 21, 1121, 211121, 13121121, … | 1.2647670448 | **13,697** |
+| 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | about 618,400 (estimate, not proved) |
 
 ## Where things stand
 
 | Claim | Status |
 |---|---|
-| Growth constants for S = 0 to 3, and degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
-| The circle and the line have the same constants, for 3,681 starting circles | **Theorem**, computer-assisted |
-| Slipping back S is slipping ahead S − 1 in a mirror | **Theorem** |
+| From 1, the lengths grow like a constant times ρᵗ, with ρ as in the table, for S = 0 to 3 | **Theorem**, computer-assisted |
+| The degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
+| The same ρ on a circle, and from thousands of other starts | **Theorem**, computer-assisted |
+| Slipping back S + 1 is slipping ahead S in a mirror | **Theorem** |
 | Degree about 618,400 for S = 3 | **Empirical** |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
-The line-version proofs came first, so the programs use a line, and add 1 to every count so that no digit is 0. The next section shows why neither matters.
+## Simple facts
 
-## Circle or line?
+- **[Theorem] Slip 0 is look-and-say**, digit for digit: the columns are then the pairs (length, digit).
+- **[Theorem] Every length and every digit is written exactly once**, whatever S is. So for one given word all slips write the same symbols, only arranged differently. This holds for one step; after that the words differ.
+- **[Theorem] No run is longer than S + 3 after one step.** *Proof.* At most S lengths stand alone in front. After them lengths and digits alternate, until only digits are left, and any two digits that follow each other in the lower row differ. A run cannot contain two of them, so it has at most S + 3 symbols. ∎
 
-**[Theorem] Adding 1 to every count only renames digits.** Let τ add 1 to every digit, F be the rule and F₊ the rule that also adds 1 to each count. Then F₊(τw) = τF(w), on a circle, and also on a line if a run that does not exist has length 0. *Proof.* w and τw have the same run lengths k and values v and v + 1. F₊ writes k + 1 and v + 1 where F writes k and v. ∎
+[code/slip_rule.py](code/slip_rule.py) tests these and the mirror rule below on 24,000 words.
 
-So the programs' starting word 1211312 is 0100201 here. Other conventions at the ends are different rules. If a missing run counted as 1, the line 010 with S = 1 would stop at 12 symbols instead of growing.
+## What matters is the distance
 
-**[Theorem, computer-assisted] The circle has the line's growth constants.** For S = 0, 1, 2 and 3, take the 3,681 circles in [data/slips/circles.txt](data/slips/circles.txt): all circles of up to 8 symbols from three digits and up to 6 from four, and about 1,500 larger ones, mostly random. Each is either a loop that maps to itself, or grows with exactly the constant in the table above.
+Slide the lower row left instead, and before each digit stands the length of a run further **back**. This gives nothing new:
 
-| S | Loops | Circles that grow | Of these, with the line's constant |
+| How far the count lands from the run it describes | Slipping ahead | Slipping back | Algebraic degree |
 |---|---|---|---|
-| 0 | 1 | 3,680 | all |
-| 1 | 8 | 3,673 | all |
-| 2 | 8 | 3,673 | all |
-| 3 | 4 | 3,677 | all |
+| 0 (right beside it) | this run | 1 back | 71 |
+| 1 run away | 1 ahead | 2 back | 1,757 |
+| 2 runs away | 2 ahead | 3 back | 13,697 |
+| 3 runs away | 3 ahead | 4 back | about 618,400 (estimate) |
 
-*Proof.* A certified cut depends only on the symbols near it. Read a circle as an endless periodic word: if a cut's pattern occurs in it, the word can be cut at every copy, for ever, so the circle opened there evolves like an ordinary piece between two such cuts. [code/slip_verify.cpp](code/slip_verify.cpp) follows each circle until it repeats or contains an ordinary cut (at most 27 steps), adds the opened circles to the line's starting word, and builds one finite grammar for all of them. It checks that exactly one component of that grammar grows exponentially, and that the line's word and every opened circle lead to it. So all of them have the growth constant of that component. As a test, it compares every circle's lengths with a direct simulation up to 20,000 symbols. ∎
+**[Theorem]** For S ≥ 0 and every word w, slipping back S + 1 on w gives the reversal of slipping ahead S on the reversal of w.
 
-The outputs are in [data/slips/circle_results.txt](data/slips/circle_results.txt).
+*Proof.* Look at the output as one line in which the digits stand in order and the lengths stand in order. Slipping ahead S puts length j + S directly before digit j; slipping back S + 1 puts length j − S directly after digit j, since it stands directly before digit j + 1. Reversing the word reverses both orders and turns "before" into "after" and "ahead" into "back". ∎
 
-**Why prefer the circle?** All slips can start from 1. On a line, counts run off the end, and the start 1 stops growing at length 8, 4 and 4 for S = 1, 2 and 3. The mirror rule below becomes exact, and frozen regions become loops. The price: at S = 0 the constant is Conway's but the words are not, since on a circle the first and last run may join (1211 gives 3112, not 111221). A circle also has no first digit, so words are defined up to rotation; the lengths are not affected.
+## On a circle
 
-**One step, the same symbols.** For a given circle, every slip writes the same symbols, only arranged differently: all the lengths and all the values. This holds for one step. After three steps the symbols usually differ.
+There is a second natural way to treat the ends: join them.
+
+> **Circle version.** Write the runs around a circle. Before each run's digit, write the length of the run S places ahead.
+
+This is the shortest way to say the rule, every digit gets exactly one count, and nothing sticks out. The price is that a word has no first digit, and that S = 0 is no longer quite look-and-say: when 1211 is a circle its two ends join, and it gives 3112 instead of 111221.
+
+**[Theorem, computer-assisted] Line and circle grow alike.** Take the 3,681 words in [data/slips/words.txt](data/slips/words.txt): up to rotation, all words of up to 8 symbols from three digits and up to 6 from four, and about 1,500 longer ones, mostly random.
+
+| S | On a line: growing | On a circle: growing | Loops on a circle |
+|---|---|---|---|
+| 0 | 3,680 of 3,681 | 3,680 | 1 |
+| 1 | 3,680 of 3,681 | 3,673 | 8 |
+| 2 | 3,680 of 3,681 | 3,673 | 8 |
+| 3 | 59 of the first 60 | 3,677 | 4 |
+
+Every word that grows does so with the constant ρ in the first table, and the ratio of consecutive lengths tends to ρ. All the others repeat for ever. On a line the only one is `22`.
+
+*Proof.* The rule in the interior of a word is the same in both versions. A certified cut depends only on the symbols near it, so it holds in both. A circle that contains one can be opened there, and then evolves like an ordinary piece of a line. [code/slip_verify.cpp](code/slip_verify.cpp) puts all starts of one slip, on lines and on circles, into **one** finite grammar. The two ends of a line are pieces with special behaviour: the left one writes the first S lengths in front, and the right one leaves out lengths that do not exist. The program checks that exactly one component of the grammar grows exponentially, that its period is 1, and that every start that is not a loop leads to it. All other components are single cycles or single states. By the Perron–Frobenius theorem each such length is asymptotic to a positive constant times ρᵗ, with ρ the growth constant of that component. The lengths are also compared with a separate direct implementation. ∎
+
+The outputs are in [data/slips/slip_results.txt](data/slips/slip_results.txt). For S = 3 a grammar for all the lines was not found with the present cuts. ChatGPT made a parallel version from the same verifier in [issue 62](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/62), which added the check of the period. The overhang version was proposed in [issue 53](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/53).
 
 ### Loops
 
@@ -58,24 +91,9 @@ Some circles map to themselves. Besides 22, the ones found are these blocks, rep
 | 2 | `11222133`, `1133221222` |
 | 3 | `1133113312221222` |
 
-They are not only curiosities. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are such loops unrolled. They were the reason ordinary cuts were not enough, and why [self-consistent cuts](README.md#self-consistent-cuts) were needed.
+So line and circle do not always agree: `11331222` is a loop on a circle for S = 1, but grows on a line.
 
-## What matters is the distance
-
-Slipping the count **back** gives nothing new. It is the mirror image of slipping ahead, one step shorter:
-
-| How far the count lands from the run it describes | Slipping ahead | Slipping back | Algebraic degree |
-|---|---|---|---|
-| 0 (right beside it) | this run | 1 back | 71 |
-| 1 run away | 1 ahead | 2 back | 1,757 |
-| 2 runs away | 2 ahead | 3 back | 13,697 |
-| 3 runs away | 3 ahead | 4 back | about 618,400 (estimate) |
-
-**[Theorem]** On a circle, for S ≥ 1, the S-back rule is exactly the mirror image of the (S−1)-ahead rule.
-
-*Proof.* The values of the runs stay in order, with one count in each gap between neighbouring values. The S-back rule writes the length of the S-th run to the left of the gap, and the (S−1)-ahead rule the length of the S-th run to its right. A mirror swaps left and right. ∎
-
-On a line the same holds except for the first symbol of each word, which stands in no gap. [code/slip_mirror.py](code/slip_mirror.py) tests the line version and [code/slip_circle.py](code/slip_circle.py) the circle.
+This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](README.md#self-consistent-cuts) were needed.
 
 ## Why does the degree grow so fast?
 
@@ -95,7 +113,7 @@ Open. Here is what the measurements say.
 
 ### The number of states is not a measure of the rule
 
-The published grammars for S = 1, 2 and 3 have 2.58, 2.60 and about 2.56 states per degree. That looks like a law, but it is not one. [Finite] Thirty random choices of cuts for S = 1, all valid, gave 5,153 to 7,810 states for the same constant, and a search for small grammars did better than the published ones:
+The published grammars for S = 1, 2 and 3 have 2.58, 2.60 and about 2.56 states per degree. That looks like a law, but it is not one. [Finite] Thirty random choices of cuts for S = 1, all valid, gave 5,064 to 7,731 states for the same constant, and a search for small grammars did better than the published ones:
 
 | S | Degree | States as published | Fewest found |
 |---|---|---|---|
@@ -108,7 +126,7 @@ No grammar can have fewer states than the degree.
 
 ## Slipping further [Empirical]
 
-The growth constant does not follow the degree. Simulated on a circle, from two random starts each, it swings for small slips and then levels off:
+The growth constant does not follow the degree. Simulated on a circle, where no ends disturb it, from two random starts each, it swings for small slips and then levels off:
 
 | S | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 10 | 20 | 30–200 | counts shuffled |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -118,50 +136,58 @@ The last column replaces the slip by a random shuffle of all the counts at every
 
 ## The proofs for S = 1, 2 and 3
 
-These were done on a line, with 1 added to every count. **S = 1** is the right-only rule of [NC closure](README.md#self-consistent-cuts), where its proof is described.
+**How the degrees reach the rule above.** They were first proved for an older version on a line, called *padded* here: nothing sticks out on the left, and a length that does not exist is written as 0. From most short starts it stops growing, so it was started from 010 (S = 1) and 0100201 (S = 2). Both are among the starts of the grammars above, and they lead to the same growing component as the line 1. So the growth constant is the same number, and has the same degree.
 
-**The run after next** (f = length two runs ahead + 1, count first, seed 1211312) [Theorem, computer-assisted]:
+**S = 1** is the right-only rule of [NC closure](README.md#self-consistent-cuts), where its proof is described.
 
-- It has a frozen region too: the block 3³ 2² 4² 3² 2¹ covers 18,714 of the 20,350 runs of the ordinary grammar's largest piece. A self-consistent cut after 2¹ closes the grammar with 35,644 states. Two runs of information cross each cut, so the check covers two runs on the right of it; all 29 state ends pass. Lengths agree with the real sequence through generation 45.
+**S = 2, the run after next** (padded start 0100201) [Theorem, computer-assisted]:
+
+- It has a frozen region too: the block 2³ 1² 3² 2² 1¹ covers 18,714 of the 20,350 runs of the ordinary grammar's largest piece. A self-consistent cut after 1¹ closes the grammar with 35,644 states. Two runs of information cross each cut, so the check covers two runs on the right of it; all 29 state ends pass. Lengths agree with the real sequence through generation 45.
 - The dominant component has 35,437 states. Its minimal recurrence has degree exactly 13,701 and factors as Φ₅ times an irreducible polynomial H of degree 13,697, the minimal polynomial of the growth constant. Right-only's recurrence has the same extra factor Φ₅. The argument is the one used for [right-only](README.md#self-consistent-cuts), with coefficients of at most 191 digits.
 - Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
 - As a control, the same program run for S = 1 gives right-only's growth constant 1.2124522620 and, from a different set of cuts, the same modular recurrence degree 1,761.
 
 This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md).
 
-**Three runs ahead** (S = 3, same seed):
+**S = 3, three runs ahead** (same start):
 
-- [Theorem, computer-assisted] The grammar closes, with 1,585,510 states. It uses 2,598 ordinary cuts and one self-consistent cut, in a frozen region with block 3³ 2² 4² 2² 4² 2¹ 3³ 2¹. All 15 piece ends beside that cut pass the check. Lengths agree with the real sequence through generation 65. Growth constant 1.2507171397.
+- [Theorem, computer-assisted] The grammar closes, with 1,585,510 states. It uses 2,598 ordinary cuts and one self-consistent cut, in a frozen region with block 2³ 1² 3² 1² 3² 1¹ 2³ 1¹. All 15 piece ends beside that cut pass the check. Lengths agree with the real sequence through generation 65. Growth constant 1.2507171397.
 - [Empirical] The recurrence degree of the dominant component is 618,502 modulo one prime, or 618,408 without cyclotomic factors. For S = 1 and 2 the same computation lands 5 and 4 above the proved algebraic degree, so about 618,400 is expected here. This is an extrapolation: part of any recurrence degree comes from the choice of cuts (see [below](#the-number-of-states-is-not-a-measure-of-the-rule)). It is not proved: the polynomial has not been found over the integers or shown to be irreducible, and if it factors, the growth constant's degree is lower. Details: [data/slips/slip3_degree.txt](data/slips/slip3_degree.txt).
 - The method used for S = 1 and 2 will not prove it. If coefficients keep growing in proportion to the degree, the integer polynomial would take several gigabytes, and factoring it modulo primes is far out of reach of the programs here.
 
-The proof has two separate programs. [code/slip_search.cpp](code/slip_search.cpp) looks for cuts, and [code/slip_verify.cpp](code/slip_verify.cpp), written independently, trusts nothing it is given: it proves every cut again, rebuilds the grammar and checks it. It needs one minute and about 1 GB of memory for S = 3. It also verifies S = 1 and 2, and it rejected four deliberately damaged lists of cuts.
+The proof has two separate programs. [code/slip_search.cpp](code/slip_search.cpp) looks for cuts, and [code/slip_verify.cpp](code/slip_verify.cpp), written independently, trusts nothing it is given: it proves every cut again, rebuilds the grammar and checks it. It needs one minute and about 1 GB of memory for S = 3. It also verifies S = 0, 1 and 2. [code/slip_reject.py](code/slip_reject.py) checks that it refuses bad certificates.
 
 The search finds cuts the earlier one could not, for two reasons. Each step writes a new count between the two sides of a cut, and it may go to **either** side; the earlier search always gave it to the right. And only the right side of the window has to recur, because these rules never read left. The same idea may help with the rules that are still open.
 
-The frozen region depends on the start. For S = 1 it has the block 3³ 2² 3² 2¹ 4² from 121 and 4² 2¹ 3³ 2² from 1211312. The growth constant is the same. The circle check for S = 2 asks for three repeats of the frozen block before cutting, because two are not always enough from other starts; the check rejects them. From 1211312 two are enough.
+The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1¹ 3² from the padded start 010 and 3² 1¹ 2³ 1² from 0100201. With all the other starts, a frozen cut must recognise three repeats of its block for S = 1 and 2; two are not always enough, and the check then refuses them.
+
+## Older files
+
+Until December 2026 this project added 1 to every count, so that no digit was 0. That only renames the digits: adding 1 to every symbol of a word, applying the old padded rule and subtracting 1 again gives the padded rule used here (*proof:* the run lengths are the same, and both the counts and the digits go up by 1). The old start 1211312 is 0100201 here, and 121 is 010.
+
+The rule, the certificates, the search and the verifier now use plain counts. After the change, the verifier rebuilt the five old grammars, for S = 1, 2 and 3, with exactly the same states and arrows. Still in the old encoding are the first closed grammars for S = 1 and 2 and the exact calculations made from them: [code/slipped_counts.py](code/slipped_counts.py), [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py), and the direction family in [NC closure](README.md), where "+ 1" is part of the family. The matrices and polynomials in [data/exact/](data/exact/) contain no digits of the words, so they are the same either way. The last version entirely in the old encoding is commit `93afb88`.
 
 ## Next steps
 
 1. Measure the reach of a rule that is still unsolved, write down the degree it suggests, then solve it.
 2. Explain why Consensus and blind sum, with the same reach, differ so much in degree.
-3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture that every circle grows at the usual rate or becomes a loop.
+3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
 
 ## Reproducing
 
 | Script | What it shows | Time |
 |---|---|---|
-| [code/slip_verify.cpp](code/slip_verify.cpp) | Proves the lists of cuts in [data/slips/](data/slips/) and rebuilds the grammars. With `--circles`, the circle theorem | seconds; 2 min for slip 3 |
-| [code/slip_circle.py](code/slip_circle.py) | The renaming, the mirror, the start 1, the loops | 1 s |
-| [code/slip_mirror.py](code/slip_mirror.py) | The mirror rule on a line | 1 s |
+| [code/slip_rule.py](code/slip_rule.py) | The rule in all three versions, and the simple facts | 2 s |
+| [code/slip_verify.cpp](code/slip_verify.cpp), with starts from [code/slip_starts.py](code/slip_starts.py) | Proves the lists of cuts in [data/slips/](data/slips/), rebuilds the grammars and checks line and circle | seconds; 2 min for slip 3 |
+| [code/slip_reject.py](code/slip_reject.py) | Bad certificates are refused, and so is the older encoding | 1 min |
 | [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
 | [code/cut_choice.py](code/cut_choice.py), [code/graph_degree.cpp](code/graph_degree.cpp) | States and recurrence degrees for thirty choices of cuts | 1 min |
 | [code/slip_growth.cpp](code/slip_growth.cpp) | Growth rates for any slip | minutes |
 | [code/slip_search.cpp](code/slip_search.cpp) | Finds the cuts | 2 min; 25 min for slip 3 |
-| [code/slipped_counts.py](code/slipped_counts.py) | The first closed grammars for S = 1 and 2, used by the exact proofs | 4–9 min |
+| [code/slipped_counts.py](code/slipped_counts.py) | The first closed grammars for S = 1 and 2, used by the exact proofs (older encoding) | 4–9 min |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `nc-closure-slips-1-2`, `nc-closure-slip-circles` (S = 0, 1, 2), `nc-closure-slip-circle-claims`, `nc-closure-circle-elements` and `nc-closure-slip-mirror`. `nc-closure-slip-3`, which includes its circles, is run by hand.
+On every push, CI runs `nc-closure-slip-rule`, `nc-closure-slips` (S = 0, 1, 2, all starts), `nc-closure-slips-small`, `nc-closure-slip-reject` and `nc-closure-circle-elements`. `nc-closure-slip-3` is run by hand.
 
 [Back to NC closure](README.md) · [Research index](../README.md)

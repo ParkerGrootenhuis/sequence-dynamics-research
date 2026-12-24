@@ -7,13 +7,13 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef vector<unsigned char> V;
-// circular word; count = 1 + length of the run S ahead; S = -1: counts shuffled at random (the "infinitely
+// circular word; count = length of the run S ahead; S = -1: counts shuffled at random (the "infinitely
 // far" model)
 int main(int c, char** v) {
     int S = atoi(v[1]);
     mt19937_64 g(atoi(v[2]));
     V a(3000);
-    for (auto& x : a) x = 2 + g() % 3;
+    for (auto& x : a) x = 1 + g() % 3;
     vector<double> L;
     double big = atof(v[3]);
     while (a.size() < big) {
@@ -35,7 +35,7 @@ int main(int c, char** v) {
         if (S < 0) shuffle(len.begin(), len.end(), g);
         V o(2 * n);
         for (size_t i = 0; i < n; i++) {
-            o[2 * i] = 1 + len[S < 0 ? i : (i + S) % n];
+            o[2 * i] = len[S < 0 ? i : (i + S) % n];
             o[2 * i + 1] = val[i];
         }
         a.swap(o);
