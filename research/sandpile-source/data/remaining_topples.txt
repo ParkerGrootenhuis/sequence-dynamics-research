@@ -1,0 +1,13 @@
+stopped at a new ring: ring 25, step 3100, 4472 grains: at most 15 owed, at (3,0), distance/ring 0.120, share of grains 0.00335; beside the source 11
+stopped at a new ring: ring 50, step 14861, 18440 grains: at most 75 owed, at (8,0), distance/ring 0.160, share of grains 0.00407; beside the source 37
+stopped at a new ring: ring 100, step 68527, 74724 grains: at most 295 owed, at (14,0), distance/ring 0.140, share of grains 0.00395; beside the source 126
+stopped at a new ring: ring 200, step 311099, 302836 grains: at most 1019 owed, at (26,6), distance/ring 0.133, share of grains 0.00336; beside the source 374
+stopped at a new ring: ring 300, step 746851, 684216 grains: at most 2045 owed, at (38,5), distance/ring 0.128, share of grains 0.00299; beside the source 701
+stopped at a new ring: ring 400, step 1387103, 1219764 grains: at most 3411 owed, at (41,29), distance/ring 0.126, share of grains 0.00280; beside the source 1112
+stopped at another time: ring 400, step 1390952, 1222776 grains: at most 3559 owed, at (43,24), distance/ring 0.123, share of grains 0.00291; beside the source 1153
+stopped at another time: ring 400, step 1392440, 1224112 grains: at most 3479 owed, at (47,2), distance/ring 0.118, share of grains 0.00284; beside the source 1128
+stopped at another time: ring 400, step 1392742, 1224328 grains: at most 3494 owed, at (48,5), distance/ring 0.121, share of grains 0.00285; beside the source 1136
+stopped at another time: ring 400, step 1394287, 1225572 grains: at most 3524 owed, at (45,16), distance/ring 0.119, share of grains 0.00288; beside the source 1142
+stopped at another time: ring 401, step 1396646, 1227488 grains: at most 3545 owed, at (47,14), distance/ring 0.122, share of grains 0.00289; beside the source 1149
+stopped at another time: ring 401, step 1400626, 1230884 grains: at most 3447 owed, at (48,0), distance/ring 0.120, share of grains 0.00280; beside the source 1122
+PASSED
