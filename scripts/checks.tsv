@@ -50,6 +50,7 @@ fast	sandpile-identity	.	python3 research/sandpile-source/code/check_identity.py
 fast	sandpile-terms	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/s" research/sandpile-source/code/sandpile.cpp && "$d/s" 200 | cmp - <(head -n 200 research/sandpile-source/data/b328506.txt)
 fast	sandpile-edge	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/e" research/sandpile-source/code/edge.cpp && "$d/e" 200 | scripts/expect.sh "^PASSED"
 fast	sandpile-structure	.	python3 research/sandpile-source/code/check_structure.py
+fast	sandpile-limit-lemmas	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/limit_lemmas.cpp && "$d/l" 100 50 100 | scripts/expect.sh "^PASSED"
 fast	algebraic-profile-galois	.	python3 research/algebraic-profile/code/galois.py
 fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor
 fast	rg44-weighted-gap	research/rg	python3 weighted_gap.py
