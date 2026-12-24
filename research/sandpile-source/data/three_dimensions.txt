@@ -1,0 +1,10 @@
+distance 5 at step 283: 1242 grains (settled), 1254 (running); settled reach 5; T/M 0.2279; T/n^3 2.264; G(0)M/(6n^3) 2.511; most owed 2 at (1,0,0), over M^(2/3) 0.0173; 51 balls
+distance 10 at step 3114: 12948 grains (settled), 12954 (running); settled reach 10; T/M 0.2405; T/n^3 3.114; G(0)M/(6n^3) 3.272; most owed 1 at (1,0,0), over M^(2/3) 0.0018; 101 balls
+distance 15 at step 11179: 45678 grains (settled), 45684 (running); settled reach 15; T/M 0.2447; T/n^3 3.312; G(0)M/(6n^3) 3.421; most owed 1 at (1,0,0), over M^(2/3) 0.0008; 118 balls
+distance 20 at step 27181: 110142 grains (settled), 110148 (running); settled reach 20; T/M 0.2468; T/n^3 3.398; G(0)M/(6n^3) 3.480; most owed 1 at (1,0,0), over M^(2/3) 0.0004; 125 balls
+distance 30 at step 94943: 381618 grains (settled), 381624 (running); settled reach 30; T/M 0.2488; T/n^3 3.516; G(0)M/(6n^3) 3.572; most owed 2 at (26,2,0), over M^(2/3) 0.0004; 133 balls
+distance 40 at step 230408: 922350 grains (settled), 922386 (running); settled reach 40; T/M 0.2498; T/n^3 3.600; G(0)M/(6n^3) 3.642; most owed 8 at (6,5,3), over M^(2/3) 0.0008; 141 balls
+distance 50 at step 453385: 1810686 grains (settled), 1810692 (running); settled reach 50; T/M 0.2504; T/n^3 3.627; G(0)M/(6n^3) 3.661; most owed 2 at (48,2,0), over M^(2/3) 0.0001; 128 balls
+distance 60 at step 790650: 3152646 grains (settled), 3152712 (running); settled reach 60; T/M 0.2508; T/n^3 3.660; G(0)M/(6n^3) 3.689; most owed 14 at (2,0,0), over M^(2/3) 0.0007; 146 balls
+distance 70 at step 1263779: 5033628 grains (settled), 5033640 (running); settled reach 70; T/M 0.2511; T/n^3 3.684; G(0)M/(6n^3) 3.709; most owed 4 at (2,0,0), over M^(2/3) 0.0001; 133 balls
+PASSED
