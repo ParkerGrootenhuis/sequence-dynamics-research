@@ -142,14 +142,14 @@ The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with
 
 **How the degrees reach the rule above.** They were first proved for an older version on a line, called *padded* here: nothing sticks out on the left, and a length that does not exist is written as 0. From most short starts it stops growing, so it was started from 010 (S = 1) and 0100201 (S = 2). Both are among the starts of the grammars above, and they lead to the same growing component as the line 1. So the growth constant is the same number, and has the same degree.
 
-**S = 1** is the right-only rule of [NC closure](README.md#self-consistent-cuts), where its proof is described.
+**S = 1** is the worked example on the page about [self-consistent cuts](README.md#self-consistent-cuts), where its proof is described.
 
 **S = 2, the run after next** (padded start 0100201) [Theorem, computer-assisted]:
 
 - It has a frozen region too: the block 2³ 1² 3² 2² 1¹ covers 18,714 of the 20,350 runs of the ordinary grammar's largest piece. A self-consistent cut after 1¹ closes the grammar with 35,644 states. Two runs of information cross each cut, so the check covers two runs on the right of it; all 29 state ends pass. Lengths agree with the real sequence through generation 45.
-- The dominant component has 35,437 states. Its minimal recurrence has degree exactly 13,701 and factors as Φ₅ times an irreducible polynomial H of degree 13,697, the minimal polynomial of the growth constant. Right-only's recurrence has the same extra factor Φ₅. The argument is the one used for [right-only](README.md#self-consistent-cuts), with coefficients of at most 191 digits.
+- The dominant component has 35,437 states. Its minimal recurrence has degree exactly 13,701 and factors as Φ₅ times an irreducible polynomial H of degree 13,697, the minimal polynomial of the growth constant. The recurrence for S = 1 has the same extra factor Φ₅. The argument is the one used for [S = 1](README.md#what-it-proves-for-s--1), with coefficients of at most 191 digits.
 - Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
-- As a control, the same program run for S = 1 gives right-only's growth constant 1.2124522620 and, from a different set of cuts, the same modular recurrence degree 1,761.
+- As a control, the same program run for S = 1 gives the growth constant 1.2124522620 again and, from a different set of cuts, the same modular recurrence degree 1,761.
 
 This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md).
 
@@ -169,7 +169,7 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 
 Until December 2026 this project added 1 to every count, so that no digit was 0. That only renames the digits: adding 1 to every symbol of a word, applying the old padded rule and subtracting 1 again gives the padded rule used here (*proof:* the run lengths are the same, and both the counts and the digits go up by 1). The old start 1211312 is 0100201 here, and 121 is 010.
 
-The rule, the certificates, the search and the verifier now use plain counts. After the change, the verifier rebuilt the five old grammars, for S = 1, 2 and 3, with exactly the same states and arrows. Still in the old encoding are the first closed grammars for S = 1 and 2 and the exact calculations made from them: [code/slipped_counts.py](code/slipped_counts.py), [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py), and the direction family in [NC closure](README.md), where "+ 1" is part of the family. The matrices and polynomials in [data/exact/](data/exact/) contain no digits of the words, so they are the same either way. The last version entirely in the old encoding is commit `93afb88`.
+The rule, the certificates, the search and the verifier now use plain counts. After the change, the verifier rebuilt the five old grammars, for S = 1, 2 and 3, with exactly the same states and arrows. Still in the old encoding are the first closed grammars for S = 1 and 2 and the exact calculations made from them: [code/slipped_counts.py](code/slipped_counts.py), [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py), and the programs for the six-rule comparison in [solving rules by cutting](README.md#older-names-in-the-programs), which lists the older names. The matrices and polynomials in [data/exact/](data/exact/) contain no digits of the words, so they are the same either way. The last version entirely in the old encoding is commit `93afb88`.
 
 ## Next steps
 
@@ -194,4 +194,4 @@ The rule, the certificates, the search and the verifier now use plain counts. Af
 
 On every push, CI runs `nc-closure-slip-rule`, `nc-closure-slips` (S = 0, 1, 2, all starts), `nc-closure-slips-small`, `nc-closure-slip-reject` and `nc-closure-circle-elements`. `nc-closure-slip-3` is run by hand.
 
-[Back to NC closure](README.md) · [Research index](../README.md)
+[Solving rules by cutting](README.md) · [Research index](../README.md)

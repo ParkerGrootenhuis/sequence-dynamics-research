@@ -4,9 +4,9 @@ What changes if the word has no ends, so that its last run sits next to its firs
 
 **[Theorem] The number of runs never falls**, on a line or a circle, for any rule that writes each run as a count next to its value. The values of the old runs all survive in the new word in the same order, and values of neighbouring runs differ, so there are at least as many runs as before. A circle therefore either grows without bound or, since the word then has bounded length and symbols, ends up repeating.
 
-**Exponential rules hardly notice.** From all 225 starts of length up to 6 over 1, 2, 3 (counted up to rotation), look-and-say, left-only, right-only, NC1, NC2, blind sum, blind max, NC Median, Consensus and Rebellion grow at about their usual rate from all but one or two starts. The exceptions are small patterns that map to themselves, such as 22 and 2444. Larger circles can map to themselves too, such as 11331222 for right-only without its added 1; see the [loops of slipped counts](SLIPPED_COUNTS.md#loops), which also proves the growth rates of look-and-say and right-only on a circle.
+**Exponential rules hardly notice.** From all 225 starts of length up to 6 over 1, 2, 3 (counted up to rotation), look-and-say and its mirror, slipped counts with S = 1, NC1, NC2, blind sum, blind max, NC Median, Consensus and Rebellion grow at about their usual rate from all but one or two starts. The exceptions are small patterns that map to themselves, such as 22 and 2444. Larger circles can map to themselves too, such as 11331222 for S = 1; see the [loops of slipped counts](SLIPPED_COUNTS.md#loops), which also proves the growth rates of S = 0 to 3 on a circle.
 
-**Look-and-say** breaks into independent pieces at Conway's split points, and once a circle has such a point it can be cut open there without changing anything. Every circle except 22 gets there within 28 steps: see [Conway's theorem on a circle](CIRCLE_THEOREM.md) [Theorem, draft proof]. Left-only on a circle is exactly look-and-say with every digit one larger, read with the value first; the only start of theirs that settled is 22 for one and 33 for the other.
+**Look-and-say** breaks into independent pieces at Conway's split points, and once a circle has such a point it can be cut open there without changing anything. Every circle except 22 gets there within 28 steps: see [Conway's theorem on a circle](CIRCLE_THEOREM.md) [Theorem, draft proof]. A slip of one back is exactly look-and-say on a circle, read with the digit first. (The program calls it `left-only`, and slipped counts with S = 1 `right-only`; it adds 1 to every count of both, so there the start that settles is 33 and not 22.)
 
 **NC Max depends on the start.** On a line it grows cubically from the seed 1. On a circle the 95 starts of length up to 5 fall into four groups:
 
@@ -28,4 +28,4 @@ The line itself measures 3.01 at the same length. What decides the group is open
 | [code/circles.cpp](code/circles.cpp), [data/circles.txt](data/circles.txt) | Fifteen rules from all 225 starts, and the output |
 | [code/circle_nc_max.cpp](code/circle_nc_max.cpp), [data/circle_nc_max.txt](data/circle_nc_max.txt) | Growth exponents of NC Max, and the output |
 
-[Back to NC closure](README.md)
+[Back to solving rules by cutting](README.md)
