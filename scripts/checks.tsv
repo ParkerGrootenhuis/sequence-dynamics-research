@@ -60,6 +60,7 @@ fast	sandpile-local-settling	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" re
 fast	sandpile-walk-estimates	.	python3 research/sandpile-source/code/check_walk_estimates.py | scripts/expect.sh "^PASSED"
 fast	sandpile-remaining-topples	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/r" research/sandpile-source/code/remaining_topples.cpp && "$d/r" 25 50 100 | scripts/expect.sh "at most 295 owed" "^PASSED"
 fast	sandpile-one-dimension	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/o" research/sandpile-source/code/one_dimension.cpp && "$d/o" 200000 1000 | scripts/expect.sh "distance 1000 first reached at step 585786" "^PASSED"
+fast	sandpile-line-exact	.	python3 research/sandpile-source/code/line_exact.py | scripts/expect.sh "sign lemma holds for n up to 511" "^PASSED"
 fast	sandpile-three-dimensions	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/t" research/sandpile-source/code/three_dimensions.cpp && "$d/t" 5 10 20 | scripts/expect.sh "distance 20 at step 27181" "^PASSED"
 fast	algebraic-profile-galois	.	python3 research/algebraic-profile/code/galois.py
 fast	nc4-exact-factor	.	python3 scripts/checks/exact_recurrence.py --project nc4 factor

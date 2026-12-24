@@ -1,0 +1,3 @@
+grain by grain: distance 6000 at step 21088312, wrong gaps so far 0
+two walkers: distance 100000 at step 5857864377, wrong gaps so far 0
+PASSED
