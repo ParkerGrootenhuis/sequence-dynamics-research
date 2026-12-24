@@ -201,6 +201,8 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 
 **In one dimension** the same question has a complete answer. The leading term, a₁(n) ~ (2 − √2) n², goes back to Durand-Lose in the 1990s, and the running pile stays about 7.6% short of the settled one for ever: see [the endless source on a line](ONE_DIMENSION.md). There is even an [exact formula for every arrival time](LINE_EXACT.md), governed by Pell's equation [Theorem, draft proof].
 
+[Watch the two walkers](media/two-walkers.mp4) or [download the interactive simulation](media/two-walkers.html) and open it in a browser.
+
 **In three or more dimensions** the running pile has the classic pile's limit, as in two, and a_d(n) grows like a constant times nᵈ. See [every dimension d ≥ 2](ALL_DIMENSIONS.md) [Theorem, draft proof].
 
 Much is known about the related pile that starts with a fixed number of grains at one square, for example [Fey, Levine and Peres, *Growth rates and explosions in sandpiles*](https://arxiv.org/abs/0901.3805). The closest earlier result found is by [Sadhu and Dhar](https://arxiv.org/abs/0909.3192): with a sink beside the point where grains are added, and full settling after every grain, the diameter grows like √(N/ln N), which is the same law as n² ln n here. A search did not find the endless-source version, which never settles; [more on related work](LIMIT_PROOF.md#related-work).

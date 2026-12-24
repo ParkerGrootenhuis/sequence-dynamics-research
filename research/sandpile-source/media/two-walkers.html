@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two walkers • 1D sandpile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070e19;color:#edf5fc;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{width:min(100%,1280px)}canvas{display:block;width:100%}nav{display:flex;align-items:center;gap:10px;padding:14px;flex-wrap:wrap;background:#152438}button,select{background:#22364d;color:inherit;font:inherit;border:1px solid #41546a;padding:8px 13px;border-radius:8px;cursor:pointer}button:hover{background:#38516e}#play{background:#69ebd2;color:#082324;font-weight:bold;min-width:90px}input{flex:1;accent-color:#69ebd2;min-width:120px}p{color:#bacadb;margin:14px 20px;line-height:1.6}b{color:white}
+</style><main><canvas id="stage" width="1280" height="720" aria-label="Two walkers and their paths above the parallel sandpile"></canvas>
+<nav><button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button><input aria-label="Tick" type="range" min="0" max="53" value="0" id="seek"><button id="swap">Next swap</button><select id="speed" aria-label="Speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option><option value="4">4× speed</option></select></nav>
+<p><b>Try it.</b> Jump to a swap, then press Play. Colors follow individual walkers. In the proof, x and y always mean the left and right positions, so they exchange colors after a swap. The trails show the last 16 ticks, with the newest positions at the bottom.</p>
+<p><b>Read the pile.</b> Only the right half is shown. The source fires every tick. Each site with two or three grains sends one grain each way at the same time. Grains returning to the source leave this view. The arrows show the next move from each site. Use Space to play or pause and the arrow keys to step.</p></main>
+<script>
+const $=id=>document.getElementById(id),c=$('stage').getContext('2d'),ink='#f4f5ef',dim='#9fb4ca',gold='#ffca70',colors=['#53e6ce','#ff806f'],X=i=>192+100*i,N=53,S=[],swaps=[];
+let h=Array(15).fill(0),pos=[0,1];
+for(let t=0;t<=N;t++){
+ let [x,y]=[...pos].sort((a,b)=>a-b),f=h.map((v,i)=>i===0||v>=2),d=h.map((v,i)=>!i||v%2?1:-1),to=pos.map(i=>i+d[i]),swap=to[0]===pos[1]&&to[1]===pos[0];
+ if(swap)swaps.push(t);
+ if(!f.every((v,i)=>v===(i<=x||i<y&&(i-x)%2===0))||y>10)throw Error(t);
+ S.push({h,pos,x,y,f,d,to,swap,front:h.reduce((a,v,i)=>v?i:a,0)});
+ h=h.map((v,i)=>i?v%2+Number(f[i-1])+Number(f[i+1]||0):0);pos=to;
+}
+function line(x,y,u,v,col,w=2){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function box(x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function label(s,x,y,size,col=ink,align='left',weight=500){c.font=weight+' '+size+'px Arial,sans-serif';c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y)}
+function arrow(x,y,d,col){line(x-13*d,y,x+13*d,y,col,4);for(let j of [-1,1])line(x+4*d,y+j*9,x+13*d,y,col,4)}
+function grain(x,y){dot(x,y,13,'#c08438');dot(x,y-2,12,gold);dot(x-4,y-6,3,'#ffedbd')}
+function draw(t,u=0){
+ const s=S[t],{h,pos,x,y,f,d,to,swap,front}=s,p=u*u*(3-2*u),lift=Math.sin(Math.PI*p);
+ c.lineCap='round';box(0,0,1280,720,0,'#0c1828');
+ label('Two walkers',42,67,46,ink,'left',700);label('1D   /   PARALLEL SANDPILE',372,62,19,dim,'left',700);
+ for(let [a,b,v] of [[845,'TICK',t],[1040,'FRONT',front]]){label(b,a,58,18,dim,'left',700);label(v,a+88,65,37,ink,'left',700)}
+ line(42,98,1238,98,'#2b4054');
+ for(let i=0;i<=10;i++){let a=X(i);line(a,118,a,520,'#192d42',2);
+ if(f[i])box(a-34,398,68,120,14,'#382f28');
+ line(a-33,518,a+33,518,f[i]?gold:'#3d5267',4);
+ label(i,a,558,23,i===0?gold:ink,'center',600);
+ arrow(a,361,d[i],pos.includes(i)?colors[pos.indexOf(i)]:'#637d98');
+ if(!i){label('∞',a,489,60,gold,'center');continue}
+ for(let k=0;k<h[i]-(f[i]?2:0);k++)grain(a,498-30*k)
+ }
+ for(let i=0;i<=10;i++)if(f[i])for(let sign of [-1,1]){
+ if(!i&&sign<0)continue;
+ let k=(sign===1?1:0)+(h[i]%2),end=i+sign,j=h[end]%2+(sign===-1&&end>0&&f[end-1]?1:0);
+ c.globalAlpha=i===0?p:!end?1-p:1;
+ grain(X(i+sign*p),(498-30*k)*(1-p)+(498-30*j)*p-(sign===1?47:14)*lift);c.globalAlpha=1;
+ }
+ for(let [title,b] of [['TRAILS',154],['MOVE',368],['GRAINS',463],['SITE',557]])label(title,40,b,18,dim,'left',700);
+ for(let k of [0,1]){
+ let col=colors[k],a=X(pos[k]+(to[k]-pos[k])*p),b=295-(swap?(k? -22:48):17)*lift;
+ for(let j=Math.max(0,t-15);j<=t;j++){
+ let yy=295-(t-j+p)*11;c.globalAlpha=Math.max(0,(yy-112)/185)*.84;
+ line(X(S[j].pos[k]),yy,j===t?a:X(S[j+1].pos[k]),j===t?b:yy+11,col,5)
+ }
+ c.globalAlpha=1;
+ c.save();c.translate(a,b);c.rotate(.11*d[pos[k]]*lift);
+ for(let z of [-1,1]){line(z*10,10,z*(11+lift*6),24-lift*(z+1)*4,col,7);line(z*21,1,z*28,9-14*lift,col,6)}
+ box(-23,-22,46,39,14,col);box(-17,-14,34,21,9,'#0a1723');
+ for(let z of [-1,1])dot(7*z+3*d[pos[k]],-4,3.6,ink);c.restore();
+ }
+ box(36,586,1208,110,18,swap?'#33302b':'#16283c');
+ let head='Read the arrows',note='Odd piles send a walker right. Even piles send it left. The source always sends it right.';
+ if(t<4){head='Start at the source';note='Site 0 sends out one grain every tick. Both walkers move one site at a time.'}
+ else if(t<12){head='Watch the arrows flip';note='When a walker leaves a positive site, that site switches direction.'}
+ else if(t<22){head='Gold marks the sites that fire';note='Each pile with at least two grains sends one left and one right, all at once.'}
+ else if(t<34){head='The walkers predict every firing';note='Sites 0 through '+x+' fire. Between the walkers, only sites an even distance from '+x+' fire.'}
+ else {head='Follow the rightmost walker';note='The site just to its left always fires. That is how the front advances into empty space.'}
+ if(swap){head='Swap at sites '+x+' and '+y;note='The walkers face each other and trade places. This predicts an even arrival gap at site '+(Math.max(2,front+1))+'.'}
+ else if(S[t-1]?.swap){head='Same positions, opposite colors';note='The walkers crossed. The proof calls the left position x and the right position y.'}
+ else if(front>S[t-1]?.front&&[2,4,9].includes(front)){head='Even gap at site '+front;note='The first grain arrives '+(t-S.findIndex(v=>v.front===front-1))+' ticks after the previous site was reached. These exceptional gaps follow the Pell equation.'}
+ label(head,63,628,27,swap?gold:ink,'left',700);label(note,63,669,22,'#cfddea');
+}
+const duration=t=>S[t].swap?3.4:t===N?3:[3,10,48].includes(t)?2.5:t<8?1.2:.62;
+let tick=0,elapsed=0,running=true,last=performance.now();
+function pause(v){running=!v;$('play').textContent=v?'Play':'Pause'}
+function go(i){pause(true);tick=Math.max(0,Math.min(N,i));elapsed=0;$('seek').value=tick;draw(tick)}
+$('play').onclick=()=>pause(running);$('prev').onclick=()=>go(tick-1);$('next').onclick=()=>go(tick+1);
+$('seek').oninput=e=>go(+e.target.value);$('swap').onclick=()=>go(swaps.find(v=>v>tick)??0);
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')pause(running);else go(tick+(e.key==='ArrowLeft'?-1:1))}};
+function frame(t,e){let m=duration(t);draw(t,t===N?0:Math.max(0,1-(m-e)/(S[t].swap?1.45:Math.min(.58,m*.8))))}
+function loop(now){if(running){elapsed+=Math.min(.1,(now-last)/1000)*Number($('speed').value);if(elapsed>=duration(tick)){elapsed-=duration(tick);tick=(tick+1)%(N+1);$('seek').value=tick}frame(tick,elapsed)}last=now;requestAnimationFrame(loop)}
+draw(0);requestAnimationFrame(loop)
+</script></html>

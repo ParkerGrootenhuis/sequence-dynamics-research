@@ -29,6 +29,8 @@ As far as could be seen, his papers give no exact times, no condition for simult
 
 ## 1. The pile is run by two walkers
 
+[Watch the two walkers](media/two-walkers.mp4) or [download the interactive simulation](media/two-walkers.html) and open it in a browser. Choose **Next swap** to pause just before a crossing, then press **Play**. The colors follow individual walkers. The labels x and y follow the left and right positions, so they exchange colors at each swap. The swaps at ticks 0, 6 and 41 correspond to the even arrival gaps at sites 2, 4 and 9.
+
 Look at sites i ≥ 0. Heights are at most 3. Write the height at i ≥ 1 as 2f(i) + r(i) with bits f and r, and put f(0) = 1. A site topples when f = 1, so its next height is r(i) + f(i−1) + f(i+1).
 
 **Claim.** At every time there are two positions 0 ≤ x < y, of opposite parity, such that the sites about to topple are 0, 1, …, x and then x+2, x+4, …, y−1. At first (x, y) = (0, 1). In each step both walkers move by the same rule: at a site i ≥ 1 go right if r(i) = 1 and left if r(i) = 0, then flip r(i); at 0 go right. Afterwards call the smaller position x.
