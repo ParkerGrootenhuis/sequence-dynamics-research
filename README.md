@@ -8,7 +8,7 @@ This repository makes small changes to rules like that one and works out, as exa
 
 ## Emergent complexity
 
-Nothing in these rules mentions the numbers that come out of them. Two experiments show how sharply the outcome can turn on a small change.
+Nothing in these rules mentions the numbers that come out of them. Three experiments show how much can come out of a small rule.
 
 **Let the counts slip.** Look-and-say writes the length of each run, then its digit. Write the lengths in a row, the digits in a row below, and slide the digits to the right before reading down the columns:
 
@@ -24,9 +24,11 @@ digits         1   2   3   4        1123334444 becomes 2 11 32 43 4
 | 2 | the run after next | `21314234` | 1.2647670448 | 13,697 |
 | 3 | the run three ahead | `21341234` | 1.2507171397 | about 618,400 (estimate, not proved) |
 
-Every rule starts from the single digit 1. Sliding the digits to the *left* gives the same rules in a mirror, one step further along. Joining the ends of the word into a circle leaves the growth factors unchanged. See [slipped counts](research/slipped-counts/README.md).
+Every rule starts from the single digit 1. Sliding the digits to the *left* gives the same rules in a mirror, one step further along. For these four slips, starting from 1 on a circle, with the two ends of the word joined, gives the same growth factor as on a line. See [slipped counts](research/slipped-counts/README.md) for other starts and the open cases.
 
-**Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of the runs beside it, and writes one number computed from the three. A missing neighbour counts as 0. Starting from the single symbol 1:
+The slip can also be taken to infinity, and the order seems to matter. With an infinite slip the word ends up growing by exactly 6 symbols per step, so its growth factor is 1. The growth factors of larger and larger finite slips, however, seem to approach about 1.26541; that part is measured, not proved. See [very large slips](research/slipped-counts/LARGE_SLIPS.md).
+
+**Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of its two neighbours. It writes one number computed from the three, followed by the run's own symbol. A missing neighbour has length 0, and all runs are updated at once. For example, NC Min turns 1 into 01 and then into 0001. Starting from the single symbol 1:
 
 | Each run writes the | Rule | What happens |
 |---|---|---|
@@ -35,13 +37,19 @@ Every rule starts from the single digit 1. Sliding the digits to the *left* give
 | middle one | NC Median | Grows exponentially; growth factor of degree 149 |
 | sum | NC2 | Grows exponentially; growth factor of degree 1,533 |
 
+**Pour sand without stopping.** On a line of sites, site 0 sends a grain each way at every step. Any other site holding two or more grains also sends one each way. When does sand first reach site n?
+
+    1, 3, 6, 10, 15, 22, 29, 38, 48, 59, …
+
+On each side of site 0, two walkers moving along the line decide which sites fire. The wait for the next site is almost always odd. According to a draft proof, the exceptions, at sites 2, 4, 9, 21, 50, …, come from Pell's equation p² − 2k² = ±1. On a square grid, where a site needs four grains, the time to reach distance n is proved to be of order n² ln n. [Watch the walkers](https://parkergrootenhuis.github.io/sequence-dynamics-research/research/sandpile-source/media/two-walkers.html) · [Draft proof](research/sandpile-source/LINE_EXACT.md) · [All sandpile results](research/sandpile-source/README.md)
+
 **What "degree" measures.** The growth factor is the number the length is multiplied by at each step, in the long run. Its degree is the degree of the simplest polynomial with whole-number coefficients that has it as a root. Degree 1 is an ordinary fraction and degree 2 involves a square root. A degree in the thousands means that no shorter exact description of that kind exists. It is one measure of complexity, not the only one.
 
 **What seems to be true so far**
 
 - **Simple to state does not mean simple to solve.** The highest proved degree here, 13,697, belongs to one of the shortest rules.
 - **Using less information can make a rule harder.** Adding only the two neighbours' lengths gives degree 7,506. Including the run's own length as well gives 1,533.
-- **The growth factors show no hidden algebraic structure.** Thirteen have been [tested](research/algebraic-profile/README.md), and each has the largest Galois group its degree allows.
+- **Thirteen growth factors have full symmetry.** For each growth factor in the [algebraic profile](research/algebraic-profile/README.md), the minimal polynomial has the full symmetric Galois group Sₙ, where n is its degree. In plain words, any equation with rational coefficients that holds between its roots still holds after the roots are swapped around in any way. This is proved given each project's minimal polynomial, and it does not rule out other kinds of structure.
 - **A complicated-looking sequence can have a fairly simple growth factor.** NC Range writes the largest of the three lengths minus the smallest. It resisted this project's first methods, but a single kind of cut turned out to solve it, and its growth factor has degree 73, close to look-and-say's 71.
 - **Not every simple rule is complicated.** NC Min stops, and Neighbour-Sum exactly doubles in the long run.
 
