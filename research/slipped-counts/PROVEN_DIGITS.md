@@ -13,13 +13,15 @@ So the constant is 1.26541 to five decimals. The other digits, 1.26541030380713,
 | Word length | 10 | 11 | 12 | 13 | 14 | 15 |
 |---|---|---|---|---|---|---|
 | Counts | 0.0000056 | 0.000016 | 0.000046 | 0.00021 | 0.0018 | 0.017 |
-| Digits | 0.0000020 | 0.0000050 | 0.000013 | 0.000049 | 0.00049 | 0.0041 |
+| Digits | 0.0000021 | 0.0000051 | 0.000013 | 0.000049 | 0.00049 | 0.0041 |
+
+**Correction.** The first version of this page gave 0.0000020 for words of 10 digits. That was rounded down, and the box as printed failed its own test. ChatGPT [found this](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/82). The program now checks the printed numbers themselves.
 
 **What is not proved.** There could be another steady state *outside* the box; its growth would lie [between 1.2644 and 1.2662](TRAPPED.md). And that the real slips 1, 2, 3, … approach this constant is still a conjecture.
 
 ## The idea
 
-Write T for one step of the rule, including the division by the growth. Let X₀ be the computed state. It follows words of 15 letters, and T changes those shares by less than 10⁻¹². Longer words are filled in by a simple rule, so X₀ is not steady for them.
+Write T for one step of the rule, including the division by the growth. Let X₀ be the computed state. It follows words of 15 letters, and T changes those shares by less than 2·10⁻¹². Longer words are filled in by a simple rule, so X₀ is not steady for them.
 
 Mix the two: for a number θ between 0 and 1 look at the states with
 
@@ -56,7 +58,9 @@ The weights are positive and add up to θ. So any norm of it, also after applyin
 
 **The errors.** The box itself says how far the averages C, V can be from the stored numbers. This is added to every link, as in the ladder.
 
-Together this is a system x ≤ Mx + k for the 14 unknowns a₁₀ … a₁₆, b₁₀ … b₁₆, with M ≥ 0 and (1 − M)⁻¹ ≥ 0. So x ≤ (1 − M)⁻¹k. [code/ladder_exist.py](code/ladder_exist.py) looks for a box that is larger than the bounds it leads to, and finds the one above, larger by a few percent in each entry. A solution also stays within the *possible* words used for the links: T maps states that use only possible words to such states, and X₀ is one.
+Together this is a system x ≤ Mx + k for the 14 unknowns a₁₀ … a₁₆, b₁₀ … b₁₆, with M ≥ 0 and k ≥ 0. [code/ladder_exist.py](code/ladder_exist.py) gives a vector w > 0 with Mw + k < w. Then x ≤ w: if t, the largest xᵢ/wᵢ, were above 1, then x ≤ t(Mw + k) < tw, which contradicts the choice of t. For the box above, w is smaller than the box in every entry from 10 to 15. A solution also stays within the *possible* words used for the links. Take for K only the states that use possible words. T maps them to such states, X₀ is one, and so are all mixtures.
+
+**The computed state, made exact.** The stored shares of 15-letter words are rounded, so they are not exactly stationary: the shares of their first and of their last 14 letters differ by ε = 7·10⁻¹⁶ (counts) and 6·10⁻¹⁵ (digits) in total. Read the shares as a flow between 14-letter words. The excess ε/2 at some words is led to the words that lack it, along possible words. That takes at most 15 letters, because any possible 6 letters can be continued to any other possible 6 letters within 7 steps. So added shares of at most 7.5ε, and scaling the total back to 1, give an exactly stationary X₀ that uses possible words only and is within 15ε of the stored one. This changes T(X₀) − X₀ by at most 14 times as much, 210ε; the program allows 250ε.
 
 **The growth.** It is 2 − 2Σ c(x)v(x), where c(x), v(x) are the shares of x among counts and digits. So it changes by at most 0.17·a₁ + 0.43·b₁, and a₁, b₁ are at most 0.21 and 0.12 times a₁₀. This gives 5·10⁻⁷.
 
