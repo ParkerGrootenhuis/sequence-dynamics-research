@@ -1,6 +1,6 @@
 # The limit rule for very large slips
 
-[Slipped digits](README.md) with a very large slip S all seem to grow by about 1.26541 per step ([measurements and model](LARGE_SLIPS.md)). Is there one constant behind this, and what kind of number is it? This page takes the limit first, studies the rule that is left, and keeps apart what is proved and what is not.
+[Slipped look-and-say](README.md) with a very large slip S all seem to grow by about 1.26541 per step ([measurements and model](LARGE_SLIPS.md)). Is there one constant behind this, and what kind of number is it? This page takes the limit first, studies the rule that is left, and keeps apart what is proved and what is not.
 
 The numerical value of the steady growth is
 
@@ -109,4 +109,4 @@ For **the slips themselves**:
 | `python3 slip_limit.py starts 5 40` | 40 random starts | seconds |
 | `python3 slip_limit.py blocks 7` | The table in part 4 | seconds |
 
-[Very large slips](LARGE_SLIPS.md) · [Slipped digits](README.md) · [Research index](../README.md)
+[Very large slips](LARGE_SLIPS.md) · [Slipped look-and-say](README.md) · [Research index](../README.md)

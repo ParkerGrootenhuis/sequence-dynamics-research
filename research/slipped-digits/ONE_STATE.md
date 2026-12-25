@@ -153,4 +153,4 @@ CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-di
 
 **The table for K = 9, rebuilt.** On 25 December 2026 Claude (Opus 5.6) ran `one_state_tables.py 9` again on Parker Grootenhuis's computer. It took 836 s. `one_state_tables.py compare 9` reports that the tables agree with the stored ones; the largest difference is 3.3·10⁻⁶, relative, or in units of 10⁻⁴ for smaller entries. The decisive number nn, below 0.369, came out the same. This is the same program run twice, not an independent check.
 
-[The review](ONE_STATE_REVIEW.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
+[The review](ONE_STATE_REVIEW.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped look-and-say](README.md)

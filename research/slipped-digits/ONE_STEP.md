@@ -264,4 +264,4 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 
 CI runs `proofs_check.py` (`slipped-digits-one-step`), the checks for [any fixed number of steps](FIXED_STEPS.md#reproducing) (`slipped-digits-fixed-steps`), and as a slow check the simulator and the window tools against the literal rule (`slipped-digits-one-step-tools`). The long simulations are run by hand.
 
-[The limit rule](SLIP_LIMIT.md) · [Very large slips](LARGE_SLIPS.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped digits](README.md)
+[The limit rule](SLIP_LIMIT.md) · [Very large slips](LARGE_SLIPS.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped look-and-say](README.md)

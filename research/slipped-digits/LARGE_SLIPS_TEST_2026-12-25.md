@@ -87,4 +87,4 @@ All 8,000 planned runs were done on 25 December 2026, in one go and with no seed
 
 The comparison as printed is in [data/large_slips_report.txt](data/large_slips_report.txt), and the value of every run in [data/large_slips_runs.txt](data/large_slips_runs.txt). The averages and χ² were also computed a second time from that file by a separate short script, with the same result. The runs took 1 h 50 min, six at a time.
 
-[One step would be enough](ONE_STEP.md) · [Slipped digits](README.md)
+[One step would be enough](ONE_STEP.md) · [Slipped look-and-say](README.md)

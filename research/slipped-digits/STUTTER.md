@@ -82,4 +82,4 @@ which is irreducible.
 
 CI runs base 2 (S = 1), base 3 (S = 1 to 4) and base 4 (S = 1) as `slipped-digits-stutter`; the slow check `slipped-digits-stutter-more` adds base 3 (S = 5 and 6), base 5 (S = 1) and the modular degree for base 10 (S = 1).
 
-[Slipped digits](README.md) · [Other bases](BASES.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Other bases](BASES.md) · [Research index](../README.md)

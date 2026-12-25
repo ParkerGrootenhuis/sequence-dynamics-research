@@ -72,4 +72,4 @@ In the independent chain every steady state has a growth within 6·10⁻¹⁰ of
 - Whether real slips approach the constant, and whether every start tends to the steady state. Both are open.
 - Earlier work.
 
-[Exactly one steady state](ONE_STATE.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
+[Exactly one steady state](ONE_STATE.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped look-and-say](README.md)

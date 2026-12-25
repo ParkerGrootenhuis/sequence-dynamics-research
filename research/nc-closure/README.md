@@ -12,7 +12,7 @@ The main example is **[slipped digits](../slipped-digits/README.md)**: look-and-
 
 | Page | Contents |
 |---|---|
-| **[Slipped digits](../slipped-digits/README.md)** | The rule, the growth constants and degrees, line and circle |
+| **[Slipped look-and-say](../slipped-digits/README.md)** | The rule, the growth constants and degrees, line and circle |
 | [Very large slips](../slipped-digits/LARGE_SLIPS.md) | What happens as the slip grows |
 | [Conway's theorem on a circle](../slipped-digits/CIRCLE_THEOREM.md) | Slip 0 when the ends are joined |
 | [Rules on a circle](CIRCLES.md) | Other neighbour-count rules without ends |

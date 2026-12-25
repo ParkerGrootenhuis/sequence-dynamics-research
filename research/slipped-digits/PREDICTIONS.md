@@ -65,4 +65,4 @@ With the programs and settings of the [earlier page](NEIGHBOURHOODS.md#reproduci
 
 The lists of cuts are in [data/stutter/](data/stutter/), and the output in [data/predicted_degrees.txt](data/predicted_degrees.txt). CI solves all six again from those lists (`slipped-digits-predicted-degrees`). For base 4 the usual search was too slow, because its words have runs of up to 190 symbols. A search that gives up sooner found the cuts, and the usual program then proved them ([code/base_cuts.cpp](code/base_cuts.cpp)).
 
-[How many neighbourhoods?](NEIGHBOURHOODS.md) · [Slipped stuttering](STUTTER.md) · [Slipped digits](README.md)
+[How many neighbourhoods?](NEIGHBOURHOODS.md) · [Slipped stuttering](STUTTER.md) · [Slipped look-and-say](README.md)

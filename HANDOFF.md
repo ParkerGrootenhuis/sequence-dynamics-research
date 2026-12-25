@@ -18,12 +18,12 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 
 ## Settled names
 
-- *Slipped digits:* say each count right away, but its digit S runs late. Until December 2026 it was called *slipped counts*. The folder and the checks now have the new name; one early program, `slipped_counts.py`, keeps the old one. GitHub does not forward old folder addresses, so a [page at the old one](research/slipped-counts/README.md) points here.
+- *Slipped look-and-say* is the family of rules, and the title of the project. *Slipped digits* is the short name and says how: each count right away, its digit S runs late. Until December 2026 it was called *slipped counts*. The folder and the checks now have the new name; one early program, `slipped_counts.py`, keeps the old one. GitHub does not forward old folder addresses, so a [page at the old one](research/slipped-counts/README.md) points here.
 - *Reflection:* slip −1 − S is slip S in a mirror.
 - *Limit rule:* what is left when S is very large. *Steady state:* a list of word shares that one step does not change.
 - The [neighbourhood count](research/slipped-digits/NEIGHBOURHOODS.md) stays off the homepage until it has made predictions in advance.
 
-## Where slipped digits stands
+## Where slipped look-and-say stands
 
 | Question | Now |
 |---|---|
@@ -64,4 +64,4 @@ Roughly in order of promise. None of these is started unless it says so.
 - C++ programs need g++; several use OpenMP. On Windows, WSL is the simplest way to have both.
 - Python packages for the checks are pinned in [scripts/requirements-checks.txt](scripts/requirements-checks.txt).
 
-[Overview](README.md) · [Slipped digits](research/slipped-digits/README.md) · [Conventions](CONVENTIONS.md)
+[Overview](README.md) · [Slipped look-and-say](research/slipped-digits/README.md) · [Conventions](CONVENTIONS.md)

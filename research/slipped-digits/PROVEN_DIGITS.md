@@ -112,4 +112,4 @@ Each further place that is tracked multiplies the work by about 4 and gives one 
 
 CI also runs the partial sums for a small case, and compares them with the older program of the ladder. The long runs are not in CI.
 
-[Exactly one steady state](ONE_STATE.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
+[Exactly one steady state](ONE_STATE.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped look-and-say](README.md)

@@ -102,4 +102,4 @@ What a part of the word does next, for ever, depends only on what lies within it
 | [code/neighbourhoods.cpp](code/neighbourhoods.cpp) | The numbers of neighbourhoods ([data/neighbourhoods.txt](data/neighbourhoods.txt)) | 10 s each |
 | [code/neighbourhoods.py](code/neighbourhoods.py) | The line and both tables ([data/neighbourhoods_fit.txt](data/neighbourhoods_fit.txt)); run by CI as `slipped-digits-neighbourhoods` | 1 s |
 
-[Slipped digits](README.md) · [Slipped stuttering](STUTTER.md) · [Other bases](BASES.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Slipped stuttering](STUTTER.md) · [Other bases](BASES.md) · [Research index](../README.md)
