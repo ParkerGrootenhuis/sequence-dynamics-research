@@ -1,0 +1,28 @@
+the search finds the equations of the golden ratio and of the plastic number
+ 2 terms: closest 1.66e-01, error with the proved digits 9.7e-07, with the computed digits 1.9e-14
+ 3 terms: closest 1.66e-01, error with the proved digits 1.7e-06, with the computed digits 3.1e-14
+ 4 terms: closest 6.22e-02, error with the proved digits 2.4e-06, with the computed digits 4.3e-14
+ 5 terms: closest 1.15e-02, error with the proved digits 3.1e-06, with the computed digits 5.5e-14
+ 6 terms: closest 2.41e-03, error with the proved digits 3.8e-06, with the computed digits 6.7e-14
+ 7 terms: closest 2.41e-03, error with the proved digits 4.5e-06, with the computed digits 7.8e-14
+ 8 terms: closest 5.85e-04, error with the proved digits 5.0e-06, with the computed digits 8.7e-14
+ 9 terms: closest 1.04e-04, error with the proved digits 5.6e-06, with the computed digits 9.6e-14
+10 terms: closest 1.27e-05, error with the proved digits 6.0e-06, with the computed digits 1.0e-13
+11 terms: closest 1.27e-05, error with the proved digits 6.4e-06, with the computed digits 1.1e-13
+12 terms: closest 1.21e-06, error with the proved digits 6.7e-06, with the computed digits 1.2e-13
+13 terms: closest 1.21e-06, error with the proved digits 7.0e-06, with the computed digits 1.2e-13
+14 terms: closest 1.21e-06, error with the proved digits 7.3e-06, with the computed digits 1.2e-13
+15 terms: closest 4.65e-07, error with the proved digits 7.5e-06, with the computed digits 1.3e-13
+16 terms: closest 5.55e-08, error with the proved digits 7.7e-06, with the computed digits 1.3e-13
+17 terms: closest 2.18e-08, error with the proved digits 7.8e-06, with the computed digits 1.3e-13
+18 terms: closest 1.87e-08, error with the proved digits 7.9e-06, with the computed digits 1.4e-13
+19 terms: closest 3.60e-11, error with the proved digits 8.0e-06, with the computed digits 1.4e-13
+20 terms: closest 3.60e-11, error with the proved digits 8.1e-06, with the computed digits 1.4e-13
+21 terms: closest 3.60e-11, error with the proved digits 8.2e-06, with the computed digits 1.4e-13
+22 terms: closest 3.60e-11, error with the proved digits 8.2e-06, with the computed digits 1.4e-13
+23 terms: closest 1.68e-11, error with the proved digits 8.3e-06, with the computed digits 1.4e-13
+24 terms: closest 1.68e-11, error with the proved digits 8.3e-06, with the computed digits 1.4e-13
+25 terms: closest 1.68e-11, error with the proved digits 8.4e-06, with the computed digits 1.4e-13
+26 terms: closest 1.32e-13, error with the proved digits 8.4e-06, with the computed digits 1.4e-13
+no equation with up to 11 terms (proved digits)
+no equation with up to 25 terms (computed digits), 4.2e+11 equations in all

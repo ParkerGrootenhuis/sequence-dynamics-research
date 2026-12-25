@@ -113,6 +113,8 @@ The last line is for Markov chains of high order, close to X* on long words, in 
 
 **Every T, near the steady state.** Multiply the condition for growths λ* by λ*^(T−1). It then says that λ* is not a root of a nonzero polynomial of degree at most T − 2 with all coefficients in {−1, 0, 1}. So if λ* is no such root, Theorem 6 covers T steps from all rows close enough to X*, where *close enough* depends on T. In particular, **if λ* is transcendental, every fixed T is covered.** Whether it is, is [open](WHAT_KIND_OF_NUMBER.md). (Found in the first review.)
 
+**The first of these equations, searched.** [ancestor_equations.py](code/one-step/ancestor_equations.py) tries all of them, up to a given number of terms ([output](data/ancestor_equations.txt)). With the proved digits of λ* there is none with up to 11 terms, which is the line for 12 steps above. With the 14 computed digits there is none with up to 25 terms, 4·10¹¹ equations in all **[Numerical]**. That covers 26 steps near the steady state, if those digits are right. At 26 terms the closest sum is as small as the uncertainty, so nothing can be said. This proves nothing about longer equations, and it does not show that λ* is transcendental. The question whether these equations can be searched is Parker Grootenhuis's.
+
 - **The condition does fail for some rows.** The number g_2 g_3 − 1 − g_3 is negative for uniform rows and positive for other allowed rows (exact fractions, in the check program). It changes continuously from one to the other, so it is zero somewhere between. Even there the two ancestors should lie about √S apart by chance, which would be enough [Guess]. The second review tested such a start: the growth of step 4 was off by +226, +94, +49, +27, +9 and +7 · 10⁻⁵ at S = 64, 256, 1024, 4096, 16384 and 65536 (errors 2 to 5; its program is not kept here). So the steps still seem to converge, but slowly, roughly like 1/√S.
 - **It cannot be avoided for ever.** 2^t ancestors share a stretch of length O(S). From t ≈ log₂ S on they must overlap.
 
@@ -133,6 +135,22 @@ Growth of step t of slip S minus the growth of step t of the limit rule, from un
 
 Step 4 is the first one whose two rows share a stretch of the start. It is far off at S = 8 and is within 2.4 standard errors from S = 32 on. Among the 20 values of steps 1 to 4 from S = 32 on, only step 3 at S = 48 stands out, 3.4 errors off. Two repeats with 200 new circles each gave +0.44 (0.28) and +0.54 (0.31) there, so the +2.7 was mostly chance; a small effect is not excluded. The formula for the ancestors was compared with a real circle at S = 10⁶: the seven ancestors tested after four steps were found within 0.001 · S of it.
 
+## After the ancestors overlap [Empirical]
+
+From about log₂ S steps on the ancestors must overlap, and the proof says nothing. The simulation goes on: 15 steps from uniform rows, 16 circles that start with 8·10⁶ runs ([output](data/steps_after_overlap.txt)). Growth minus that of the limit rule in the same step, units 10⁻⁵, standard error in brackets:
+
+| S | log₂ S | step 3 | 4 | 5 | 6 | 8 | 10 | 12 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| 12 | 3.6 | −2.0 (2.9) | +117.6 (2.7) | +71.2 (2.8) | +41.3 (1.7) | +94.3 (1.4) | +89.5 (1.1) | +89.7 (1.0) | +90.5 (0.7) |
+| 16 | 4.0 | −5.3 (2.3) | −2.3 (1.9) | +45.5 (1.6) | +32.7 (2.4) | +48.9 (1.7) | +47.5 (0.9) | +50.1 (0.9) | +51.4 (0.6) |
+| 24 | 4.6 | +1.1 (2.5) | −23.6 (2.1) | −12.4 (2.3) | −7.4 (1.6) | −1.9 (1.2) | +1.1 (1.2) | +2.0 (0.8) | +1.6 (0.6) |
+| 32 | 5.0 | +2.8 (2.2) | +0.7 (3.9) | −0.3 (2.5) | −12.6 (2.6) | −4.9 (1.5) | −7.1 (1.4) | −6.0 (1.0) | −5.2 (0.7) |
+| 48 | 5.6 | +1.1 (3.2) | +4.6 (2.5) | −0.8 (2.1) | +2.4 (1.8) | −0.7 (1.4) | +2.3 (1.2) | +0.2 (1.1) | +1.7 (0.7) |
+| 64 | 6.0 | −2.7 (3.6) | +1.6 (2.8) | +0.3 (2.4) | −3.0 (2.3) | +4.0 (1.2) | −2.9 (1.5) | −0.0 (1.0) | +0.2 (0.8) |
+| control |  | −3.1 (2.9) | +1.3 (2.1) | +1.1 (1.7) | −0.5 (1.6) | −1.5 (1.4) | −1.4 (1.1) | +0.2 (1.0) | +0.4 (0.6) |
+
+Nothing special happens near log₂ S. The difference moves for about eight steps and then stays where it is, up to step 15. For S = 12, 16 and 32 it settles near the long-run values in [ONE_STEP.md](ONE_STEP.md#4-tests-of-w): +90.7, +49.9 and −6.0. This fits the picture that a slip stays close to the limit rule for ever. It is a measurement of 15 steps, not a proof.
+
 ## The two reviews
 
 Both were made on 25 December 2026 by separate Claude sessions (Opus 5.6), with their own programs. Neither found a gap. They may share a blind spot with the author, so this does not replace a mathematician's reading.
@@ -152,7 +170,9 @@ Both were made on 25 December 2026 by separate Claude sessions (Opus 5.6), with 
 |---|---|---|
 | `python3 code/one-step/fixed_steps_check.py` | The two loops, the exact growths, the distances between ancestors, rows that change the sign of g_2 g_3 − 1 − g_3, the step against a literal one, a small test of the ancestors' formula | 3 s |
 | `python code/one-step/fixed_steps_sim.py` | The table, and the ancestors at S = 10⁶. Needs PyTorch and a graphics card | 3 min |
+| `python3 code/one-step/ancestor_equations.py` | The search for equations with coefficients −1, 0 and 1. Needs numpy | 2 s |
+| `python code/one-step/steps_after_overlap.py` | The 15 steps. Needs PyTorch and a graphics card | 4 min |
 
-CI runs the first (`slipped-digits-fixed-steps`).
+CI runs the first (`slipped-digits-fixed-steps`) and the third (`slipped-digits-ancestor-equations`).
 
 [One step would be enough](ONE_STEP.md) · [The limit rule](SLIP_LIMIT.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped digits](README.md)

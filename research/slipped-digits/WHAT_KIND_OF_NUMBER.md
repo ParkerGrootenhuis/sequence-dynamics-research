@@ -11,6 +11,7 @@ Very large slips seem to share one growth constant, λ ≈ 1.26541030380713, des
 | The shares of the count pairs 11 and 22 are fixed by λ and s, with no symmetry assumed | **Theorem, draft proof** | Claude for the first form; simplified and freed of an assumption by ChatGPT |
 | Tracking one count gives degree 12, tracking two gives degree 28 | **Finite**, computer algebra | Claude (the limit model is ChatGPT's) |
 | Tracking three: no polynomial found up to degree 160 | **Numerical** | Claude |
+| λ solves no equation with coefficients −1, 0 and 1 and at most 25 terms ([why these matter](FIXED_STEPS.md#when-do-two-ancestors-meet)) | **Numerical**; up to 11 terms with the proved digits | Claude, asked by Parker Grootenhuis |
 | λ is transcendental | A guess, no proof | |
 
 The question whether λ is algebraic was asked by Parker Grootenhuis, who also pointed out that the growing degrees call for either a collapse or a new idea. None of this has been reviewed by a person.
