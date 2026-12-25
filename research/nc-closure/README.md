@@ -29,7 +29,7 @@ To prove an ordinary cut, evolve a window around it until the same window appear
 Take slipped digits with S = 1: before each digit stands the count of the *next* run. The block `2221122133` repeats itself:
 
 ```
-lengths    3   2   2   1   2   3   …          the block's runs 222 11 22 1 33, over and over
+counts     3   2   2   1   2   3   …          the block's runs 222 11 22 1 33, over and over
 digits         2   1   2   1   3   …
 
 read       …   22  21  12  21  33  …          which is 2221122133 again

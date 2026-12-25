@@ -1,6 +1,6 @@
 # No second steady state is close: the ladder
 
-**Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. No search for earlier work has been made.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. A [first search](README.md#earlier-work) found no earlier work on this rule.
 
 Does [the limit rule](SLIP_LIMIT.md) for very large slips have only one steady state? This page proves that there is no second one *close to the computed one*. That there is none farther away either is proved since, on [its own page](ONE_STATE.md).
 

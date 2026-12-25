@@ -1,6 +1,6 @@
 # The first digits of the large-slip constant, proved
 
-**Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. No search for earlier work has been made.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. A [first search](README.md#earlier-work) found no earlier work on this rule.
 
 [The limit rule](SLIP_LIMIT.md) describes very large slips. A steady state was computed before, with growth 1.26541030380713. But a computation that settles down is not a proof: it follows words up to some length and guesses the rest. Is there a true steady state where the computer sees one?
 

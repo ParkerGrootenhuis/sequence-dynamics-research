@@ -20,7 +20,7 @@ The numerical value of the steady growth is
 | No finite machine produces the digit patterns of the limit rule | **Theorem, draft proof** by ChatGPT, [on its own page](INFINITE_RANK.md) |
 | Is the number algebraic? | **Open**, see [what is known](WHAT_KIND_OF_NUMBER.md) |
 
-Written by Claude and not independently reviewed, except that the theorem on finite machines and its proof are ChatGPT's. The model behind the limit rule was proposed by ChatGPT in [issue 59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). No search for earlier work on this rule has been made, and no priority is claimed.
+Written by Claude and not independently reviewed, except that the theorem on finite machines and its proof are ChatGPT's. The model behind the limit rule was proposed by ChatGPT in [issue 59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). A [first search](README.md#earlier-work) found no earlier work on this rule, and no priority is claimed.
 
 ## 1. The rule
 

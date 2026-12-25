@@ -24,6 +24,8 @@ What kind of numbers are the growth constants in this repository? This project p
 | NC4 | 8,031 | 1.5767682019 | S_8031 | 4,979 | 62% | 1.281369 |
 | NC4, own length twice | 10,895 | 1.5887569611 | S_10895 | 6,697 | 61% | 1.310044 |
 
+For the stuttering polynomial, Matiychenko's [preprint of December 2026](https://github.com/Mikeblackbelt/stuttering-look-and-say-sequences-in-other-bases) also shows that the group is S_415. The two were found separately, and his appears to be the earlier. It covers the stuttering rule in all bases from 2 to 20.
+
 The root counts are exact. The decimals are rounded. Machine-readable table: [data/roots.tsv](data/roots.tsv).
 
 ## What it means
