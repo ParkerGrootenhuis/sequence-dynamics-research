@@ -4,13 +4,16 @@ Jonathan Comes's *stuttering* look-and-say ([arXiv:2206.11991](https://arxiv.org
 
 **Degree of the growth constant**
 
-| Base | S = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|---|
-| 2 | 4 | **24** | 4 | 24 | 4 | 24 | 4 | 24 | 4 |
-| 3 | 8 | **14** | **20** | **57** | **175** | **335** | **675** | 1,094 | 3,174 |
-| 4 | 25 | **195** | | | | | | | |
-| 5 | 46 | **580** | | | | | | | |
-| 10 | 415 | 628 | 17,715 | | | | | | |
+| Base | S = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 4 | **24** | 4 | 24 | 4 | 24 | 4 | 24 | 4 | 24 |
+| 3 | 8 | **14** | **20** | **57** | **175** | **335** | **675** | 1,094 | 3,174 | 6,080 |
+| 4 | 25 | **195** | 284 | | | | | | | |
+| 5 | 46 | **580** | 3,357 | | | | | | | |
+| 6 | | 888 | | | | | | | | |
+| 7 | | 738 | | | | | | | | |
+| 8 | | 644 | | | | | | | | |
+| 10 | 415 | 628 | 17,715 | | | | | | | |
 
 **Growth per step**
 
@@ -25,7 +28,7 @@ Jonathan Comes's *stuttering* look-and-say ([arXiv:2206.11991](https://arxiv.org
 | Claim | Status |
 |---|---|
 | The degrees in bold, for the start given | **Theorem**, computer-assisted, not independently reviewed |
-| 1,094, 3,174, 628 and 17,715: degrees of the recurrence modulo one prime. For the last two a factor x − 1 is left out. Irreducibility was not tested | **Finite** |
+| The other degrees for S ≥ 1: degrees of the recurrence modulo one prime. For bases 8 and 10 a factor x − 1 is left out. Irreducibility was not tested. Six of them were [predicted first](PREDICTIONS.md) | **Finite** |
 | S = 0: 4, 8, 25, 46 and 415 | Known: Comes, and [Matiychenko](README.md#earlier-work). Found again here by the same program |
 | In base 2 only odd or even slips differ | **Theorem**, with the same proof as [for plain slips](BASES.md#two-simple-facts) |
 
@@ -67,7 +70,7 @@ which is irreducible.
 ## What stands out
 
 - **Base 10 crosses over.** Plain look-and-say has degrees 71, 1,757 and 13,697 for S = 0, 1, 2; with stuttering they are 415, 628 and 17,715. So the first slip makes stuttering the simpler one, and the second reverses it again. [The number of different neighbourhoods](NEIGHBOURHOODS.md) explains the first change and nearly the second.
-- **Base 3 is the longest ladder of slips** with known degrees in this repository, and all but the last two are proved.
+- **Base 3 is the longest ladder of slips** with known degrees in this repository, and all but the last three are proved.
 - **A slip can speed up the growth**: in base 10 from 1.445 to 1.503. In base 10 without stuttering, every slip measured so far grows more slowly than slip 0.
 
 ## Reproducing

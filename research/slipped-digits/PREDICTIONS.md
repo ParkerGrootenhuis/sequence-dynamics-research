@@ -47,6 +47,22 @@ With the programs and settings of the [earlier page](NEIGHBOURHOODS.md#reproduci
 
 ## Results
 
-None yet.
+**The test passed.** Computed on 25 December 2026, after the predictions above had been merged. All three hard predictions are in range, and the degrees come in the predicted order.
+
+| Base | S | Test | Predicted | **Computed** [Finite, modulo one prime] | Off by a factor | From reach alone |
+|---|---|---|---|---|---|---|
+| 4 | 2 | hard | 529 | **284** | 1.9 | 188 |
+| 5 | 2 | hard | 2,733 | **3,357** | 1.2 | 286 |
+| 3 | 9 | hard | 9,530 | **6,080** | 1.6 | 102,157 |
+| 6 | 1 | easy | 608 | **888** | 1.5 | 86 |
+| 7 | 1 | easy | 601 | **738** | 1.2 | 83 |
+| 8 | 1 | easy | 620 | **644** | 1.04 | 79 |
+
+- **How sure the degrees are.** Each rule was solved with at least two different lists of cuts, and the degrees agreed. Two rules with known degrees, base 5 with S = 1 (580) and base 3 with S = 8 (3,174), were solved again in the same way as a control. Irreducibility was not tested, so none of the six is proved to be the degree of the growth constant. For base 8 a factor x − 1 is left out.
+- **The doubt about base 3 was wrong.** The degree is 0.64 of what the line gives, not 0.30 to 0.51.
+- **A bump nobody predicted.** With S = 1 the degrees for bases 5 to 9 are 580, 888, 738, 644 and 628. The line gives about 600 for bases 6, 7 and 8, so it does not see the bump at base 6. Nor is the guess of about 600 from the neighbouring bases right.
+- **What this does not show.** The ranges are wide, almost a factor of 7 from end to end, so this supports a rough estimate and not a formula. All six rules are of one kind. A harder test would use a rule of another kind.
+
+The lists of cuts are in [data/stutter/](data/stutter/), and the output in [data/predicted_degrees.txt](data/predicted_degrees.txt). CI solves all six again from those lists (`slipped-digits-predicted-degrees`). For base 4 the usual search was too slow, because its words have runs of up to 190 symbols. A search that gives up sooner found the cuts, and the usual program then proved them ([code/base_cuts.cpp](code/base_cuts.cpp)).
 
 [How many neighbourhoods?](NEIGHBOURHOODS.md) · [Slipped stuttering](STUTTER.md) · [Slipped digits](README.md)
