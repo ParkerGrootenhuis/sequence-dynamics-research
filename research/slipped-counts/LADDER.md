@@ -98,4 +98,4 @@ All programs use a scratch folder `LADDER_DIR`. The results of the long runs are
 
 CI runs the closing step and rungs 3 to 5 (`slipped-counts-ladder`), and as a slow check rungs 3 to 8 and the comparison (`slipped-counts-ladder-all`). The runs of an hour are not in CI.
 
-[The first digits, proved](PROVEN_DIGITS.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
+[The first digits, proved](PROVEN_DIGITS.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)

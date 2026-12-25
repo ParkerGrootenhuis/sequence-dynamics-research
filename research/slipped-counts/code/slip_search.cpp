@@ -1,4 +1,4 @@
-// Search for cuts that close look-and-say with slipped counts (the count is the length of the run S places
+// Search for cuts that close look-and-say with slipped digits (the count is the length of the run S places
 // ahead). Writes a list of cuts for slip_verify.cpp, which proves everything afresh; nothing here
 // needs to be trusted. (It does check its own frozen cuts, and drops any that fail.)
 //

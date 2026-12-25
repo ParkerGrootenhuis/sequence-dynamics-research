@@ -1,4 +1,4 @@
-// Slipped counts on a circle, kept as runs: growth, and how far the counts depend on the digits they land beside.
+// Slipped digits on a circle, kept as runs: growth, and how far the counts depend on the digits they land beside.
 // [Empirical]  LARGE_SLIPS.md, part 3.
 //
 // Usage: ./slip_dependence S SEED MAXRUNS

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look-and-say with slipped counts: say the length of the run S places ahead, then this run's digit.
+"""Look-and-say with slipped digits: say the length of the run S places ahead, then this run's digit.
 
 Usage: python3 slipped_counts.py 1|2
 Writes slip<S>.in (the dominant component) in the current directory, in the format read by
