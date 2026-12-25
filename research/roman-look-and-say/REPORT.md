@@ -108,7 +108,7 @@ From [other_starts.py](code/other_starts.py); its output is in [data/other_start
 
 ## 11. Open
 
-- **What did Conway say?** See the marked gap in the [README](README.md).
+- Where Conway's "twentieth degree equation" comes from. He uses the same rule; see the [README](README.md).
 - Every start on a line, and every circle. **[Conjecture]** Every circle either falls into a loop or grows like λⁿ.
 - A proof short enough to read without a computer.
 

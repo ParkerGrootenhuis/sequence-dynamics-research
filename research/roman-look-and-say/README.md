@@ -14,9 +14,10 @@ and of no simpler polynomial with whole-number coefficients.
 
 **The number is not new.** Ercole S. Banani gave this constant and this polynomial in the OEIS on 27 July 2023 ([A098595](https://oeis.org/A098595)). That page gives no proof or reference for them.
 
-**Why 17 and not 20?** We do not know.
+**Why 17 and not 20?** We do not know. In the video, from 7:02 to 7:44, Conway uses the same rule. The transcript on YouTube, read by Parker, has "now the Roman numeral for four is IV. And then this is 111511", which is our sixth term, IIIVII. It goes on: "it turns out that this depends on the root of a twentieth degree equation."
 
-> **Gap, to be filled in:** nobody here has checked the video yet. Parker will listen for how Conway writes 4, whether he says 20, and whether he means the growth.
+- **Both statements can be true.** A root of our polynomial also solves equations of degree 20: multiply the polynomial by any factor of degree 3. For example, some of the extra factors in our recurrence of order 28 have degrees that add up to 3. Whether Conway had such an equation in mind is a guess.
+- **What is ruled out, if our proof is right,** is that 20 is the smallest possible degree for this growth. The smallest is 17.
 
 **The idea of the proof.** Conway's method cuts the word into pieces that never affect each other. Here that fails, because frozen stretches of any length can carry a message from right to left. But the message is always simple: for each block of letters, a string of 0s and 1s that soon repeats itself. So we write down what each block hears, for ever, and check that all these claims agree with each other. The list of blocks is infinite, but it consists of 281 single cases and 76 families whose members differ only in how long a repeated stretch is. The [report](REPORT.md) has the details.
 
