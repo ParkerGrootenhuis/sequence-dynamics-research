@@ -1,0 +1,21 @@
+Slip 3 on a circle: the shortest recurrence of the word lengths, modulo a prime (25 December 2026).
+
+Computed by Parker Grootenhuis on a graphics card with code/circle_recurrence_gpu.py; program and graphs by Claude.
+The first 400 steps are left out; 1,240,500 terms.
+
+circle   prime        recurrence degree   further terms that agree   cyclotomic factors up to order 400
+1        2147483647   618365              3370                       none
+32113    2147483629   618365              3370                       none
+
+The same program gives 1757 for slip 1 and 13697 for slip 2, the proved degrees.
+Pieces: 1,584,853 for the circle 1, from cuts_3.txt; after merge_states 1,351,842 (circle 32113: 1,351,832).
+
+The older value 618,408 (slip3_degree.txt) came from the growing part alone and from the first step on. That recipe also counts
+factors x from the first steps; repeated for slips 1 and 2, it exceeds the proved degree by such factors.
+
+To repeat it:
+  echo "circle 1" > start
+  ./slip_verify 3 ../data/slips/cuts_3.txt start graph
+  ./merge_states graph small
+  python3 pack_graph.py small packed.npz 2147483647
+  python3 circle_recurrence_gpu.py packed.npz
