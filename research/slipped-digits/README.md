@@ -30,6 +30,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 |---|---|
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
 | [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
+| [Any fixed number of steps](FIXED_STEPS.md) | A proof that the first steps of a large slip follow the limit rule, from random rows and if no two ancestors meet. Checked for the fourth step from uniform rows |
 | [The growth at slips 80, 96 and 128](LARGE_SLIPS_TEST_2026-12-25.md) | A test planned in advance: a small excess is left there, and a calculation of it passes narrowly |
 | [Is the calculated echo too small?](LARGE_SLIPS_TEST_2.md) | A second test, at slips 72, 88 and 112: predictions and plan, not run yet |
 | [The limit rule](SLIP_LIMIT.md) | The constant that very large slips seem to share |

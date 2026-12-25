@@ -12,6 +12,7 @@ The open problem is item 4 of [the limit rule](SLIP_LIMIT.md#5-what-is-missing):
 | The growth from any circle is carried by a steady state; the growth from 1 on a line too, if it is above 1 | **Theorem** |
 | Every slip S ≥ 1 has a loop, so "every steady state of slip S becomes independent" is false | **Theorem** |
 | From independent Markov rows, the first three steps of slip S tend to those of the limit rule | **Theorem** |
+| So does [any fixed number of steps](FIXED_STEPS.md), if no two ancestors meet; for the fourth step from uniform rows this is checked | **Theorem**, new; read by two other Claude sessions, not by a person |
 | The defect in W falls from 10⁻² at S = 4 to the noise, about 3·10⁻⁵, at S ≈ 48 | **Empirical** |
 | The growth approaches λ* in a damped wave: 6·10⁻⁵ below it at S = 28–32, 1·10⁻⁵ above it at S = 48–64, no difference seen at S = 128 (error 0.03·10⁻⁵), 256 and 1024 (error 0.14·10⁻⁵) | **Empirical** |
 | A small excess is left at S = 80 and 96, +0.35 and +0.20 (0.03 each) in units of 10⁻⁵, where one generation makes none. The calculation of later generations passes a [test planned in advance](LARGE_SLIPS_TEST_2026-12-25.md), narrowly | **Empirical** |
@@ -80,7 +81,9 @@ The run law of a loop is a steady state with growth 1. By Theorem 1 the defects 
 
 *Step 3.* The same is needed for P₂ = N L(A_S P₁). Its place x reads the digit of W_x and the count of W_{x+S}. Run S of P₂ is made by the place e = S − I, up to one place, where I is the number of insertions before it. Compare with two independent copies of the chain, one for the digits and one for the counts. There, the new runs again come from a finite irreducible chain of period 1 (from all 5,184 pairs of states, same program), so the digits at run 0 and the counts at run S become independent exponentially fast. On the places that matter, the true law is that of the copies times a factor Uⁿ(·, ·)/π(·) with n = I − O(J). This factor is at most 1/min π, and within C rⁿ of 1. So the two laws differ by at most a constant times E[r^I] + P(I ≤ J + 2). Both are exponentially small, under either law. For the copies: whatever came before, the next M places contain an insertion with probability at least some η > 0, and e ≥ S/2 − 1. For the true law: the first S/2 − 1 places read two stretches of W at least S/2 apart, so there it is at most 1/min π times the law of the copies. ∎
 
-The argument stops there. At the fourth step the two rows that meet were read, in part, from the same stretch of the first generation, once as counts and once as digits. Single pairs are still nearly independent, but whole stretches are not, and the comparison with independent copies fails. This is the difficulty named at the top, at the first step where it occurs.
+This argument stops there. At the fourth step the two rows that meet were read, in part, from the same stretch of the first generation, once as counts and once as digits. Single pairs are still nearly independent, but whole stretches are not, and the comparison with independent copies fails. This is the difficulty named at the top, at the first step where it occurs.
+
+**For any fixed number of steps there is a way round it: [Theorem 6](FIXED_STEPS.md).** A short block of runs comes from a few short stretches of the start. Where they lie depends on everything, but there are only polynomially many possibilities, and with high probability the averages are right for all of them at once. The one condition is that no two of these stretches lie at the same place. For the fourth step this means g₂g₃ ≠ 1 + g₃, for the growths g₂, g₃ of the limit rule's second and third step.
 
 ## 4. Tests of W
 
@@ -210,7 +213,7 @@ With memory 2 the program gives the numbers of all_generations.py again, at all 
 1. **Compactness and uniqueness.** This works, and it is Theorem 1. It cannot create independence: loops are steady states with none.
 2. **A mixing rate for the aligned rows, uniform in S.** Dead end, by the remark in part 3.
 3. **W for all steady states.** False, by Proposition 4.
-4. **First a fixed number of steps, then more and more.** Theorem 5 does three steps and says where it stops. For any fixed number the limit should still be the limit rule [Guess]. But the conjecture lets the number of steps go to infinity first. For the line from 1 the two orders give different answers if the measured growth of large slips can be trusted: at a fixed generation, large S gives linear growth ([proved](LARGE_SLIPS.md)). So a proof needs control that is uniform in time. This is like uniform-in-time "propagation of chaos" in mean-field models, with the independence of counts and digits as the chaos.
+4. **First a fixed number of steps, then more and more.** Theorem 5 does three steps, and [Theorem 6](FIXED_STEPS.md) any fixed number, if no two ancestors meet. But the conjecture lets the number of steps go to infinity first. For the line from 1 the two orders give different answers if the measured growth of large slips can be trusted: at a fixed generation, large S gives linear growth ([proved](LARGE_SLIPS.md)). So a proof needs control that is uniform in time. This is like uniform-in-time "propagation of chaos" in mean-field models, with the independence of counts and digits as the chaos.
 5. **A perturbative fixed point near X\*.** Show that slip S maps a set of states, close to X* and with bounded dependence at every distance, into itself. Then Schauder's theorem gives a nearly independent steady state. Part 5 says what must be controlled: the link made by one generation, which is exponentially small as in Theorem 5, and what later generations bring back. Missing are (i) an inequality for how dependence moves in one step, (ii) bounds for the number of insertions in a state known only approximately, and (iii) a sum over the distances that come back near S, which accumulate there. Even then the orbit from 1 would have to enter that set.
 6. **A random or averaged slip.** With a uniformly random shift the expected aligned law is exactly the product of its marginals. But the realised step is close to its average only if the configuration has no long-range structure, the same problem again. No proof found.
 7. **Comparison in S.** Dead end: the constants for S = 0, 1, 2, 3 (1.3036, 1.2125, 1.2648, 1.2507) are proved and go down and up, and the measured wave goes on.
@@ -219,7 +222,7 @@ With memory 2 the program gives the numbers of all_generations.py again, at all 
 
 ## 7. What would finish it
 
-Two things, both open: **W** (or H) for steady states that carry the growth, and, if one wants more than ρ_S, that the run laws of the orbit converge. The first place to push is the fourth step in Theorem 5: show that two rows read from one common stretch, once as counts and once as digits, still meet almost independently.
+Two things, both open: **W** (or H) for steady states that carry the growth, and, if one wants more than ρ_S, that the run laws of the orbit converge. The fourth step, long the first place to push, is [done](FIXED_STEPS.md) for uniform rows, and for other random rows if g₂g₃ ≠ 1 + g₃. So is every fixed number of steps, if no two ancestors meet. What is left is control for all times: once slip S is close to the limit rule's steady state, show that it stays close.
 
 ## 8. Corrections
 
@@ -259,6 +262,6 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 | `OFFSETS=D ./slip_sim_c circle S SEED 1e8 OUT`, then `python3 offsets.py OUT S` | The bumps of part 5 | 1–2 min |
 | `python3 test_tools.py`, `python3 ref_check.py`, `python3 same_run.py` | The window tools, the line rule, and the number 0.290 | 10 s |
 
-CI runs `proofs_check.py` (`slipped-digits-one-step`), and as a slow check the simulator and the window tools against the literal rule (`slipped-digits-one-step-tools`). The long simulations are run by hand.
+CI runs `proofs_check.py` (`slipped-digits-one-step`), the checks for [any fixed number of steps](FIXED_STEPS.md#reproducing) (`slipped-digits-fixed-steps`), and as a slow check the simulator and the window tools against the literal rule (`slipped-digits-one-step-tools`). The long simulations are run by hand.
 
 [The limit rule](SLIP_LIMIT.md) · [Very large slips](LARGE_SLIPS.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped digits](README.md)

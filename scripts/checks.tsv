@@ -52,6 +52,7 @@ fast	slipped-digits-infinite	.	python3 research/slipped-digits/code/infinite_sli
 fast	slipped-digits-model	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/b" research/slipped-digits/code/slip_blocks.cpp && "$d/b" 1 | scripts/expect.sh "growth 1.26748512376" && "$d/b" 4 3 | scripts/expect.sh "growth 1.26540960102" && python3 research/slipped-digits/code/shuffled_constant.py | scripts/expect.sh "^PASSED"
 fast	slipped-digits-limit	.	python3 research/slipped-digits/code/slip_limit.py check | scripts/expect.sh "all checks passed"
 fast	slipped-digits-one-step	.	python3 research/slipped-digits/code/one-step/proofs_check.py | scripts/expect.sh "^loops checked directly for S = 1..3000: all good" | scripts/expect.sh "5184 states reached of 5184, period 1"
+fast	slipped-digits-fixed-steps	.	python3 research/slipped-digits/code/one-step/fixed_steps_check.py | scripts/expect.sh "^ALL CHECKS PASSED"
 fast	slipped-digits-infinite-rank	.	python3 research/slipped-digits/code/support_check.py | scripts/expect.sh "^8 1852 760$" "^All four starting words forced" && python3 research/slipped-digits/code/support_check_2.py | scripts/expect.sh "^all checks passed"
 fast	slipped-digits-limit-curve	.	python3 research/slipped-digits/code/limit_curve.py check | scripts/expect.sh "all checks passed"
 fast	slipped-digits-trap	.	python3 research/slipped-digits/code/limit_trap.py | scripts/expect.sh "^controls: valid states survive" "^PROVED: every steady state grows by a factor between 1.2630 and 1.2670"
