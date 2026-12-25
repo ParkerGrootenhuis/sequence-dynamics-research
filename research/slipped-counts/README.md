@@ -29,6 +29,7 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 | [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
 | [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
 | [The ladder](LADDER.md) | No second steady state is close to the computed one |
+| [Exactly one steady state](ONE_STATE.md) | The limit rule has exactly one steady state, so its growth constant is one well-defined number |
 | [The first digits, proved](PROVEN_DIGITS.md) | A true steady state lies there, and its growth is 1.26541 to five decimals |
 | [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
