@@ -1,0 +1,52 @@
+# Six degrees, predicted before they are computed
+
+**Status: Empirical.** Predictions written on 25 December 2026, before any of these degrees was computed. By Claude (Opus 5.6), at Parker Grootenhuis's request.
+
+[The number of different neighbourhoods](NEIGHBOURHOODS.md) in a rule's words seems to tell the degree of its growth constant within a small factor. So far that was only checked on degrees that were already known. This page makes the first real test: the predictions and the rules for judging them come first, the degrees later.
+
+All six rules are [slipped stuttering](STUTTER.md), on a circle, from the start 10. No degree for them is recorded in this repository.
+
+| Base | Runs late (S) | Reach (runs) | Neighbourhoods | **Predicted degree** | In range if between | Test |
+|---|---|---|---|---|---|---|
+| 4 | 2 | 5.94 | 1,865 | **529** | 204 and 1,377 | hard |
+| 5 | 2 | 6.80 | 15,440 | **2,733** | 1,051 and 7,105 | hard |
+| 3 | 9 | 18.90 | 77,127 | **9,530** | 3,665 and 24,777 | hard |
+| 6 | 1 | 4.33 | 2,228 | **608** | 234 and 1,581 | easy |
+| 7 | 1 | 4.24 | 2,196 | **601** | 231 and 1,563 | easy |
+| 8 | 1 | 4.15 | 2,285 | **620** | 238 and 1,611 | easy |
+
+The predictions use the old line unchanged: degree ≈ 1.53 × (neighbourhoods)^0.78. The range is a factor of 2.6 each way, the worst error on the 13 rules that were not used to fit it.
+
+## How it will be judged
+
+1. **What is compared:** the degree of the shortest recurrence of the word lengths modulo one prime, leaving out cyclotomic factors, as in the table of [slipped stuttering](STUTTER.md).
+2. **It passes** only if all three hard predictions are in range *and* the three degrees come in the predicted order: base 4, then base 5, then base 3.
+3. **It fails** if one hard prediction is out of range, or if two of the degrees come in the wrong order.
+4. **It is undecided** if a hard degree cannot be computed and nothing else has failed. A rule that is too large counts as untested, not as a pass.
+5. **The easy ones are reported but do not decide.** With S = 1 the degrees for bases 5 and 10 are known, 580 and 628, so anyone would guess about 600 for the bases between.
+
+The results will be added below, whatever they are. The predictions and these rules stay as they are.
+
+## A doubt, written down in advance
+
+In base 3 the line has been too high for every stuttering slip from S = 2 to 8: the true degrees were 0.30 to 0.51 of what it gives. If that goes on, the degree for base 3, S = 9 is about 3,000 to 5,000, and the lower part of that is out of range. So this is the prediction most likely to fail.
+
+## Base 9 was left out
+
+In base 9 with S = 1, no run was longer than 8 in a word of 11 million runs. Counts up to 8 are written the same in base 9 as in base 10, so the words are the same, and the degree in base 10 is known: 628.
+
+## How it was measured
+
+With the programs and settings of the [earlier page](NEIGHBOURHOODS.md#reproducing), unchanged: `slip_reach` with 400 joins on each side, and `neighbourhoods` with a word of at least 8 million runs. Two rules measured before, base 3 with S = 8 and base 10 with S = 1, were run again as a control and gave the saved numbers exactly.
+
+| Command | What it does | Time |
+|---|---|---|
+| `./slip_reach stutter 5 2 400` | One line of [data/slip_reach.txt](data/slip_reach.txt) | seconds |
+| `./neighbourhoods stutter 5 2` | One line of [data/neighbourhoods.txt](data/neighbourhoods.txt) | 10 s |
+| `python3 predictions.py` | The table ([data/predictions.txt](data/predictions.txt)); CI checks as `slipped-digits-predictions` that it has not changed | 1 s |
+
+## Results
+
+None yet.
+
+[How many neighbourhoods?](NEIGHBOURHOODS.md) · [Slipped stuttering](STUTTER.md) · [Slipped digits](README.md)

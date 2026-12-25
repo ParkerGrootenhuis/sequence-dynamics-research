@@ -1,0 +1,7 @@
+rule          reach  neighbourhoods  predicted   from      to
+stutter 4 2    5.94           1,865        529    204   1,377
+stutter 5 2    6.80          15,440      2,733  1,051   7,105
+stutter 3 9   18.90          77,127      9,530  3,665  24,777
+stutter 6 1    4.33           2,228        608    234   1,581
+stutter 7 1    4.24           2,196        601    231   1,563
+stutter 8 1    4.15           2,285        620    238   1,611

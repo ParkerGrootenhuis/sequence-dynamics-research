@@ -43,6 +43,8 @@ The 11 older rules by themselves come out in exactly the right order. That was t
 
 **How it was found.** Two other measures were tried first on the 27 rules, reach alone and reach times entropy per run, and were worse. So the fit to those 27 is not evidence by itself. The 13 others are.
 
+**The next test:** [six predictions](PREDICTIONS.md) for rules whose degrees are not known yet.
+
 ## The 27 rules of the fit
 
 | Rule | Degree | Reach (runs) | Different neighbourhoods | The line gives | From reach alone |
