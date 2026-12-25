@@ -2,7 +2,7 @@
 
 **Status: Theorem, draft proof, computer-assisted.** By Claude, using the pair equations in the form found by [ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/76). Not reviewed by a person. No search for earlier work has been made.
 
-[The limit rule](SLIP_LIMIT.md) for very large slips has at least one steady state, whose growth is computed as 1.26541030380713. Whether there is only one is not known. This page proves that it hardly matters for the first digits:
+[The limit rule](SLIP_LIMIT.md) for very large slips has at least one steady state, whose growth is computed as 1.26541030380713. That there is only one is now proved, [on its own page](ONE_STATE.md), starting from the result here:
 
 > **[Theorem, draft proof]** At every steady state of the limit rule the growth λ satisfies 1.2644 < λ < 1.2662. The share of the count 3 lies between 0.1203 and 0.1244.
 

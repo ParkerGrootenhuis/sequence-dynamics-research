@@ -15,7 +15,7 @@ The numerical value of the steady growth is
 | Every steady state grows by a factor between 1.2644 and 1.2662 | **Theorem, draft proof**, computer-assisted, [on its own page](TRAPPED.md) |
 | No second steady state is close to the computed one | **Theorem, draft proof**, computer-assisted, [on its own page](LADDER.md) |
 | A true steady state lies next to the computed one, with growth 1.2654103 ± 0.0000006 | **Theorem, draft proof**, computer-assisted, [on its own page](PROVEN_DIGITS.md) |
-| There is only one steady state | **Conjecture**, all random starts tried agree |
+| There is exactly one steady state | **Theorem, draft proof**, computer-assisted, [on its own page](ONE_STATE.md) |
 | The growth of slip S tends to this number as S → ∞ | **Conjecture**, measured to about 5 decimals |
 | No finite machine produces the digit patterns of the limit rule | **Theorem, draft proof** by ChatGPT, [on its own page](INFINITE_RANK.md) |
 | Is the number algebraic? | **Open**, see [what is known](WHAT_KIND_OF_NUMBER.md) |
@@ -88,7 +88,7 @@ All ranges together give 0.5145 per step. A direct run of the rule from a random
 
 For **one well-defined constant**:
 
-1. *Distant states.* [No second steady state is close to the computed one](LADDER.md) (draft proof), and [the growth of every steady state](TRAPPED.md) lies between 1.2644 and 1.2662. That there is no other steady state farther away rests on random starts.
+1. *Distant states.* Done since: [there is exactly one steady state](ONE_STATE.md) (draft proof). That every starting state moves towards it is not proved; random starts all do.
 2. *More proved digits.* [A true steady state lies next to the computed one](PROVEN_DIGITS.md) (draft proof), and its growth is 1.26541 to five decimals. The later digits are numerical.
 3. *Error bounds for this page.* The numbers in parts 3 and 4 use ordinary floating point.
 

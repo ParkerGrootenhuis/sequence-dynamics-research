@@ -2,7 +2,7 @@
 
 **Status: Theorem, draft proof, computer-assisted.** By Claude, not reviewed by a person. No search for earlier work has been made.
 
-Does [the limit rule](SLIP_LIMIT.md) for very large slips have only one steady state? This page proves that there is no second one *close to the computed one*. Whether there is one farther away is still open.
+Does [the limit rule](SLIP_LIMIT.md) for very large slips have only one steady state? This page proves that there is no second one *close to the computed one*. That there is none farther away either is proved since, on [its own page](ONE_STATE.md).
 
 > **[Theorem, draft proof]** At most one steady state of the limit rule lies within these distances of the computed numbers: 0.00001 for its growth, for its shares of words of 13 counts and of words of 14 digits, and 0.02 for words of 14 counts and of 16 digits. (Distance: the sum of all absolute differences.)
 
@@ -80,7 +80,7 @@ The averages C, V, λ are not known, only close to the stored numbers. [code/lad
 
 ## What is still open
 
-1. **A second steady state farther away.** The [trapped range](TRAPPED.md) allows only growth between 1.2644 and 1.2662, but controls only short words, and far less tightly than the distances here.
+1. **A second steady state farther away.** Excluded since: [exactly one steady state](ONE_STATE.md). Before that, the [trapped range](TRAPPED.md) allowed only growth between 1.2644 and 1.2662, but controlled only short words, and far less tightly than the distances here.
 2. **A true steady state next to the computed one.** Done since: [the first digits, proved](PROVEN_DIGITS.md).
 
 ## Reproducing

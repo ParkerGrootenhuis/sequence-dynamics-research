@@ -17,7 +17,9 @@ So the constant is 1.26541 to five decimals. The other digits, 1.26541030380713,
 
 **Correction.** The first version of this page gave 0.0000020 for words of 10 digits. That was rounded down, and the box as printed failed its own test. ChatGPT [found this](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/82). The program now checks the printed numbers themselves.
 
-**What is not proved.** There could be another steady state *outside* the box; its growth would lie [between 1.2644 and 1.2662](TRAPPED.md). And that the real slips 1, 2, 3, … approach this constant is still a conjecture.
+At length 16 the same inequalities give 0.19 (counts) and 0.04 (digits). They are used in [Exactly one steady state](ONE_STATE.md), which shows that there is none outside the box either.
+
+**What is not proved.** That the real slips 1, 2, 3, … approach this constant. This is still a conjecture.
 
 ## The idea
 
@@ -89,4 +91,4 @@ Each further place that is tracked multiplies the work by about 4 and gives one 
 
 CI also runs the partial sums for a small case, and compares them with the older program of the ladder. The long runs are not in CI.
 
-[The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
+[Exactly one steady state](ONE_STATE.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
