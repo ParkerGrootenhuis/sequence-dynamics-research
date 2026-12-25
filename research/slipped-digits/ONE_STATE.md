@@ -143,12 +143,14 @@ The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Pa
 | `python3 one_state.py 1.08` | The same with every number 8% worse | 5 s |
 | `python3 ladder_laws.py 12` | The stored state | seconds |
 | `python3 one_state_tables.py 4 5 6` and `7` | Parts 2 and 3 for these K; `one_state.py 1 $LADDER_DIR` then uses the rebuilt tables | 2 min and 1 min |
-| `python3 one_state_tables.py 8` and `9` | The same | 13 min on two cores; 3 and 14 min on 16 cores, 12 GB |
+| `python3 one_state_tables.py 8` and `9` | The same | 13 min on two cores; 3 and 14 min on 16 cores. For K = 9 allow 12 GB; the rebuild below used 6.4 GB at its peak |
 | `python3 one_state_start.py` | Part 1 | 1 min |
 | `python3 one_state_links.py compare 5 7 9` | The links, checked again | seconds |
 | `python3 one_state_links.py insertions` | The chances of insertions (needs the 14-place state) | 1 min |
 | `sh one-state-independent/run_chain.sh FOLDER` | The independent chain | 50 min on two cores, 5 GB |
 
 CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-digits-one-state`). As a slow check it runs K = 7 and part 1 (`slipped-digits-one-state-more`). K = 8 and 9 and the independent chain (`slipped-digits-one-state-independent`) are run by hand.
+
+**The table for K = 9, rebuilt.** On 25 December 2026 Claude (Opus 5.6) ran `one_state_tables.py 9` again on Parker Grootenhuis's computer. It took 836 s. `one_state_tables.py compare 9` reports that the tables agree with the stored ones; the largest difference is 3.3·10⁻⁶, relative, or in units of 10⁻⁴ for smaller entries. The decisive number nn, below 0.369, came out the same. This is the same program run twice, not an independent check.
 
 [The review](ONE_STATE_REVIEW.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
