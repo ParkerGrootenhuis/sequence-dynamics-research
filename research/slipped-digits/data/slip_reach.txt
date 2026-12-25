@@ -27,3 +27,10 @@ stutter base=5 slip=0 reach=1.25 error=0.05 from_right=0.64 from_left=0.61 time_
 stutter base=5 slip=1 reach=4.16 error=0.06 from_right=4.16 from_left=0.00 time_mean=3.0 near_end=0
 stutter base=3 slip=7 reach=14.63 error=0.14 from_right=14.63 from_left=0.00 time_mean=2.6 near_end=0
 stutter base=3 slip=8 reach=17.35 error=0.15 from_right=17.35 from_left=0.00 time_mean=2.7 near_end=0
+stutter base=3 slip=9 reach=18.90 error=0.15 from_right=18.90 from_left=0.00 time_mean=2.7 near_end=0
+stutter base=4 slip=2 reach=5.94 error=0.08 from_right=5.94 from_left=0.00 time_mean=2.7 near_end=0
+stutter base=5 slip=2 reach=6.80 error=0.08 from_right=6.80 from_left=0.00 time_mean=3.2 near_end=0
+stutter base=6 slip=1 reach=4.33 error=0.06 from_right=4.33 from_left=0.00 time_mean=3.6 near_end=0
+stutter base=7 slip=1 reach=4.24 error=0.06 from_right=4.24 from_left=0.00 time_mean=3.2 near_end=0
+stutter base=8 slip=1 reach=4.15 error=0.05 from_right=4.15 from_left=0.00 time_mean=3.3 near_end=0
+stutter base=9 slip=1 reach=4.18 error=0.06 from_right=4.18 from_left=0.00 time_mean=3.2 near_end=0

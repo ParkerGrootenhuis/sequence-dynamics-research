@@ -42,6 +42,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
 | [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
 | [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
+| [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees are computed, to test that measurement |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -309,6 +310,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-digits-rule`, `slipped-digits-grammars` (S = 0, 1, 2, all starts), `slipped-digits-small`, `slipped-digits-reject`, `slipped-digits-circle-elements`, `slipped-digits-word-recurrence`, `slipped-digits-thaw`, `slipped-digits-bases`, `slipped-digits-stutter` and `slipped-digits-neighbourhoods`. `slipped-digits-slip-3` is run by hand.
+On every push, CI runs `slipped-digits-rule`, `slipped-digits-grammars` (S = 0, 1, 2, all starts), `slipped-digits-small`, `slipped-digits-reject`, `slipped-digits-circle-elements`, `slipped-digits-word-recurrence`, `slipped-digits-thaw`, `slipped-digits-bases`, `slipped-digits-stutter`, `slipped-digits-neighbourhoods` and `slipped-digits-predictions`. `slipped-digits-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)
