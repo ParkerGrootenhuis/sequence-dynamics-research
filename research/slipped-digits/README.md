@@ -49,6 +49,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
 | [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
+| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test on new kinds of rules, with two formulas against each other. No results yet |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
