@@ -91,7 +91,7 @@ What a part of the word does next, for ever, depends only on what lies within it
 
 - The reach is a mean over 400 random joins on each side, and the count is interpolated between whole numbers of runs.
 - The words had 8 to 20 million runs. For the largest rules that is not enough to see every neighbourhood: for plain slip 3 the number at 18 runs still grows, from 2.3 million in a word of 9 million runs to 4.9 million in one of 129 million. Its predicted degree is therefore too low.
-- For plain slip 4 the count has not settled either, so no prediction is given.
+- For plain slip 4 the count has not settled either, so no prediction is given here. A [later count](DISTINCT_STRETCHES.md) in much longer words gives one.
 - The degree of plain slip 3 is computed, [not proved](README.md#the-proofs-for-s--1-2-and-3).
 
 ## Reproducing

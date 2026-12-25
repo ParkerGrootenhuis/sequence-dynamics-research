@@ -1,0 +1,15 @@
+S=0 r=90 start 132: 107816 runs, 11566 stretches | closed after 9 steps: 14970 | unclear 0, by at most 0, spare at least 13 | 20:2744 40:6128 60:9760 80:12648
+S=0 r=90 start 1232: 123285 runs, 11690 stretches | closed after 14 steps: 14970 | unclear 0, by at most 0, spare at least 13 | 20:2744 40:6128 60:9760 80:12648
+S=0 r=100 start 132: 107816 runs, 12652 stretches | closed after 10 steps: 16664 | unclear 0, by at most 0, spare at least 16 | 20:2744 40:6128 60:9760 80:12648
+S=0 r=100 start 1232: 123285 runs, 12784 stretches | closed after 15 steps: 16664 | unclear 0, by at most 0, spare at least 16 | 20:2744 40:6128 60:9760 80:12648
+S=1 r=90 start 132: 119961 runs, 78932 stretches | closed after 41 steps: 369983 | unclear 0, by at most 0, spare at least 2 | 20:57984 40:146952 60:235872 80:324808
+S=1 r=90 start 1232: 120470 runs, 77837 stretches | closed after 43 steps: 369983 | unclear 0, by at most 0, spare at least 2 | 20:57984 40:146952 60:235872 80:324808
+S=1 r=100 start 132: 119961 runs, 81955 stretches | closed after 42 steps: 414949 | unclear 0, by at most 0, spare at least 4 | 20:57984 40:146952 60:235872 80:324808
+S=1 r=100 start 1232: 120470 runs, 80751 stretches | closed after 44 steps: 414949 | unclear 0, by at most 0, spare at least 4 | 20:57984 40:146952 60:235872 80:324808
+S=2 r=90 start 132: 114207 runs, 98647 stretches | closed after 88 steps: 2848039 | unclear 0, by at most 0, spare at least 4 | 20:365272 40:1063784 60:1778904 80:2487984
+S=2 r=90 start 1232: 101876 runs, 79461 stretches | closed after 92 steps: 2848039 | unclear 0, by at most 0, spare at least 4 | 20:365272 40:1063784 60:1778904 80:2487984
+S=2 r=100 start 132: 114207 runs, 100250 stretches | closed after 89 steps: 3206208 | unclear 0, by at most 0, spare at least 6 | 20:365272 40:1063784 60:1778904 80:2487984
+S=2 r=100 start 1232: 101876 runs, 80692 stretches | closed after 93 steps: 3206208 | unclear 0, by at most 0, spare at least 6 | 20:365272 40:1063784 60:1778904 80:2487984
+S=3 r=90 start 132: 1178828 runs, 1121613 stretches | closed after 141 steps: 133847459 | unclear 0, by at most 0, spare at least 1 | 20:10669896 40:45029576 60:80503816 80:116012216
+S=3 r=100 start 132: 1178828 runs, 1128361 stretches | closed after 142 steps: 151634113 | unclear 0, by at most 0, spare at least 1 | 20:10669896 40:45029576 60:80503816 80:116012216
+S=3 r=100 start 1232: 1227102 runs, 1168433 stretches | closed after 150 steps: 151634113 | unclear 0, by at most 0, spare at least 1 | 20:10669896 40:45029576 60:80503816 80:116012216

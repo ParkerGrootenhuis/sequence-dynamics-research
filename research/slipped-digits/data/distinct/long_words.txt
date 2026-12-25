@@ -1,0 +1,14 @@
+S=2 base 20283689 runs, growth 1.26478, 27 more steps, pieces of 5280 runs, 1 stretch in 8 kept
+runs 1.001e+09  50:1316264 60:1626768  new per run 31050
+runs 1.005e+10  50:1384336 60:1719280  new per run 33494
+S=3 base 21539676 runs, growth 1.25066, 43 more steps, pieces of 199 runs, 1 stretch in 1024 kept
+runs 1.008e+09  28:17655808 40:30471168  new per run 1067947
+runs 1.001e+10  28:21267456 40:38836224  new per run 1464064
+runs 1.002e+11  28:22874112 40:42836992  new per run 1663573
+runs 3.004e+11  28:23235584 40:43823104  new per run 1715627
+S=4 base 22139794 runs, growth 1.26563, 53 more steps, pieces of 16 runs, 1 stretch in 4096 kept
+runs 1.001e+11  28:197967872 40:396472320  new per run 16542037
+runs 3e+11  28:212578304 40:434122752  new per run 18462037
+runs 1e+12  28:223965184 40:464670720  new per run 20058795
+runs 2e+12  28:228909056 40:477773824  new per run 20738731
+runs 5e+12  28:233918464 40:491851776  new per run 21494443
