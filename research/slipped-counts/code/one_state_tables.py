@@ -127,6 +127,32 @@ one = lambda M: float(np.abs(M).sum(0).max())
 up = lambda x: float(x)*(1+1e-9)
 
 
+TANGENTS = (1e-4, .01, .05, .3)
+
+
+def low(lines, e): return min(x+y*e for x, y in lines)
+
+
+def tidy(lines):
+    """the lines that are the smallest somewhere on 0 <= e <= 2"""
+    keep = []
+    for x, y in sorted(set(lines)):                                                         # smallest value first: a later line matters only if it is flatter
+        if not keep or y < keep[-1][1]: keep.append((x, y))
+    grid = np.r_[0., np.geomspace(1e-7, 2, 400)]; best = set(np.argmin([[x+y*e for x, y in keep] for e in grid], axis=1).tolist())
+    return [keep[i] for i in sorted(best)]
+
+
+def largest(cols):
+    """drop columns that lie below another one for every 0 <= e <= 2 (both are concave with few corners: checked at all corners)"""
+    corners = {0., 2.}
+    for c in cols:
+        for (x, y), (x2, y2) in zip(c, c[1:]): corners.add(min(2., max(0., (x2-x)/(y-y2))))
+    es = np.array(sorted(corners)); F = np.array([[low(c, e) for e in es] for c in cols]); order = np.argsort(-F.sum(1), kind='stable'); keep = []
+    for i in order:
+        if not any((F[i] <= F[k]).all() for k in keep): keep.append(i)
+    return [cols[i] for i in keep]
+
+
 class Level:
     def __init__(L, K):
         L.K = K; ok = allowed7(); L.ok = ok
@@ -209,18 +235,22 @@ class Level:
         return L.C@D+best
 
     def sup(L, D):
-        """(value, slope): max over the columns d of D of E_C d + E_C0 d <= value + slope*|error of the known shares|"""
-        D = D.reshape(L.k, -1); g = L.group(D); slope = float(D.max())
-        if not L.useLP: return up(g.max()), up(slope)
-        val = 0.; s = 0.
-        for v in np.argsort(-g):
-            if g[v] <= val: break
-            d = D[:, v]; q = linprog(-d, A_eq=L.SLP, b_eq=L.sC, bounds=(0, None), method='highs')
-            if q.status == 0:
-                h = -q.eqlin.marginals; h0 = max(0., float((d-h@L.SLP).max())); kn = h[L.nC:L.nC+L.qC]; x = float(L.C@d+h@L.sC+h0); y = float(kn.max()-kn.min())/2
-                if x < g[v]: val = max(val, x); s = max(s, y); continue
-            val = max(val, float(g[v])); s = max(s, slope)
-        return up(val)+1e-13, up(s)
+        """Bound of E_C d + E_C0 d for every column d of D and every admissible C, as a function of the error e of the known shares.
+        Returns a list of columns, each a list of lines (value, slope). Every line value + slope*e bounds its column for every e, so the
+        bound for all columns is the largest over the columns of the smallest over the lines. Columns that are never the largest are dropped.
+        The lines are dual solutions of the linear program "largest average within a distance e", at the errors TANGENTS."""
+        D = D.reshape(L.k, -1); g = L.group(D); top = D.max(0); cols = []
+        if not L.useLP: return [[(up(g.max()), up(top.max()))]]                               # one line for all columns
+        for v in range(D.shape[1]):
+            lines = [(float(g[v]), float(top[v]))]; d = D[:, v]; m = L.nC+L.qC+1; q0 = L.qC       # the cheap bound
+            for e in TANGENTS:
+                s = np.zeros((m, 2*q0)); s[L.nC:L.nC+q0, :q0] = -np.eye(q0); s[L.nC:L.nC+q0, q0:] = np.eye(q0)      # shares = stored + s+ - s-
+                q = linprog(np.r_[-d, np.zeros(2*q0)], A_eq=np.hstack([L.SLP, s]), b_eq=L.sC, A_ub=np.r_[np.zeros(L.k), np.ones(2*q0)][None], b_ub=[e], bounds=(0, None), method='highs')
+                if q.status == 0:                                                       # any multipliers h give a true bound; their rounding is repaired by h0
+                    h = -q.eqlin.marginals; h0 = max(0., float((d-h@L.SLP).max())); kn = h[L.nC:L.nC+q0]
+                    lines.append((float(L.C@d+h@L.sC+h0), float(kn.max()-kn.min())/2))
+            cols.append(tidy([(up(x)+1e-13, up(y)) for x, y in lines]))
+        return largest(cols)
 
     def target(L, nm, n, cross, know=None):
         K, nC, nV, N, k = L.K, L.nC, L.nV, L.N, L.k
@@ -237,7 +267,7 @@ class Level:
         L.prep(know or K-2); r = dict(dmax=up(d.max()), mean=float(L.C@d), zc=up(zz[:nC].max()), zv=up(zz[nC:].max()), add=up(add), H=nH)
         r['lin'] = L.sup(d); near = [L.cw//3**(2-p) % 3**(K-1) for p in range(3)]; near = [np.unique(t, return_inverse=True)[1] for t in near]
         r['lin1'] = up(L.group(d, near).max()); r['zcs'], r['zvs'] = [up(L.balance(Z[:, a:b], W, K)) for a, b, W in ((0, nC, L.ck), (nC, N, L.vk))]
-        say(K, nm, n, {x: (tuple(round(q, 7) for q in y) if isinstance(y, tuple) else round(y, 7)) for x, y in r.items()})
+        say(K, nm, n, {x: ('%.7f at error 0, %d columns' % (max(low(c, 0) for c in y), len(y)) if isinstance(y, list) else round(y, 7)) for x, y in r.items()})
         if cross: L.cross(Z, m, r); say(K, nm, n, {x: r[x] for x in ('nn', 'kn', 'nk', 'kk', 'gn', 'gk', 'gnv', 'gkv')})
         return r
 
@@ -312,14 +342,21 @@ PLAN = {4: dict(cross=['b4', 'b3', 'b2', 'b1', 'a3', 'a2', 'a1']), 5: dict(cross
         7: dict(cross=['b7', 'b6', 'a6', 'a5']), 8: dict(cross=['b8', 'b7', 'a7', 'a6'], light=['a8']), 9: dict(cross=['b9', 'b8'], light=['a8', 'a9'])}
 
 def compare(Ks):
+    """The bounds are compared as functions, at the errors TANGENTS, where the linear programs make them unique. (Between them, multipliers can
+    differ from computer to computer; all are valid.) The search for H is iterative, so tiny entries agree only to about 1e-7. The real
+    test is that the closing step also works with the rebuilt tables: one_state.py F DIR."""
     worst = 0.
     for K in Ks:
         new, old = [json.load(open(os.path.join(d, 'table_%d.json' % K))) for d in (HERE, DATA)]
         for t in old:
             if not isinstance(old[t], dict): continue
-            for q in ('lin1', 'dmax', 'zc', 'zv', 'nn', 'nk', 'gn', 'gk'):
-                if q in old[t]: x, y = [float(np.ravel(z[t][q])[0]) for z in (new, old)]; worst = max(worst, abs(x-y)/(abs(y)+1e-6))
-    print('tables agree with the stored ones' if worst < 1e-3 else 'TABLES DIFFER', '(largest relative difference %.1e)' % worst); sys.exit(worst >= 1e-3)
+            assert set(old[t]) == set(new[t]), (K, t)
+            for q in old[t]:
+                if q in ('add', 'H'): continue
+                if isinstance(old[t][q], list):
+                    for e in TANGENTS: x, y = [max(low(c, e) for c in z[t][q]) for z in (new, old)]; worst = max(worst, abs(x-y)/(y+1e-4))
+                else: worst = max(worst, abs(new[t][q]-old[t][q])/(abs(old[t][q])+1e-4))
+    print('tables agree with the stored ones' if worst < 2e-3 else 'TABLES DIFFER', '(largest difference %.1e, relative, or in units of 1e-4 for smaller entries)' % worst); sys.exit(worst >= 2e-3)
 
 
 if __name__ == '__main__':

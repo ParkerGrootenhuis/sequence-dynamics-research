@@ -1,6 +1,6 @@
 # The large-slip constant is one number: exactly one steady state
 
-**Status: Theorem, draft proof, computer-assisted.** By Claude, with one identity by ChatGPT (part 5) and an early review by ChatGPT. The largest tables were computed by Parker Grootenhuis. Not reviewed by a mathematician. A [first search](README.md#earlier-work) found no earlier work on this rule.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, with one identity by ChatGPT (part 4) and an early review by ChatGPT. The largest tables were computed by Parker Grootenhuis. Reviewed by another Claude session, which found eight points to repair, all repaired here ([the review](ONE_STATE_REVIEW.md)). Not reviewed by a mathematician. A [first search](README.md#earlier-work) found no earlier work on this rule.
 
 [The limit rule](SLIP_LIMIT.md) describes very large slips. Its growth was computed as 1.26541030380713, and [a true steady state lies at the computed numbers](PROVEN_DIGITS.md). Could there be a second one somewhere else, with another growth?
 
@@ -12,17 +12,19 @@ So "the growth constant of the limit rule" is one well-defined number, as Conway
 
 ## The idea
 
-A steady state is a list of shares: how often each word of n counts, and each word of n digits, occurs. Take any steady state X and compare it with the stored one X₀. Write aₙ and bₙ for the total difference (the sum of all absolute differences) on words of n counts and n digits. At first almost nothing is known, except that aₙ, bₙ ≤ 2. The proof makes these bounds smaller, from short words to long ones:
+A steady state is a list of shares: how often each word of n counts, and each word of n digits, occurs. Take any steady state X and compare it with the stored one X₀. Write aₙ and bₙ for bounds of the total difference (the sum of all absolute differences) on words of n counts and n digits. At first almost nothing is known, except that aₙ, bₙ ≤ 2. The proof makes these bounds smaller, from short words to long ones:
 
 1. [The trapped range](TRAPPED.md) holds for *every* steady state and controls words of 1 to 3 letters.
 2. Lengths 4 to 9: each length is forced to agree with the shorter ones and with the rule.
-3. Lengths up to 16 follow from chances that nothing, or little, is inserted.
-4. Now X is so close to the true steady state that the two must be equal.
+3. Lengths up to 16 follow from worst cases: how many outputs of n letters can one word of j letters start?
+4. Now every steady state is so close to X₀ that two of them, compared directly, must be equal.
 
 | | 2 | 4 | 6 | 8 | 10 | 12 | 14 |
 |---|---|---|---|---|---|---|---|
-| aₙ at most, at the start | 0.049 | 2 | 2 | 2 | 2 | 2 | 2 |
-| aₙ at most, at the end | 0.0000085 | 0.0000091 | 0.0000091 | 0.000072 | 0.0011 | 0.0055 | 0.023 |
+| aₙ at the start | 0.049 | 2 | 2 | 2 | 2 | 2 | 2 |
+| aₙ at the end | 0.0000085 | 0.0000091 | 0.0000091 | 0.000072 | 0.0011 | 0.0055 | 0.027 |
+
+That there is at least one steady state is proved in [SLIP_LIMIT.md](SLIP_LIMIT.md#2-a-steady-state-exists). That there is at most one is proved here, without [PROVEN_DIGITS.md](PROVEN_DIGITS.md); only the digits of the growth come from that page.
 
 ## 1. The start
 
@@ -32,7 +34,7 @@ a₁ ≤ 0.0112, a₂ ≤ 0.0464, b₁ ≤ 0.0042, b₂ ≤ 0.0083, b₃ ≤ 0.0
 
 ## 2. One length, the linear part
 
-Write B(C, V) for one step of the rule before dividing by the growth. With λ₀ the growth and δ = X − X₀, on words of K letters
+Write B(C, V) for one step of the rule before dividing by the growth. With λ₀ the growth of X₀ and δ = X − X₀, on words of K letters
 
     δ_K = Aδ_K + Eδ_{K+1} + ν ,    λ₀ν = B(δC, δV) − q·X₀ − δλ·δ_K .
 
@@ -50,7 +52,7 @@ So for any matrix H, with S the conditions "stationary", "total 0" and this one,
 
 The last term must be kept: this condition, unlike the others, has a right-hand side. A good H makes the first matrix tiny. For n = K − 1 its largest column is 0.0085 for K = 7 and 0.0025 for K = 9. The ladder's bound for the same two steps is 0.41 for K = 7.
 
-**Better than the largest column.** Both C and C₀ are laws, so |δC| ≤ C + C₀, word by word. So a column bound d(c) gives the sum of its averages under C and C₀. The average under C is not known, but it is at most the largest average over *all* laws that are stationary and whose shares of K − 2 counts are within a_{K−2} of the stored ones. For K ≤ 6 this maximum is found by linear programming and bounded by the dual multipliers. For K ≥ 7 it is bounded word by word.
+**Better than the largest column.** Both C and C₀ are laws, so |δC| ≤ C + C₀, word by word. So a column bound d(c) gives the sum of its averages under C and C₀. The average under C is not known, but it is at most the largest average over *all* laws that are stationary and whose shares of K − 2 counts are within e = a_{K−2} of the stored ones. For K ≤ 6 this maximum is a linear program. Every choice of its dual multipliers gives a bound of the form *value + slope·e* that is true for every e. The tables keep several such lines per column, found at the errors e = 0.0001, 0.01, 0.05 and 0.3. The bound for one column is the smallest of its lines, and the bound for all columns is the largest over the columns. For K ≥ 7 there is one line, which covers all columns word by word.
 
 ## 3. One length, the quadratic part
 
@@ -62,7 +64,7 @@ where c′ stands for K − 2 neighbouring counts in c, and v′ for K − 1 nei
 
     b_K ≤ linear + (nn + kn·a_{K−2})·b_K + nk·b_{K−1} + kk·a_{K−2}b_{K−1} + growth terms,
 
-with nn = 2-sided average of |T₁₁|, for the worst digit word and the worst admissible law of the counts, and so on. The decisive number is nn:
+with nn = 2-sided average of |T₁₁|, for the worst digit word and the worst admissible law of the counts, and so on. The decisive number is nn. Like every average in part 2 it grows a little with the error e; here it is for e = 0:
 
 | K | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|
@@ -70,43 +72,66 @@ with nn = 2-sided average of |T₁₁|, for the worst digit word and the worst a
 
 **It is below 1.** So the inequality can be solved for b_K although nothing was known about b_K before. This is what lets the argument climb. The other bounds, for a_{K−1} and shorter words, follow in the same way.
 
-## 4. Lengths 9 to 16
+## 4. Lengths 8 to 16
 
-For longer words the tables are too big, but only rare events matter there. For any two states with growths λ and λ₀ there is the exact identity
+For longer words the tables are too big, but only rare events matter there. For any two steady states with growths λ and λ₀ there is the exact identity
 
     λ(X − X₀) = B(δC, V₀) + B(C, δV) − (λ − λ₀)X₀ .
 
-There is no quadratic term, and no average of two states as in the ladder. It was suggested by ChatGPT. The first term needs only the well-known law V₀. In the second, C may differ from C₀, by at most a_{m−1} for words of m digits. The sizes of both are the worst-word links of the ladder. New here are bounds that use chances instead of worst words:
+There is no quadratic term, and no average of two states as in the ladder. It was suggested by ChatGPT. X₀ is steady only on words of up to 15 letters. At 16 letters one step changes it by at most ρ = 0.0098 (counts) and 0.00083 (digits), and λ₀ρ must be added.
 
-- A word of n new counts that uses n + 1 old ones needs n − 1 gaps without insertion. The chance of this is known: 0.055 for 9 gaps, 0.015 for 13.
-- A long output needs a long input only if few symbols are inserted. The chances of i insertions in m gaps are known for m ≤ 13. This bounds the whole output of 14 to 16 letters at once.
+Split each output of n letters by the old letters that decide it. If these are j counts, only their difference δC matters, which is at most aⱼ in total. Each word is then multiplied by the expected number of outputs it starts. For the first term the digits are drawn from V₀, which is known. For the second the counts are drawn from C, which is **not** known: its chances differ from those of C₀ by at most a_{m−1} for m digits. So let
 
-All inequalities of parts 2 to 4 are used again and again, always starting from bounds that are already proved, until nothing improves.
+- G(n, j) and Q(n, j) be the largest expected number of outputs of n counts and n digits that one word of j counts can start, all j being used, with digits drawn from V₀;
+- H(n, m) be the same for a word of m digits, with counts drawn from C₀, and H′(n, m) = H(n, m) + a_{m−1}, but H(n, n) + a_{n−1}/2 for m = n, where at most one output starts;
+- N(m) be the largest chance, over all count words, that m gaps in a row insert nothing, and p(m) the actual chance of this at X₀.
+
+These are the worst-word [links of the ladder](LADDER.md#rungs-10-to-13-eliminate-the-short-words-exactly), not divided by the growth. Then for n = 8 to 16
+
+    λ·bₙ ≤ Σ_{j<n} Q(n, j)·aⱼ + Σ_{m≤n} H′(n, m)·b_m + |δλ| + λ₀ρ ,
+    λ·aₙ ≤ Σ_{j≤n} G(n, j)·aⱼ + Σ_{m≤n} H′(n, m)·b_m + e + |δλ| + λ₀ρ ,
+
+    e = the smaller of  N(n−1)·aₙ₊₁  and  2p(n−1) + N(n−1)·aₙ₋₁/2 ,
+    |δλ| ≤ 0.17·a₁ + 0.43·b₁ + a₁b₁ ,    λ ≥ λ₀ − |δλ| .
+
+The term e belongs to outputs of n counts that need n + 1 old ones. Then nothing is inserted in n − 1 gaps. Its second form uses |δC| ≤ C + C₀: the chance under C₀ is p, and the chance under C is at most p + N·aₙ₋₁/2, because the difference δC has total 0. For 9 gaps p is 0.0551, for 13 gaps 0.0150. The second form is used up to n = 14.
+
+The terms with aₙ and bₙ on the right are moved to the left. The inequalities of parts 2 to 4 are used again and again, always starting from bounds that are already proved, until nothing improves.
 
 ## 5. Two steady states are equal
 
-Let X\* be the true steady state of [PROVEN_DIGITS.md](PROVEN_DIGITS.md), which lies in a tiny box around X₀. Use the identity of part 4 with X\* instead of X₀. For the differences Aₙ, Bₙ between X and X\* everything is now linear, with no constant terms:
+Let X and Y be **any** two steady states. By now both are within aₙ, bₙ of X₀. Write Aₙ, Bₙ for the differences between X and Y themselves. The identity of part 4 holds with Y in place of X₀:
 
-- *Up to n = 14:* the inequalities give A₁₄ ≤ 0.053·A₁₅ and B₁₄ ≤ 0.00052·A₁₅.
-- *All n ≥ 15 at once:* if Aₙ₋₁ ≤ C·Aₙ and Bₙ₋₁ ≤ D·Aₙ with C = 0.06, D = 0.009, then the same holds for n + 1, with 0.06 and 0.0075. The steps are those of [All rungs from 16 on](LADDER.md#all-rungs-from-16-on); from n = 15 on there are at least 13 gaps for counts and 12 for digits.
+    λ(X − Y) = B(δC, V_Y) + B(C_X, δV) − (λ − λ_Y)Y .
 
-So Aₙ ≤ 2·C^k for every k, that is, Aₙ = 0. Then Bₙ = 0 as well, and X = X\*. ∎
+Both are exactly steady, so nothing like ρ appears. Everything is now linear, without constant terms. The links are those of part 4, with the distance of Y from X₀ added too: bⱼ₊₁ to G(n, j) and Q(n, j).
+
+- *Short words.* For words of up to 9 letters the tables of parts 2 and 3 bound Aₙ and Bₙ by A₁₀, plus small multiples of the other differences. The factors of these are the distances from X₀.
+- *Up to n = 14:* the whole system gives A₁₄ ≤ 0.062·A₁₅ and B₁₄ ≤ 0.00072·A₁₅.
+- *All n ≥ 15 at once:* if Aₙ₋₁ ≤ C·Aₙ and Bₙ₋₁ ≤ D·Aₙ with C = 0.075 and D = 0.014, then the same holds for n + 1. The steps are those of [All rungs from 16 on](LADDER.md#all-rungs-from-16-on); from n = 15 on there are at least 13 gaps for counts and 12 for digits.
+
+So Aₙ ≤ 2·C^k for every k, that is, Aₙ = 0. Then Bₙ = 0 as well, and X = Y. ∎
+
+**The same, against a known state.** The first version of this proof took for Y the true steady state of PROVEN_DIGITS.md, which lies much closer to X₀. That leaves more room and is still computed as a second way to the end: A₁₄ ≤ 0.055·A₁₅, B₁₄ ≤ 0.00055·A₁₅, C = 0.065, D = 0.009.
 
 ## Rounding
 
-The tables use ordinary floating point, but the errors are measured. The inverse G is checked by its residual G(1 − A) − 1, at most 6·10⁻¹¹. The residuals, the products and the error of the stored shares are added to every bound; together they are at most 10⁻⁶. The split in part 3 is exact by definition, up to about 10⁻¹². The closing step adds 2·10⁻⁹ to every inequality.
+The tables use ordinary floating point, but the errors are measured. The inverse G is checked by its residual G(1 − A) − 1, at most 6·10⁻¹¹. The residuals, the products and the error of the stored shares are added to every bound; together they are at most 10⁻⁶. The split in part 3 is exact by definition, up to about 10⁻¹². The rounding of dual multipliers is repaired by raising the bound until it holds for every word.
 
-Rounding is not the delicate part. If **every** number in the tables and links is made 15% larger, the proof still closes.
+The closing step adds 2·10⁻⁹ to every link and every inequality up to 13 letters. For 14 to 16 letters it adds 0.002. There the links come from the 14-place state while X₀ is the 15-place state, and the two differ by 0.0012 on words of 15 digits and by 0.0018 on words of 16.
+
+Rounding is not the delicate part. If **every** number in the tables and links is made 8% larger, the proof still closes; with the second ending it closes even at 15%.
 
 ## Checks
 
-- **Two programs.** All tables were computed twice, by programs that share no code, only the stored state. The second one, kept here, generates the rule event by event instead of trying all pairs of words. For K = 4 to 8 the decisive numbers nn agree to three digits or more, although the program chose H and the split anew. For K = 9 the first program used a coarser split and got 0.423, the second 0.368; the proof closes with either.
-- **The identities.** The formulas of parts 2 and 3 were tested with the first program, on pairs of truly different solutions of the equations for K letters (K = 3, 4, 5). Both sides agree to 10⁻¹⁵, and the four parts of the split add up.
-- **The old links.** The new program confirms the ladder's worst-word tables for n = 5, 7, 8, 9 and 10, to all 9 digits.
+- **An independent chain.** [Its programs](code/one-state-independent/) were written for [the review](ONE_STATE_REVIEW.md) from the definition of the rule and the starting distances of part 1 alone. They compute the state, their own tables for lengths 4 to 9 with a different H and a different split, and their own links. They reach the same conclusion, also with every number 10% worse. They use ordinary floating point.
+- **The tables here.** [code/one_state_tables.py](code/one_state_tables.py) generates the rule event by event instead of trying all pairs of words. An earlier program tried all pairs. The decisive numbers nn agreed to three digits or more for K = 4 to 8. For K = 9 the earlier one used a coarser split and got 0.423. It is not kept here, so this comparison cannot be repeated from the repository; the independent chain replaces it.
+- **The identities.** The formulas of parts 2 and 3 were tested by the earlier program and again in the review, on pairs of truly different solutions of the equations for K letters. Both sides agree to 10⁻¹⁴ or better, and the parts of the split add up.
+- **The links.** `one_state_links.py compare` confirms the worst-word tables for n = 5 to 10 with the new enumeration, to all 9 digits. The closing step stops if any combination of lengths that can occur has no entry. (Four small ones were missing in the first version.)
 
 ## Who did what
 
-The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Parker Grootenhuis's. The proof and the programs are Claude's. ChatGPT found a wrongly rounded number in PROVEN_DIGITS.md, on which part 5 rests, suggested the route through longer count words, reviewed an outline of this proof, and contributed the identity in part 4.
+The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Parker Grootenhuis's. The proof and the programs are Claude's. ChatGPT found a wrongly rounded number in PROVEN_DIGITS.md, suggested the route through longer count words, reviewed an outline of this proof, and contributed the identity in part 4. The review, the independent chain and the shorter ending of part 5 are by another Claude session. Proof and review come from the same family of models and may share a blind spot.
 
 ## Reproducing
 
@@ -114,15 +139,16 @@ The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Pa
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 one_state.py` | Parts 4 and 5 from the stored tables | 1 s |
-| `python3 one_state.py 1.15` | The same with every number 15% worse | 1 s |
+| `python3 one_state.py` | Parts 4 and 5 from the stored tables, both endings | 5 s |
+| `python3 one_state.py 1.08` | The same with every number 8% worse | 5 s |
 | `python3 ladder_laws.py 12` | The stored state | seconds |
-| `python3 one_state_tables.py 4 5 6` and `7` | Parts 2 and 3 for these K | 10 s and 1 min |
+| `python3 one_state_tables.py 4 5 6` and `7` | Parts 2 and 3 for these K; `one_state.py 1 $LADDER_DIR` then uses the rebuilt tables | 2 min and 1 min |
 | `python3 one_state_tables.py 8` and `9` | The same | 13 min on two cores; 3 and 14 min on 16 cores, 12 GB |
 | `python3 one_state_start.py` | Part 1 | 1 min |
-| `python3 one_state_links.py compare 5 7 9` | The ladder's links, checked again | seconds |
+| `python3 one_state_links.py compare 5 7 9` | The links, checked again | seconds |
 | `python3 one_state_links.py insertions` | The chances of insertions (needs the 14-place state) | 1 min |
+| `sh one-state-independent/run_chain.sh FOLDER` | The independent chain | 50 min on two cores, 5 GB |
 
-CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-counts-one-state`), and as a slow check K = 7 and part 1 (`slipped-counts-one-state-more`). K = 8 and 9 are not in CI.
+CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-counts-one-state`). As a slow check it runs K = 7 and part 1 (`slipped-counts-one-state-more`). K = 8 and 9 and the independent chain (`slipped-counts-one-state-independent`) are run by hand.
 
-[The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
+[The review](ONE_STATE_REVIEW.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)

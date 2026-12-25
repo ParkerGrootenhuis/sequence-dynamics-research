@@ -82,6 +82,8 @@ The derivative of the rule at the steady state, sorted by range. The long-run fa
 | Digits to themselves, factor per step | 0.491 | 0 | 0.221 | 0.127 | 0.159 | 0.092 |
 | Upper bound for the link from count range k + 1 back to k | 1.09 | 0.81 | 0.55 | 0.44 | 0.38 | 0.29 |
 
+(A piece of k symbols is extended to a longer word symbol by symbol, each new one with its steady chance given the nearest k − 1. The row for counts depends on this choice, and the independent [review](ONE_STATE_REVIEW.md) reproduced only the row for digits from range 3 on. No proof uses this table.)
+
 All ranges together give 0.5145 per step. A direct run of the rule from a random start approaches the steady state at the same rate. For K = 5, 40 random starts, some of them extreme, all reached the same state to within rounding.
 
 ## 5. What is missing
