@@ -4,7 +4,7 @@
 // before the digit of run i stands the count of run i+S, and that count can have several symbols.
 //
 // With an s after the base (3s) the rule stutters, as in Comes's look-and-say: a count n is said n times, 111 ->
-// 3331.
+// 3331. Instead of a base, B can be the name of a numeral system in numerals/numerals.h, such as gray.
 //
 // Usage: ./base_cuts B S START THRESHOLD GRAPH WORDS [CUTS]
 //   without CUTS   finds cuts while it builds the list: whenever a piece is longer than THRESHOLD it looks for a new
@@ -17,6 +17,7 @@
 // compared with a direct run up to 3,000,000 symbols. GRAPH and WORDS are in the format of slip_verify, for
 // word_recurrence.cpp and merge_states.cpp. Written for this repository.
 #include <bits/stdc++.h>
+#include "numerals/numerals.h"
 using namespace std;
 typedef string W;
 static int B, S;
@@ -31,8 +32,16 @@ static void runs(const W& a, vector<Run>& r) {
     }
 }
 static bool stutter;
+static string numerals;  // another way of writing counts, if B is a name such as gray
 static W num(int q) {  // how a count is written: once, or q times if the rule stutters
     W s, all;
+    if (!numerals.empty()) {
+        static map<int, W> known;
+        W& w = known[q];
+        if (w.empty())
+            for (int x : numeral(numerals, q)) w += char(x);
+        return w;
+    }
     for (int x = q; x; x /= B) s += char(x % B);
     reverse(s.begin(), s.end());
     for (int i = 0; i < (stutter ? q : 1); i++) all += s;
@@ -235,7 +244,10 @@ int main(int c, char** v) {
         return 2;
     }
     B = atoi(v[1]);
-    stutter = string(v[1]).back() == 's';
+    if (B)
+        stutter = string(v[1]).back() == 's';
+    else
+        numerals = v[1];
     S = atoi(v[2]);
     W start;
     for (char* p = v[3]; *p; p++) start += char(*p - '0');

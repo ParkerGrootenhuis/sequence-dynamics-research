@@ -1,6 +1,6 @@
 # Twelve degrees, predicted before they are computed
 
-**Status: Empirical.** Written on 25 December 2026, before any of the twelve degrees was computed. By Claude (Opus 5.6), at Parker Grootenhuis's request. No results yet.
+**Status: Empirical.** Written on 25 December 2026, before any of the twelve degrees was computed. By Claude (Opus 5.6), at Parker Grootenhuis's request. [The results](#results) were added afterwards: **the straight formula passed.**
 
 The [first test](PREDICTIONS.md) of predicting degrees passed, but all six rules were of one kind. This one uses new kinds of rules and sets two formulas against each other.
 
@@ -63,11 +63,42 @@ The predictions and these rules stay as they are. The results will be added belo
 - The recurrence of the word lengths can be longer than the degree of the growth constant, if smaller factors are present that are not cyclotomic. Nothing in the count of stretches sees the difference.
 - For small degrees, chance matters more: 7 of the 12 straight predictions are below 100.
 
+## Results
+
+**The straight formula passed, and it is the better one.** Computed on 25 December 2026, after the predictions above had been merged. All twelve rules were solved.
+
+| System | S | **Degree** [Finite, modulo one prime] | Straight | Off by a factor | Curve | Off by a factor |
+|---|---|---|---|---|---|---|
+| negabinary | 1 | **23** | 34 | 1.48 | 121 | 5.26 |
+| gray | 1 | **33** | 41 | 1.24 | 296 | 8.97 |
+| backwards3 | 0 | **124** | 108 | 1.15 | 82 | 1.51 |
+| backwards3 | 1 | **52** | 45 | 1.16 | 58 | 1.12 |
+| backwards3 | 2 | **757** | 737 | 1.03 | 1,087 | 1.44 |
+| negaternary | 1 | **65** | 54 | 1.20 | 75 | 1.15 |
+| negaternary | 2 | **224** | 223 | 1.00 | 354 | 1.58 |
+| factorial | 1 | **109** | 94 | 1.16 | 133 | 1.22 |
+| factorial | 2 | **34** | 32 | 1.06 | 92 | 2.71 |
+| doubled | 0 | **64** | 60 | 1.07 | 36 | 1.78 |
+| doubled | 1 | **305** | 286 | 1.07 | 366 | 1.20 |
+| doubled | 2 | **3,320** | 3,329 | 1.00 | 3,413 | 1.03 |
+
+| Formula | Within a factor of 2 | Typical error | Worst |
+|---|---|---|---|
+| Straight | 12 of 12 | 1.17 | 1.48 |
+| Curve | 9 of 12 | 2.44 | 8.97 |
+
+- **How sure the degrees are.** Each rule was solved with two different lists of cuts, and the degrees agreed. Base 10 with S = 0 and 1 and base 3 with S = 1 gave the known 71, 1,757 and 191 again. Irreducibility was not tested, so none of the twelve is proved to be the degree of the growth constant.
+- **There is no single constant.** [Empirical, seen afterwards] Counted between 24 and 40 runs, ten of the twelve rules gain 1.84 to 2.18 stretches per run for each degree, which suggested exactly 2. Longer stretches say otherwise: between 100 and 200 runs *factorial* with S = 2 gains 2.13, *gray* 2.88 and *negabinary* 3.42, and these numbers hardly change up to 1,600 runs. So "about 2" is a tendency of these rules and not a law. (For the rules of larger degree, words of 8 million runs are too short to say.)
+- **What was left out.** The small rules, and the unsettled ones apart from *bijective2*, have degrees of at most 14. *bijective2* with S = 0 would have been a bad miss: the formula gives 416, and the degree is 1,840. Its count had not settled, which is why it did not count. In a word of 101 million runs the formula gives 829, and it was still rising.
+- **What this does not show.** It gives no reason for the formula. All rules here are still slipped look-and-say, on a circle; only the numerals are new. And it works only when the count settles in a word that fits in a computer.
+
 ## Reproducing
 
 | Command, in [code/numerals/](code/numerals/) | What it does | Time |
 |---|---|---|
 | `g++ -O2 -std=c++17 -o stretches stretches.cpp && ./stretches gray 1` | One line of [data/numerals/stretches.txt](data/numerals/stretches.txt). `./stretches table` lists the numeral systems | seconds; up to half a minute |
+| `bash degrees.sh` | The degrees ([data/numerals/degrees.txt](data/numerals/degrees.txt)) from the stored lists of cuts; CI repeats this as `slipped-digits-numeral-degrees` | 15 s |
+| `python3 judge.py` | The table of results and the verdict | 1 s |
 | `python3 predict.py` | [data/numerals/predictions.txt](data/numerals/predictions.txt); CI checks as `slipped-digits-numeral-predictions` that it has not changed | 1 s |
 
 As a control, the program was also run for base 10 with S = 0 to 2 and base 3 with S = 1 to 3. The numbers of stretches agree with the saved ones exactly, up to 20 runs.

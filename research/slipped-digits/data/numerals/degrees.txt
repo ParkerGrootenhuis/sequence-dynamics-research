@@ -1,0 +1,48 @@
+negabinary, S = 1
+pass 2 closed: 141 pieces, longest 84, 4 cuts, circle opened at step 5
+lengths agree with a direct run for 33 steps
+whole word: recurrence degree 23, cyclotomic factors of order {}, without them 23
+gray, S = 1
+pass 2 closed: 2998 pieces, longest 147, 32 cuts, circle opened at step 14
+lengths agree with a direct run for 102 steps
+whole word: recurrence degree 33, cyclotomic factors of order {}, without them 33
+backwards3, S = 0
+pass 2 closed: 239 pieces, longest 62, 2 cuts, circle opened at step 7
+lengths agree with a direct run for 46 steps
+whole word: recurrence degree 124, cyclotomic factors of order {}, without them 124
+backwards3, S = 1
+pass 2 closed: 153 pieces, longest 128, 4 cuts, circle opened at step 2
+lengths agree with a direct run for 34 steps
+whole word: recurrence degree 52, cyclotomic factors of order {}, without them 52
+backwards3, S = 2
+pass 2 closed: 6009 pieces, longest 149, 91 cuts, circle opened at step 8
+lengths agree with a direct run for 35 steps
+whole word: recurrence degree 757, cyclotomic factors of order {}, without them 757
+negaternary, S = 1
+pass 2 closed: 90 pieces, longest 136, 2 cuts, circle opened at step 3
+lengths agree with a direct run for 30 steps
+whole word: recurrence degree 65, cyclotomic factors of order {}, without them 65
+negaternary, S = 2
+pass 2 closed: 960 pieces, longest 148, 16 cuts, circle opened at step 6
+lengths agree with a direct run for 27 steps
+whole word: recurrence degree 224, cyclotomic factors of order {}, without them 224
+factorial, S = 1
+pass 2 closed: 606 pieces, longest 113, 12 cuts, circle opened at step 7
+lengths agree with a direct run for 37 steps
+whole word: recurrence degree 109, cyclotomic factors of order {}, without them 109
+factorial, S = 2
+pass 2 closed: 279 pieces, longest 117, 9 cuts, circle opened at step 7
+lengths agree with a direct run for 32 steps
+whole word: recurrence degree 34, cyclotomic factors of order {}, without them 34
+doubled, S = 0
+pass 2 closed: 306 pieces, longest 66, 9 cuts, circle opened at step 4
+lengths agree with a direct run for 35 steps
+whole word: recurrence degree 64, cyclotomic factors of order {}, without them 64
+doubled, S = 1
+pass 2 closed: 2104 pieces, longest 177, 39 cuts, circle opened at step 10
+lengths agree with a direct run for 32 steps
+whole word: recurrence degree 305, cyclotomic factors of order {}, without them 305
+doubled, S = 2
+pass 2 closed: 49750 pieces, longest 156, 613 cuts, circle opened at step 7
+lengths agree with a direct run for 34 steps
+whole word: recurrence degree 3320, cyclotomic factors of order {}, without them 3320

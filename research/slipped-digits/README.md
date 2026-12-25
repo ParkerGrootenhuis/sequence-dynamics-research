@@ -49,7 +49,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
 | [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
-| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test on new kinds of rules, with two formulas against each other. No results yet |
+| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -294,7 +294,7 @@ Two ideas in that paper are close to ones used here:
 
 ## Next steps
 
-1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) this has worked.
+1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words usually gain about two new stretches per run for each degree, though not always.
 2. Explain why the number of neighbourhoods follows the degree so closely.
 3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
 
