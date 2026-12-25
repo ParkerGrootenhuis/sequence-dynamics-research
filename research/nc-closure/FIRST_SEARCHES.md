@@ -27,4 +27,4 @@ A diagnostic over 2,000 candidate cuts in the uncut piece agrees: about 64% merg
 
 `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`.
 
-[Back to solving rules by cutting](README.md) · [Slipped digits](../slipped-counts/README.md)
+[Back to solving rules by cutting](README.md) · [Slipped digits](../slipped-digits/README.md)

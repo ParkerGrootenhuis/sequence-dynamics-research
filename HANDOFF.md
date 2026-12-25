@@ -1,6 +1,6 @@
 # Handoff
 
-For whoever continues this work, person or AI. Written on 25 December 2026 at the end of a long working session, mostly on [slipped digits](research/slipped-counts/README.md). It holds what the reports do not say: how the work is done here, what to try next, and which mistakes not to repeat. The reports are the authority on the mathematics. If this page disagrees with one, trust the report and correct this page.
+For whoever continues this work, person or AI. Written on 25 December 2026 at the end of a long working session, mostly on [slipped digits](research/slipped-digits/README.md). It holds what the reports do not say: how the work is done here, what to try next, and which mistakes not to repeat. The reports are the authority on the mathematics. If this page disagrees with one, trust the report and correct this page.
 
 ## How we work
 
@@ -18,10 +18,10 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 
 ## Settled names
 
-- *Slipped digits:* say each count right away, but its digit S runs late. The folder, programs and checks still carry the older name `slipped-counts`; renaming them to `slipped-digits` is planned as its own change. GitHub does not forward old folder addresses, so leave a page at the old one.
+- *Slipped digits:* say each count right away, but its digit S runs late. Until December 2026 it was called *slipped counts*. The folder and the checks now have the new name; one early program, `slipped_counts.py`, keeps the old one. GitHub does not forward old folder addresses, so a [page at the old one](research/slipped-counts/README.md) points here.
 - *Reflection:* slip −1 − S is slip S in a mirror.
 - *Limit rule:* what is left when S is very large. *Steady state:* a list of word shares that one step does not change.
-- The [neighbourhood count](research/slipped-counts/NEIGHBOURHOODS.md) stays off the homepage until it has made predictions in advance.
+- The [neighbourhood count](research/slipped-digits/NEIGHBOURHOODS.md) stays off the homepage until it has made predictions in advance.
 
 ## Where slipped digits stands
 
@@ -30,8 +30,8 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 | Degrees for S = 1 and 2: 1,757 and 13,697 | Proved |
 | Degree for S = 3: 618,365 | Computed twice on circles, with two primes. Not proved |
 | Is there one constant 1.26541… for the limit rule? | Yes, exactly one steady state (draft proof). It was reviewed independently; pull request 94 has the repairs |
-| Do real slips approach it? | Open. [One step would be enough](research/slipped-counts/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave |
-| Is that constant algebraic? | [Open](research/slipped-counts/WHAT_KIND_OF_NUMBER.md) |
+| Do real slips approach it? | Open. [One step would be enough](research/slipped-digits/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave |
+| Is that constant algebraic? | [Open](research/slipped-digits/WHAT_KIND_OF_NUMBER.md) |
 | Do circles always grow at the usual rate, or become loops? | Conjecture |
 
 **Why circles matter.** On a circle nothing sticks out. For S ≥ 1 and in every case computed, the recurrence of the length is then exactly the degree, without the extra cyclotomic factors that the ends of a line cause, and no frozen cuts are needed. When something looks complicated on a line, try the circle first.
@@ -40,12 +40,12 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 
 Roughly in order of promise. None of these is started unless it says so.
 
-1. **The fourth step** in [ONE_STEP.md](research/slipped-counts/ONE_STEP.md). Three steps of a large slip tend to the limit rule. At the fourth, two rows were partly read from the same earlier stretch, once as counts and once as digits. Show that they still meet almost independently. This is where the main conjecture is stuck.
+1. **The fourth step** in [ONE_STEP.md](research/slipped-digits/ONE_STEP.md). Three steps of a large slip tend to the limit rule. At the fourth, two rows were partly read from the same earlier stretch, once as counts and once as digits. Show that they still meet almost independently. This is where the main conjecture is stuck.
 2. **Predict, then compute.** Count the neighbourhoods of a rule that is not solved yet, write the predicted degree down in the repository, and only then compute it. So far the count has only been fitted to known degrees.
 3. **Degree 618,365 for slip 3.** Two computations agree, but the polynomial could still factor. The method for S = 1 and 2 would need gigabytes of coefficients. A proof needs a way to show that it cannot split without writing it down. A possible way: find how the polynomial factors modulo several primes on a graphics card, and see whether the patterns leave room for a proper factor. That worked for S = 2 on a processor, but this one is 45 times as large.
 4. **More proved digits of 1.26541030380713.** It is proved to lie within 0.0000006 of 1.2654103. The independent chain in pull request 94 suggests about three more are within reach.
-5. **Melting.** Prove that a frozen stretch in a growing circle always melts ([500 cases](research/slipped-counts/README.md#loops) all did).
-6. **A large-slip constant for [slipped stuttering](research/slipped-counts/STUTTER.md).** Does it have one, and is it a different number? Not tested.
+5. **Melting.** Prove that a frozen stretch in a growing circle always melts ([500 cases](research/slipped-digits/README.md#loops) all did).
+6. **A large-slip constant for [slipped stuttering](research/slipped-digits/STUTTER.md).** Does it have one, and is it a different number? Not tested.
 7. **Slip 4.** A grammar is probably far larger than the 1.6 million states of slip 3. No good plan yet.
 8. **A paper.** The best topic seems to be the rule itself and its first exact results: definition, S = 1 and 2, circles, and why the degree is so much larger than Conway's 71. The limit rule could be a second paper. Both need a mathematician's reading first.
 
@@ -60,8 +60,8 @@ Roughly in order of promise. None of these is started unless it says so.
 
 ## Tools
 
-- The heavy graphics-card runs were made on an RTX 4090 with PyTorch: [pack_graph.py](research/slipped-counts/code/pack_graph.py), then [circle_recurrence_gpu.py](research/slipped-counts/code/circle_recurrence_gpu.py).
+- The heavy graphics-card runs were made on an RTX 4090 with PyTorch: [pack_graph.py](research/slipped-digits/code/pack_graph.py), then [circle_recurrence_gpu.py](research/slipped-digits/code/circle_recurrence_gpu.py).
 - C++ programs need g++; several use OpenMP. On Windows, WSL is the simplest way to have both.
 - Python packages for the checks are pinned in [scripts/requirements-checks.txt](scripts/requirements-checks.txt).
 
-[Overview](README.md) · [Slipped digits](research/slipped-counts/README.md) · [Conventions](CONVENTIONS.md)
+[Overview](README.md) · [Slipped digits](research/slipped-digits/README.md) · [Conventions](CONVENTIONS.md)

@@ -103,7 +103,7 @@ Each further place that is tracked multiplies the work by about 4 and gives one 
 
 | Command | What it does | Time, two cores |
 |---|---|---|
-| `python3 ladder_exist.py` | Everything on this page, from the stored results; run by CI as `slipped-counts-digits` | 1 s |
+| `python3 ladder_exist.py` | Everything on this page, from the stored results; run by CI as `slipped-digits-digits` | 1 s |
 | `./steady_long 15 26 state14 state15` | The 15-place state | 45 min |
 | `./steady_check 15 1 state15 /dev/null` ([code/steady_check.cpp](code/steady_check.cpp)) | How far it is from steady, with 80-bit sums | 1 min |
 | `./steady_long 16 1 state15 /dev/null` | The change at length 16 | 2 min |

@@ -70,7 +70,7 @@ Let the circle have at least two different symbols, and open it as u above. The 
 | 59,913 other circles: digits up to 9, long runs, single runs | split into elements by generation 24 |
 | Closing joins, followed for six more steps in every case | never merge |
 
-CI runs a shorter version as `slipped-counts-circle-elements`.
+CI runs a shorter version as `slipped-digits-circle-elements`.
 
 ## Not covered
 

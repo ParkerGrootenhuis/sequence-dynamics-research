@@ -97,6 +97,6 @@ All programs use a scratch folder `LADDER_DIR`. The results of the long runs are
 | `./ladder_links 0 15`, `./ladder_links 1 14` ([code/ladder_links.cpp](code/ladder_links.cpp)) | The worst words for each length | 35 min |
 | `python3 ladder_test.py` | The comparison of the programs | 1 min |
 
-CI runs the closing step and rungs 3 to 5 (`slipped-counts-ladder`), and as a slow check rungs 3 to 8 and the comparison (`slipped-counts-ladder-all`). The runs of an hour are not in CI.
+CI runs the closing step and rungs 3 to 5 (`slipped-digits-ladder`), and as a slow check rungs 3 to 8 and the comparison (`slipped-digits-ladder-all`). The runs of an hour are not in CI.
 
 [The first digits, proved](PROVEN_DIGITS.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)

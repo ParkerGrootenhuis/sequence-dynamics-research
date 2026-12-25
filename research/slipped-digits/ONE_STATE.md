@@ -149,6 +149,6 @@ The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Pa
 | `python3 one_state_links.py insertions` | The chances of insertions (needs the 14-place state) | 1 min |
 | `sh one-state-independent/run_chain.sh FOLDER` | The independent chain | 50 min on two cores, 5 GB |
 
-CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-counts-one-state`). As a slow check it runs K = 7 and part 1 (`slipped-counts-one-state-more`). K = 8 and 9 and the independent chain (`slipped-counts-one-state-independent`) are run by hand.
+CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-digits-one-state`). As a slow check it runs K = 7 and part 1 (`slipped-digits-one-state-more`). K = 8 and 9 and the independent chain (`slipped-digits-one-state-independent`) are run by hand.
 
 [The review](ONE_STATE_REVIEW.md) · [The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)

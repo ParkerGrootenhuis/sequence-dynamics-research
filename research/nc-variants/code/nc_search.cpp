@@ -9,7 +9,7 @@
 //   Controls:  ./nc_search 1 12 400000 nc1.txt 40 10 0      (likewise rules 2 and 4)
 // FROZEN_MARGIN 0 turns the frozen cuts off; they are only meaningful for NC Range. If CUTS already
 // exists its ordinary cuts are the starting point. Time limits make runs differ slightly.
-// The two-sided counterpart of ../../slipped-counts/code/slip_search.cpp. Written for this repository.
+// The two-sided counterpart of ../../slipped-digits/code/slip_search.cpp. Written for this repository.
 #include <bits/stdc++.h>
 #include <omp.h>
 using namespace std;

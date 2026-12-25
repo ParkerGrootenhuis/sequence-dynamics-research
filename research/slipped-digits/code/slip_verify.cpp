@@ -49,7 +49,7 @@
 //
 // Exit status 0 means that all of this holds, every cut is justified, and the set of states reachable
 // from the starts is finite and complete. Written independently of slip_search.cpp, which finds the cuts.
-// Until December 2026 this program added 1 to every count; see SLIPPED_COUNTS.md, "Older files".
+// Until December 2026 this program added 1 to every count; see README.md, "Older files".
 #include <algorithm>
 #include <array>
 #include <cstdint>

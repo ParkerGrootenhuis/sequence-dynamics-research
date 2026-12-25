@@ -233,6 +233,6 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 | `OFFSETS=D ./slip_sim_c circle S SEED 1e8 OUT`, then `python3 offsets.py OUT S` | The bumps of part 5 | 1–2 min |
 | `python3 test_tools.py`, `python3 ref_check.py`, `python3 same_run.py` | The window tools, the line rule, and the number 0.290 | 10 s |
 
-CI runs `proofs_check.py` (`slipped-counts-one-step`), and as a slow check the simulator and the window tools against the literal rule (`slipped-counts-one-step-tools`). The long simulations are run by hand.
+CI runs `proofs_check.py` (`slipped-digits-one-step`), and as a slow check the simulator and the window tools against the literal rule (`slipped-digits-one-step-tools`). The long simulations are run by hand.
 
 [The limit rule](SLIP_LIMIT.md) · [Very large slips](LARGE_SLIPS.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped digits](README.md)

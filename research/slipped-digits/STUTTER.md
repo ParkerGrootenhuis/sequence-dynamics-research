@@ -77,6 +77,6 @@ which is irreducible.
 | `./base_cuts 3s 1 10 0 GRAPH WORDS ../data/stutter/cuts_3_1.txt` | Proves the cuts and builds the pieces. The s after the base means stuttering | 1 s |
 | `./merge_states GRAPH SMALL`, then `python3 base_polynomials.py SMALL ../data/stutter/poly_3_1.txt` | The exact degree | up to 10 s |
 
-CI runs base 2 (S = 1), base 3 (S = 1 to 4) and base 4 (S = 1) as `slipped-counts-stutter`; the slow check `slipped-counts-stutter-more` adds base 3 (S = 5 and 6), base 5 (S = 1) and the modular degree for base 10 (S = 1).
+CI runs base 2 (S = 1), base 3 (S = 1 to 4) and base 4 (S = 1) as `slipped-digits-stutter`; the slow check `slipped-digits-stutter-more` adds base 3 (S = 5 and 6), base 5 (S = 1) and the modular degree for base 10 (S = 1).
 
 [Slipped digits](README.md) · [Other bases](BASES.md) · [Research index](../README.md)
