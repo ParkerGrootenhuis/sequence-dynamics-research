@@ -1,6 +1,6 @@
 # The large-slip constant is one number: exactly one steady state
 
-**Status: Theorem, draft proof, computer-assisted.** By Claude, with one identity by ChatGPT (part 5) and an early review by ChatGPT. The largest tables were computed by Parker Grootenhuis. Not reviewed by a mathematician. No search for earlier work has been made.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, with one identity by ChatGPT (part 5) and an early review by ChatGPT. The largest tables were computed by Parker Grootenhuis. Not reviewed by a mathematician. A [first search](README.md#earlier-work) found no earlier work on this rule.
 
 [The limit rule](SLIP_LIMIT.md) describes very large slips. Its growth was computed as 1.26541030380713, and [a true steady state lies at the computed numbers](PROVEN_DIGITS.md). Could there be a second one somewhere else, with another growth?
 

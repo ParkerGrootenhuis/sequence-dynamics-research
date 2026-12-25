@@ -84,7 +84,7 @@ Slip 0 is look-and-say. Its mirror image is slip −1, where each digit comes on
 | 6 | 312211 | 112213 |
 | 7 | 13112221 | 12221131 |
 
-The reflection has a simple meaning of its own: **say the digit first, then how many.** For `11`, look-and-say says "two ones" and writes 21. The reflection says "one, twice" and writes 12. In a longer word, look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The reflection reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
+The reflection has a simple meaning of its own: **say the digit first, then how many.** For `11`, look-and-say says "two ones" and writes 21. The reflection says "one, twice" and writes 12. In a longer word, look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The reflection reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too. This sequence is not new: it is [A007651](https://oeis.org/A007651) in the OEIS, which reads 1121 as "1 twice, 2 once, 1 once".
 
 ### Why −½
 
@@ -211,6 +211,27 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 Until December 2026 this project added 1 to every count, so that no digit was 0. That only renames the digits: adding 1 to every symbol of a word, applying the old padded rule and subtracting 1 again gives the padded rule used here (*proof:* the run lengths are the same, and both the counts and the digits go up by 1). The old start 1211312 is 0100201 here, and 121 is 010.
 
 The rule, the certificates, the search and the verifier now use plain counts. After the change, the verifier rebuilt the five old grammars, for S = 1, 2 and 3, with exactly the same states and arrows. Still in the old encoding are the first closed grammars for S = 1 and 2 and the exact calculations made from them: [code/slipped_counts.py](code/slipped_counts.py), [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py), and the programs for the six-rule comparison in [solving rules by cutting](../nc-closure/README.md#older-names-in-the-programs), which lists the older names. The matrices and polynomials in [data/exact/](data/exact/) contain no digits of the words, so they are the same either way. The last version entirely in the old encoding is commit `93afb88`.
+
+## Earlier work
+
+A first search of the web, arXiv and the OEIS, on 24 December 2026, found no earlier study of the slips S ≥ 1, of the limit rule, or of its constant 1.26541. That does not show that there is none: journals behind a paywall were not searched, and no expert has been asked. No claim of priority is made.
+
+**What is known already**
+
+- S = 0 is Conway's look-and-say, [A005150](https://oeis.org/A005150). S = −1 is [A007651](https://oeis.org/A007651).
+- The sequence for S = 1, which begins 1, 11, 21, 1121, 211121, was not in the OEIS (searched by Parker Grootenhuis).
+
+**Large degrees from small changes.** Comes proved degree 415 for *stuttering* look-and-say ([arXiv:2206.11991](https://arxiv.org/abs/2206.11991), 2022). Matiychenko continues this in *A universal cyclotomic factor in stuttering look-and-say sequences* ([preprint, December 2026](https://github.com/Mikeblackbelt/stuttering-look-and-say-sequences-in-other-bases)). His degrees for bases 12 to 20 run from 584 to 1,677, each with the full symmetric group. The degree 13,697 of slip 2 is the highest that this search met for a rule of this kind.
+
+Two ideas in that paper are close to ones used here:
+
+- *Splitting.* He cuts between two pieces when their touching digits can never become equal, and certifies the cuts by following every pair of touching pieces until no new pair appears. [Self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) also check an assumption on a finished list of pieces. The two were found separately.
+- *The extra factor.* He explains why his recurrences have an extra cyclotomic factor: it comes from where the words are cut, through the cycles of the map from a piece to its first descendant. The recurrences for S = 1 and 2 have the extra factor Φ₅. Whether a cycle of length 5 explains it has not been tested.
+
+**Relatives of the limit rule**
+
+- *Quadratic dynamical systems* make each new sample from two independent draws of the present distribution ([Arora, Rabani and Vazirani, 1994](https://www.cs.berkeley.edu/%7Evazirani/pubs/qds.pdf)). They report a theorem of Rabinovich, Sinclair and Wigderson that such systems settle down when the two draws play symmetric parts. In the limit rule one draw gives the counts and the other the digits, so the parts are not symmetric, and the theorem does not seem to apply directly. Whether its method helps with the open question, does every start converge, has not been looked at.
+- Boisson, Jamet and Marcovici study a Kolakoski sequence with random letters ([arXiv:2301.01116](https://arxiv.org/abs/2301.01116), 2023). There the run lengths come from the sequence itself, not from an independent draw.
 
 ## Next steps
 

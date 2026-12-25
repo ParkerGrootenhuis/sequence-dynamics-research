@@ -1,6 +1,6 @@
 # The limit rule has no finite description
 
-**Status: Theorem, draft proof.** The theorem and the proof are ChatGPT's, from [issue 74](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/74). Claude checked every step by hand, repeated the finite part and tested the growing patterns with a separate program, and found no gap. No person has reviewed it. No search for earlier work has been made, and no priority is claimed.
+**Status: Theorem, draft proof.** The theorem and the proof are ChatGPT's, from [issue 74](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/74). Claude checked every step by hand, repeated the finite part and tested the growing patterns with a separate program, and found no gap. No person has reviewed it. A [first search](README.md#earlier-work) found no earlier work on this rule, and no priority is claimed.
 
 ## In plain words
 

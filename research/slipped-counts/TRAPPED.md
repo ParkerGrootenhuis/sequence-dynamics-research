@@ -1,6 +1,6 @@
 # Every steady state grows by a factor between 1.2644 and 1.2662
 
-**Status: Theorem, draft proof, computer-assisted.** By Claude, using the pair equations in the form found by [ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/76). Not reviewed by a person. No search for earlier work has been made.
+**Status: Theorem, draft proof, computer-assisted.** By Claude, using the pair equations in the form found by [ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/76). Not reviewed by a person. A [first search](README.md#earlier-work) found no earlier work on this rule.
 
 [The limit rule](SLIP_LIMIT.md) for very large slips has at least one steady state, whose growth is computed as 1.26541030380713. That there is only one is now proved, [on its own page](ONE_STATE.md), starting from the result here:
 

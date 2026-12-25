@@ -19,6 +19,8 @@ Reconstruction of Comes's result. **Status: reconstructed** (degree-415 growth p
 
 **Checked elsewhere.** That the polynomial is irreducible, and so is the minimal polynomial of the growth constant, is due to Comes (2022). The checks in this folder do not cover it; [algebraic-profile](../algebraic-profile/) verifies it independently. The decimal root that `verify_stutter.py` prints is a numerical display, not an interval certificate.
 
+**Later work.** Matiychenko, *A universal cyclotomic factor in stuttering look-and-say sequences* ([preprint, December 2026](https://github.com/Mikeblackbelt/stuttering-look-and-say-sequences-in-other-bases)), explains the factor x¹⁶ − 1 beside this polynomial, extends the degrees to base 20, and shows that the Galois group is S_415.
+
 ## Checking
 
 The programs are byte-identical to the archive, where they read and wrote files beside themselves. Run from this folder; each runs in a temporary copy and writes nothing into the checkout.
