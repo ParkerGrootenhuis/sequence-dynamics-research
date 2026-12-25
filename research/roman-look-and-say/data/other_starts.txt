@@ -7,4 +7,9 @@ spelling 4 = IIII, start II: length 1126 after 900 steps, growth per 60 steps at
 spelling 4 = IIII, start V: length 1128 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
 spelling 4 = IIII, start X: length 1128 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
 spelling 4 = IIII, start IIX: length 1568 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
+letter first, 4 = IV, start I: length 1890 after 900 steps, growth per 60 steps at the end [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134]
+letter first, 4 = IV, start II: length 1885 after 900 steps, growth per 60 steps at the end [120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134]
+letter first, 4 = IV, start V: length 1348 after 900 steps, growth per 60 steps at the end [88, 89, 90, 91, 92]
+letter first, 4 = IV, start X: length 1348 after 900 steps, growth per 60 steps at the end [88, 89, 90, 91, 92]
+letter first, 4 = IV, start IIX: length 3233 after 900 steps, growth per 60 steps at the end [209, 211, 212, 213, 215, 216, 217, 218, 219, 221, 222, 223, 225]
 ordinary cuts in term 61 from I: 3822 places, all clash after at most 7 steps

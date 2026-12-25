@@ -78,7 +78,7 @@ A recurrence for such a series needs to be checked only finitely often: once it 
 
 Leaving out any one factor gives a recurrence that fails after term 17. So the order 28 is the smallest possible, and the λⁿ part of the lengths is really there.
 
-**The polynomial.** p is irreducible because it is irreducible modulo 7. The sign of p changes between the two bounds for λ. That the other roots are smaller is shown with exact fractions, by squaring the roots nine times and applying Pellet's test.
+**The polynomial.** p is irreducible because it is irreducible modulo 7; the program compares its factors modulo several small primes. The sign of p changes between the two bounds for λ. That the other roots are smaller is shown with exact fractions, by squaring the roots nine times and applying Pellet's test.
 
 ## 7. Circles
 
@@ -99,7 +99,7 @@ From [other_starts.py](code/other_starts.py); its output is in [data/other_start
 
 - **Other starts on a line [Empirical].** All 126 words of 1 to 6 letters I and V, and also X, VX, IIX, XVI, MI and LXC, have p in the shortest recurrence of their lengths modulo 2⁶¹ − 1. Each recurrence was confirmed by at least 16 further terms.
 - **The six remaining circles [Empirical].** They have p too, with recurrences of order 28.
-- **The spelling 4 = IIII [Empirical].** After 900 steps, five starts (I, II, V, X, IIX) have between 1,126 and 1,568 letters, and they gain between 69 and 107 letters per 60 steps. This looks like steady growth by addition, with growth factor 1.
+- **The spelling 4 = IIII [Empirical].** After 900 steps, five starts (I, II, V, X, IIX) have between 1,126 and 1,568 letters, and they gain between 69 and 107 letters per 60 steps. From I, the growth factor is 1; [Other rules](OTHER_RULES.md) has a short proof.
 
 ## 10. What failed
 

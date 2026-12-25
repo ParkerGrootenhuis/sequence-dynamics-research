@@ -29,7 +29,7 @@ and of no simpler polynomial with whole-number coefficients.
 | Circular starts of up to 10 letters I and V, 261 in all: 197 have the same growth, 58 fall into a loop | **Theorem, draft proof** (computer-assisted) |
 | The other 6 circular starts have the same growth | **Empirical** |
 | So do 131 other starts on a line | **Empirical** |
-| With 4 written IIII, there is no exponential growth: from five starts, at most 1,568 letters after 900 steps | **Empirical** |
+| The [other three rules](OTHER_RULES.md): with the letter first and 4 = IIII the degree is 26; the other two do not seem to grow exponentially | See that page |
 | Every start on a circle either falls into a loop or has this growth | **Conjecture** |
 
 **Earlier work.** We looked at Comes's notes, the front page of his [degree 415 paper](https://arxiv.org/abs/2206.11991), the README of [his code](https://github.com/jonnycomes/look_and_say), and OEIS A098595 and A098596. We have not searched the literature beyond that.
@@ -39,11 +39,13 @@ and of no simpler polynomial with whole-number coefficients.
 | File | Purpose |
 |---|---|
 | [REPORT.md](REPORT.md) | The proof, what else was tried, and what is open |
+| [OTHER_RULES.md](OTHER_RULES.md) | Letter first, or 4 = IIII: three more rules |
 | [code/engine.py](code/engine.py) | The rule for blocks, the list of cases, its exact check, and the linear system for the lengths |
 | [code/prove_line.py](code/prove_line.py) | The proof for start I |
 | [code/prove_circles.py](code/prove_circles.py) | The proof for circles |
-| [code/other_starts.py](code/other_starts.py) | Numerical only: other starts, 4 = IIII, and ordinary cuts |
+| [code/other_starts.py](code/other_starts.py) | Numerical only: other starts, the two rules without fast growth, and ordinary cuts |
 | [data/Roman_look_and_say.csv](data/Roman_look_and_say.csv) | The polynomial, as (degree, coefficient) |
+| [data/Roman_letter_first.csv](data/Roman_letter_first.csv) | The polynomial of degree 26, for the letter-first rule |
 | [data/lengths_from_I.csv](data/lengths_from_I.csv) | Lengths of the first 100 terms from I |
 | [data/other_starts.txt](data/other_starts.txt) | Output of `other_starts.py` |
 
