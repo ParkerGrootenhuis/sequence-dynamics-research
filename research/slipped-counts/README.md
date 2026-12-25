@@ -105,9 +105,9 @@ Write a step as one line and give digit j the position j. Look-and-say puts each
 
 There is a second natural way to treat the ends: join them.
 
-> **Circle version.** Write the runs around a circle. Before each run's digit, write the count of the run S places ahead.
+> **Circle version.** Write the runs around a circle and go round once. Say each count right away, but its digit S runs late.
 
-This is the shortest way to say the rule, every digit gets exactly one count, and nothing sticks out. The price is that a word has no first digit, and that S = 0 is no longer quite look-and-say: when 1211 is a circle its two ends join, and it gives 3112 instead of 111221.
+Now no digit is left over at the end: the late digits of the last runs land beside the counts of the first ones. So before each digit stands the count of the run S places ahead, every digit gets exactly one count, and nothing sticks out. The price is that a word has no first digit, and that S = 0 is no longer quite look-and-say: when 1211 is a circle its two ends join, and it gives 3112 instead of 111221.
 
 **[Theorem, computer-assisted] Line and circle grow alike.** Take the 3,681 words in [data/slips/words.txt](data/slips/words.txt): up to rotation, all words of up to 8 symbols from three digits and up to 6 from four, and about 1,500 longer ones, mostly random.
 
@@ -137,6 +137,33 @@ Some circles map to themselves. Besides 22, the ones found are these blocks, rep
 So line and circle do not always agree: `11331222` is a loop on a circle for S = 1, but grows on a line.
 
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
+
+### The circle shows the degree without extras
+
+The length of the word follows a linear recurrence. On a line the shortest one is longer than the degree of the growth constant, and on a circle it is not:
+
+| S | Degree of the growth constant | Shortest recurrence on a circle | On a line, from 1 |
+|---|---|---|---|
+| 1 | 1,757 | **1,757** | 1,886 |
+| 2 | 13,697 | **13,697** | 13,822 |
+
+**[Finite, modulo one prime]** Tested on 10 circles for S = 1 and 5 for S = 2, leaving out the first 400 steps. The extra part on the line comes from the two ends. It is a product of cyclotomic polynomials, so it only makes the length wobble in a fixed rhythm, or grow steadily: it cannot change the growth constant. For example, the first 300 symbols of the word from 1 end up repeating every 9 steps for S = 1 and every 41 steps for S = 2, and both numbers show up among the factors.
+
+**The lone 3.** The exact proofs for S = 1 and 2 both met an extra factor Φ₅, and we did not know why. It comes from the smallest piece that the cuts make: a single 3 between two cuts. Step by step it reads
+
+```
+3, 3, 3, 3, 33, 3, 3, 3, 3, 33, …
+```
+
+because every fifth step the count written beside it is also a 3. The exact proofs follow only the growing part of the list of pieces, and that leaves these crumbs out. On a circle:
+
+| What is counted | S = 1 | S = 2 |
+|---|---|---|
+| The growing part alone | 1,762, with Φ₅ | 13,727, with Φ₅ |
+| The crumbs alone | 1,762, with Φ₅ | 13,727, with Φ₅ |
+| Both together | 1,757 | 13,697 |
+
+So Φ₅ comes from where the word is cut, and it cancels when nothing is left out. (For S = 2 the first two rows also have a few other cyclotomic factors. Which ones there are depends on the choice of cuts.) The idea is Matiychenko's: he explains the cyclotomic factor of the stuttering rule by a cycle of pieces (see [earlier work](#earlier-work)). [code/word_recurrence.cpp](code/word_recurrence.cpp) does the counting; its output is in [data/word_recurrence.txt](data/word_recurrence.txt).
 
 ## Why does the degree grow so fast?
 
@@ -226,7 +253,7 @@ A first search of the web, arXiv and the OEIS, on 24 December 2026, found no ear
 Two ideas in that paper are close to ones used here:
 
 - *Splitting.* He cuts between two pieces when their touching digits can never become equal, and certifies the cuts by following every pair of touching pieces until no new pair appears. [Self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) also check an assumption on a finished list of pieces. The two were found separately.
-- *The extra factor.* He explains why his recurrences have an extra cyclotomic factor: it comes from where the words are cut, through the cycles of the map from a piece to its first descendant. The recurrences for S = 1 and 2 have the extra factor Φ₅. Whether a cycle of length 5 explains it has not been tested.
+- *The extra factor.* He explains why his recurrences have an extra cyclotomic factor: it comes from where the words are cut, through the cycles of the map from a piece to its first descendant. The recurrences for S = 1 and 2 have the extra factor Φ₅, and a cycle of 5 pieces explains it in the same way: [the lone 3](#the-circle-shows-the-degree-without-extras).
 
 **Relatives of the limit rule**
 
@@ -247,6 +274,7 @@ Two ideas in that paper are close to ones used here:
 | [code/slip_verify.cpp](code/slip_verify.cpp), with starts from [code/slip_starts.py](code/slip_starts.py) | Proves the lists of cuts in [data/slips/](data/slips/), rebuilds the grammars and checks line and circle | seconds; 2 min for slip 3 |
 | [code/slip_reject.py](code/slip_reject.py) | Bad certificates are refused, and so is the older encoding | 1 min |
 | [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
+| [code/word_recurrence.cpp](code/word_recurrence.cpp) | The shortest recurrence of the word lengths on lines and circles, and the lone 3 | seconds |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
 | [code/cut_choice.py](code/cut_choice.py), [code/graph_degree.cpp](code/graph_degree.cpp) | States and recurrence degrees for thirty choices of cuts | 1 min |
 | [code/slip_growth.cpp](code/slip_growth.cpp) | Growth rates for any slip | minutes |
@@ -255,6 +283,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject` and `slipped-counts-circle-elements`. `slipped-counts-slip-3` is run by hand.
+On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements` and `slipped-counts-word-recurrence`. `slipped-counts-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)

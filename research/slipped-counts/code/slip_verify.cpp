@@ -9,7 +9,7 @@
 //   padded   no overhang on the left; a missing length on the right is written as 0. This is the older
 //            version, in which the exact degrees were first proved.
 //
-// Usage: ./slip_verify S CUTS [STARTS [GRAPH_OUT]]
+// Usage: ./slip_verify S CUTS [STARTS [GRAPH_OUT [WORDS_OUT]]]
 //
 // STARTS holds lines "line WORD", "circle WORD", "both WORD" (line and circle) or "padded WORD". Without
 // it (or with "-") the only start is "line 1". All starts go into one grammar.
@@ -232,7 +232,7 @@ static string step(const State& s) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 3) { cerr << "usage: slip_verify S CUTS [STARTS [GRAPH_OUT]]\n"; return 2; }
+    if (argc < 3) { cerr << "usage: slip_verify S CUTS [STARTS [GRAPH_OUT [WORDS_OUT]]]\n"; return 2; }
     S = atoi(argv[1]);
     if (S < 0 || S > 6) { cerr << "S must be 0..6\n"; return 2; }
     const int no_left = left_drivers.add({0}, false);         // keeps its first count
@@ -418,5 +418,10 @@ int main(int argc, char** argv) {
         for (size_t i = 0; i < edges.size(); i++) for (auto& e : edges[i]) fprintf(f, "%zu %d %d\n", i, e.first, e.second);
         for (auto& s : states) fprintf(f, "%zu ", s.word.size());
         fprintf(f, "\n0\n"); fclose(f);
+    }
+    if (argc > 5) {                                              // the word of every state, one per line
+        FILE* f = fopen(argv[5], "w");
+        for (auto& s : states) { for (char x : s.word) fputc('0' + x, f); fputc('\n', f); }
+        fclose(f);
     }
 }
