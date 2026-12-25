@@ -4,11 +4,12 @@ Can the slip be a number such as −½ or ⅓? Yes, on average: give every run i
 
 ![Growth per step against the average slip, for patterned and random mixtures](media/growth_curve.png)
 
-- **Taking turns between slips −1 and 0** (average −½) gives growth **√2 = 1.41421…**, from every start that does not stay small.
+- **Taking turns between slips −1 and 0** (average −½) gives growth **√2 = 1.41421…**, from every start except some whose words stay short.
 - The same holds for slips 1 and 2 (average 3/2), and by reflection for −3 and −2 (average −5/2).
+- **Which starts are the exceptions is not known**, beyond examples such as 22, which never changes. In 600 random starts none turned up.
 - **Coin flips instead of turns** at average −½ give about 1.3722703840, a number with no equation that we know.
 
-The question is Parker Grootenhuis's. The first tests at −½ were made by Claude in another chat; the proofs, programs and measurements here are by Claude (Opus 5.6). Nobody has reviewed the proofs yet, so they are called draft proofs. No claim of priority is made.
+The question is Parker Grootenhuis's. The first tests at −½ were made by Claude in another chat; the proofs, programs and measurements here are by Claude (Opus 5.6). A separate Claude session read the proofs and rebuilt the inequalities for −½ and 3/2 with its own program (not those for "count digit count"); it found no gap. No person has reviewed them yet, so they are called draft proofs. No claim of priority is made.
 
 ## The rule
 
@@ -75,7 +76,7 @@ Why finitely many situations are enough:
 
 So F, and with it the number E of defects, is at most a constant times t when μ = 1, and at most a constant times 1.4ᵗ for 3/2. In the second case this uses 1.4 < √2.
 
-**Step 2: then the growth is √2.** A defect can only spoil the counting A′ = 2B, B′ = A in the few blocks near it: those whose digits, counts, or anything between them touch it. So |A′ − 2B| and |B′ − A| are at most k(E + 1), with k depending on m. Put y = A + √2·B. Then
+**Step 2: then the growth is √2.** A defect can only spoil the counting A′ = 2B, B′ = A in the few blocks near it: those whose digits, counts, or anything between them touch it. A block is made from the digits of one pair and the counts of another, m pairs away, so this stretch is about |m| pairs long, and each defect touches only a bounded number of blocks. So |A′ − 2B| and |B′ − A| are at most k(E + 1), with k depending on m. Put y = A + √2·B. Then
 
     y′ = √2·y + e,   |e| ≤ k′(E + 1).
 
