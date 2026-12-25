@@ -51,26 +51,47 @@ The weights are positive and add up to θ. So any norm of it, also after applyin
 
 | Words of at most 9 letters feed into | 10 counts | 10 digits | 11 counts | 11 digits | 12 counts | 12 digits |
 |---|---|---|---|---|---|---|
-| Limit | 0.181 | 0.221 | 0.188 | 0.298 | 0.146 | 0.321 |
-| Largest over all k | 0.188 | 0.221 | 0.190 | 0.298 | 0.146 | 0.321 |
+| Limit | 0.182 | 0.222 | 0.189 | 0.298 | 0.146 | 0.322 |
+| Largest for k = 0 to 16 and the limit | 0.188 | 0.222 | 0.195 | 0.304 | 0.146 | 0.322 |
 
-(Lengths 10 and 11 are [balanced](LADDER.md#rungs-3-to-9-a-finite-linear-system), length 12 is not. Length 13 is bounded length by length.)
+(Lengths 10 and 11 are [balanced](LADDER.md#rungs-3-to-9-a-finite-linear-system), length 12 is not. Length 13 is bounded length by length. All numbers are rounded up. For k > 16 the program adds at most 0.0074.)
 
 **The top.** The ladder went up forever. Here it stops at 16, because X₀ is not steady for longer words. At length 16, T changes X₀ by 0.0097 (counts) and 0.0008 (digits). Beyond that only the trivial a₁₇ ≤ 2 is used.
 
 **The errors.** The box itself says how far the averages C, V can be from the stored numbers. This is added to every link, as in the ladder.
 
-Together this is a system x ≤ Mx + k for the 14 unknowns a₁₀ … a₁₆, b₁₀ … b₁₆, with M ≥ 0 and k ≥ 0. [code/ladder_exist.py](code/ladder_exist.py) gives a vector w > 0 with Mw + k < w. Then x ≤ w: if t, the largest xᵢ/wᵢ, were above 1, then x ≤ t(Mw + k) < tw, which contradicts the choice of t. For the box above, w is smaller than the box in every entry from 10 to 15. A solution also stays within the *possible* words used for the links. Take for K only the states that use possible words. T maps them to such states, X₀ is one, and so are all mixtures.
+Together this is a system x ≤ Mx + k for the 14 unknowns a₁₀ … a₁₆, b₁₀ … b₁₆, with M ≥ 0 and k ≥ 0. [code/ladder_exist.py](code/ladder_exist.py) gives a vector w > 0 with Mw + k < w. Then x ≤ w: if t, the largest xᵢ/wᵢ, were above 1, then x ≤ t(Mw + k) < tw, which contradicts the choice of t. For the box above, w is smaller than the box in every entry from 10 to 15. A solution also stays within the [possible words](#possible-words) used for the links. Take for K only the states that use possible words. T maps them to such states, X₀ is one, and so are all mixtures.
 
-**The computed state, made exact.** The stored shares of 15-letter words are rounded, so they are not exactly stationary: the shares of their first and of their last 14 letters differ by ε = 7·10⁻¹⁶ (counts) and 6·10⁻¹⁵ (digits) in total. Read the shares as a flow between 14-letter words. The excess ε/2 at some words is led to the words that lack it, along possible words. That takes at most 15 letters, because any possible 6 letters can be continued to any other possible 6 letters within 7 steps. So added shares of at most 7.5ε, and scaling the total back to 1, give an exactly stationary X₀ that uses possible words only and is within 15ε of the stored one. This changes T(X₀) − X₀ by at most 14 times as much, 210ε; the program allows 250ε.
+**The computed state, made exact.** The stored shares of 15-letter words are rounded, so they are not exactly stationary: the shares of their first and of their last 14 letters differ by ε = 7·10⁻¹⁶ (counts) and 6·10⁻¹⁵ (digits) in total. Read the shares as a flow between 14-letter words. The excess ε/2 at some words is led to the words that lack it, along possible words. That takes at most 15 letters. For whether a word is possible is decided by its pieces of 7 letters, and any possible 6 letters can be continued to any other possible 6 letters within 7 steps. So added shares of at most 7.5ε, and scaling the total back to 1, give an exactly stationary X₀ that uses possible words only and is within 15ε of the stored one. This changes T(X₀) − X₀ by at most 14 times as much, 210ε; the program allows 250ε.
 
 **The growth.** It is 2 − 2Σ c(x)v(x), where c(x), v(x) are the shares of x among counts and digits. So it changes by at most 0.17·a₁ + 0.43·b₁, and a₁, b₁ are at most 0.21 and 0.12 times a₁₀. This gives 5·10⁻⁷.
 
 ## Why there is only one in the box
 
-For two steady states in the box θ is 1, and the ladder applies as it stands, with the box as the allowed distance. The rung at 15 is 0.081 (counts) and 0.015 (digits), and by the induction in [All rungs from 16 on](LADDER.md#all-rungs-from-16-on), now started from 0.12 and 0.035, all later rungs are below 0.098. So the two states are equal. ∎
+For two steady states in the box θ is 1, and the ladder applies as it stands, with the box as the allowed distance. The rung at 15 is at most 0.082 (counts) and 0.015 (digits), and by the induction in [All rungs from 16 on](LADDER.md#all-rungs-from-16-on), now started from 0.12 and 0.035, all later rungs are below 0.098. So the two states are equal. ∎
 
 The distances allowed in LADDER.md are smaller than this box at 13 counts, so this is not a direct consequence of that page.
+
+## Possible words
+
+The links take the worst case over all possible words. Here a row of counts is called **possible** if each of its pieces of at most 7 letters is: a piece passes if all its shorter pieces pass and one step of the rule can produce it from letters whose pieces pass. (`possible` in [code/ladder_laws.py](code/ladder_laws.py). For digits the only condition is that neighbours differ.) Every word that occurs at a steady state is possible. The converse is false: 312121213 is possible in this sense but never occurs. That does no harm, since the worst case is then taken over a larger set.
+
+There is also an exact rule, found in the [review](ONE_STATE_REVIEW.md) of this proof. The proof does not need it.
+
+> **[Theorem, draft proof]** After one step of the limit rule, the number of 1s between two neighbouring 3s in the row of counts is always odd.
+
+*Proof.* A count is 3 only if both counts beside an old digit equal it. So the two 3s belong to two old digits. Each gap between neighbouring old digits, from the first of the two to the second, holds one old count. It equals the digit on its left (L), or the one on its right (R), or neither, and then it is inserted (I) and gives a new count 1. The first gap is L and the last is R. An old digit in between is not counted 3 times, so R is never directly followed by L. Its count is 1 exactly if the gap before it is L or I and the gap after it is R or I.
+
+Give L and I the value 0 and R the value 1. Go from each gap to the next and count the new 1s met on the way: one if the digit passed has count 1, one more if the next gap is I.
+
+| Two gaps | LL | LR | LI | IL | IR | II | RR | RI |
+|---|---|---|---|---|---|---|---|---|
+| New 1s | 0 | 1 | 2 | 0 | 1 | 2 | 0 | 1 |
+| Change of the value | 0 | 1 | 0 | 0 | 1 | 0 | 0 | −1 |
+
+Both rows have the same parity. The changes add up to 1 − 0 = 1, so the number of 1s is odd. ∎
+
+**[Finite]** Up to length 15 the converse holds too: the words that obey this rule are exactly those that survive the step again and again (3, 8, 21, 54, 137, 344, 857, 2122, … words of length 1, 2, 3, …).
 
 ## More digits
 

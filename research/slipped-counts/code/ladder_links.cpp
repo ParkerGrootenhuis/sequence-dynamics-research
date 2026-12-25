@@ -7,7 +7,7 @@
 // Written for this repository.
 #include <bits/stdc++.h>
 #include <omp.h>
-using namespace std;typedef double D;const int M=9;
+using namespace std;typedef double D;const int M=12;
 int main(int c,char**v){int mode=atoi(v[1]),Gm=atoi(v[2]);ifstream f("laws");int od,oc;D L;f>>od>>oc>>L;int O=mode==0?od:oc;long P=1;for(int i=0;i<O;i++)P*=3;
  vector<int>id,pos(P,-1);vector<D>s;vector<array<D,3>>q;for(int k=0;k<2;k++){int m;f>>m;for(int i=0;i<m;i++){int a;D b;array<D,3>r;f>>a>>b>>r[0]>>r[1]>>r[2];if(k==mode){pos[a]=id.size();id.push_back(a);s.push_back(b);q.push_back(r);}}}
  int S=id.size();vector<array<int,3>>nx(S);for(int i=0;i<S;i++)for(int w=0;w<3;w++){nx[i][w]=q[i][w]>0?pos[id[i]%(P/3)*3+w]:-1;if(q[i][w]>0&&nx[i][w]<0)q[i][w]=0;}

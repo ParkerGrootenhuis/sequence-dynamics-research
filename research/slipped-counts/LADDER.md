@@ -39,12 +39,12 @@ The direct calculation grows about sixfold per rung and stops at n = 9. For long
 - **At most 9 places.** Such a contribution depends on δ₉ only, and δ₉ = (1 − A)⁻¹E δ₁₀ is known exactly. So all of them together form one explicit operator Lₙ on differences of 10 counts. Its norm is taken after balancing.
 - **10 places or more.** For each length take the worst word: the largest expected number of outputs, given that word, over the random other row. There are few such lengths, and long words are rarely used in full.
 
-The first part is what makes it work. Bounded length by length it comes to about 1 at n = 10. As one operator it is 0.18.
+The first part is what makes it work. Bounded length by length it comes to about 1 at n = 10. As one operator it is below 0.19.
 
 | n | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|
-| Norm of Lₙ onto counts | 0.181 | 0.188 | 0.091 | 0.028 |
-| Norm of Lₙ onto digits | 0.221 | 0.298 | 0.258 | 0.182 |
+| Norm of Lₙ onto counts, at most | 0.182 | 0.189 | 0.091 | 0.029 |
+| Norm of Lₙ onto digits, at most | 0.222 | 0.298 | 0.258 | 0.182 |
 
 (Length 10 was balanced with 8 rounds, the others with 1.) For each n this gives aₙ ≤ tₙaₙ + eₙaₙ₊₁, where eₙ is the worst chance of no insertion at all, so cₙ = eₙ/(1 − tₙ).
 
@@ -60,7 +60,7 @@ For n = 14 and 15 the contributions of at most 9 places are bounded length by le
 Suppose aₙ₋₁ ≤ 0.1·aₙ and bₙ₋₁ ≤ 0.03·aₙ. This holds for n = 16. Split the contributions to words of length n:
 
 - *At most n − 1 places used.* Each word starts at most two outputs, so these add at most (2/λ)(aₙ₋₁ + bₙ₋₁).
-- *All n counts used.* Then at most one insertion happens in the n − 2 inner gaps. The chance only falls with the number of gaps, so its worst value for 13 gaps is a bound for all n ≥ 16.
+- *All n counts used.* Then at most one insertion happens in the n − 2 inner gaps. If none happens and the counts at both ends are inserted ones, the word can start two outputs. So the bound is twice the chance of no insertion plus the chance of one. It only falls with the number of gaps, so its worst value for 13 gaps is a bound for all n ≥ 16.
 - *All n digits used.* Then nothing is inserted in the n − 3 inner gaps. The worst value for 12 gaps is a bound.
 - *n + 1 counts used.* Nothing is inserted in n − 1 gaps. The worst value for 12 gaps is a bound.
 - *The change of the growth.* It is at most (2/λ) times the difference in words of 3 letters, which is far smaller.
@@ -77,6 +77,7 @@ The averages C, V, λ are not known, only close to the stored numbers. [code/lad
 
 - [code/steady_long.cpp](code/steady_long.cpp), which computes the accurate shares, agrees with the older [slip_limit.py](code/slip_limit.py) at 8 places to 15 digits.
 - [code/ladder_test.py](code/ladder_test.py) compares the two programs that split a step into pieces, and a plain enumeration, word by word. They agree, and the pieces add up to 1. This test matters: before it existed, some contributions were missed between the two programs and the ladder seemed to close too easily.
+- [code/ladder_tables.py](code/ladder_tables.py) reads the links and stops if one that can occur is missing. `python3 ladder_tables.py test` removes each in turn.
 
 ## What is still open
 

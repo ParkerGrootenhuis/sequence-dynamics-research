@@ -3,17 +3,15 @@
 Reads ../data/ladder: feed.json (ladder_feed.py), rungs.json (limit_ladder.py), links_counts, links_digits (ladder_links.cpp). r1: allowed distance of the average of two steady states from the stored numbers, on words of
 up to 13 counts and 14 digits (and for the growth); r2: the same on words of 14 counts and 15, 16 digits."""
 import json,os,sys
+import ladder_tables
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','ladder')
 rd=lambda f:open(os.path.join(DATA,f))
 r1=float(sys.argv[1]) if len(sys.argv)>1 else 1e-5;r2=float(sys.argv[2]) if len(sys.argv)>2 else 2e-2
 F=json.load(rd('feed.json'));lam=1.265410303807134-r1
 g={};q={};h={};U1={};U2={}
-for f in('links_counts','links_digits'):
-    for l in rd(f):
-        t=l.split()
-        if t[0]=='C':g.setdefault(int(t[1]),{})[int(t[2])]=float(t[3]);q.setdefault(int(t[1]),{})[int(t[2])]=float(t[4])
-        elif t[0]=='V':h.setdefault(int(t[1]),{})[int(t[2])]=float(t[3])
-        else:(U1 if t[0]=='U1' else U2)[int(t[1])]=float(t[2])
+for k,x in ladder_tables.read().items():               # stops if a link is missing
+    if k[0] in('U1','U2'):(U1 if k[0]=='U1' else U2)[k[1]]=x
+    else:{'counts':g,'digits':q,'from digits':h}[k[0]].setdefault(k[1],{})[k[2]]=x
 # an input word allows at most two starts, so a change of the other law by r changes a link by at most 2r/growth
 up=lambda x,far:x*(1+2*r1)+2*(r2 if far else r1)/lam+1e-9 if x>0 else 0.
 # j counts are met by digits of length j+1 (j-1 if n=j-1: only old digits at both ends); m digits by m-1 counts
