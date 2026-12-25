@@ -12,7 +12,7 @@ Closed reproductive grammars and exact growth polynomials for the neighbour-coun
 | [data/](data/) | Certificates, saved factor lists, recurrence polynomials, expected outputs |
 | [nc2-reductions/NC2.md](nc2-reductions/NC2.md) | Six later reports on smaller NC2 population models |
 | [nc2-reductions/working/](nc2-reductions/working/) | Programs, logs and small data behind those reports; not run by CI |
-| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/nc1-nc2/NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive, [kept in the git history](../../archive/README.md)) |
+| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d/research/nc1-nc2/NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive, [kept in the git history](../../archive/README.md)) |
 
 ## The proof chain and its checks
 

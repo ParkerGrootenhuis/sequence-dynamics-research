@@ -11,7 +11,7 @@ Each run emits the largest of its own and its neighbours' lengths. **Status: pro
 | [data/verification.txt](data/verification.txt) | Expected output of `verify_exact.py` |
 | [data/prior_maximum.csv](data/prior_maximum.csv) | Independent earlier census the counts are compared with (input) |
 | [data/population.csv](data/population.csv), [data/polynomial.csv](data/polynomial.csv), [data/stable_graph.json](data/stable_graph.json), [data/generating_function.txt](data/generating_function.txt) | Outputs of `verify_exact.py`, committed for comparison |
-| [NC_Max_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/nc-max/NC_Max_exact_growth_handoff.zip) | Original exact-growth archive ([kept in the git history](../../archive/README.md)) |
+| [NC_Max_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d/research/nc-max/NC_Max_exact_growth_handoff.zip) | Original exact-growth archive ([kept in the git history](../../archive/README.md)) |
 
 ## Checking
 
