@@ -94,7 +94,7 @@ For **one well-defined constant**:
 
 For **the slips themselves**:
 
-4. *From slip S to the limit rule.* For a fixed S, counts and digits could become dependent over many steps. Tests show almost no dependence from S ≈ 10 on ([table](LARGE_SLIPS.md#tests)), but there is no proof. This is the harder part.
+4. *From slip S to the limit rule.* For a fixed S, counts and digits could become dependent over many steps. Tests show almost no dependence from S ≈ 10 on ([table](LARGE_SLIPS.md#tests)), but there is no proof. This is the harder part. [One step would be enough](ONE_STEP.md): if a single step of slip S cannot tell its rows from independent ones, the growth tends to λ. That is the same problem in a form that one generation can test.
 
 ## Reproducing
 

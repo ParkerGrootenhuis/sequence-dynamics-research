@@ -51,6 +51,7 @@ fast	slipped-counts-reject	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/v" rese
 fast	slipped-counts-infinite	.	python3 research/slipped-counts/code/infinite_slip.py | scripts/expect.sh "^PASSED"
 fast	slipped-counts-model	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/b" research/slipped-counts/code/slip_blocks.cpp && "$d/b" 1 | scripts/expect.sh "growth 1.26748512376" && "$d/b" 4 3 | scripts/expect.sh "growth 1.26540960102" && python3 research/slipped-counts/code/shuffled_constant.py | scripts/expect.sh "^PASSED"
 fast	slipped-counts-limit	.	python3 research/slipped-counts/code/slip_limit.py check | scripts/expect.sh "all checks passed"
+fast	slipped-counts-one-step	.	python3 research/slipped-counts/code/one-step/proofs_check.py | scripts/expect.sh "^loops checked directly for S = 1..3000: all good" | scripts/expect.sh "5184 states reached of 5184, period 1"
 fast	slipped-counts-infinite-rank	.	python3 research/slipped-counts/code/support_check.py | scripts/expect.sh "^8 1852 760$" "^All four starting words forced" && python3 research/slipped-counts/code/support_check_2.py | scripts/expect.sh "^all checks passed"
 fast	slipped-counts-limit-curve	.	python3 research/slipped-counts/code/limit_curve.py check | scripts/expect.sh "all checks passed"
 fast	slipped-counts-trap	.	python3 research/slipped-counts/code/limit_trap.py | scripts/expect.sh "^controls: valid states survive" "^PROVED: every steady state grows by a factor between 1.2630 and 1.2670"
@@ -90,6 +91,7 @@ slow	kolakoski-scales	research/kolakoski	sh code/check_scales.sh
 slow	triple-reduction-enclosure	research/triple-reduction	python3 growth/verify.py
 slow	nc-variants-exact-inputs	.	python3 scripts/checks/exact_recurrence.py --project nc-variants inputs
 slow	nc-variants-exact-recurrence	.	python3 scripts/checks/exact_recurrence.py --project nc-variants recurrence
+slow	slipped-counts-one-step-tools	.	D=$(mktemp -d) && C=$PWD/research/slipped-counts/code/one-step && g++ -O3 -march=native -o $D/slip_fast $C/slip_fast.cpp && $D/slip_fast test | scripts/expect.sh "equals the literal rule" && python3 $C/ref_check.py && python3 $C/test_tools.py && $D/slip_fast growth 12 1 1e6 20000
 slow	slipped-counts-exact-inputs	.	python3 scripts/checks/exact_recurrence.py --project slipped-counts inputs
 slow	slipped-counts-exact-recurrence	.	python3 scripts/checks/exact_recurrence.py --project slipped-counts recurrence
 slow	slipped-counts-exact-rederive	.	python3 scripts/checks/exact_recurrence.py --project slipped-counts rederive
