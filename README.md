@@ -22,7 +22,7 @@ digits         1   2   3   4        1123334444 becomes 2 11 32 43 4
 | 0 | this run (look-and-say) | `21123344` | 1.3035772690 | 71 (Conway) |
 | 1 | the next run | `21132434` | 1.2124522620 | 1,757 |
 | 2 | the run after next | `21314234` | 1.2647670448 | 13,697 |
-| 3 | the run three ahead | `21341234` | 1.2507171397 | about 618,400 (estimate, not proved) |
+| 3 | the run three ahead | `21341234` | 1.2507171397 | 618,365 (computed, not proved) |
 
 Every rule starts from the single digit 1. Saying the digits *early* gives the same rules in a mirror placed halfway between 0 and one run early. So look-and-say has a [reflection](research/slipped-counts/README.md#the-reflection-of-look-and-say) at one run early: the same words written backwards, which is what you get by saying "one, twice" instead of "two ones". For these four slips, starting from 1 on a circle, with the two ends of the word joined, gives the same growth factor as on a line. See [slipped digits](research/slipped-counts/README.md) for other starts and the open cases.
 
@@ -61,7 +61,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped digits | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three late, and why degrees grow so fast | [Results](research/slipped-counts/README.md) · [Very large slips](research/slipped-counts/LARGE_SLIPS.md) |
+| Slipped digits | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states, and 618,365 is computed but not proved; the same growth on a line and on a circle, from thousands of starts. **Open**: a proof for three late, and why degrees grow so fast | [Results](research/slipped-counts/README.md) · [Very large slips](research/slipped-counts/LARGE_SLIPS.md) |
 | Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
 | Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped digits. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |

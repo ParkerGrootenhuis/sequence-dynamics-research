@@ -8,7 +8,7 @@ Each project has its own folder with a README that lists every file. Reports are
 
 | Folder | Project | Status |
 |---|---|---|
-| [slipped-counts/](slipped-counts/) | Slipped digits: look-and-say with the digits said S runs late | Proved (computer-assisted): degrees 1,757 and 13,697 for S = 1 and 2; a finite grammar of 1.6 million states for S = 3. Open: why the degrees grow so fast, and [the growth of very large slips](slipped-counts/SLIP_LIMIT.md) |
+| [slipped-counts/](slipped-counts/) | Slipped digits: look-and-say with the digits said S runs late | Proved (computer-assisted): degrees 1,757 and 13,697 for S = 1 and 2; a finite grammar of 1.6 million states for S = 3, with degree 618,365 computed but not proved. Open: why the degrees grow so fast, and [the growth of very large slips](slipped-counts/SLIP_LIMIT.md) |
 | [nc-closure/](nc-closure/) | Solving rules by cutting: which rules the method solves, and self-consistent cuts | Exploratory. Open: rules that look two runs away |
 | [sandpile-source/](sandpile-source/) | Sandpile with an endless source (OEIS A328506) | Proved: the pile reaches distance n after order n² ln n steps; an exact identity for the step count; small disturbances never grow. Draft proof, not yet reviewed: the limit is the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time; the same limit in every dimension d ≥ 2. Open: the exact constant, about 1.22 to 1.24 |
 | [algebraic-profile/](algebraic-profile/) | What kind of numbers the growth constants are | Proved (computer-assisted): for thirteen of them, Galois group S_n, and none is Pisot or Salem |

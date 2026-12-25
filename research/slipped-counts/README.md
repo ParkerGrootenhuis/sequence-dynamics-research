@@ -24,7 +24,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | 0 | this run | 1, 11, 21, 1211, 111221, 312211, … | 1.3035772690 | 71 (Conway) |
 | 1 | the next run | 1, 11, 21, 1121, 211121, 13211121, … | 1.2124522620 | **1,757** |
 | 2 | the run after next | 1, 11, 21, 1121, 211121, 13121121, … | 1.2647670448 | **13,697** |
-| 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | about 618,400 (estimate, not proved) |
+| 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | 618,365 (computed, not proved) |
 
 | Other pages | |
 |---|---|
@@ -37,6 +37,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [The first digits, proved](PROVEN_DIGITS.md) | A true steady state lies there, and its growth is 1.26541 to five decimals |
 | [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
+| [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -47,7 +48,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | The degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
 | The same ρ on a circle, and from thousands of other starts | **Theorem**, computer-assisted |
 | Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
-| Degree about 618,400 for S = 3 | **Empirical** |
+| Degree 618,365 for S = 3 | **Finite**: computed twice, [not proved](#the-proofs-for-s--1-2-and-3) |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
@@ -95,7 +96,7 @@ Write a step as one line and give digit j the position j. Look-and-say puts each
 | ½ | 0 and −1 | this run, or 1 back | 71 |
 | 1½ | 1 and −2 | 1 ahead, or 2 back | 1,757 |
 | 2½ | 2 and −3 | 2 ahead, or 3 back | 13,697 |
-| 3½ | 3 and −4 | 3 ahead, or 4 back | about 618,400 (estimate) |
+| 3½ | 3 and −4 | 3 ahead, or 4 back | 618,365 (computed) |
 
 **[Theorem]** For S ≥ 0 and every word w, saying the digits S + 1 runs early (slip −1 − S) on w gives the reversal of saying them S runs late on the reversal of w. The word 1 is its own reversal, so from 1 the two slips give mirrored words for ever.
 
@@ -146,8 +147,11 @@ The length of the word follows a linear recurrence. On a line the shortest one i
 |---|---|---|---|
 | 1 | 1,757 | **1,757** | 1,886 |
 | 2 | 13,697 | **13,697** | 13,822 |
+| 3 | not proved | **618,365** | not computed |
 
-**[Finite, modulo one prime]** Tested on 10 circles for S = 1 and 5 for S = 2, leaving out the first 400 steps. The extra part on the line comes from the two ends. It is a product of cyclotomic polynomials, so it only makes the length wobble in a fixed rhythm, or grow steadily: it cannot change the growth constant. For example, the first 300 symbols of the word from 1 end up repeating every 9 steps for S = 1 and every 41 steps for S = 2, and both numbers show up among the factors.
+**[Finite, modulo one prime]** Tested on 10 circles for S = 1, 5 for S = 2 and 2 for S = 3, leaving out the first 400 steps. The extra part on the line comes from the two ends. It is a product of cyclotomic polynomials, so it only makes the length wobble in a fixed rhythm, or grow steadily: it cannot change the growth constant. For example, the first 300 symbols of the word from 1 end up repeating every 9 steps for S = 1 and every 41 steps for S = 2, and both numbers show up among the factors.
+
+Look-and-say itself, S = 0, keeps one factor x − 1 even on a circle: 72 instead of 71. A likely reason **[Heuristic]**: it is the only one of these rules whose growing words keep making pieces that never change again, such as 22.
 
 **The lone 3.** The exact proofs for S = 1 and 2 both met an extra factor Φ₅, and we did not know why. It comes from the smallest piece that the cuts make: a single 3 between two cuts. Step by step it reads
 
@@ -167,14 +171,14 @@ So Φ₅ comes from where the word is cut, and it cancels when nothing is left o
 
 ## Why does the degree grow so fast?
 
-Open. Here is what the measurements say.
+Open. Here is what the measurements say. The much smaller degrees in [bases 2 and 3](BASES.md) may be a better place to look for the reason.
 
 **Reach [Empirical].** Join a typical stretch of the word to two different neighbours, let both evolve, and count how many runs back from the join ever have different descendants. This *reach* uses no grammar and no cuts.
 
 | S | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|---|
 | Mean reach in runs | 2.5 | 9.3 | 12.5 | 17.9 | 21.9 | 26.6 | 31.2 |
-| Degree | 71 | 1,757 | 13,697 | ~618,400 | ? | ? | ? |
+| Degree | 71 | 1,757 | 13,697 | 618,365 (computed) | ? | ? | ? |
 
 - Over fifteen rules with known degree (slip 3's estimated), the order by reach is close to the order by degree: rank correlation 0.90.
 - The *time* the effect needs to finish spreading says much less: 0.45 for the mean and 0.17 for the slowest tenth.
@@ -224,7 +228,7 @@ This is the highest proved degree in the repository, from one of its simplest ru
 **S = 3, three runs ahead** (same start):
 
 - [Theorem, computer-assisted] The grammar closes, with 1,585,510 states. It uses 2,598 ordinary cuts and one self-consistent cut, in a frozen region with block 2³ 1² 3² 1² 3² 1¹ 2³ 1¹. All 15 piece ends beside that cut pass the check. Lengths agree with the real sequence through generation 65. Growth constant 1.2507171397.
-- [Empirical] The recurrence degree of the dominant component is 618,502 modulo one prime, or 618,408 without cyclotomic factors. For S = 1 and 2 the same computation lands 5 and 4 above the proved algebraic degree, so about 618,400 is expected here. This is an extrapolation: part of any recurrence degree comes from the choice of cuts (see [below](#the-number-of-states-is-not-a-measure-of-the-rule)). It is not proved: the polynomial has not been found over the integers or shown to be irreducible, and if it factors, the growth constant's degree is lower. Details: [data/slips/slip3_degree.txt](data/slips/slip3_degree.txt).
+- [Finite] **On a circle the word length has a recurrence of degree 618,365**, from two different circles modulo two different primes, with no cyclotomic factor ([data/slips/slip3_circle.txt](data/slips/slip3_circle.txt); computed by Parker Grootenhuis). For S = 1 and 2 this number is the degree of the growth constant. It is not proved for S = 3: the polynomial has not been found over the integers or shown to be irreducible, and if it factors, the growth constant's degree is lower. An older estimate, about 618,400, came from the growing part alone ([data/slips/slip3_degree.txt](data/slips/slip3_degree.txt)).
 - The method used for S = 1 and 2 will not prove it. If coefficients keep growing in proportion to the degree, the integer polynomial would take several gigabytes, and factoring it modulo primes is far out of reach of the programs here.
 
 The proof has two separate programs. [code/slip_search.cpp](code/slip_search.cpp) looks for cuts, and [code/slip_verify.cpp](code/slip_verify.cpp), written independently, trusts nothing it is given: it proves every cut again, rebuilds the grammar and checks it. It needs one minute and about 1 GB of memory for S = 3. It also verifies S = 0, 1 and 2. [code/slip_reject.py](code/slip_reject.py) checks that it refuses bad certificates.
@@ -275,6 +279,7 @@ Two ideas in that paper are close to ones used here:
 | [code/slip_reject.py](code/slip_reject.py) | Bad certificates are refused, and so is the older encoding | 1 min |
 | [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
 | [code/word_recurrence.cpp](code/word_recurrence.cpp) | The shortest recurrence of the word lengths on lines and circles, and the lone 3 | seconds |
+| [code/pack_graph.py](code/pack_graph.py), [code/circle_recurrence_gpu.py](code/circle_recurrence_gpu.py) | The same for slip 3, on a graphics card | minutes |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
 | [code/cut_choice.py](code/cut_choice.py), [code/graph_degree.cpp](code/graph_degree.cpp) | States and recurrence degrees for thirty choices of cuts | 1 min |
 | [code/slip_growth.cpp](code/slip_growth.cpp) | Growth rates for any slip | minutes |
@@ -283,6 +288,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements` and `slipped-counts-word-recurrence`. `slipped-counts-slip-3` is run by hand.
+On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements`, `slipped-counts-word-recurrence` and `slipped-counts-bases`. `slipped-counts-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)
