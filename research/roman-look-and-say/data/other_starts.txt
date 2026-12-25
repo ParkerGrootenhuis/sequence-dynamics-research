@@ -1,0 +1,10 @@
+line: 132 starts, 132 with the polynomial of degree 17, orders [27, 28], spare terms at least 16
+circle: 261 starts, 203 with the polynomial of degree 17, orders [17, 18, 28], spare terms at least 25
+  the other 58 have orders [1, 2]
+  the six circles not covered by prove_circles.py all have it
+spelling 4 = IIII, start I: length 1561 after 900 steps, growth per 60 steps at the end [69, 73, 77, 99, 103, 107]
+spelling 4 = IIII, start II: length 1126 after 900 steps, growth per 60 steps at the end [69, 73, 77, 99, 103, 107]
+spelling 4 = IIII, start V: length 1128 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
+spelling 4 = IIII, start X: length 1128 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
+spelling 4 = IIII, start IIX: length 1568 after 900 steps, growth per 60 steps at the end [73, 77, 81, 103, 107]
+ordinary cuts in term 61 from I: 3822 places, all clash after at most 7 steps
