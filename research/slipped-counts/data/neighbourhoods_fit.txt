@@ -1,0 +1,52 @@
+line from the 27 slipped rules: degree = 1.53 x neighbourhoods^0.78
+
+fitted
+rule           degree  reach  neighbourhoods  line gives  reach alone
+plain 2 0           3   0.00               1           2           11
+plain 3 0           3   0.79               5           5           15
+stutter 2 0         4   0.24               2           2           12
+stutter 3 0         8   0.43               3           3           13
+stutter 3 1        14   1.84              24          18           26
+stutter 3 2        20   4.18             130          67           80
+stutter 2 1        24   2.81              66          40           41
+stutter 4 0        25   0.98              16          13           17
+stutter 5 0        46   1.25              26          19           19
+stutter 3 3        57   6.47             356         146          244
+plain 2 1          60  12.59             711         250        4,766
+plain 10 0         71   2.53              64          39           36
+plain 3 2         149   6.81             649         233          288
+stutter 3 4       175   8.29           1,162         367          590
+plain 3 1         191   6.27             721         253          221
+stutter 4 1       195   3.87             550         205           69
+stutter 3 5       335  10.07           3,175         800        1,401
+stutter 10 0      415   2.10             308         131           29
+stutter 5 1       580   4.16           1,228         383           79
+stutter 10 1      628   4.18           2,395         643           80
+stutter 3 6       675  12.52           7,260       1,521        4,606
+plain 10 1       1757   9.34          12,568       2,329          983
+plain 3 3        4440  12.02          32,019       4,815        3,613
+plain 10 2      13697  12.62         104,717      12,084        4,836
+stutter 10 2    17715   7.38          88,598      10,613          379
+plain 3 4       32131  15.39         226,613      22,006       18,570
+plain 10 3     618365  17.87       2,223,977     129,640       61,942
+  neighbourhoods: rank correlation 0.951, typically off by a factor 2.10, at worst 4.8
+  reach alone: rank correlation 0.804, typically off by a factor 5.39, at worst 79.4
+
+not used for the fit
+rule           degree  reach  neighbourhoods  line gives  reach alone
+reb                28   2.42              59          36           34
+selfleft           69   2.74             214          98           40
+range              73   3.63             408         163           61
+cons              127   5.93             493         188          188
+median            149   5.84             502         191          180
+bmax              476   6.29           1,665         485          223
+NC1               752   4.64           2,081         576          100
+stutter 3 7      1094  14.63          15,275       2,710       12,838
+NC2              1533   4.76           3,678         897          106
+stutter 3 8      3174  17.35          44,205       6,185       48,116
+bsum             7506   5.97          16,777       2,915          191
+NC4              8031   6.71          22,134       3,615          274
+NC4b            10895   6.67          30,564       4,644          269
+  neighbourhoods: rank correlation 0.962, typically off by a factor 1.85, at worst 2.6
+  reach alone: rank correlation 0.758, typically off by a factor 9.25, at worst 40.5
+

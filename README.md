@@ -28,6 +28,8 @@ Every rule starts from the single digit 1. Saying the digits *early* gives the s
 
 The slip can also be taken to infinity, and the order seems to matter. With an infinite slip the word ends up growing by exactly 6 symbols per step, so its growth factor is 1. The growth factors of larger and larger finite slips, however, seem to approach about 1.26541; that part is measured, not proved. The rule they seem to approach has [exactly one steady state](research/slipped-counts/ONE_STATE.md) (draft proof), so this number is well defined. See [very large slips](research/slipped-counts/LARGE_SLIPS.md).
 
+What decides how large the degree gets? Not known, but one count comes close: the number of [different neighbourhoods](research/slipped-counts/NEIGHBOURHOODS.md) in the words, as wide as the rule can feel a change. Fitted on slipped rules, it put 11 other rules of this repository in the right order of degree, from 28 to 10,895.
+
 **Combine the same three numbers differently.** In a neighbour-count (**NC**) rule, each run looks at its own length and the lengths of its two neighbours. It writes one number computed from the three, followed by the run's own symbol. A missing neighbour has length 0, and all runs are updated at once. For example, NC Min turns 1 into 01 and then into 0001. Starting from the single symbol 1:
 
 | Each run writes the | Rule | What happens |

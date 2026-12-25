@@ -38,6 +38,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
 | [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
+| [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
+| [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -53,6 +55,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |
+| The number of [different neighbourhoods](NEIGHBOURHOODS.md) predicts the degree within a small factor | **Empirical** |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
 ## Simple facts
@@ -183,7 +186,7 @@ So Φ₅ comes from where the word is cut, and it cancels when nothing is left o
 
 ## Why does the degree grow so fast?
 
-Open. Here is what the measurements say. The much smaller degrees in [bases 2 and 3](BASES.md) may be a better place to look for the reason.
+Open. Here is what the measurements say. The best guide found so far is [how many different neighbourhoods](NEIGHBOURHOODS.md) of the size of the reach occur in the words: fitted on 27 slipped rules, it gave the degrees of 13 others within a factor of 2.6. The much smaller degrees in [bases 2 and 3](BASES.md) and in [slipped stuttering](STUTTER.md) may be a good place to look for the reason.
 
 **Reach [Empirical].** Join a typical stretch of the word to two different neighbours, let both evolve, and count how many runs back from the join ever have different descendants. This *reach* uses no grammar and no cuts.
 
@@ -278,8 +281,8 @@ Two ideas in that paper are close to ones used here:
 
 ## Next steps
 
-1. Measure the reach of a rule that is still unsolved, write down the degree it suggests, then solve it.
-2. Explain why Consensus and blind sum, with the same reach, differ so much in degree.
+1. Count the [neighbourhoods](NEIGHBOURHOODS.md) of a rule that is still unsolved, write down the degree they suggest, then solve it.
+2. Explain why the number of neighbourhoods follows the degree so closely.
 3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
 
 ## Reproducing
@@ -301,6 +304,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements`, `slipped-counts-word-recurrence`, `slipped-counts-thaw` and `slipped-counts-bases`. `slipped-counts-slip-3` is run by hand.
+On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements`, `slipped-counts-word-recurrence`, `slipped-counts-thaw`, `slipped-counts-bases`, `slipped-counts-stutter` and `slipped-counts-neighbourhoods`. `slipped-counts-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)

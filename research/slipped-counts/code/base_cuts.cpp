@@ -3,6 +3,9 @@
 // The rule: go round the circle once; say each count right away, written in base B, but its digit S runs late. So
 // before the digit of run i stands the count of run i+S, and that count can have several symbols.
 //
+// With an s after the base (3s) the rule stutters, as in Comes's look-and-say: a count n is said n times, 111 ->
+// 3331.
+//
 // Usage: ./base_cuts B S START THRESHOLD GRAPH WORDS [CUTS]
 //   without CUTS   finds cuts while it builds the list: whenever a piece is longer than THRESHOLD it looks for a new
 //   one.
@@ -27,14 +30,13 @@ static void runs(const W& a, vector<Run>& r) {
         r.back().length++;
     }
 }
-static W num(int q) {
-    W s;
-    while (q) {
-        s += char(q % B);
-        q /= B;
-    }
+static bool stutter;
+static W num(int q) {  // how a count is written: once, or q times if the rule stutters
+    W s, all;
+    for (int x = q; x; x /= B) s += char(x % B);
     reverse(s.begin(), s.end());
-    return s;
+    for (int i = 0; i < (stutter ? q : 1); i++) all += s;
+    return all;
 }
 struct Info {
     vector<int> ahead;
@@ -222,6 +224,7 @@ int main(int c, char** v) {
         return 2;
     }
     B = atoi(v[1]);
+    stutter = string(v[1]).back() == 's';
     S = atoi(v[2]);
     W start;
     for (char* p = v[3]; *p; p++) start += char(*p - '0');
@@ -281,7 +284,7 @@ int main(int c, char** v) {
         bool stuck = false;
         for (size_t i = 0; i < st.size(); i++) {
             big = max(big, st[i].w.size());
-            if (st.size() > LIMIT || big > 20000) {
+            if (st.size() > LIMIT || big > 60000) {
                 stuck = true;
                 break;
             }
