@@ -76,6 +76,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | NC Median | Growth from seed 1 | **Proved**: exponential, factor ≈ 1.204034, degree 149. **Open**: other seeds | [Proof](research/nc-median/REPORT.md) · [Checks](research/nc-median/) |
 | Difference-and-Say | Exact growth | **Proved**: degree 489 | [Global proof](research/difference-and-say/Difference_and_say_GLOBAL_POLYNOMIAL_PROOF.md) |
 | Stuttering Look-and-Say | Reconstruct Comes's result | **Reconstructed**: degree 415 | [Reconstruction](research/stuttering-look-and-say/Stuttering_look_and_say_START_HERE.md) |
+| Roman numeral Look-and-Say | How fast does look-and-say grow with Roman numerals? | **Proved** (computer-assisted, draft proof) from I: degree 17. Also proved for 197 circular starts. **Open**: a proof for every start | [Results](research/roman-look-and-say/README.md) |
 | Neighbour-Sum | Exact growth | **Proved**: exponential, factor exactly 2 | [Theorem](research/neighbour-sum/Neighbour_sum_START_HERE.md) |
 | NC Max | Exact growth | **Proved**: cubic, with a periodic correction | [Theorem](research/nc-max/NC_Max_START_HERE.md) |
 | Extended NC Max | NC Max with any window, from seed 1 | **Proved** for every finite window. **Open**: other seeds | [Growth map](research/extended-nc-max/REPORT.md) · [Checks](research/extended-nc-max/) |
