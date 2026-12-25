@@ -1,0 +1,11 @@
+S=0: 40 circles, 354 words of 200000 to 2000000 runs and their successors
+[345 different rows] n= 4  stretches     232  s=126 c=1  bound 127  rank 92 ok  with next word 94 
+[345 different rows] n= 6  stretches     559  s=169 c=1  bound 170  rank 107 ok  with next word 108 
+[345 different rows] n= 8  stretches     902  s=174 c=1  bound 175  rank 108 ok  with next word 108 -> one step is linear
+[345 different rows] n=14  stretches    1982  s=189 c=1  bound 190  rank 108 ok  with next word 108 -> one step is linear
+[345 different rows] n=20  stretches    3145  s=192 c=1  bound 193  rank 108 ok  with next word 108 -> one step is linear
+[345 different rows] n=30  stretches    5076  s=195 c=1  bound 196  rank 108 ok  with next word 108 -> one step is linear
+S=1: 480 circles, 5735 words of 20000 to 200000 runs and their successors
+[4886 different rows] n= 8  stretches    8181  s=2921 c=1  bound 2922  rank 1841 ok  with next word 1878 
+[4886 different rows] n=16  stretches   40474  s=4362 c=1  bound 4363  rank 2123 ok  with next word 2124 
+[4886 different rows] n=24  stretches   76119  s=4488 c=1  bound 4489  rank 2248 ok  with next word 2248 -> one step is linear
