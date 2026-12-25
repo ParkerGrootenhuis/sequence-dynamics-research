@@ -31,6 +31,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Other pages | |
 |---|---|
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
+| [Slips between whole numbers](HALF_SLIPS.md) | Mixing two slips: taking turns between −1 and 0 gives growth √2 (draft proof), and the growth as a curve |
 | [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
 | [Any fixed number of steps](FIXED_STEPS.md) | A proof that the first steps of a large slip follow the limit rule, from random rows and if no two ancestors meet. Checked for the fourth step from uniform rows |
 | [The growth at slips 80, 96 and 128](LARGE_SLIPS_TEST_2026-12-25.md) | A test planned in advance: a small excess is left there, and a calculation of it passes narrowly |
