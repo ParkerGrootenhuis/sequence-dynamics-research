@@ -28,9 +28,14 @@ In the picture the digits are moved S places to the right, and the columns are r
 | 2 | the run after next | 1, 11, 21, 1121, 211121, 13121121, … | 1.2647670448 | **13,697** |
 | 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | 618,365 (computed, not proved) |
 
+The slip can also lie between whole numbers, if each run gets its own slip and two neighbouring slips are mixed. The black points are the whole slips of the table and their mirror images; the curves are simulated. At average slip −½, 3/2 and −5/2, taking turns gives growth √2 (draft proof). More in [slips between whole numbers](HALF_SLIPS.md).
+
+![Growth per step against the average slip from −3 to 2, for patterned and random mixtures of two slips](media/growth_curve.png)
+
 | Other pages | |
 |---|---|
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
+| [Slips between whole numbers](HALF_SLIPS.md) | Mixing two slips: taking turns between −1 and 0 gives growth √2 (draft proof), and the growth as a curve |
 | [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
 | [Any fixed number of steps](FIXED_STEPS.md) | A proof that the first steps of a large slip follow the limit rule, from random rows and if no two ancestors meet. Checked for the fourth step from uniform rows |
 | [The growth at slips 80, 96 and 128](LARGE_SLIPS_TEST_2026-12-25.md) | A test planned in advance: a small excess is left there, and a calculation of it passes narrowly |

@@ -32,6 +32,7 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 | Is there one constant 1.26541… for the limit rule? | Yes, exactly one steady state (draft proof). It was reviewed independently; pull request 94 has the repairs |
 | Do real slips approach it? | Open. [One step would be enough](research/slipped-digits/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave, and [a small excess after it](research/slipped-digits/LARGE_SLIPS_TEST_2026-12-25.md) at slips 80 and 96, about as large as calculated |
 | Is that constant algebraic? | [Open](research/slipped-digits/WHAT_KIND_OF_NUMBER.md) |
+| Can the slip lie between whole numbers? | Yes, by mixing two slips. [Draft proofs](research/slipped-digits/HALF_SLIPS.md) of growth √2 at average −½, 3/2 and −5/2; open at 7/2 and beyond, and at fractions such as ½ and ⅓ |
 | Do circles always grow at the usual rate, or become loops? | Conjecture |
 
 **Why circles matter.** On a circle nothing sticks out. For S ≥ 1 and in every case computed, the recurrence of the length is then exactly the degree, without the extra cyclotomic factors that the ends of a line cause, and no frozen cuts are needed. When something looks complicated on a line, try the circle first.
