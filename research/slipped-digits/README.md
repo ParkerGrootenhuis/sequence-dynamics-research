@@ -294,7 +294,7 @@ Two ideas in that paper are close to ones used here:
 
 ## Next steps
 
-1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words gain about two new stretches per run for each degree.
+1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words usually gain about two new stretches per run for each degree, though not always.
 2. Explain why the number of neighbourhoods follows the degree so closely.
 3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
 
