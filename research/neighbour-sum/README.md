@@ -9,7 +9,7 @@
 | [code/verify.py](code/verify.py) | Finite checks supporting the proof: the generation-14 seed and generation-15 anchor, 13,122 anchored parent-child contexts, 882 preparation-macro parameters, and exact enumeration of 65,536 ideal paths |
 | [data/verification.txt](data/verification.txt) | Expected output of `verify.py` |
 | [data/path_moments.csv](data/path_moments.csv) | Exact-enumeration averages written by `verify.py`, committed for comparison |
-| [Neighbour_sum_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/neighbour-sum/Neighbour_sum_exact_growth_handoff.zip) | Original exact-growth archive, including the earlier research it builds on ([kept in the git history](../../archive/README.md)) |
+| [Neighbour_sum_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d/research/neighbour-sum/Neighbour_sum_exact_growth_handoff.zip) | Original exact-growth archive, including the earlier research it builds on ([kept in the git history](../../archive/README.md)) |
 
 ## Checking
 

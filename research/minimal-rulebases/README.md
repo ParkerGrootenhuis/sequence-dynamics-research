@@ -14,7 +14,7 @@ Exploratory survey of small rule sets. **Status: exploratory** (finite computati
 | [data/run_history.csv](data/run_history.csv), [data/rg_history.csv](data/rg_history.csv) | Full per-generation histories of both screens |
 | [data/one_neighbor_extended.csv](data/one_neighbor_extended.csv) | One-sided feeding through n = 10000, tracking green identity 319 |
 | [data/parity_extended.csv](data/parity_extended.csv) | Parity rule length history through n = 3000 |
-| [Minimal_Rulebase_Exploration_Handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/minimal-rulebases/Minimal_Rulebase_Exploration_Handoff.zip) | Original working files (archive, [kept in the git history](../../archive/README.md)) |
+| [Minimal_Rulebase_Exploration_Handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d/research/minimal-rulebases/Minimal_Rulebase_Exploration_Handoff.zip) | Original working files (archive, [kept in the git history](../../archive/README.md)) |
 
 ## What is proved and what is observed
 

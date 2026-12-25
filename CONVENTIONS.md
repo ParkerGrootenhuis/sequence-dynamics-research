@@ -36,7 +36,7 @@ Older projects keep their original file names; their README maps the names to co
 
 ## Large files
 
-Do not commit archives or files over about 10 MB. Commit the program and the inputs that produce such a file, and its SHA-256 digest. The original working archives of December 2026 are kept in the git history under the tag `v0.1.0-rg44-nc2` ([how to get them](archive/README.md)). Never delete or move that tag.
+Do not commit archives or files over about 10 MB. Commit the program and the inputs that produce such a file, and its SHA-256 digest. The original working archives of December 2026 are kept in the git history of `main` ([how to get them](archive/README.md)), so never rewrite that history.
 
 ## Growth polynomials
 

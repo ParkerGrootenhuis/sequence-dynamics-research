@@ -10,7 +10,7 @@ Global growth proof covering the XOR dynamics and periodic boundary signals. **S
 | [code/](code/) | Core, factorisation and global-bound checkers, unmodified from the archives (tables above and below) |
 | [data/](data/) | Core certificates, recurrence inputs, saved factor lists, expected outputs; `data/global/` holds the global-bound certificates and archived logs |
 | [reports/](reports/) | The earlier handoff reports whose theorems the global proof uses |
-| [Difference_and_say_GLOBAL_degree489_proof.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/difference-and-say/Difference_and_say_GLOBAL_degree489_proof.zip) | Proof and certificates (archive, [kept in the git history](../../archive/README.md)) |
+| [Difference_and_say_GLOBAL_degree489_proof.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d/research/difference-and-say/Difference_and_say_GLOBAL_degree489_proof.zip) | Proof and certificates (archive, [kept in the git history](../../archive/README.md)) |
 
 ## What can be checked from the tree
 

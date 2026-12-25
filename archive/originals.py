@@ -4,7 +4,7 @@
   python3 archive/originals.py NAME [FOLDER]   write one archive (part of the name is enough) into FOLDER, default: the current folder
   python3 archive/originals.py all [FOLDER]    write all ten (122 MB)
 
-They are stored under the tag v0.1.0-rg44-nc2. A shallow clone does not have it; the script then fetches it (about 122 MB, once).
+They are stored in an old commit of main. A shallow clone does not have it; the script then fetches it (about 122 MB, once).
 Every file is checked against the size and SHA-256 digest in ORIGINALS.tsv before it is written. Existing files are never overwritten.
 """
 import hashlib
@@ -13,7 +13,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TAG = "v0.1.0-rg44-nc2"
 COMMIT = "3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d"
 
 
@@ -30,10 +29,10 @@ def rows():
 def ensure_history():
     if git("cat-file", "-e", COMMIT + "^{tree}").returncode == 0:
         return
-    print("Fetching the tag", TAG, "...")
-    r = git("fetch", "--depth", "1", "origin", "tag", TAG, "--no-tags")
+    print("Fetching commit", COMMIT, "...")
+    r = git("fetch", "--depth", "1", "--no-tags", "origin", COMMIT)
     if git("cat-file", "-e", COMMIT + "^{tree}").returncode:
-        raise SystemExit("The tag %s is not available: %s" % (TAG, r.stderr.decode(errors="replace")))
+        raise SystemExit("Commit %s is not available: %s" % (COMMIT, r.stderr.decode(errors="replace")))
 
 
 def main(argv):

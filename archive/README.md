@@ -6,7 +6,7 @@ Ten ZIP files hold the working material of the first projects, up to 17 December
 
 ## How to get them
 
-They are part of the git history, under the tag `v0.1.0-rg44-nc2`. From a clone:
+They are part of the git history of `main`: commit [`3730a2a`](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/tree/3730a2a14ddbff9df7ebe15e2d603ea16ba6c85d) has them all. From a clone:
 
 ```sh
 python3 archive/originals.py              # list them
@@ -14,9 +14,9 @@ python3 archive/originals.py NC_Max       # write one, checked against its diges
 python3 archive/originals.py all originals   # write all ten (122 MB) into the folder "originals"
 ```
 
-A shallow clone fetches the tag first. Without git, open the link in a project's README, or take the path from [ORIGINALS.tsv](ORIGINALS.tsv) and open it on GitHub at that tag. There the 107 MB file is stored as five parts, `archive/handoff.zip.001` to `.005`; joined in this order they are the ZIP.
+In a shallow clone the script fetches that commit first. Without git, open the link in a project's README, or take the path from [ORIGINALS.tsv](ORIGINALS.tsv) and open it on GitHub at that commit. There the 107 MB file is stored as five parts, `archive/handoff.zip.001` to `.005`; joined in this order they are the ZIP.
 
-**The tag must stay.** It is what keeps these files. The GitHub releases are not needed for them.
+No tag or GitHub release is needed for them. **What must stay is the history of `main`**: rewriting or squashing it could lose these files.
 
 ## What is in them
 
