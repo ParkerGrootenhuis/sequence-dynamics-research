@@ -1,0 +1,59 @@
+Shortest recurrences of the word lengths, modulo 2^31-1, from code/word_recurrence.cpp (terms: 4,400 for slip 1, 28,400 for slip 2).
+
+slip 1, circle, start 1, cuts_1.txt
+pieces: 3650, in the growing part: 3645
+crumb: a cycle of 5 pieces: 3, 3, 3, 3, 33
+whole word: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+growing part: recurrence degree 1762, cyclotomic factors of order {1 5}, without them 1757
+crumbs: recurrence degree 1762, cyclotomic factors of order {1 5}, without them 1757
+
+slip 1, line, start 1, cuts_1.txt
+pieces: 5355, in the growing part: 3645
+crumb: a cycle of 5 pieces: 3, 3, 3, 3, 33
+whole word: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+growing part: recurrence degree 1891, cyclotomic factors of order {1 1 1 2 3 5 5 9 10 23 115}, without them 1757
+crumbs: recurrence degree 1899, cyclotomic factors of order {1 1 1 2 3 5 5 9 10 15 23 115}, without them 1757
+
+slip 2, circle, start 1, cuts_2.txt
+pieces: 27581, in the growing part: 27565
+crumb: a cycle of 5 pieces: 3, 3, 3, 3, 33
+crumb: a cycle of 9 pieces: 3, 3, 3, 3, 3, 3, 3, 3, 3
+whole word: recurrence degree 13697, cyclotomic factors of order {}, without them 13697
+growing part: recurrence degree 13727, cyclotomic factors of order {1 2 5 13 26}, without them 13697
+crumbs: recurrence degree 13727, cyclotomic factors of order {1 2 5 13 26}, without them 13697
+
+slip 2, line, start 1, cuts_2.txt
+pieces: 31618, in the growing part: 27565
+crumb: a cycle of 5 pieces: 3, 3, 3, 3, 33
+crumb: a cycle of 9 pieces: 3, 3, 3, 3, 3, 3, 3, 3, 3
+whole word: recurrence degree 13822, cyclotomic factors of order {1 1 2 4 5 13 26 29 41 52}, without them 13697
+growing part: recurrence degree 13852, cyclotomic factors of order {1 1 1 2 2 4 5 5 13 13 26 26 29 41 52}, without them 13697
+crumbs: recurrence degree 13862, cyclotomic factors of order {1 1 1 2 2 3 4 5 5 13 13 15 26 26 29 41 52}, without them 13697
+
+Whole word, other starts:
+slip 1, circle 12: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 123: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 1112: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 1123: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 3121: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 12131: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 13322: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 32113: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, circle 221331: recurrence degree 1757, cyclotomic factors of order {}, without them 1757
+slip 1, line 12: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 123: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 1112: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 1123: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 3121: recurrence degree 1881, cyclotomic factors of order {1 1 3 5 9 23 115}, without them 1757
+slip 1, line 12131: recurrence degree 1881, cyclotomic factors of order {1 1 3 5 9 23 115}, without them 1757
+slip 1, line 13322: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 32113: recurrence degree 1886, cyclotomic factors of order {1 1 2 3 5 9 10 23 115}, without them 1757
+slip 1, line 221331: recurrence degree 1881, cyclotomic factors of order {1 1 3 5 9 23 115}, without them 1757
+slip 2, circle 12: recurrence degree 13697, cyclotomic factors of order {}, without them 13697
+slip 2, circle 1123: recurrence degree 13697, cyclotomic factors of order {}, without them 13697
+slip 2, circle 3121: recurrence degree 13697, cyclotomic factors of order {}, without them 13697
+slip 2, circle 32113: recurrence degree 13697, cyclotomic factors of order {}, without them 13697
+slip 2, line 12: recurrence degree 13822, cyclotomic factors of order {1 1 2 4 5 13 26 29 41 52}, without them 13697
+slip 2, line 1123: recurrence degree 13822, cyclotomic factors of order {1 1 2 4 5 13 26 29 41 52}, without them 13697
+slip 2, line 3121: recurrence degree 13822, cyclotomic factors of order {1 1 2 4 5 13 26 29 41 52}, without them 13697
+slip 2, line 32113: recurrence degree 13822, cyclotomic factors of order {1 1 2 4 5 13 26 29 41 52}, without them 13697
