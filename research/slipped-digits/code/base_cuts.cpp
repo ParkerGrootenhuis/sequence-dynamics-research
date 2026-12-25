@@ -45,7 +45,18 @@ struct Info {
     bool operator<(const Info& o) const { return tie(ahead, k, gift) < tie(o.ahead, o.k, o.gift); }
     bool operator==(const Info& o) const { return ahead == o.ahead && k == o.k && gift == o.gift; }
 };
-static const int MAXP = 80, MAXW = 6000;
+// How long to follow a pattern before giving up: steps, symbols and places. Smaller numbers can only miss a cut, never
+// accept a false one, and they make the search much faster when runs are long. Base 4 with stuttering and S = 2 needs
+// g++ ... -DMAXP=16 -DMAXW=600 -DMAXN=3000
+#ifndef MAXP
+#define MAXP 80
+#endif
+#ifndef MAXW
+#define MAXW 6000
+#endif
+#ifndef MAXN
+#define MAXN 2000000
+#endif
 // Is it true that a word can always be cut after the first symbol of this pattern? If so, path says what crosses the
 // cut at each step: the lengths of the S runs beyond it, and the symbols of the next count that go to the left side.
 static bool prove(const W& pat, vector<Info>& path) {
@@ -94,7 +105,7 @@ static bool prove(const W& pat, vector<Info>& path) {
         cuts.clear();
         for (auto& q : nc)
             if (q.first - from < (int)w.size() && q.first - from > 0) cuts.emplace(q.first - from, q.second);
-        if (nd.size() > 2000000) return false;
+        if (nd.size() > MAXN) return false;
     }
     return false;
 }
