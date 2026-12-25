@@ -1,6 +1,6 @@
 # How large slips approach the constant: a test planned in advance
 
-**Plan written on 25 December 2026, before any of its runs.** The question and the design are Parker Grootenhuis's. The rules for judging and the program are by Claude (Opus 5.6). Status of the result: none yet.
+**Plan written on 25 December 2026, before any of its runs.** The question and the design are Parker Grootenhuis's. The rules for judging and the program are by Claude (Opus 5.6). Status of the result: **Empirical**, see [Results](#results). Everything above that part is the plan as it stood before the runs.
 
 [One step would be enough](ONE_STEP.md), parts 4 and 5, says that the growth of slip S approaches λ* = 1.26541030380713 in a damped wave. The part made by a single generation is gone at S = 72 and beyond. What is left should come from *later generations*. A crude calculation of that part ([all_generations.py](code/one-step/all_generations.py)) predicts a small excess. At S = 60 the same calculation was two to four times too small for the direct effect.
 
@@ -57,6 +57,34 @@ The program, with the comparison written before the data, is [code/one-step/larg
 
 ## Results
 
-None yet.
+**The prediction passes the test, but only just. There is a real excess, and the guess of f ≈ 1.5 was wrong.** [Empirical]
+
+All 8,000 planned runs were done on 25 December 2026, in one go and with no seed left out. The averages were first looked at after the last run. Units 10⁻⁵, standard error in brackets:
+
+| Slip S | Runs | Measured growth − λ* | Predicted | Distance from zero | Distance from the prediction |
+|---|---|---|---|---|---|
+| 80 | 2,000 | **+0.353** (0.031) | +0.28 | 11.3 errors | 2.3 errors above |
+| 96 | 2,000 | **+0.203** (0.030) | +0.20 | 6.7 errors | 0.1 errors above |
+| 128 | 2,000 | **+0.055** (0.030) | +0.12 | 1.8 errors | 2.2 errors below |
+| control | 2,000 | **+0.025** (0.031) | 0 | 0.8 errors | |
+
+**The control agrees with zero**, so there is a verdict:
+
+| | Explanation | χ² | Chance of data at least this far off | Verdict (1% rule) |
+|---|---|---|---|---|
+| (a) | No excess | 175.24 | 9.4·10⁻³⁸ | **does not fit** |
+| (b) | The prediction | 10.05 | 1.8% | **fits** |
+| (c) | f times the prediction, f = 1.093 ± 0.085 | 8.83 | 1.2% | **fits** |
+
+- Both (b) and (c) fit, and f is 1.1 standard errors from 1. So by rule 3, (b) is preferred: the calculation needs no correction factor.
+- The second look, against the control instead of λ*, gives the same three verdicts, with chances of 12% for (b) and 5.7% for (c).
+
+**What this does not show.**
+- 1.8% and 1.2% are close to the limit of 1%. With the common limit of 5%, neither (b) nor (c) would have fitted.
+- The misfit has a pattern: too high at S = 80, too low at S = 128. The excess may fall faster with S than calculated. From the value at S = 80 and the predicted ratio, +0.151 would be expected at S = 128. The measured value is 2.9 standard errors lower. This was noticed after seeing the data, so it is a hint for a new test and not a result.
+- At S = 128 alone, no excess is shown.
+- The calculation was two to four times too small for the direct effect at S = 60. Why it does so much better here is not known.
+
+The comparison as printed is in [data/large_slips_report.txt](data/large_slips_report.txt), and the value of every run in [data/large_slips_runs.txt](data/large_slips_runs.txt). The averages and χ² were also computed a second time from that file by a separate short script, with the same result. The runs took 1 h 50 min, six at a time.
 
 [One step would be enough](ONE_STEP.md) · [Slipped digits](README.md)

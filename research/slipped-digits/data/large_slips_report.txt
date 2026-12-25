@@ -1,0 +1,20 @@
+growth minus 1.26541030380713, units 1e-5
+    S  runs   average  (error)   predicted
+   80  2000   +0.3529 (0.0313)  +0.28
+   96  2000   +0.2034 (0.0303)  +0.20
+  128  2000   +0.0550 (0.0302)  +0.12
+   -1  2000   +0.0252 (0.0311)  control
+control: +0.81 standard errors from zero: agrees with zero
+
+against 1.26541030380713 (this decides)
+  (a) no excess                    chi-square  175.24   chance 9.4e-38   does not fit
+  (b) the prediction               chi-square   10.05   chance 0.018   fits
+  (c) 1.093 times the prediction   chi-square    8.83   chance 0.012   fits
+  common factor 1.093 (0.085); +1.1 errors from 1, +12.9 from 0
+
+against the control (second look, does not decide)
+  (a) no excess                    chi-square   72.42   chance 1.3e-15   does not fit
+  (b) the prediction               chi-square    5.75   chance 0.12   fits
+  (c) 0.983 times the prediction   chi-square    5.72   chance 0.057   fits
+  common factor 0.983 (0.120); -0.1 errors from 1, +8.2 from 0
+

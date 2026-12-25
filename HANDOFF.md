@@ -30,7 +30,7 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 | Degrees for S = 1 and 2: 1,757 and 13,697 | Proved |
 | Degree for S = 3: 618,365 | Computed twice on circles, with two primes. Not proved |
 | Is there one constant 1.26541… for the limit rule? | Yes, exactly one steady state (draft proof). It was reviewed independently; pull request 94 has the repairs |
-| Do real slips approach it? | Open. [One step would be enough](research/slipped-digits/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave |
+| Do real slips approach it? | Open. [One step would be enough](research/slipped-digits/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave, and [a small excess after it](research/slipped-digits/LARGE_SLIPS_TEST_2026-12-25.md) at slips 80 and 96, about as large as calculated |
 | Is that constant algebraic? | [Open](research/slipped-digits/WHAT_KIND_OF_NUMBER.md) |
 | Do circles always grow at the usual rate, or become loops? | Conjecture |
 

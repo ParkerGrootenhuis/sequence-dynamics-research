@@ -13,7 +13,8 @@ The open problem is item 4 of [the limit rule](SLIP_LIMIT.md#5-what-is-missing):
 | Every slip S ≥ 1 has a loop, so "every steady state of slip S becomes independent" is false | **Theorem** |
 | From independent Markov rows, the first three steps of slip S tend to those of the limit rule | **Theorem** |
 | The defect in W falls from 10⁻² at S = 4 to the noise, about 3·10⁻⁵, at S ≈ 48 | **Empirical** |
-| The growth approaches λ* in a damped wave: 6·10⁻⁵ below it at S = 28–32, 1·10⁻⁵ above it at S = 48–64, no difference seen at S = 128, 256 and 1024 (error 0.14·10⁻⁵) | **Empirical** |
+| The growth approaches λ* in a damped wave: 6·10⁻⁵ below it at S = 28–32, 1·10⁻⁵ above it at S = 48–64, no difference seen at S = 128 (error 0.03·10⁻⁵), 256 and 1024 (error 0.14·10⁻⁵) | **Empirical** |
+| A small excess is left at S = 80 and 96, +0.35 and +0.20 (0.03 each) in units of 10⁻⁵, where one generation makes none. The calculation of later generations passes a [test planned in advance](LARGE_SLIPS_TEST_2026-12-25.md), narrowly | **Empirical** |
 | Up to S ≈ 40, one generation makes most of the dependence, and this part can be calculated from the limit state alone | **Numerical**, nothing fitted; within 5% or 2·10⁻⁵ of simulations |
 | W itself, and with it the original problem | **Conjecture** |
 
@@ -116,10 +117,11 @@ The noise of E₁ is about 1.3·10⁻⁵ × √(32/seeds), that of E₃ about 4.
 |---|---|---|---|---|---|---|---|
 | runs | 4 | 100 | 4 | 96 | 96 | 96 | 96 |
 | **measured** | −0.1 (0.7) | +0.33 (0.14) | +0.9 (0.7) | +0.15 (0.14) | +0.02 (0.14) | +0.02 (0.14) | +0.07 (0.14) |
+| **[later test](LARGE_SLIPS_TEST_2026-12-25.md), 2,000 new runs each** |  | +0.353 (0.031) | +0.203 (0.030) | +0.055 (0.030) |  |  | +0.025 (0.031) |
 | one generation, calculated | 0.0 | 0.0 | 0.0 | 0.0 |  |  |  |
 | later generations, calculated crudely | +0.3 | +0.3 | +0.2 | +0.1 |  |  |  |
 
-So the approach to λ* is a damped wave. Above λ* are S = 4 and every tested S from 6 to 24; below it are S = 5 and also S = 1, 2 and 3, whose constants are proved. The growth is below λ* at S = 28–40, by 6·10⁻⁵ at most, and above it again at S = 48–64, by about 1·10⁻⁵. From S = 128 on no difference is seen.
+So the approach to λ* is a damped wave. Above λ* are S = 4 and every tested S from 6 to 24; below it are S = 5 and also S = 1, 2 and 3, whose constants are proved. The growth is below λ* at S = 28–40, by 6·10⁻⁵ at most, and above it again at S = 48–64, by about 1·10⁻⁵. At S = 80 and 96 a smaller excess is left, 0.35 and 0.20·10⁻⁵. From S = 128 on no difference is seen.
 
 **Checks.**
 - *Two programs.* The first program, with other seeds, gave the same values: −6.1 (0.2), −6.8 (0.5) and −5.9 (0.9) at S = 28, 30 and 32, and +1.2 (0.3) at S = 64.
@@ -181,6 +183,15 @@ After three steps some of it comes back towards the distance S, to (λ + λ² �
 
 The timing and the sign are right: nothing after one step, a clear effect from the third on. So the small excess above λ* near S = 60 is made by later generations. The size is not right: the calculation is two to four times too small. Because this part falls more slowly than the wave, it should decide how slip S approaches λ* for large S [Guess].
 
+**A second test fixed in advance, at S = 80, 96 and 128 [Empirical].** Here the growth itself was measured, with 2,000 new runs for each slip and for the control ([plan and results](LARGE_SLIPS_TEST_2026-12-25.md)). Units 10⁻⁵:
+
+| S | 80 | 96 | 128 | control |
+|---|---|---|---|---|
+| **measured** | +0.353 (0.031) | +0.203 (0.030) | +0.055 (0.030) | +0.025 (0.031) |
+| later generations, calculated | +0.28 | +0.20 | +0.12 | 0 |
+
+"No excess" is ruled out (χ² = 175 for 3 degrees of freedom). The calculation fits by the rule set in advance, a chance of at least 1%, but only just: the chance is 1.8%. The best common factor is 1.09 ± 0.09, so the size is about right here, unlike at S = 60. The measured excess seems to fall faster with S than the calculated one. That was noticed only afterwards and needs its own test.
+
 ## 6. Routes towards a proof
 
 1. **Compactness and uniqueness.** This works, and it is Theorem 1. It cannot create independence: loops are steady states with none.
@@ -228,6 +239,7 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 | `python3 one_generation.py 6 48 direct` | The direct effect alone, with longer chains | 7 min |
 | `python3 rates.py` | The numbers μ and ν | 40 s |
 | `python3 all_generations.py 48 56 64` | Later generations, linear theory | 1 min |
+| `python3 large_slips.py run ./slip_fast FOLDER 6`, then `python3 large_slips.py report FOLDER` | The test at S = 80, 96 and 128 ([results](data/large_slips_report.txt), [every run](data/large_slips_runs.txt)) | 1 h 50 min, six runs at a time |
 | `g++ -O3 -march=native -DSYM8 -o slip_sim_c slip_sim.cpp` | The first simulator, for circles (lines: without `-DSYM8`, as `slip_sim`) | |
 | `./slip_sim_c circle S SEED 2.5e8 DIR/c_S{S}_s{SEED}`, then `python3 summarize.py 'DIR/c_S*_s*.joint0'` | The measured defects of part 4 | 35 s per run |
 | `OFFSETS=D ./slip_sim_c circle S SEED 1e8 OUT`, then `python3 offsets.py OUT S` | The bumps of part 5 | 1–2 min |
