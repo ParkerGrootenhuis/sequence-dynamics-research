@@ -19,7 +19,7 @@ a C/C++ compiler or GMP, as each check's tier says.
 
 ## Tiers
 
-- **fast** — no compiler, about a minute in total. Standard library, plus the pinned packages where a row needs them. Runs on every push.
+- **fast** — a few minutes in total on four processors. Standard library, plus g++ and the pinned packages where a row needs them. Runs on every push, one check per processor and at most 8 at a time; `JOBS=1 scripts/check_all.sh` runs them one by one.
 - **slow** — needs g++ (and libgmp-dev for the exact recurrence checks) or a longer runtime. About ten minutes. Run by hand: locally with `scripts/check_all.sh slow`, or on GitHub from the Actions tab (Checks → Run workflow). Worth running before merging a change to research code or data.
 - **manual** — needs downloads or hours of compute. Recorded but not automated.
 

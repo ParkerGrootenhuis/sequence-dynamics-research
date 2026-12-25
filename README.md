@@ -115,7 +115,7 @@ To run every in-tree check at once:
 
 ```sh
 python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
-scripts/check_all.sh          # fast tier: needs g++ for three checks, about a minute
+scripts/check_all.sh          # fast tier: needs g++ for some checks, a few minutes on four processors
 scripts/check_all.sh slow NAME   # one slow check by name; needs g++ and libgmp-dev
 scripts/check_all.sh slow     # every slow check; expect well over an hour
 scripts/check_all.sh --list   # every check and its tier
