@@ -195,6 +195,19 @@ The timing and the sign are right: nothing after one step, a clear effect from t
 
 "No excess" is ruled out (χ² = 175 for 3 degrees of freedom). The calculation fits by the rule set in advance, a chance of at least 1%, but only just: the chance is 1.8%. The best common factor is 1.09 ± 0.09, so the size is about right here, unlike at S = 60. The measured excess seems to fall faster with S than the calculated one. That was noticed only afterwards and needs its own test.
 
+**The same calculation with a longer memory [Numerical, nothing fitted].** In the calculation above, each run of the limit state depends on the two before it. [longer_memory.py](code/one-step/longer_memory.py) does the same with a memory of three or four, on a graphics card ([output](data/longer_memory.txt)). The growth after seven steps minus λ*, one generation included, units 10⁻⁵:
+
+| S | 60 | 72 | 80 | 88 | 96 | 112 | 128 |
+|---|---|---|---|---|---|---|---|
+| memory 2 | +0.455 | +0.341 | +0.280 | +0.235 | +0.200 | +0.151 | +0.120 |
+| memory 3 | +0.440 | +0.360 | +0.281 | +0.222 | +0.180 | +0.123 | +0.089 |
+| memory 4 | +0.449 | +0.336 | +0.286 | +0.221 | +0.172 | +0.112 | +0.076 |
+| **measured** |  |  | +0.353 (0.031) |  | +0.203 (0.030) |  | +0.055 (0.030) |
+
+The result has nearly settled, and it falls faster with S than before. With memory 4 the test data at S = 80, 96 and 128 have a chance of 11% instead of 1.8%. These data were known already, so this is not a test. The best common factor is 1.19 ± 0.09, a hint that the calculation is about 20% too small. At S = 60 a longer memory is not enough: the direct effect after seven steps is +0.53, against +1.3 (0.1) measured. Something else is missing there, perhaps because the theory is linear [Guess]. A [second test](LARGE_SLIPS_TEST_2.md) at S = 72, 88 and 112 is planned, with these predictions; it has not been run.
+
+With memory 2 the program gives the numbers of all_generations.py again, at all slips compared. With memory 3 its direct effect after one step equals that of one_generation.py to all printed digits at S = 16, 24, 30 and 40. The later steps with memory 3 and 4 have no second program behind them.
+
 ## 6. Routes towards a proof
 
 1. **Compactness and uniqueness.** This works, and it is Theorem 1. It cannot create independence: loops are steady states with none.
@@ -242,6 +255,7 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 | `python3 one_generation.py 6 48 direct` | The direct effect alone, with longer chains | 7 min |
 | `python3 rates.py` | The numbers μ and ν | 40 s |
 | `python3 all_generations.py 48 56 64` | Later generations, linear theory | 1 min |
+| `python longer_memory.py 4 7 80 88` | The same with memory 4 (first number). Needs PyTorch and about 13 GB on a graphics card | 8 min for these two, RTX 4090 |
 | `python3 large_slips.py run ./slip_fast FOLDER 6`, then `python3 large_slips.py report FOLDER` | The test at S = 80, 96 and 128 ([results](data/large_slips_report.txt), [every run](data/large_slips_runs.txt)) | 1 h 50 min, six runs at a time |
 | `g++ -O3 -march=native -DSYM8 -o slip_sim_c slip_sim.cpp` | The first simulator, for circles (lines: without `-DSYM8`, as `slip_sim`) | |
 | `./slip_sim_c circle S SEED 2.5e8 DIR/c_S{S}_s{SEED}`, then `python3 summarize.py 'DIR/c_S*_s*.joint0'` | The measured defects of part 4 | 35 s per run |

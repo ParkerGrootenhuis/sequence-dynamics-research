@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The test planned in ../../LARGE_SLIPS_TEST_2026-12-25.md: the growth at slips 80, 96 and 128.  [Empirical]
+With PLAN=2 in front, the one planned in ../../LARGE_SLIPS_TEST_2.md: slips 72, 88 and 112.
 
   python3 large_slips.py run PROGRAM FOLDER WORKERS     PROGRAM is slip_fast. Every result is saved in FOLDER/raw.txt as it
                                                        finishes. Start it again to go on: finished seeds are skipped
   python3 large_slips.py status FOLDER                  how many runs are done; shows no growth
   python3 large_slips.py report FOLDER [OUT]            only when all runs are done: the comparison, and one line per run in OUT
 
-With SMALL=1 it makes 8 runs per slip on small circles with other seeds, to test the program. Standard library only; Linux.
+With SMALL=1 in front it makes 8 runs per slip on small circles with other seeds, to test the program. Standard library only; Linux.
 """
 import concurrent.futures
 import fcntl
@@ -21,9 +22,15 @@ PREDICTED = {80: 0.28, 96: 0.20, 128: 0.12}                  # all_generations.p
 SMALL = os.environ.get("SMALL") == "1"
 RUNS, CIRCLE = (8, "2e7") if SMALL else (2000, "2.5e8")
 FIRST = {80: 100001, 96: 200001, 128: 300001, -1: 400001}
+LEAST, SHOWN = 0.01, "+.2f"                                  # an explanation fits if its chance is at least LEAST
+if os.environ.get("PLAN", "1") == "2":
+    PREDICTED = {72: 0.336, 88: 0.221, 112: 0.112}           # longer_memory.py with memory 4, total after 7 steps
+    RUNS = RUNS if SMALL else 3000
+    FIRST = {72: 500001, 88: 600001, 112: 700001, -1: 800001}
+    LEAST, SHOWN = 0.05, "+.3f"
 if SMALL:
     FIRST = {s: seed + 800000 for s, seed in FIRST.items()}
-SLIPS = [80, 96, 128, -1]
+SLIPS = [*PREDICTED, -1]
 
 
 def order():
@@ -98,7 +105,7 @@ def report(folder, target):
     error = {s: math.sqrt(math.fsum((y - mean[s]) ** 2 for y in v) / (RUNS - 1) / RUNS) for s, v in x.items()}
     print("growth minus 1.26541030380713, units 1e-5\n    S  runs   average  (error)   predicted")
     for s in SLIPS:
-        print(f"{s:5d} {RUNS:5d}  {mean[s]:+8.4f} ({error[s]:.4f})  {'control' if s < 0 else format(PREDICTED[s], '+.2f')}")
+        print(f"{s:5d} {RUNS:5d}  {mean[s]:+8.4f} ({error[s]:.4f})  {'control' if s < 0 else format(PREDICTED[s], SHOWN)}")
     z = mean[-1] / error[-1]
     print(f"control: {z:+.2f} standard errors from zero: {'agrees with zero' if abs(z) <= 3 else 'DOES NOT AGREE, NO VERDICT'}\n")
     compare(mean, error, "against 1.26541030380713 (this decides)")
@@ -121,7 +128,7 @@ def compare(mean, error, title):
     print(title)
     for name, q, p in (("(a) no excess", square(0), p3(square(0))), ("(b) the prediction", square(1), p3(square(1))),
                        (f"(c) {factor:.3f} times the prediction", square(factor), math.exp(-square(factor) / 2))):
-        print(f"  {name:32s} chi-square {q:7.2f}   chance {p:.2g}   {'fits' if p >= 0.01 else 'does not fit'}")
+        print(f"  {name:32s} chi-square {q:7.2f}   chance {p:.2g}   {'fits' if p >= LEAST else 'does not fit'}")
     print(f"  common factor {factor:.3f} ({ferr:.3f}); {(factor - 1) / ferr:+.1f} errors from 1, {factor / ferr:+.1f} from 0\n")
 
 
