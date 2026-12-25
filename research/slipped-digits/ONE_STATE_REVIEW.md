@@ -66,7 +66,7 @@ In the independent chain every steady state has a growth within 6·10⁻¹⁰ of
 
 - Certified rounding in the independent chain.
 - The gap-free covering of the trapped range by a program of its own. It tested a fine grid, and read and reran [limit_trap.py](code/limit_trap.py).
-- The stored table for K = 9, which needs 12 GB. It has only its own table for that length.
+- The stored table for K = 9, which needs 12 GB. It has only its own table for that length. *Added on 25 December 2026, after the review:* the table was [rebuilt on another computer](ONE_STATE.md#reproducing) and agrees with the stored one. The program was the same, so this shows that the table can be reproduced. It is not an independent check.
 - The norms of L₁₀ to L₁₃ and of the partial sums Sₖ. LADDER.md and PROVEN_DIGITS.md depend on them; uniqueness does not.
 - The constants in the rounding formulas, and the libraries underneath.
 - Whether real slips approach the constant, and whether every start tends to the steady state. Both are open.
