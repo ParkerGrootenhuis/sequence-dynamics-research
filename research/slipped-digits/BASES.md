@@ -1,6 +1,6 @@
-# Slipped digits in other bases
+# Slipped look-and-say in other bases
 
-[Slipped digits](README.md) writes each count as one symbol. Here the count is written in base b, so in base 2 "three 1s" becomes `11 1`. The rest is the same: say each count right away, its digit S runs late. Everything on this page is on a [circle](README.md#on-a-circle), where the recurrence of the lengths shows the degree without extras.
+[Slipped look-and-say](README.md) writes each count as one symbol. Here the count is written in base b, so in base 2 "three 1s" becomes `11 1`. The rest is the same: say each count right away, its digit S runs late. Everything on this page is on a [circle](README.md#on-a-circle), where the recurrence of the lengths shows the degree without extras.
 
 **Degree of the growth constant:**
 
@@ -64,4 +64,4 @@ The others are in [data/bases/](data/bases/), constant term first.
 
 CI runs base 2, S = 1 and base 3, S = 1 and 2 as `slipped-digits-bases`, and base 3, S = 3 as the slow check `slipped-digits-bases-3`.
 
-[Slipped digits](README.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Research index](../README.md)

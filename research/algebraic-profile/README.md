@@ -19,7 +19,7 @@ What kind of numbers are the growth constants in this repository? This project p
 | Difference-and-say | 489 | 1.1069764763 | S_489 | 313 | 64% | 1.075437 |
 | NC1 | 752 | 1.4229287787 | S_752 | 464 | 62% | 1.243615 |
 | NC2 | 1,533 | 1.4863439644 | S_1533 | 997 | 65% | 1.246323 |
-| [Slipped digits](../slipped-digits/README.md), S = 1 (`right_only` in the data) | 1,757 | 1.2124522620 | S_1757 | 1,105 | 63% | 1.110900 |
+| [Slipped look-and-say](../slipped-digits/README.md), S = 1 (`right_only` in the data) | 1,757 | 1.2124522620 | S_1757 | 1,105 | 63% | 1.110900 |
 | Blind sum | 7,506 | 1.3955677757 | S_7506 | 4,756 | 63% | 1.194367 |
 | NC4 | 8,031 | 1.5767682019 | S_8031 | 4,979 | 62% | 1.281369 |
 | NC4, own length twice | 10,895 | 1.5887569611 | S_10895 | 6,697 | 61% | 1.310044 |

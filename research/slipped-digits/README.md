@@ -1,10 +1,12 @@
-# Slipped digits
+# Slipped look-and-say
 
 *Look-and-say, with the digits said late.*
 
 A **run** is a block of equal symbols. Its **count** is how many there are, and its **digit** is the symbol itself. Look-and-say names them together: `11` is "two ones", written 21.
 
 > **The rule.** Walk along the runs. Say each count right away, but its digit S runs late. When the runs are over, say the digits that are left. Start from 1 and repeat.
+
+*Slipped look-and-say* is the name of the whole family. *Slipped digits* is the short name on these pages, and says how it is done. Slipping the counts instead gives nothing new: only the gap between a count and its digit matters, apart from the ends of the word.
 
 For `1123334444` the runs are 11, 2, 333, 4444. With S = 1:
 

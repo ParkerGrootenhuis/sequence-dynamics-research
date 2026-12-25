@@ -175,4 +175,4 @@ Both were made on 25 December 2026 by separate Claude sessions (Opus 5.6), with 
 
 CI runs the first (`slipped-digits-fixed-steps`) and the third (`slipped-digits-ancestor-equations`).
 
-[One step would be enough](ONE_STEP.md) · [The limit rule](SLIP_LIMIT.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped digits](README.md)
+[One step would be enough](ONE_STEP.md) · [The limit rule](SLIP_LIMIT.md) · [Exactly one steady state](ONE_STATE.md) · [Slipped look-and-say](README.md)

@@ -100,4 +100,4 @@ CI runs both as `slipped-digits-infinite-rank`. They test the proof; the proof i
 
 At the approximate steady state with windows of 8, the matrices for words of length 1, 2, 3, 4 have ranks 3, 6, 12, 24 for the digits, the largest possible, and 3, 8, 21, 54 for the counts [Numerical, singular values above 10⁻¹²]. ChatGPT found these numbers first and they led it to the theorem; Claude's program reproduced them.
 
-[The limit rule](SLIP_LIMIT.md) · [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) · [Slipped digits](README.md)
+[The limit rule](SLIP_LIMIT.md) · [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) · [Slipped look-and-say](README.md)

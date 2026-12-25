@@ -49,4 +49,4 @@ They are [those of the first test](LARGE_SLIPS_TEST_2026-12-25.md#rules-for-the-
 
 None yet.
 
-[The first test](LARGE_SLIPS_TEST_2026-12-25.md) · [One step would be enough](ONE_STEP.md) · [Slipped digits](README.md)
+[The first test](LARGE_SLIPS_TEST_2026-12-25.md) · [One step would be enough](ONE_STEP.md) · [Slipped look-and-say](README.md)

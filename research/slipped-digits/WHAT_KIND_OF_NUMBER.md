@@ -94,4 +94,4 @@ A number can be shown to be transcendental if algebraic numbers come close to it
 | `python3 limit_curve.py search 2 600 20 28` | The lattice search for k = 2 (needs python-flint) | seconds |
 | `python3 limit_curve.py search 3 7000 160` | The largest search for k = 3 (needs python-flint) | 20 min |
 
-[The limit rule](SLIP_LIMIT.md) · [No finite description](INFINITE_RANK.md) · [Slipped digits](README.md)
+[The limit rule](SLIP_LIMIT.md) · [No finite description](INFINITE_RANK.md) · [Slipped look-and-say](README.md)
