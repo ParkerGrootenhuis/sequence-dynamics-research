@@ -10,21 +10,21 @@ This repository makes small changes to rules like that one and works out, as exa
 
 Nothing in these rules mentions the numbers that come out of them. Three experiments show how much can come out of a small rule.
 
-**Let the counts slip.** Look-and-say writes the length of each run, then its digit. Write the lengths in a row, the digits in a row below, and slide the digits to the right before reading down the columns:
+**Say the digits late.** For each run of equal symbols, look-and-say says its *count* (how many) and then its *digit* (which symbol): `11` is "two ones", 21. Now say each count right away, but its digit some runs late. At the end, say the digits that are left. With the digits one run late:
 
 ```
-lengths    2   1   3   4
+counts     2   1   3   4
 digits         1   2   3   4        1123334444 becomes 2 11 32 43 4
 ```
 
-| Slide by | Before each digit stands the length of | `1123334444` becomes | Growth factor | Degree of the growth factor |
+| Runs late | Before each digit stands the count of | `1123334444` becomes | Growth factor | Degree of the growth factor |
 |---|---|---|---|---|
 | 0 | this run (look-and-say) | `21123344` | 1.3035772690 | 71 (Conway) |
 | 1 | the next run | `21132434` | 1.2124522620 | 1,757 |
 | 2 | the run after next | `21314234` | 1.2647670448 | 13,697 |
 | 3 | the run three ahead | `21341234` | 1.2507171397 | about 618,400 (estimate, not proved) |
 
-Every rule starts from the single digit 1. Sliding the digits to the *left* gives the same rules in a mirror placed halfway between slip 0 and one step left. So look-and-say has a [reflection](research/slipped-counts/README.md#the-reflection-of-look-and-say) at one step left: the same words written backwards, which is what you get by saying the digit first and then how many. For these four slips, starting from 1 on a circle, with the two ends of the word joined, gives the same growth factor as on a line. See [slipped counts](research/slipped-counts/README.md) for other starts and the open cases.
+Every rule starts from the single digit 1. Saying the digits *early* gives the same rules in a mirror placed halfway between 0 and one run early. So look-and-say has a [reflection](research/slipped-counts/README.md#the-reflection-of-look-and-say) at one run early: the same words written backwards, which is what you get by saying "one, twice" instead of "two ones". For these four slips, starting from 1 on a circle, with the two ends of the word joined, gives the same growth factor as on a line. See [slipped digits](research/slipped-counts/README.md) for other starts and the open cases.
 
 The slip can also be taken to infinity, and the order seems to matter. With an infinite slip the word ends up growing by exactly 6 symbols per step, so its growth factor is 1. The growth factors of larger and larger finite slips, however, seem to approach about 1.26541; that part is measured, not proved. The rule they seem to approach has [exactly one steady state](research/slipped-counts/ONE_STATE.md) (draft proof), so this number is well defined. See [very large slips](research/slipped-counts/LARGE_SLIPS.md).
 
@@ -61,9 +61,9 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped counts | What if look-and-say counts a run further ahead? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs ahead; three ahead has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three ahead, and why degrees grow so fast | [Results](research/slipped-counts/README.md) · [Very large slips](research/slipped-counts/LARGE_SLIPS.md) |
+| Slipped digits | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states; the same growth on a line and on a circle, from thousands of starts. **Open**: the degree for three late, and why degrees grow so fast | [Results](research/slipped-counts/README.md) · [Very large slips](research/slipped-counts/LARGE_SLIPS.md) |
 | Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
-| Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped counts. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
+| Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped digits. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
 
 **Solved rules.** Other rules whose main question is answered.

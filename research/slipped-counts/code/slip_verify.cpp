@@ -1,4 +1,4 @@
-// Verify a closed grammar for look-and-say with slipped counts, from a list of cuts.
+// Verify a closed grammar for look-and-say with slipped digits, from a list of cuts.
 //
 // The rule (slip S). Split a word into runs with lengths k0 k1 ... and values v0 v1 ... Write the lengths
 // in a row, the values in a row below, S places further right, and read down the columns, skipping gaps.

@@ -1,4 +1,4 @@
-// Slipped counts on a line, from the single symbol 1: when does slip S first differ from infinite slip,
+// Slipped digits on a line, from the single symbol 1: when does slip S first differ from infinite slip,
 // and how fast does it grow afterwards?  [Empirical, apart from the first difference]
 // Usage: ./overhang_growth S MAXLENGTH     (LARGE_SLIPS.md uses MAXLENGTH = 4e8; needs about 2 GB)
 #include <cmath>

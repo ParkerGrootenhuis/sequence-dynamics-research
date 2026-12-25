@@ -1,21 +1,25 @@
-# Slipped counts
+# Slipped digits
 
-Look-and-say writes the length of each run and then its digit. What if the counts slip?
+*Look-and-say, with the digits said late.*
 
-> **The rule.** Write the run lengths in a row, and the run digits in a row below, S places further right. Read down the columns, from left to right, skipping gaps. Start from 1 and repeat.
+A **run** is a block of equal symbols. Its **count** is how many there are, and its **digit** is the symbol itself. Look-and-say names them together: `11` is "two ones", written 21.
+
+> **The rule.** Walk along the runs. Say each count right away, but its digit S runs late. When the runs are over, say the digits that are left. Start from 1 and repeat.
 
 For `1123334444` the runs are 11, 2, 333, 4444. With S = 1:
 
 ```
-lengths    2   1   3   4
+counts     2   1   3   4
 digits         1   2   3   4
 
-read       2   11  32  43  4        so 1123334444 becomes 21132434
+say        2   11  32  43  4        so 1123334444 becomes 21132434
 ```
 
-Before each digit now stands the length of the *next* run. At the ends the rows stick out: the first S lengths and the last S digits stand alone. Nothing is lost or added. With S = 0 this is exactly Conway's look-and-say.
+In the picture the digits are moved S places to the right, and the columns are read from left to right. Before each digit now stands the count of the *next* run. At the ends the rows stick out: the first S counts and the last S digits stand alone. Nothing is lost or added. With S = 0 nothing is late, and this is exactly Conway's look-and-say.
 
-| S | Before each digit stands the length of | From 1 | Growth constant | Algebraic degree |
+(Until December 2026 this project was called *slipped counts*, a name that the folder, the programs and the checks still carry. The rule and the meaning of S are the same.)
+
+| S | Before each digit stands the count of | From 1 | Growth constant | Algebraic degree |
 |---|---|---|---|---|
 | 0 | this run | 1, 11, 21, 1211, 111221, 312211, … | 1.3035772690 | 71 (Conway) |
 | 1 | the next run | 1, 11, 21, 1121, 211121, 13211121, … | 1.2124522620 | **1,757** |
@@ -52,15 +56,15 @@ Before each digit now stands the length of the *next* run. At the ends the rows 
 
 ## Simple facts
 
-- **[Theorem] Slip 0 is look-and-say**, digit for digit: the columns are then the pairs (length, digit).
-- **[Theorem] Every length and every digit is written exactly once**, whatever S is. So for one given word all slips write the same symbols, only arranged differently. This holds for one step; after that the words differ.
-- **[Theorem] No run is longer than S + 3 after one step.** *Proof.* At most S lengths stand alone in front. After them lengths and digits alternate, until only digits are left, and any two digits that follow each other in the lower row differ. A run cannot contain two of them, so it has at most S + 3 symbols. ∎
+- **[Theorem] Slip 0 is look-and-say**, digit for digit: the columns are then the pairs (count, digit).
+- **[Theorem] Every count and every digit is written exactly once**, whatever S is. So for one given word all slips write the same symbols, only arranged differently. This holds for one step; after that the words differ.
+- **[Theorem] No run is longer than S + 3 after one step.** *Proof.* At most S counts stand alone in front. After them counts and digits alternate, until only digits are left, and any two digits that follow each other in the lower row differ. A run cannot contain two of them, so it has at most S + 3 symbols. ∎
 
 [code/slip_rule.py](code/slip_rule.py) tests these and the mirror rule below on 24,000 words.
 
 ## What matters is the distance
 
-The lower row can also slide to the **left**. Call that a negative slip: S = −1 is one place left. The slips then form mirror pairs around the point **−½**:
+The digits can also come **early**: the lower row then moves to the left. Call that a negative slip: S = −1 is one run early. The slips then form mirror pairs around the point **−½**:
 
 ![A number line of slips from −3 to 2 with a mirror at −½. Arcs join 0 with −1 (look-and-say), 1 with −2 (degree 1,757) and 2 with −3 (degree 13,697).](media/mirror.svg)
 
@@ -68,7 +72,7 @@ The lower row can also slide to the **left**. Call that a negative slip: S = −
 
 ### The reflection of look-and-say
 
-Slip 0 is look-and-say. Its mirror image sits one step to the left, at slip −1:
+Slip 0 is look-and-say. Its mirror image is slip −1, where each digit comes one run early:
 
 | Step | Slip 0: look-and-say | Slip −1: its reflection |
 |---|---|---|
@@ -80,28 +84,28 @@ Slip 0 is look-and-say. Its mirror image sits one step to the left, at slip −1
 | 6 | 312211 | 112213 |
 | 7 | 13112221 | 12221131 |
 
-The reflection has a simple meaning of its own: **say the digit first, then how many.** Look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The reflection reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
+The reflection has a simple meaning of its own: **say the digit first, then how many.** For `11`, look-and-say says "two ones" and writes 21. The reflection says "one, twice" and writes 12. In a longer word, look-and-say reads 111221 as three 1s, two 2s, one 1: `31 22 11`. The reflection reads 122111 as 1 once, 2 twice, 1 three times: `11 22 13`. It grows by Conway's constant too.
 
 ### Why −½
 
 Write a step as one line and give digit j the position j. Look-and-say puts each count half a place *before* its digit, the reflection half a place *after* it. In general slip S puts the count of run j at position j − (S + ½). The mirror turns before into after, so it changes the sign of S + ½, and S becomes −1 − S. The centre is S = −½, where each count would sit exactly on its own digit. No whole number of steps lands there, so every slip has a partner and none is its own mirror image.
 
-| Distance of a count from its digit | Slips | Before each digit stands the length of | Degree |
+| Distance of a count from its digit | Slips | Before each digit stands the count of | Degree |
 |---|---|---|---|
 | ½ | 0 and −1 | this run, or 1 back | 71 |
 | 1½ | 1 and −2 | 1 ahead, or 2 back | 1,757 |
 | 2½ | 2 and −3 | 2 ahead, or 3 back | 13,697 |
 | 3½ | 3 and −4 | 3 ahead, or 4 back | about 618,400 (estimate) |
 
-**[Theorem]** For S ≥ 0 and every word w, slipping back S + 1 (slip −1 − S) on w gives the reversal of slipping ahead S on the reversal of w. The word 1 is its own reversal, so from 1 the two slips give mirrored words for ever.
+**[Theorem]** For S ≥ 0 and every word w, saying the digits S + 1 runs early (slip −1 − S) on w gives the reversal of saying them S runs late on the reversal of w. The word 1 is its own reversal, so from 1 the two slips give mirrored words for ever.
 
-*Proof.* Look at the output as one line in which the digits stand in order and the lengths stand in order. Slipping ahead S puts length j + S directly before digit j; slipping back S + 1 puts length j − S directly after digit j, since it stands directly before digit j + 1. Reversing the word reverses both orders and turns "before" into "after" and "ahead" into "back". ∎
+*Proof.* Look at the output as one line in which the digits stand in order and the counts stand in order. With the digits S runs late, count j + S stands directly before digit j. With the digits S + 1 runs early, count j − S stands directly after digit j, since it stands directly before digit j + 1. Reversing the word reverses both orders and turns "before" into "after" and j + S into j − S. ∎
 
 ## On a circle
 
 There is a second natural way to treat the ends: join them.
 
-> **Circle version.** Write the runs around a circle. Before each run's digit, write the length of the run S places ahead.
+> **Circle version.** Write the runs around a circle. Before each run's digit, write the count of the run S places ahead.
 
 This is the shortest way to say the rule, every digit gets exactly one count, and nothing sticks out. The price is that a word has no first digit, and that S = 0 is no longer quite look-and-say: when 1211 is a circle its two ends join, and it gives 3112 instead of 111221.
 
@@ -116,7 +120,7 @@ This is the shortest way to say the rule, every digit gets exactly one count, an
 
 Every word that grows does so with the constant ρ in the first table, and the ratio of consecutive lengths tends to ρ. All the others repeat for ever. On a line the only one is `22`.
 
-*Proof.* The rule in the interior of a word is the same in both versions. A certified cut depends only on the symbols near it, so it holds in both. A circle that contains one can be opened there, and then evolves like an ordinary piece of a line. [code/slip_verify.cpp](code/slip_verify.cpp) puts all starts of one slip, on lines and on circles, into **one** finite grammar. The two ends of a line are pieces with special behaviour: the left one writes the first S lengths in front, and the right one leaves out lengths that do not exist. The program checks that exactly one component of the grammar grows exponentially, that its period is 1, and that every start that is not a loop leads to it. All other components are single cycles or single states. By the Perron–Frobenius theorem each such length is asymptotic to a positive constant times ρᵗ, with ρ the growth constant of that component. The lengths are also compared with a separate direct implementation. ∎
+*Proof.* The rule in the interior of a word is the same in both versions. A certified cut depends only on the symbols near it, so it holds in both. A circle that contains one can be opened there, and then evolves like an ordinary piece of a line. [code/slip_verify.cpp](code/slip_verify.cpp) puts all starts of one slip, on lines and on circles, into **one** finite grammar. The two ends of a line are pieces with special behaviour: the left one writes the first S counts in front, and the right one leaves out counts that do not exist. The program checks that exactly one component of the grammar grows exponentially, that its period is 1, and that every start that is not a loop leads to it. All other components are single cycles or single states. By the Perron–Frobenius theorem each such length is asymptotic to a positive constant times ρᵗ, with ρ the growth constant of that component. The lengths are also compared with a separate direct implementation. ∎
 
 The outputs are in [data/slips/slip_results.txt](data/slips/slip_results.txt). For S = 3 a grammar for all the lines was not found with the present cuts. ChatGPT made a parallel version from the same verifier in [issue 62](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/62), which added the check of the period. The overhang version was proposed in [issue 53](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/53).
 
@@ -177,7 +181,7 @@ The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with
 
 ## The proofs for S = 1, 2 and 3
 
-**How the degrees reach the rule above.** They were first proved for an older version on a line, called *padded* here: nothing sticks out on the left, and a length that does not exist is written as 0. From most short starts it stops growing, so it was started from 010 (S = 1) and 0100201 (S = 2). Both are among the starts of the grammars above, and they lead to the same growing component as the line 1. So the growth constant is the same number, and has the same degree.
+**How the degrees reach the rule above.** They were first proved for an older version on a line, called *padded* here: nothing sticks out on the left, and a count that does not exist is written as 0. From most short starts it stops growing, so it was started from 010 (S = 1) and 0100201 (S = 2). Both are among the starts of the grammars above, and they lead to the same growing component as the line 1. So the growth constant is the same number, and has the same degree.
 
 **S = 1** is the worked example on the page about [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts), where its proof is described.
 

@@ -1,7 +1,7 @@
 // How far does information travel? Measured on the words alone, without any grammar.  [Empirical]
 //
 // Usage: ./reach RULE SAMPLES MAXLENGTH     e.g. ./reach S1 300 150000
-// Rules: S0 S1 ... and S-1 S-2 ... (slipped counts, no +1), selfleft (previous + this), NC1, NC2, bsum,
+// Rules: S0 S1 ... and S-1 S-2 ... (slipped digits, no +1), selfleft (previous + this), NC1, NC2, bsum,
 // bmax (blind sum and max), median, range, cons, reb, NC4, NC4b (own length twice).
 // data/reach.txt was made with SAMPLES = 300 and MAXLENGTH = 150000.
 //

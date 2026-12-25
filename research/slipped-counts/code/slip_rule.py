@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Look-and-say with slipped counts: the rule itself, and tests of the elementary claims of ../README.md.
+"""Look-and-say with slipped digits: the rule itself, and tests of the elementary claims of ../README.md.
 
-The rule: write the run lengths in a row and the run values below them, S places further right, and read
-down the columns, skipping gaps. `overhang` does this on a line, for S of either sign. `circle` does it
+The rule: walk along the runs, say each count right away but its digit S runs late, and at the end say the
+digits that are left. In other words, write the counts in a row and the digits below them, S places further
+right, and read down the columns, skipping gaps. `overhang` does this on a line, for S of either sign. `circle` does it
 around a circle, and `padded` is the older line version, which writes 0 for a missing length on the right
 and drops what sticks out on the left. Standard library only; a few seconds.
 """
@@ -74,7 +75,7 @@ def main():
         assert turned(circle(w, -(s + 1))) == turned(circle(w[::-1], s)[::-1])
         assert padded([x + 1 for x in w], s, plus=1) == [x + 1 for x in padded(w, s)]   # the older encoding
     print(f"{len(words)} words: slip 0 is look-and-say; every count and value is written once; no run is longer")
-    print("than S + 3; slipping back S + 1 mirrors slipping ahead S; the older encoding only renames digits")
+    print("than S + 3; digits S + 1 runs early mirror digits S runs late; the older encoding only renames digits")
 
     a, b, table = [1], [1], []
     while len(a) < 50000:                                                       # look-and-say and its reflection

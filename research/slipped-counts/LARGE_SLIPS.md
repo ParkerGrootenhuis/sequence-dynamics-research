@@ -1,6 +1,6 @@
 # Very large slips
 
-What happens to [slipped counts](README.md) when the slip S is huge? The answer depends on the order of two limits. If S is infinite from the start, the length grows by exactly 6 per step. If S is large but fixed and the word runs for ever, it grows by about 26.5% per step, close to 1.2654 for every large S measured.
+What happens to [slipped digits](README.md) when the slip S is huge? The answer depends on the order of two limits. If S is infinite from the start, the length grows by exactly 6 per step. If S is large but fixed and the word runs for ever, it grows by about 26.5% per step, close to 1.2654 for every large S measured.
 
 The theorem of part 1 and the model of part 3 were proposed by ChatGPT, in issues [58](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/58) and [59](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/59). Claude checked the proof line by line, rebuilt the model and the experiments with separate programs, and added part 2, the tests with random slips and small slips, and the exact constant for shuffled counts. None of it has been independently reviewed.
 
@@ -146,4 +146,4 @@ The growth differences are measured over 12 steps at about 7 × 10⁷ runs and a
 
 CI runs `slipped-counts-infinite` and `slipped-counts-model` on every push.
 
-[Back to slipped counts](README.md) · [Research index](../README.md)
+[Back to slipped digits](README.md) · [Research index](../README.md)

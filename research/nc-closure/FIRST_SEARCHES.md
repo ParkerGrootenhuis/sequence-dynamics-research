@@ -1,6 +1,6 @@
 # The first searches, and why they failed
 
-Before [self-consistent cuts](README.md#self-consistent-cuts) were found, the ordinary method did not solve slipped counts with S = 1 or its mirror. This page records what was learned from the failure. The programs use [older names](README.md#older-names-in-the-programs): they call S = 1 `right-only` and add 1 to every symbol. Words on this page are in plain counts.
+Before [self-consistent cuts](README.md#self-consistent-cuts) were found, the ordinary method did not solve slipped digits with S = 1 or its mirror. This page records what was learned from the failure. The programs use [older names](README.md#older-names-in-the-programs): they call S = 1 `right-only` and add 1 to every symbol. Words on this page are in plain counts.
 
 **More computing does not help** [Empirical]. For S = 1 and its mirror, an escalated search (twice the samples, 24-run windows instead of 16, a 60-step horizon instead of 36, ten refinement rounds) finds exactly the same 15 certificates as the default search, and none inside the piece that stays uncut ([data/escalate.txt](data/escalate.txt)). The grammar builder stops when a piece exceeds 40,000 symbols, and one piece always does.
 
@@ -27,4 +27,4 @@ A diagnostic over 2,000 candidate cuts in the uncut piece agrees: about 64% merg
 
 `fixed_points.py` and `walls.py` run in CI as `nc-closure-fixed-points` and `nc-closure-walls`.
 
-[Back to solving rules by cutting](README.md) · [Slipped counts](../slipped-counts/README.md)
+[Back to solving rules by cutting](README.md) · [Slipped digits](../slipped-counts/README.md)

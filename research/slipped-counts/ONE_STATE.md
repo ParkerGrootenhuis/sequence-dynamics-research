@@ -125,4 +125,4 @@ The question and the large computations (K = 8 and 9, on a Ryzen 7950X3D) are Pa
 
 CI runs the closing step, K = 4, 5, 6 and the links for short words (`slipped-counts-one-state`), and as a slow check K = 7 and part 1 (`slipped-counts-one-state-more`). K = 8 and 9 are not in CI.
 
-[The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped counts](README.md)
+[The first digits, proved](PROVEN_DIGITS.md) · [The ladder](LADDER.md) · [Trapped range](TRAPPED.md) · [The limit rule](SLIP_LIMIT.md) · [Slipped digits](README.md)
