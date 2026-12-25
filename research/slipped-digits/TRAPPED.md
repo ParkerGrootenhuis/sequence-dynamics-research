@@ -44,6 +44,6 @@ Smaller boxes do not help much: with words of four counts the range cannot shrin
 
 ## Reproducing
 
-[code/limit_trap.py](code/limit_trap.py), with numpy, scipy and python-flint: `python3 limit_trap.py` (5 s, run by CI as `slipped-counts-trap`) and `python3 limit_trap.py fine` (1 min on two cores, the slow check `slipped-counts-trap-fine`).
+[code/limit_trap.py](code/limit_trap.py), with numpy, scipy and python-flint: `python3 limit_trap.py` (5 s, run by CI as `slipped-digits-trap`) and `python3 limit_trap.py fine` (1 min on two cores, the slow check `slipped-digits-trap-fine`).
 
 [The limit rule](SLIP_LIMIT.md) · [The ladder](LADDER.md) · [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) · [Slipped digits](README.md)

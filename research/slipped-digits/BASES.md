@@ -62,6 +62,6 @@ The others are in [data/bases/](data/bases/), constant term first.
 | `./word_recurrence GRAPH WORDS 1200` | The recurrence modulo one prime, without a given polynomial | 1 s |
 | `./base_cuts 3 1 1 60 GRAPH WORDS` | Finds the cuts itself; for S = 3 and 4 the threshold was 500 | seconds; minutes for S = 4 |
 
-CI runs base 2, S = 1 and base 3, S = 1 and 2 as `slipped-counts-bases`, and base 3, S = 3 as the slow check `slipped-counts-bases-3`.
+CI runs base 2, S = 1 and base 3, S = 1 and 2 as `slipped-digits-bases`, and base 3, S = 3 as the slow check `slipped-digits-bases-3`.
 
 [Slipped digits](README.md) · [Research index](../README.md)

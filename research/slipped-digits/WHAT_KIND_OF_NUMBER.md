@@ -88,7 +88,7 @@ A number can be shown to be transcendental if algebraic numbers come close to it
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 limit_curve.py check` | The curve, the exact equations at the computed steady state, the pair equations from 60 lopsided starts, degrees 12 and 28; run by CI as `slipped-counts-limit-curve` | 2 s |
+| `python3 limit_curve.py check` | The curve, the exact equations at the computed steady state, the pair equations from 60 lopsided starts, degrees 12 and 28; run by CI as `slipped-digits-limit-curve` | 2 s |
 | `python3 limit_curve.py eliminate` | The degree-28 polynomial by exact elimination (needs cypari) | seconds |
 | `python3 limit_curve.py search 2 600 20 28` | The lattice search for k = 2 (needs python-flint) | seconds |
 | `python3 limit_curve.py search 3 7000 160` | The largest search for k = 3 (needs python-flint) | 20 min |

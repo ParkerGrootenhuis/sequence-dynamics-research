@@ -96,7 +96,7 @@ Both cases exclude finite linear representations. Conversely finite Hankel rank 
 | [code/support_check.py](code/support_check.py) | ChatGPT | The finite lemma of part 1 | 1 s |
 | [code/support_check_2.py](code/support_check_2.py) | Claude | The finite lemma again, from the words themselves; every growing pattern of parts 2 and 3 for all lengths from 8 to 200; the counting facts of part 4 on all short words, and case B on random circles | seconds |
 
-CI runs both as `slipped-counts-infinite-rank`. They test the proof; the proof itself is the text above.
+CI runs both as `slipped-digits-infinite-rank`. They test the proof; the proof itself is the text above.
 
 At the approximate steady state with windows of 8, the matrices for words of length 1, 2, 3, 4 have ranks 3, 6, 12, 24 for the digits, the largest possible, and 3, 8, 21, 54 for the counts [Numerical, singular values above 10⁻¹²]. ChatGPT found these numbers first and they led it to the theorem; Claude's program reproduced them.
 

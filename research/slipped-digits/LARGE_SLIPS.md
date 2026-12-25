@@ -144,6 +144,6 @@ The growth differences are measured over 12 steps at about 7 × 10⁷ runs and a
 | [code/slip_dependence.cpp](code/slip_dependence.cpp) | Growth and dependence on circles | seconds per run |
 | [code/shuffled_constant.py](code/shuffled_constant.py) | The polynomial | seconds |
 
-CI runs `slipped-counts-infinite` and `slipped-counts-model` on every push.
+CI runs `slipped-digits-infinite` and `slipped-digits-model` on every push.
 
 [Back to slipped digits](README.md) · [Research index](../README.md)

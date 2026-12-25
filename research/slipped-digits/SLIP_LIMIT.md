@@ -104,7 +104,7 @@ For **the slips themselves**:
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 slip_limit.py check` | Tests, including the rule against a random word of 800,000 symbols; run by CI as `slipped-counts-limit` | 1 s |
+| `python3 slip_limit.py check` | Tests, including the rule against a random word of 800,000 symbols; run by CI as `slipped-digits-limit` | 1 s |
 | `python3 slip_limit.py digits 9` | The last entry of the table in part 3 | 35 s |
 | `python3 slip_limit.py starts 5 40` | 40 random starts | seconds |
 | `python3 slip_limit.py blocks 7` | The table in part 4 | seconds |
