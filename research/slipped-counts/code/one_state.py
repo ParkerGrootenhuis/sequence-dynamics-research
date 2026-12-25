@@ -10,6 +10,7 @@ Exact identity (suggested by ChatGPT):   g d = B(dC, V0) + B(C, dV) - (g - g0) X
 """
 import json, os, sys
 import numpy as np
+import ladder_tables
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'); ONE = os.path.join(HERE, 'one-state'); W = float(sys.argv[1]) if len(sys.argv) > 1 else 1.
 NEW = sys.argv[2] if len(sys.argv) > 2 else ONE
 G0 = 1.265410303807134; UP = 1+1e-9; SL = 2e-9                      # SL: distance between the stored laws of 12, 14 and 15 places on words of up to 13 letters, and rounding
@@ -19,17 +20,9 @@ T = {K: json.load(open(os.path.join(NEW if os.path.exists(os.path.join(NEW, 'tab
 def bad(x): return [bad(y) for y in x] if isinstance(x, list) else x*W
 T = {K: {t: {k: bad(v) for k, v in r.items()} for t, r in d.items() if isinstance(r, dict)} for K, d in T.items()}
 cc, cv, vv, one, none = {}, {}, {}, {}, {}
-for f in ('links_counts', 'links_digits'):
-    for l in open(os.path.join(HERE, 'ladder', f)):
-        t = l.split()
-        if t[0] == 'C': cc[int(t[1]), int(t[2])] = float(t[3])*G0*W; cv[int(t[1]), int(t[2])] = float(t[4])*G0*W
-        elif t[0] == 'V': vv[int(t[1]), int(t[2])] = float(t[3])*G0*W
-        elif t[0] == 'U1': one[int(t[1])] = float(t[2])*G0*W
-        else: none[int(t[1])] = float(t[2])*G0*W
-# every combination of lengths that can occur must have an entry: j counts give at most 2j-1 new counts and 2j+1 new digits, m digits at most 2m-1 and 2m-1
-for n in range(8, 17):
-    for j in range((n+2)//2, min(n, 15)+1): assert (n, j) in cc and cc[n, j] > 0 or j > 15, ('counts', n, j)
-    for j in range(n//2, n): assert cv.get((n, j), 0.) > 0, ('digits', n, j)
+for k, x in ladder_tables.read().items():                           # stops if a link is missing
+    if k[0] in ('U1', 'U2'): (one if k[0] == 'U1' else none)[k[1]] = x*G0*W
+    else: {'counts': cc, 'digits': cv, 'from digits': vv}[k[0]][k[1], k[2]] = x*G0*W
 INS = {int(k): v for k, v in json.load(open(os.path.join(ONE, 'insertions.json'))).items()}
 few = lambda m, i: min(1., W*sum(INS[m][:i+1])) if i >= 0 else 0.
 NONE_C = lambda gaps: cc[min(gaps, 13)+1, min(gaps, 13)+2]                          # given counts: chance of no insertion in so many gaps, worst word (n outputs, n+1 counts, n-1 gaps)

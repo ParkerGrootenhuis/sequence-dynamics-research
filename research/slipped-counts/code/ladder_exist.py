@@ -4,15 +4,13 @@ Reads ../data/ladder: exist.json (ladder_sums.py, steady_check.cpp, steady_long.
 Unknowns are a_n (words of n counts) and b_n (n digits), n = 10..16. Written for this repository."""
 import json,os,sys
 import numpy as np
+import ladder_tables
 DATA=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','ladder');rd=lambda f:open(os.path.join(DATA,f))
 P,F=json.load(rd('exist.json')),json.load(rd('feed.json'))
 g,q,h,U1,U2={},{},{},{},{}
-for f in('links_counts','links_digits'):
-    for l in rd(f):
-        t=l.split()
-        if t[0]=='C':g.setdefault(int(t[1]),{})[int(t[2])]=float(t[3]);q.setdefault(int(t[1]),{})[int(t[2])]=float(t[4])
-        elif t[0]=='V':h.setdefault(int(t[1]),{})[int(t[2])]=float(t[3])
-        else:(U1 if t[0]=='U1' else U2)[int(t[1])]=float(t[2])
+for k,x in ladder_tables.read().items():               # stops if a link is missing
+    if k[0] in('U1','U2'):(U1 if k[0]=='U1' else U2)[k[1]]=x
+    else:{'counts':g,'digits':q,'from digits':h}[k[0]].setdefault(k[1],{})[k[2]]=x
 GROWTH=1.265410303807134;FIRST,TOP=10,16;S=TOP-FIRST+1
 OWN=2e-12                                   # |T(X0)-X0| on words of 15 letters
 s=P['state15'];assert sum(s['change'])+250*sum(s['stationary'])+s['terms']*5.5e-20*10+1e-13<OWN       # the 250: PROVEN_DIGITS.md, "The computed state, made exact"

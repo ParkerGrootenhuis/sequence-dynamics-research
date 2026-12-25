@@ -18,7 +18,7 @@
 | | Point | Repair |
 |---|---|---|
 | 1 | At lengths 4 to 6 one bound "value + slope·error" was meant for all columns, but the program skipped columns with a smaller value without looking at their slopes | Every column now keeps its own bound; tables 4 to 6 rebuilt |
-| 2 | Four small entries were missing from the worst-word links and were read as "impossible": 15 and 16 counts from 8 and 9 counts, 15 and 16 digits from 7 and 8 counts | Links computed again with a higher limit; the closing step now stops if an entry is missing |
+| 2 | Four small entries were missing from the worst-word links and were read as "impossible": 15 and 16 counts from 8 and 9 counts, 15 and 16 digits from 7 and 8 counts | Links computed again with a higher limit; all closing programs now stop if an entry is missing, tested for each of the 249 entries |
 | 3 | Part 4 did not list its inequalities. It did not say that chances under the unknown state differ from the known ones, nor that X₀ is not steady at 16 letters. One inequality, for whole outputs of 14 to 16 letters, was not justified | Inequalities written out; the unjustified one deleted, the proof does not need it |
 | 4 | "Possible words" was never defined, and in the ordinary meaning the argument would be wrong | [Defined](PROVEN_DIGITS.md#possible-words), with an exact rule found in the review |
 | 5 | Two printed norms were too small: 0.190 and 0.298 instead of 0.195 and 0.304 | Corrected |
@@ -29,6 +29,8 @@
 The cosmetic points: three bounds printed rounded down, one number printed in two versions, and a missing explanation in a table of SLIP_LIMIT.md that no proof uses.
 
 **While repairing point 1** it turned out that the bounds came from linear programs with several best solutions, all valid, whose slopes differ from computer to computer. The first repair therefore lost the 15% margin on one computer and kept it on another. Several bounds per column, taken at different errors, remove this dependence.
+
+**A gap in the repair of point 2**, found by ChatGPT in the pull request: the first version of the safeguard did not notice when a link from a word of digits was removed. No such link was missing. The check now covers all links, for all three closing programs.
 
 ## A shorter ending
 

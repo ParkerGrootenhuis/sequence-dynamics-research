@@ -77,6 +77,7 @@ The averages C, V, λ are not known, only close to the stored numbers. [code/lad
 
 - [code/steady_long.cpp](code/steady_long.cpp), which computes the accurate shares, agrees with the older [slip_limit.py](code/slip_limit.py) at 8 places to 15 digits.
 - [code/ladder_test.py](code/ladder_test.py) compares the two programs that split a step into pieces, and a plain enumeration, word by word. They agree, and the pieces add up to 1. This test matters: before it existed, some contributions were missed between the two programs and the ladder seemed to close too easily.
+- [code/ladder_tables.py](code/ladder_tables.py) reads the links and stops if one that can occur is missing. `python3 ladder_tables.py test` removes each in turn.
 
 ## What is still open
 
