@@ -1,0 +1,7 @@
+# SLS14 experimental protocol
+
+Question: can the previously supplied signed-shift law and its multiplicity space be recovered from the generated lattice and descriptive reciprocity?
+
+Before running, use raw integral lattice coordinates, without constructing the old hyperbolic/Clifford coordinates. Every central sign extension of an elementary binary additive group has a quadratic square map. Impose reversible shortest descriptions (each shortest label lifts to an involution); find the full kernel of evaluation of all degree-at-most-two Boolean forms with no constant term on the shortest lines. Compare the kernel with the norm/2 form only after solving. Save independent row witnesses; compute ranks for individual shell shapes, combinations, and linear label span. Check two independently generated code coordinate models. Predict a 1-dimensional square-law kernel; absence of that result is a negative outcome.
+
+Use the frame from SLS13 and parity of geometric inner products to determine the character counts BEFORE constructing a spin module or choosing its multiplicity. Test a standard and randomly recovered cross. Verify the monomial/sextet constraints for a minimal multiplicity representation. Derive, if possible, a general argument discriminating the zero square-law branch by covariance under sign gauges plus character balance; state all input assumptions and obstructions. No Monster matrices or character tables are used as computational inputs. Do not infer novelty relative to literature from this experiment.

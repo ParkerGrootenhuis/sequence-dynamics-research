@@ -1,0 +1,9 @@
+# SLS15 protocol: reuse one consistency test across geometry and algebra
+
+Question: can one repeated comparison of composite descriptions replace separate selection rules?
+
+1. Before filtering by evenness, unimodularity or rootlessness, build the five native lattice lifts already obtained in SLS09: binary Hamming/Golay neighbors, ternary tetracode/Golay, quaternary hexacode. Use the same shortest-pair sum-description operation as SLS13; for each nontrivial recovered cross, calculate its residue span, feasible signed square laws, and the multiplicities of geometric odd-on-w characters. No requirement that the cross have full rank or a particular number of lines. Test SLS14 zero-order balance with all sign gauges, allowing any quadratic square law (including degenerate forms). Require a nonvacuous reciprocal triple for at least one recovered cross and compare all eligible characters on each recovered cross; record separately if universal versus existential cross selection changes the answer. If a maximal-rank or chosen-frame variant is needed, mark it as added. Predict that Hamming fails; no prior prediction for other companions. Do not add a rejection criterion after running without disclosing it.
+
+2. Seek one algebraic composition/comparison recursion, using closed network counts, that expresses both collision freedom and scalar reciprocity. In particular, test whether uniformly generated diagrams can narrow an unknown parameter system WITHOUT preselecting the special contractions of SLS13. Degree must be increased recursively until the remaining ambiguity is characterized; target comparison only afterwards. State what primitives still differ and why this is not an autonomous rule if it needs them.
+
+All finite tests exact. Preserve prior artifacts. No claim of literature priority.

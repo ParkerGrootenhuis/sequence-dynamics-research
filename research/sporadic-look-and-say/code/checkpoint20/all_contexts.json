@@ -1,0 +1,231 @@
+{
+  "hyperbolic_X": [
+    1,
+    2,
+    7,
+    9,
+    21,
+    42
+  ],
+  "hyperbolic_Y": [
+    128,
+    64,
+    640,
+    320,
+    2518,
+    1961
+  ],
+  "rows": [
+    {
+      "probes": 0,
+      "plateau": [
+        [
+          6,
+          0
+        ]
+      ],
+      "signatures": 1,
+      "collisions": 71253,
+      "count": 1944,
+      "witness": [
+        "0x7",
+        "0x9",
+        "0x16",
+        "0x2b",
+        "0xeff",
+        "0x996"
+      ]
+    },
+    {
+      "probes": 6,
+      "plateau": [],
+      "signatures": 57,
+      "collisions": 1266,
+      "count": 10206,
+      "witness": [
+        "0x2",
+        "0x7",
+        "0x9",
+        "0x14",
+        "0x2a",
+        "0x956"
+      ]
+    },
+    {
+      "probes": 6,
+      "plateau": [
+        [
+          6,
+          5
+        ]
+      ],
+      "signatures": 54,
+      "collisions": 1458,
+      "count": 25515,
+      "witness": [
+        "0x6",
+        "0x9",
+        "0x14",
+        "0x2a",
+        "0xbd6",
+        "0x40"
+      ]
+    },
+    {
+      "probes": 9,
+      "plateau": [],
+      "signatures": 234,
+      "collisions": 252,
+      "count": 30240,
+      "witness": [
+        "0x9",
+        "0x14",
+        "0x2a",
+        "0x956",
+        "0x40",
+        "0x280"
+      ]
+    },
+    {
+      "probes": 12,
+      "plateau": [],
+      "signatures": 291,
+      "collisions": 87,
+      "count": 34020,
+      "witness": [
+        "0x7",
+        "0x9",
+        "0x14",
+        "0x2a",
+        "0x956",
+        "0x40"
+      ]
+    },
+    {
+      "probes": 12,
+      "plateau": [
+        [
+          6,
+          5
+        ]
+      ],
+      "signatures": 186,
+      "collisions": 219,
+      "count": 17010,
+      "witness": [
+        "0x9",
+        "0x14",
+        "0x2b",
+        "0xeff",
+        "0x40",
+        "0x280"
+      ]
+    },
+    {
+      "probes": 18,
+      "plateau": [],
+      "signatures": 63,
+      "collisions": 1260,
+      "count": 567,
+      "witness": [
+        "0x1",
+        "0x2",
+        "0x7",
+        "0x9",
+        "0x15",
+        "0x2a"
+      ]
+    },
+    {
+      "probes": 18,
+      "plateau": [],
+      "signatures": 162,
+      "collisions": 324,
+      "count": 8505,
+      "witness": [
+        "0x2",
+        "0x7",
+        "0x9",
+        "0x15",
+        "0x2a",
+        "0x80"
+      ]
+    },
+    {
+      "probes": 18,
+      "plateau": [],
+      "signatures": 183,
+      "collisions": 240,
+      "count": 13608,
+      "witness": [
+        "0x6",
+        "0x9",
+        "0x15",
+        "0x2a",
+        "0x200",
+        "0x40"
+      ]
+    },
+    {
+      "probes": 21,
+      "plateau": [],
+      "signatures": 357,
+      "collisions": 21,
+      "count": 7776,
+      "witness": [
+        "0x8",
+        "0x14",
+        "0x2a",
+        "0x816",
+        "0x40",
+        "0x280"
+      ]
+    },
+    {
+      "probes": 30,
+      "plateau": [
+        [
+          6,
+          5
+        ]
+      ],
+      "signatures": 348,
+      "collisions": 30,
+      "count": 1701,
+      "witness": [
+        "0x2",
+        "0x8",
+        "0x14",
+        "0x2a",
+        "0x816",
+        "0x280"
+      ]
+    },
+    {
+      "probes": 36,
+      "plateau": [],
+      "signatures": 207,
+      "collisions": 171,
+      "count": 378,
+      "witness": [
+        "0x8",
+        "0x16",
+        "0x28",
+        "0x816",
+        "0xe3f",
+        "0x280"
+      ]
+    }
+  ],
+  "success_examples": [],
+  "projection_counts": {
+    "0": 1,
+    "1": 63,
+    "2": 1302,
+    "3": 11160,
+    "4": 41664,
+    "5": 64512,
+    "6": 32768
+  },
+  "first_collision_count": 1701
+}

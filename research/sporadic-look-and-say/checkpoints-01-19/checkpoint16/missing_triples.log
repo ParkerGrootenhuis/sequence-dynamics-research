@@ -1,0 +1,9 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+five frames: no old triples, minimum one extra binary label direction, same closure

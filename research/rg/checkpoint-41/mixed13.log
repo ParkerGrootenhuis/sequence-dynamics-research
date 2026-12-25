@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/mnt/data/rg41/mixed.py", line 63, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "/mnt/data/rg41/mixed.py", line 60, in run
+    visit(tuple(w),((),tuple(ne)),0,[])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rg41/mixed.py", line 59, in visit
+    for z,c in step(v,ctx,stats):visit(z,c,t+1,trace+[v])
+                                 ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rg41/mixed.py", line 59, in visit
+    for z,c in step(v,ctx,stats):visit(z,c,t+1,trace+[v])
+                                 ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rg41/mixed.py", line 59, in visit
+    for z,c in step(v,ctx,stats):visit(z,c,t+1,trace+[v])
+                                 ~~~~~^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 6 more times]
+  File "/mnt/data/rg41/mixed.py", line 28, in visit
+    assert all(not any(b[:-1]) or b[-1]>=7 for s,b in v)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

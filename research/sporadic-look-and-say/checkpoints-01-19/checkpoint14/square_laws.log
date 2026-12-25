@@ -1,0 +1,10 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+raw basis determinant 68719476736 labels 98280 linear rank 24 quadratic unknowns 300
+shape ranks by max absolute coordinate [(2, 275), (3, 276), (4, 78)]
+combined shapes 2 3 rank 299
+combined shapes 2 4 rank 275
+combined shapes 3 4 rank 288
+full evaluation rank 299 nullity 1 unique nonzero square map = norm/2 0x8821042028000340293fda17827d78d980ab9078981b8c02a58024f8011d400400000800000 polar rank 24
+saved independent reversible-description certificate 299 rows; all deletions lower rank

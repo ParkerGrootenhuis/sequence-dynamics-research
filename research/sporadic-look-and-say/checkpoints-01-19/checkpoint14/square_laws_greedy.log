@@ -1,0 +1,11 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+raw basis determinant 68719476736 labels 98280 linear rank 24 quadratic unknowns 300
+shape ranks by max absolute coordinate [(2, 275), (3, 276), (4, 78)]
+combined shapes 2 3 rank 299
+combined shapes 2 4 rank 275
+combined shapes 3 4 rank 288
+full evaluation rank 299 nullity 1 unique nonzero square map = norm/2 0x5020240ca88c0c083344801a60f01afe54a714463a1d2882e89026d401ac600400000800000 polar rank 24
+saved independent reversible-description certificate 299 rows; all deletions lower rank

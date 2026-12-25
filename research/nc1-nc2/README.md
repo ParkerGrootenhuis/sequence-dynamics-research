@@ -11,7 +11,8 @@ Closed reproductive grammars and exact growth polynomials for the neighbour-coun
 | [code/](code/) | The checkers and derivation programs from both archives, unmodified (table below) |
 | [data/](data/) | Certificates, saved factor lists, recurrence polynomials, expected outputs |
 | [nc2-reductions/NC2.md](nc2-reductions/NC2.md) | Six later reports on smaller NC2 population models |
-| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive) (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
+| [nc2-reductions/working/](nc2-reductions/working/) | Programs, logs and small data behind those reports; not run by CI |
+| [NC1_NC2_irreducible_growth_polynomials_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/nc1-nc2/NC1_NC2_irreducible_growth_polynomials_handoff.zip) | Original grammar and certificates (archive, [kept in the git history](../../archive/README.md)) |
 
 ## The proof chain and its checks
 
@@ -46,4 +47,4 @@ The grammar graphs (3 MB and 5 MB) and the Berlekamp–Massey inputs and outputs
 | `refine.py` | Unique-root certificate for the refined intervals |
 | `cuts.py`, `census.py`, `root_cert.py` | Discovery: certificate search and Perron-vector construction. Not needed to check the result |
 
-Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, [kept in the git history](../../archive/README.md). [Back to the research index](../README.md)

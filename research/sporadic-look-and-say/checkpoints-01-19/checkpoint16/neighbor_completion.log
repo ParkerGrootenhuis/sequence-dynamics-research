@@ -1,0 +1,8 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+length-free discovery n 8 Construction-A basis determinant 16 quotient reps 16 all singular nonzero classes by residue weight {0: 7, 4: 112, 8: 16}
+all rank8 neighbors exact: (root lines,cross classes,reversibility rank) {(120, 135, 36): 135} crosses checked 18225 all fail sign balance (requires 1 vs divisor2)
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+length-free discovery n 24 Construction-A basis determinant 4096 quotient reps 4096 all singular nonzero classes by residue weight {0: 2047, 8: 1554432, 12: 5275648, 16: 1554432, 24: 4096}
+excluded via retained roots 8386559 remaining possible classes 4096
+direct shell sizes 98304 1104 97152
+only retained orbit: even neighbor representative [-3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] basis determinant 68719476736 exact equality to prior generated Leech lattice; shortest shell 196560

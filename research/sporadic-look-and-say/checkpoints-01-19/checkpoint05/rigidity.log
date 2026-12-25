@@ -1,0 +1,16 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+pair characters 276 surviving off-diagonal on the frame-line stabilizer [(0, 1)]
+sextet stabilizes alpha line; moves orthogonal beta to complement [(2, -4), (3, -4)]
+diagonal projector mapped to support [(0, 1), (1, -1), (2, -1), (3, -1)]
+sextet shape transitions [((((0, 16), (2, 8)), ((0, 16), (2, 8))), 47040), ((((0, 16), (2, 8)), ((0, 22), (4, 2))), 960), ((((0, 16), (2, 8)), ((1, 23), (3, 1))), 49152), ((((0, 22), (4, 2)), ((0, 16), (2, 8))), 960), ((((0, 22), (4, 2)), ((0, 22), (4, 2))), 144), ((((1, 23), (3, 1)), ((0, 16), (2, 8))), 49152), ((((1, 23), (3, 1)), ((1, 23), (3, 1))), 49152)]
+even line square coefficients {r: 0, s: 1}
+even cubic coefficient constraints rank 6 of 6
+unit and primitive-spectrum parameter candidates
+  ('1', '1/8', '-1/8', '-3/16') eigenvalues ('0', '1/16', '1/16', '1/2')
+  ('1', '1/8', '-1/8', '1/4') eigenvalues ('0', '1/16', '1/2', '1/16')
+  ('1', '1/8', '1/8', '-1/4') eigenvalues ('1/16', '0', '1/16', '1/2')
+  ('1', '1/8', '1/8', '3/16') eigenvalues ('1/16', '0', '1/2', '1/16')
+fusion survivors (global E-sign gauge) [('1', '1/8', '-1/8', '1/4'), ('1', '1/8', '1/8', '-1/4')]
+all assertions passed

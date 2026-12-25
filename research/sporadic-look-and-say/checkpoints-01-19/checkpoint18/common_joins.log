@@ -1,0 +1,3 @@
+n,d 7 3 tag closure counts by round [(1, 0), (1, 7), (8, 7), (8, 8)] old deletion cover Counter({((1, 1), (2, 3)): 7}) new deletion cover Counter({((1, 8),): 8})
+n,d 15 3 tag closure counts by round [(1, 0), (1, 35), (386, 35), (386, 918), (1024, 918), (1024, 1024)] old deletion cover Counter({((1, 1), (2, 7)): 15}) new deletion cover Counter({((1, 16),): 16})
+n,d 23 7 tag closure counts by round [(1, 0), (1, 253), (1795, 253), (1795, 2047), (2048, 2047), (2048, 2048)] old deletion cover Counter({((1, 254), (2, 770)): 23}) new deletion cover Counter({((1, 2048),): 24})

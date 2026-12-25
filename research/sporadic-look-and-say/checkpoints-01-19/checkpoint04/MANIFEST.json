@@ -1,0 +1,50 @@
+{
+  "CHECKPOINT_04.md": {
+    "bytes": 23671,
+    "sha256": "ecfd2ed026b3c5b3050b88e7e23a9d514139fc4cddfa44516a776da00c7c5524"
+  },
+  "START_HERE.md": {
+    "bytes": 893,
+    "sha256": "54df526ac7787ed841db03bd57a1d5962d99bb1aa2845b63e4c0b5b9cc65954e"
+  },
+  "algebra.py": {
+    "bytes": 6753,
+    "sha256": "25708d670f810dffaab4f84de9ed1d99bcafd899988a9cbdfeebac8ea01acce9"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "extraspecial.py": {
+    "bytes": 3725,
+    "sha256": "c0e8f896940f947fb590159fafe9e9a970d9021a1224b0c35d67fa494d20e7d7"
+  },
+  "lattice_rewrite.py": {
+    "bytes": 3840,
+    "sha256": "03ab1c72501cff81bb45958ddde67eafdcb698af92f81339d5c8ad5d8bee4a5b"
+  },
+  "lifts.py": {
+    "bytes": 3474,
+    "sha256": "4d31254f236dcafd83d1a478a54bc8cda88808f1d3944cf45dfca4eaefc74e3c"
+  },
+  "mixing.log": {
+    "bytes": 1666,
+    "sha256": "c05ed9c242641da69eea1160ae6aebe9d5d1aad934ebcc995bdb02c42a6454c5"
+  },
+  "mixing.py": {
+    "bytes": 13009,
+    "sha256": "cf9d67861092d0d51023b70956710c40f74938ee458a99e68edecf817ce9469a"
+  },
+  "seed37.log": {
+    "bytes": 1058,
+    "sha256": "442b5be697769b68abb3815239e87c3430777614205d8381fe76b93abaacdbb9"
+  },
+  "seed37.py": {
+    "bytes": 3615,
+    "sha256": "53d99a6884979ba5fed27687f8e273b392d47da3e844b8ab9ac2194dc671461f"
+  },
+  "small_seed.py": {
+    "bytes": 3223,
+    "sha256": "68217ab56392e39edbbe4bf4975adc68a271c76ea5e68b4183e93d065e58c50b"
+  }
+}

@@ -1,0 +1,14 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+sum of raw outer products 131040 times identity; symmetric description dimension 300
+cross 0x1 even character multiplicities {0: 1288, 64: 759, 552: 1} odd relative-to-frame multiplicities {24: 2048} balance m 24 commuting extension minimum per negative character 4096
+cross 0x26a96c even character multiplicities {0: 1288, 64: 759, 552: 1} odd relative-to-frame multiplicities {24: 2048} balance m 24 commuting extension minimum per negative character 4096
+cross 0x168660 even character multiplicities {0: 1288, 64: 759, 552: 1} odd relative-to-frame multiplicities {24: 2048} balance m 24 commuting extension minimum per negative character 4096
+cross 0xd14c31 even character multiplicities {0: 1288, 64: 759, 552: 1} odd relative-to-frame multiplicities {24: 2048} balance m 24 commuting extension minimum per negative character 4096
+cross 0xcf2d72 even character multiplicities {0: 1288, 64: 759, 552: 1} odd relative-to-frame multiplicities {24: 2048} balance m 24 commuting extension minimum per negative character 4096
+forced spin multiplicity 24 irreducible size 4096 negative sector 98304 total rank 196884
+even sign-code character classes: zero 1, pair 276, tetrad 1771
+odd sign-code characters: singleton 24, triple 2024; all distinct
+even tetrad signs 2048 conjugates all verified monomial in code stabilizer; 24 restricted coordinate characters distinct

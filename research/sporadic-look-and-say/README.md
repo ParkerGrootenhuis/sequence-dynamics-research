@@ -10,7 +10,8 @@
 
 | Report | Question or result | Source |
 |---|---|---|
-| [20](CHECKPOINT_20.md) | Commuting contexts and linear completeness | [Working handoff on GitHub Releases](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/Sporadic_Look_and_Say_Working_Handoff_20.zip) |
+| [1–19](checkpoints-01-19/) | The earlier checkpoints, as they were | Beside each report |
+| [20](CHECKPOINT_20.md) | Commuting contexts and linear completeness | [Programs and logs](code/checkpoint20/) |
 | [21](CHECKPOINT_21.md) | What pooled observations lose in the K12 lattice | [Collisions and symmetry bounds](code/checkpoint21/) |
 | [22](CHECKPOINT_22.md) | Six explicit rational linear actions | [Constructor and checks](code/checkpoint22/) |
 | [23](CHECKPOINT_23.md) | Recover coefficients and the exchange from products | [Recursive constructor](code/checkpoint23/) |
@@ -41,10 +42,10 @@ bash code/reproduce.sh linear
 
 - **geometry** runs checkpoints 24–28. It generates the plane and diagram, verifies the extraction and counter results, then builds both direct presentations before checking the 720 orderings. Look for `checkpoint28/monster.json`, `scores.json` and `search.json` in the output directory under checkpoint 28.
 - **linear** runs checkpoints 22 and 23. It also assembles the [portable implementation](code/checkpoint23/portable/README.md) under `checkpoint23/portable/` using the shared sources and [pinned requirements](code/requirements.txt).
-- **history** runs checkpoint 21, the historical comparison from 22 and the independent cyclic-coordinate control from 23. These use older programs and data from the checkpoint 20 working handoff linked above. Download that ZIP outside the checkout, then supply its absolute path.
+- **history** runs checkpoint 21, the historical comparison from 22 and the independent cyclic-coordinate control from 23. These use older programs and data from [checkpoints 1–19](checkpoints-01-19/) and [20](code/checkpoint20/).
 
 ```sh
-HANDOFF20="$HOME/Downloads/Sporadic_Look_and_Say_Working_Handoff_20.zip" bash code/reproduce.sh history
+bash code/reproduce.sh history
 ```
 
 Historical source byte counts refer to the measured snapshots. Two constructor files (22 and portable 23) omit a final blank line from the original snapshots. The checkpoint 27 and 28 benchmarks measure their own construction programs. Rendering, packaging, verification and proof text are excluded. See [claim labels](../../CONVENTIONS.md) and the [research index](../README.md).

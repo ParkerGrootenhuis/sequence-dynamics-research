@@ -1,0 +1,62 @@
+{
+  "CHECKPOINT_13.md": {
+    "bytes": 25331,
+    "sha256": "fa02720f92a3ade6364e6f920f1427b431836e35fb49c34741a519f063151905"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1058,
+    "sha256": "adc61b2847d270f15b8659e970863b27d678e32510a5db29c5ff0fbd13d286ab"
+  },
+  "START_HERE.md": {
+    "bytes": 1702,
+    "sha256": "838e85cc682e2f5c4aa468aec340b9974ae8610fa95103df814b0db2d572ae45"
+  },
+  "contraction_search.log": {
+    "bytes": 1302,
+    "sha256": "07590c6ca6a1a92c39be561efead6e2085477737d03c1d526aef7972db54f692"
+  },
+  "contraction_search.py": {
+    "bytes": 4648,
+    "sha256": "18bc87d0e5684d98c794eebdb65b2c2a7d627b439bbaac751f7556ea08f23812"
+  },
+  "contraction_search_greedy.log": {
+    "bytes": 1333,
+    "sha256": "03b3f8d78cf214547667ea576b8edf5a0ea8aa6af39671723d03c795d03372d6"
+  },
+  "frame_from_description.log": {
+    "bytes": 1907,
+    "sha256": "16de87cb00b4d4ed554291d15de0f95b9c2592ffb9f5a89357b91f90d66f72b8"
+  },
+  "frame_from_description.py": {
+    "bytes": 2761,
+    "sha256": "f371197ab9a75a0d3a355424676d219f409313ec9f981de071e7f430019f582f"
+  },
+  "frame_from_description_greedy.log": {
+    "bytes": 1940,
+    "sha256": "3666dd5ed5ea0e4da161cf6381823e17d2b8a520f0c11b1ecb6f05408110d24e"
+  },
+  "moment_reciprocity.log": {
+    "bytes": 1851,
+    "sha256": "538735c51e227e8ebf70be48ed99f35b65b5414a9937ec3d572684636fccb4f8"
+  },
+  "moment_reciprocity.py": {
+    "bytes": 5599,
+    "sha256": "5d6af93266cf0b5c263ed8911fb942de2e82c69cc03d4aaed3bf0bd7a845c595"
+  },
+  "moment_reciprocity_greedy.log": {
+    "bytes": 1882,
+    "sha256": "3624ef74d5e8629ce7024f3a1e232f643ce5e6ccfd6301061247de7f5eda7f81"
+  },
+  "whole_characters.log": {
+    "bytes": 1809,
+    "sha256": "a3a231c6eef7d23676903b93dfe0118953083084d28a2e2a6be1c89a658e26f7"
+  },
+  "whole_characters.py": {
+    "bytes": 6223,
+    "sha256": "90f3ff39bc2631c1c2c38af10460704614c779d955f4d5dea6681a1fc53b4be1"
+  },
+  "whole_characters_greedy.log": {
+    "bytes": 1840,
+    "sha256": "a29cb586e7357fc63a2a007715cef99aca5c0a8894c2fbd4e83219f29d8bfe80"
+  }
+}

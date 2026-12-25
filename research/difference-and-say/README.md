@@ -10,7 +10,7 @@ Global growth proof covering the XOR dynamics and periodic boundary signals. **S
 | [code/](code/) | Core, factorisation and global-bound checkers, unmodified from the archives (tables above and below) |
 | [data/](data/) | Core certificates, recurrence inputs, saved factor lists, expected outputs; `data/global/` holds the global-bound certificates and archived logs |
 | [reports/](reports/) | The earlier handoff reports whose theorems the global proof uses |
-| [Difference_and_say_GLOBAL_degree489_proof.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/Difference_and_say_GLOBAL_degree489_proof.zip) | Proof and certificates (archive) (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
+| [Difference_and_say_GLOBAL_degree489_proof.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/difference-and-say/Difference_and_say_GLOBAL_degree489_proof.zip) | Proof and certificates (archive, [kept in the git history](../../archive/README.md)) |
 
 ## What can be checked from the tree
 
@@ -58,4 +58,4 @@ Each verifier must exit cleanly and print exactly its archived log. The check al
 
 `data/core_verification.txt` is the archive's `verification.txt` for the core level, renamed to sit beside `factor_verification.txt`.
 
-Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, [kept in the git history](../../archive/README.md). [Back to the research index](../README.md)

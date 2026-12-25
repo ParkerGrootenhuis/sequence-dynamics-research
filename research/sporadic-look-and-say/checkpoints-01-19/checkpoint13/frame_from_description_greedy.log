@@ -1,0 +1,18 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+integral lattice basis determinant 68719476736 hyperbolic pairs [('0x1', '0x800001'), ('0x3', '0x1000'), ('0x6', '0x3001'), ('0xf', '0x400'), ('0x1e', '0x21400'), ('0x2d', '0x1342b'), ('0x78', '0xb102a'), ('0xed', '0x742d'), ('0x1b5', '0x2a5444'), ('0x2e3', '0x196460'), ('0x88f', '0x77048'), ('0x8bed', '0x7f8bd2')]
+seed 0 sum residue 0x363c7c ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 1 sum residue 0xcdc4d1 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 2 sum residue 0xa8319d ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 3 sum residue 0x971441 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 4 sum residue 0xf3b4de ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 5 sum residue 0xc37bd ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 6 sum residue 0x7a75bb ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 7 sum residue 0xc92012 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 8 sum residue 0xfcc9de ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 9 sum residue 0x742441 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 10 sum residue 0xada0a3 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+seed 11 sum residue 0xbe2bc3 ordered decompositions 46 orthogonal lines 24 short frame lines 552 span rank 12
+independent recovered crosses 12 decomposition counts {46: 12}

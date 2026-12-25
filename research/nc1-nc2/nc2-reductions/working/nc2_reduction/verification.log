@@ -1,0 +1,10 @@
+backward_graph.json
+VERIFIED 4211 ordered rows 8753 adjacency pairs
+VERIFIED populations 0..200, exact words 0..24
+population quotient [85, 1765, 2980, 3443, 3640, 3757, 3853, 3934, 4008, 4063, 4081, 4086, 4088, 4090, 4091, 4092, 4093, 4093]
+ordered word quotient [3494, 3683, 3817, 3920, 3988, 4048, 4104, 4146, 4175, 4201, 4211, 4211]
+maximal_graph.json
+VERIFIED 4190 ordered rows 8833 adjacency pairs
+VERIFIED populations 0..200, exact words 0..24
+population quotient [60, 1235, 2345, 2856, 3184, 3407, 3605, 3772, 3899, 3969, 3999, 4013, 4019, 4023, 4027, 4029, 4031, 4031]
+ordered word quotient [2800, 3103, 3337, 3541, 3701, 3856, 3984, 4072, 4124, 4158, 4176, 4181, 4184, 4186, 4188, 4189, 4190, 4190]

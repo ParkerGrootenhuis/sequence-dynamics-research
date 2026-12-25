@@ -1,0 +1,4 @@
+#include <bits/stdc++.h>
+#include <gmpxx.h>
+using namespace std;
+int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m,d;cin>>n>>m>>d;vector<vector<pair<int,unsigned long>>>A(n),AT(n);for(int e=0;e<m;e++){int i,j;unsigned long a;cin>>i>>j>>a;A[i].push_back({j,a});AT[j].push_back({i,a});}vector<mpz_class>q(d+1),s(n),w(n);for(auto &a:q)cin>>a;for(auto &a:s)cin>>a;for(auto &a:w)cin>>a;for(int dir=0;dir<2;dir++){auto &M=dir?AT:A;auto &base=dir?s:w;vector<mpz_class>v(n),u(n);for(int i=0;i<n;i++)v[i]=q[0]*base[i];for(int t=1;t<=d;t++){for(int i=0;i<n;i++){u[i]=q[t]*base[i];for(auto [j,a]:M[i])mpz_addmul_ui(u[i].get_mpz_t(),v[j].get_mpz_t(),a);}swap(v,u);}int nonzero=0;for(auto &x:v)nonzero+=x!=0;cout<<(dir?"sQ(A)":"Q(A)w")<<" nonzero coordinates "<<nonzero<<'\n';if(nonzero){for(int i=0;i<n;i++)if(v[i]!=0){cout<<i<<' '<<v[i]<<'\n';break;}}}}

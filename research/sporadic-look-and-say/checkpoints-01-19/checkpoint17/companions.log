@@ -1,0 +1,4 @@
+companion (2, 3, 7) rank 8 Counter({(8, 7, ((1, 1, 6),)): 135})
+companion (3, 3, 4) rank 4 Counter({(2, 2, ((1, 1, 1),)): 6})
+companion (3, 5, 11) rank 12 Counter({(4, 4, ()): 990, (12, 11, ()): 1})
+companion (4, 3, 5) rank 12 Counter({(6, 6, ((6, 1, 5),)): 1701})

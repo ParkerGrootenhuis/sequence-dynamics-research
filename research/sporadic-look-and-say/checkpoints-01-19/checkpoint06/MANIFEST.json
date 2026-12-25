@@ -1,0 +1,62 @@
+{
+  "CHECKPOINT_06.md": {
+    "bytes": 28395,
+    "sha256": "e46f589e02355099ed4b07bc0cefd39210fae1a8c8b4246e0af924b1f15f7c81"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1382,
+    "sha256": "7bf79ed78ba0cc0503f5794b84a588eea13a9cf14b1bdb021b089f0e87211730"
+  },
+  "START_HERE.md": {
+    "bytes": 959,
+    "sha256": "c00d32c0de8cb2c758bd58a3986143d328a797e57304b0d042213abbe3fcb198"
+  },
+  "delta.log": {
+    "bytes": 333,
+    "sha256": "7378a9dc08c1721ae3cfded25214a723bf5489f933c01b1dc80dbbcfe044825c"
+  },
+  "delta.py": {
+    "bytes": 3423,
+    "sha256": "3624acd31ada04cc568f108393d7d5d671e52759bb3fff8003fc7988f66189b0"
+  },
+  "delta_orbits.tsv": {
+    "bytes": 12289,
+    "sha256": "ea3dd11dd156120930a41734b6b7f3c162cf94da530219869221af849c1305a9"
+  },
+  "delta_scan.cpp": {
+    "bytes": 2284,
+    "sha256": "63fda9626fd1a868988c252ec2f2896e7c96d0fc2fcde3650799603c0c4cfb83"
+  },
+  "delta_scan.log": {
+    "bytes": 2051,
+    "sha256": "9667ddca84ee10d487adc55684521291dfe49716dc2babdc665119267a4a3993"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "golay_bridge.log": {
+    "bytes": 225,
+    "sha256": "4bda1d1464e1a4c7961e7dbaeb94f959688c6511fa1854326d89ba2f1e46d471"
+  },
+  "golay_bridge.py": {
+    "bytes": 2095,
+    "sha256": "011084cb841af4af581aa9acb62aef4d2e7c0a2485bf4ec45605abd36ac74f9b"
+  },
+  "lattice_family.log": {
+    "bytes": 4189,
+    "sha256": "2cafc644bd13ca9e26284331a53aa64f9886cf1d263ecdc8be1481a09e8d6fcd"
+  },
+  "lattice_family.py": {
+    "bytes": 4975,
+    "sha256": "75915407adba5fa513898cebadbfa906b6da533b6bb889beecf5043b8f72fe7a"
+  },
+  "rank32.log": {
+    "bytes": 677,
+    "sha256": "d515d4bcb345c0d042e6e90b5b1f3646cdcefa0a6bb306bba33160ec100c31e7"
+  },
+  "rank32.py": {
+    "bytes": 9209,
+    "sha256": "abb0663052e9a76d92bb15caaa664a23aa5eb3f627ee6d18cf352b217b8a3718"
+  }
+}

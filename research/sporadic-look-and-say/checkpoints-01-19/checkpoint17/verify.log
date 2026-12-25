@@ -1,0 +1,9 @@
+original degree 1 ideal verified [a - 1]
+original degree 2 ideal verified [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16]
+original degree 3 ideal verified [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16, t - 1]
+original degree 4 ideal verified [a - 1, c - k/8, d + k/4, k**2 - 1, t - 1]
+_greedy degree 1 ideal verified [a - 1]
+_greedy degree 2 ideal verified [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16]
+_greedy degree 3 ideal verified [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16, t - 1]
+_greedy degree 4 ideal verified [a - 1, c - k/8, d + k/4, k**2 - 1, t - 1]
+both seven-equation certificates verified

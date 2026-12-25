@@ -37,6 +37,9 @@ HISTORICAL = (
     "research/PROJECT_INDEX.md",                 # original handoff index (marked historical)
     "research/rg/proof_guides/",                 # one-sided RG checkpoint guides 1-40
     "research/difference-and-say/reports/",      # earlier handoff reports the global proof cites
+    "research/sporadic-look-and-say/checkpoints-01-19/",   # early working checkpoints
+    "research/rg/checkpoint-41/",                # working folders of single checkpoints
+    "research/rg/checkpoint-42/",
 )
 
 

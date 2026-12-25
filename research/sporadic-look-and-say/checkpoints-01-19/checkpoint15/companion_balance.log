@@ -1,0 +1,40 @@
+BRANCH 2 3 7 real rank 8 det 1 minimum norm 16 / 8 shortest lines 120 reversibility rank 36 / 36 nullity 0
+all perpendicular sum residues 135 cross sizes {8: 135}
+frame types: (lines, F-rank, odd-character hist, local law nullity)
+(8, 7, ((1, 64),), 0) : 135
+eligible cross counts 135 local necessary feasibility {'(False, {})': 135}
+all-frame law nullity 0
+global square laws: (7, ((1, 64),)) (False, {})
+required total negative dimensions on locally uniform eligible crosses [128]
+separate full-span refinement: max cross 8 of 8 full crosses 135 full eligible 135 local feasibility {'(False, {})': 135}
+BRANCH 3 3 4 real rank 4 det 1 minimum norm 3 / 3 shortest lines 4 reversibility rank 4 / 10 nullity 6
+all perpendicular sum residues 6 cross sizes {2: 6}
+frame types: (lines, F-rank, odd-character hist, local law nullity)
+(2, 2, ((1, 2),), 5) : 6
+eligible cross counts 6 local necessary feasibility {'(True, {4: 12})': 6}
+all-frame law nullity 0
+global square laws: (2, ((1, 2),)) (False, {})
+required total negative dimensions on locally uniform eligible crosses [4]
+separate full-span refinement: max cross 2 of 4 full crosses 0 full eligible 0 local feasibility {}
+BRANCH 3 5 11 real rank 12 det 1 minimum norm 6 / 3 shortest lines 132 reversibility rank 66 / 78 nullity 12
+all perpendicular sum residues 991 cross sizes {4: 990, 12: 1}
+frame types: (lines, F-rank, odd-character hist, local law nullity)
+(4, 4, ((0, 4), (16, 4)), 12) : 990
+(12, 11, ((0, 1024),), 12) : 1
+eligible cross counts 990 local necessary feasibility {"(False, 'nonuniform/zero')": 990}
+all-frame law nullity 12
+global square laws: (4, ((0, 4), (16, 4))) (False, 'nonuniform/zero')
+required total negative dimensions on locally uniform eligible crosses []
+separate full-span refinement: max cross 12 of 12 full crosses 1 full eligible 0 local feasibility {}
+BRANCH 4 3 5 real rank 12 det 729 minimum norm 8 / 2 shortest lines 378 reversibility rank 77 / 78 nullity 1
+all perpendicular sum residues 1701 cross sizes {6: 1701}
+frame types: (lines, F-rank, odd-character hist, local law nullity)
+(6, 6, ((6, 32),), 1) : 1701
+eligible cross counts 1701 local necessary feasibility {'(True, {12: 1})': 1701}
+all-frame law nullity 1
+global square laws: (6, ((6, 32),)) (True, {12: 1})
+required total negative dimensions on locally uniform eligible crosses [384]
+separate full-span refinement: max cross 6 of 12 full crosses 0 full eligible 0 local feasibility {}
+BRANCH 2 7 23 real rank 24 det 1 minimum norm 32 / 8 shortest lines 98280 reversibility rank 299 / 300 nullity 1
+Leech nonzero polar rank 24 standard/ALL cross class dimension 12, odd count 24; 0 law divisor 4096, q law divisor 1
+separate full-span refinement: cross lines 24 of 24, eligible balance yes (analytic)

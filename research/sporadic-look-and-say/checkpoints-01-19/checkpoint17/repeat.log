@@ -1,0 +1,10 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+extensions 0 labels 4096 states 98580 exchangeable hyperplanes 1 exception rank 11
+extensions 1 labels 8192 states 196884 exchangeable hyperplanes 3 exception rank 11
+extensions 2 labels 16384 states 393492 exchangeable hyperplanes 7 exception rank 11
+extensions 3 labels 32768 states 786708 exchangeable hyperplanes 15 exception rank 11
+extensions 4 labels 65536 states 1573140 exchangeable hyperplanes 31 exception rank 11
+extensions 5 labels 131072 states 3146004 exchangeable hyperplanes 63 exception rank 11

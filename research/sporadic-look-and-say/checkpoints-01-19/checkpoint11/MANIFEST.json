@@ -1,0 +1,26 @@
+{
+  "CHECKPOINT_11.md": {
+    "bytes": 18571,
+    "sha256": "e4f8037261064debc22b9dfdcd90beaf9c15d23b7be6a51bdbb58788ca5f69e8"
+  },
+  "PROTOCOL.md": {
+    "bytes": 663,
+    "sha256": "ad4f0b5dba8480055a1e505c1496c1f478baaf780479830312c14f19e30e2b8b"
+  },
+  "START_HERE.md": {
+    "bytes": 1288,
+    "sha256": "3c0b932d0f5cedd40fe9c2ea045345ca9f7b0e8a30be247950648118c99bc700"
+  },
+  "coarse_exchange.log": {
+    "bytes": 1371,
+    "sha256": "07fb1286e305ef9b8b846e03efd74beffbdd8fbf297352a02dbbc48515c91c1f"
+  },
+  "coarse_exchange.py": {
+    "bytes": 7131,
+    "sha256": "c7bf7d8acdaee42899c023c40b6a5e1a98ab1652de6fee32cb7171c35c5f339b"
+  },
+  "coarse_exchange_greedy.log": {
+    "bytes": 1402,
+    "sha256": "69e434174f31db71015d8d9ab2078c72c3ca5f3f7f2f9c142166e3beef349078"
+  }
+}

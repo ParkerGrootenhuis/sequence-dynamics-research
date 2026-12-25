@@ -36,7 +36,7 @@ Older projects keep their original file names; their README maps the names to co
 
 ## Large files
 
-Do not commit archives or files over about 10 MB. Attach them to a GitHub release and link to the download from the project README. The existing working archives are on the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). The [Publish archives release](.github/workflows/publish-archives.yml) workflow attaches every `.zip` under `research/` to a release with one button; run it before removing a new archive from the tree.
+Do not commit archives or files over about 10 MB. Commit the program and the inputs that produce such a file, and its SHA-256 digest. The original working archives of December 2026 are kept in the git history under the tag `v0.1.0-rg44-nc2` ([how to get them](archive/README.md)). Never delete or move that tag.
 
 ## Growth polynomials
 

@@ -1,0 +1,18 @@
+start 44 1996
+shift 45 method col-sub dim 1982 edges 14415
+shift 46 method col-sub dim 1969 edges 15678
+shift 47 method col-sub dim 1959 edges 15788
+shift 48 method trans-cover-row dim 1948 edges 16407
+shift 49 method col-sub dim 1936 edges 17552
+shift 50 method col-sub dim 1931 edges 17934
+shift 51 method trans-cover-row dim 1924 edges 18885
+shift 52 method col-sub dim 1920 edges 19153
+shift 53 method trans-cover-row dim 1914 edges 20449
+shift 54 method col-sub dim 1910 edges 21399
+shift 55 method row-sub dim 1908 edges 19927
+shift 56 method cover-col dim 1905 edges 20682
+shift 57 method row-sub dim 1903 edges 18501
+shift 58 method row-sub dim 1901 edges 17005
+shift 59 method col-sub dim 1897 edges 18048
+shift 60 method col-sub dim 1894 edges 20218
+shift 61 method col-sub dim 1889 edges 21223

@@ -1,0 +1,5 @@
+initial cuts 4463
+candidate nodes 1827751
+cycles 5 lengths Counter({3: 2, 6: 2, 8: 1}) permanent 280758 transient 1546993
+backward closure cuts 280758 max prefix 23
+all pieces 4190 reachable 4190 words 2800 maxlen 72 total length 59722

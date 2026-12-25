@@ -1,0 +1,8 @@
+explicit projective generators preserved independent QR code; PSL(2,31) order 14880
+explicit affine generators preserved independent RM code; AGL(5,2) order 319979520
+QR quad incidence [(0, 11160), (1, 12400), (2, 7440), (3, 3720), (4, 1240)] shortened size on 16-support [(2, 13888), (4, 20460), (8, 2170)]
+QR: tetrad fibers <32 antipodal lines; all 16-support fibers <32
+RM quad incidence [(1, 34720), (7, 1240)] shortened size on 16-support [(2, 27776), (8, 8680), (32, 62)]
+unique QR norm8 frame -> Aut(lattice) order 975175680
+orthogonal algebra parity centralizer order 4188347653454561280 generated group/normalizer order 12565042960363683840 index 3
+all computational assertions passed

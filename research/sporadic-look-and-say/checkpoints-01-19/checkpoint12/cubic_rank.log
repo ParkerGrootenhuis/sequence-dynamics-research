@@ -1,0 +1,6 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+sextet cubic rank 3 witnesses [('D', 0), ('D+D', 0, 1), ('D+D', 0, 4)] rows [[-60, 12, 4, 12, 12, 4], [-96, -32, 32, 32, 32, 0], [-120, -72, 56, 24, 72, 8]]
+unit-annihilating invariant matrix cubic dimension 1 basis [253/1728, -11/576, 1/288, 11/24, -1/24, 1]
+one incident offdiag-diagonal contraction kills remaining matrix parameter

@@ -1,0 +1,56 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+first determinant-one candidate at trial 20
+zero-codeword indices [19, 5, 13, 11, 23, 7, 21, 0, 16, 6, 4, 9] independent octad distinguished indices [20, 6, 17, 1, 20, 9, 5, 7, 21, 9, 20, 0]
+independent octads ['0x805e09', '0x80bc12', '0x817824', '0x82402f', '0x82f048', '0x84805e', '0x85e090', '0x8900bc', '0x8bc120', '0x900bc1', '0xa01782', '0xc02f04']
+integer basis determinant 68719476736 expected 68719476736
+round 0 generated 24 targets 13
+round 1 generated 204 targets 17
+round 2 generated 440 targets 17
+round 3 generated 922 targets 17
+round 4 generated 2820 targets 17
+round 5 generated 12486 targets 19
+round 6 generated 20004 targets 21
+round 7 generated 22052 targets 23
+round 8 generated 24411 targets 24
+round 9 generated 26536 targets 25
+round 10 generated 28582 targets 25
+round 11 generated 30604 targets 25
+round 12 generated 32714 targets 27
+round 13 generated 34913 targets 29
+round 14 generated 37014 targets 30
+round 15 generated 39150 targets 30
+round 16 generated 41166 targets 31
+round 17 generated 43338 targets 31
+round 18 generated 45349 targets 31
+round 19 generated 47366 targets 31
+round 20 generated 49579 targets 32
+round 21 generated 51668 targets 33
+round 22 generated 53848 targets 33
+round 23 generated 55888 targets 33
+round 24 generated 58065 targets 34
+round 25 generated 60143 targets 35
+round 26 generated 62352 targets 35
+round 27 generated 64369 targets 35
+round 28 generated 66483 targets 35
+round 29 generated 68550 targets 35
+round 30 generated 70644 targets 35
+round 31 generated 72729 targets 36
+round 32 generated 74865 targets 36
+round 33 generated 76865 targets 36
+round 34 generated 78887 targets 36
+round 35 generated 81002 targets 36
+round 36 generated 83371 targets 36
+round 37 generated 85389 targets 36
+round 38 generated 89111 targets 36
+round 39 generated 91236 targets 36
+round 40 generated 93398 targets 36
+round 41 generated 95406 targets 36
+round 42 generated 97445 targets 36
+round 43 generated 99477 targets 36
+round 44 generated 101542 targets 37
+compact certificate steps 447 target depth 11
+verified target seed of size 37 derived in at most 11 rounds; distinct certified points 101542 difference derivations 101518
+entire Leech shell certified by depth 33 or earlier; upper bound only
+minimum exact: 24 via rank lower bound; all assertions passed

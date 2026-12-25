@@ -1,0 +1,58 @@
+{
+  "CHECKPOINT_15.md": {
+    "bytes": 32679,
+    "sha256": "7cb33973877dd326b278ada6e7ec8b814e729013904d074651ac3c11b24f927c"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1812,
+    "sha256": "9858ec918634ccd833b8dcade777cd6ba7b2670bab60a70c1381439e025b3792"
+  },
+  "START_HERE.md": {
+    "bytes": 1661,
+    "sha256": "1b82151a29eb982c2ec71cc3f47f20ff42b26fb3ca6c646dc62fda48b1fe96f6"
+  },
+  "collision_gluing.log": {
+    "bytes": 1471,
+    "sha256": "123c60902a230f409846894b86cf445a9139212116bbc9c1ba121134903d531d"
+  },
+  "collision_gluing.py": {
+    "bytes": 2759,
+    "sha256": "8ec6e8a3f5399116c9fad77043cee545d09d25783bbabcdd7ade70b1d84880fc"
+  },
+  "companion_balance.log": {
+    "bytes": 2756,
+    "sha256": "418a2e178305463bab4537c32aa7f925f7e6d7d246edb935262a0883d0762872"
+  },
+  "companion_balance.py": {
+    "bytes": 10030,
+    "sha256": "e258d18ed4f6854876c673e76c83890a9310ede9735efb3c53c3095bb9468469"
+  },
+  "recursive_cubic.log": {
+    "bytes": 2943,
+    "sha256": "0dfc61074b15d33ef98984153fc4377c172b47183e9ad1ee1a47a03030feae46"
+  },
+  "recursive_cubic.py": {
+    "bytes": 6909,
+    "sha256": "82b022521db4d24a1700ebdb919ba7578bc47edd2421066fde2c82bc8a82b98e"
+  },
+  "recursive_cubic_greedy.log": {
+    "bytes": 2974,
+    "sha256": "2c95137b5e1fda45a35805d619873a4aabac724fe5b5fffc92c7a5222c195e4d"
+  },
+  "recursive_equations.json": {
+    "bytes": 3188,
+    "sha256": "9e715e4d0c06bc5be67845c9b3da15f03ab523732eef318e54ed29591cdb02f5"
+  },
+  "recursive_equations_greedy.json": {
+    "bytes": 3188,
+    "sha256": "9e715e4d0c06bc5be67845c9b3da15f03ab523732eef318e54ed29591cdb02f5"
+  },
+  "verify_recursive_equations.log": {
+    "bytes": 662,
+    "sha256": "fe97a44b729224f2bcd77474ee872f163940f22c52cb36a0534c20125f28855e"
+  },
+  "verify_recursive_equations.py": {
+    "bytes": 1058,
+    "sha256": "6be06012d6d1654ef5b3e84608a0f9033f83176147ed7ce5b6d1061bca655769"
+  }
+}

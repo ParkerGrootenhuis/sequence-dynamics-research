@@ -1,0 +1,62 @@
+{
+  "CHECKPOINT_16.md": {
+    "bytes": 24867,
+    "sha256": "17e3cfa66aa5d9e2f4e1f3609087bce36d339329749678988f15afb114f3b469"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1999,
+    "sha256": "95b48ed703d550949cc7c1cf7d17d51fa1d894bab47143ce81b2aa63a38d5ed2"
+  },
+  "START_HERE.md": {
+    "bytes": 1679,
+    "sha256": "980d6d2ee9c4e247bbe2071497338a44f87039dab8b911cb100f2463e6c317b6"
+  },
+  "context_layers.log": {
+    "bytes": 677,
+    "sha256": "402948b5480f62f07a8e7d69d5f777c9e81d659b444d6d7e6d4bf53311a5aa60"
+  },
+  "context_layers.py": {
+    "bytes": 3288,
+    "sha256": "ed5e2782eb3e4c0f60b020d8119655f3119d3766baccc7b9c7221b2f2fe564d7"
+  },
+  "context_layers_greedy.log": {
+    "bytes": 708,
+    "sha256": "f2b2f30863ea28040246b6d73139426097aa7cc54010567bf587f462ea6f01ed"
+  },
+  "context_witness.json": {
+    "bytes": 69013,
+    "sha256": "77b6470c3e3965f231a43eddcc056c842b1d71a155fd63e7371452f3efaf63f3"
+  },
+  "context_witness_greedy.json": {
+    "bytes": 69013,
+    "sha256": "0e6802a55cefbbf27c98e6cab6901c4b1329c9ae0af36cbed553506089c91158"
+  },
+  "missing_triples.log": {
+    "bytes": 1254,
+    "sha256": "06042ec40fed8920ffbb83987154ed0810be47cd31e619f677b5977904e9f78f"
+  },
+  "missing_triples.py": {
+    "bytes": 4179,
+    "sha256": "5a1b4dbeda1a279753b80339f33a4c957b21f405b39c938c2ad711dd8dc3f08a"
+  },
+  "missing_triples_companions.log": {
+    "bytes": 525,
+    "sha256": "8717c677e9fe30909d81dbea47fdbf49da26a61ab63a119f069753300e936c60"
+  },
+  "missing_triples_greedy.log": {
+    "bytes": 1285,
+    "sha256": "42159c4fc78d8a6f908422094b76162c99e8c9cc9def877b8fbc24d92edcc9b3"
+  },
+  "neighbor_completion.log": {
+    "bytes": 968,
+    "sha256": "df3996678e657101b8ea1b85e8379cc7780d931148749edb9109529950aae1d3"
+  },
+  "neighbor_completion.py": {
+    "bytes": 7923,
+    "sha256": "1a1bd9ef92f4db6051d7cd4106b50f1472682e6daf7eb7341d2516e05299e27f"
+  },
+  "neighbor_completion_cyclic.log": {
+    "bytes": 511,
+    "sha256": "67a988e643c6096d239fb4c269c95c5087a0608a9c3b061bc74920ec65881501"
+  }
+}

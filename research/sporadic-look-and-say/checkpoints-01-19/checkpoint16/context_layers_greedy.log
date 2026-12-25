@@ -1,0 +1,8 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+orientation-averaged degree ranks [(0, 1), (1, 0), (2, 300)] quadratic probe count 552 independent probes 300
+progressive sign-context signatures [1, 2, 4, 8, 16, 32, 64, 128, 256, 498, 934, 1861, 3241, 6425, 12646, 24668, 42153, 50606, 62352, 72164, 80428, 87480, 93470, 98004, 98280]
+whole sign function space: 98280 distinct characters; exact Fourier orthogonality by cancellation
+existential-only sparse completion 96 versus all-context completion 4096

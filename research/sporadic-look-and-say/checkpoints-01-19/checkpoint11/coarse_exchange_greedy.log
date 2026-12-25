@@ -1,0 +1,19 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+integral lattice basis determinant 68719476736 hyperbolic pairs [('0x1', '0x800001'), ('0x3', '0x1000'), ('0x6', '0x3001'), ('0xf', '0x400'), ('0x1e', '0x21400'), ('0x2d', '0x1342b'), ('0x78', '0xb102a'), ('0xed', '0x742d'), ('0x1b5', '0x2a5444'), ('0x2e3', '0x196460'), ('0x88f', '0x77048'), ('0x8bed', '0x7f8bd2')]
+frame subspace dimension 12 shell lines 552 projection rank 12
+U graph columns (original X_i -> Z) ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+original ground vector signs Counter({0: 4096}) norm denominator 64
+Gram constraints: h^2,c^2 [9/64, 1/64] gauged h,c,d -3/8 1/8 -1/4
+square Gram witness matrix times 64: [[2048, 512, 512], [512, 2048, 128], [512, 128, 2048]]
+recovered block 0 dimensions 876
+recovered block 512 dimensions 28012
+recovered block 1024 dimensions 52588
+recovered block 1536 dimensions 77164
+recovered block 2048 dimensions 100716
+recovered block 2560 dimensions 125292
+recovered block 3072 dimensions 148844
+recovered block 3584 dimensions 172396
+recovered all 196884 dimensions; 12105552 matrix entries; {876: 1, 48: 2048, 88: 759, 24: 1288} negative eigenspace 96256

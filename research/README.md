@@ -2,7 +2,7 @@
 
 [Return to the project guide](../README.md) · [Conventions](../CONVENTIONS.md) · [Polynomial table conventions](POLYNOMIALS.md) · [Original project index](PROJECT_INDEX.md)
 
-Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. Working archives are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); for the complete 17 December 2026 handoff, see the [archive instructions](../archive/).
+Each project has its own folder with a README that lists every file. Reports are reading copies; paths and commands inside the original reports refer to their extracted project archives. The original working archives, including the complete 17 December 2026 handoff, are kept in the git history; the [archive instructions](../archive/README.md) say how to get them.
 
 **Main threads**
 
@@ -44,18 +44,18 @@ Each project has its own folder with a README that lists every file. Reports are
 
 The repository's standard for **Theorem** is a proof written out in the reports, or a
 certificate together with the program that checks it ([conventions](../CONVENTIONS.md)).
-That program is in the tree for some projects and only in the release archive for others.
+That program is in the tree for almost every project.
 This table says which, so a reader knows what a clone alone lets them verify. It is a
 statement about packaging, not about whether a result is believed.
 
 | Checks in the tree | Partly in the tree | Archive only |
 |---|---|---|
-| [algebraic-profile](algebraic-profile/) · [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc-closure](nc-closure/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [slipped-counts](slipped-counts/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (range, consensus, blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are in the archive) | — |
+| [algebraic-profile](algebraic-profile/) · [difference-and-say](difference-and-say/) · [extended-nc-max](extended-nc-max/) · [increment-annihilate](increment-annihilate/) · [kolakoski](kolakoski/) · [minimal-rulebases](minimal-rulebases/) · [nc-closure](nc-closure/) · [nc1-nc2](nc1-nc2/) · [nc4](nc4/) · [nc-max](nc-max/) · [nc-median](nc-median/) · [nc-min](nc-min/) · [neighbour-sum](neighbour-sum/) · [slipped-counts](slipped-counts/) · [sporadic-look-and-say](sporadic-look-and-say/) · [stuttering-look-and-say](stuttering-look-and-say/) · [triple-reduction](triple-reduction/) | [nc-variants](nc-variants/) (range, consensus, blind max and blind sum checked; Rebellion's exact check not yet registered) · [recursive-look-and-say](recursive-look-and-say/) (generator only; growth figures are Empirical) · [rg](rg/) (RG44 gap checks present; RG-F verifiers are only in the [original archives](../archive/README.md), by choice) | — |
 
 [sandpile-source](sandpile-source/) also has its checks in the tree; its proofs are written by hand.
 
 "Checks in the tree" means what that project's README says is checked, not that every claim is: Neighbour-Sum's checks support a proof written by hand, Stuttering's degree-415 irreducibility is checked in [algebraic-profile](algebraic-profile/) rather than in its own project, and Difference-and-Say's verifiers check finite certificates that inductions written in its reports join together. Each README says which.
 
-The checkers for NC1/NC2 (degrees 752 and 1533), NC Max, Neighbour-Sum, Stuttering (415) and the Difference-and-Say (489: both the core and the global upper bound), and the Minimal Rulebases screens, were moved out of the release archives in December 2026. No project is now archive-only. They run unmodified, in a temporary copy, and their regenerated outputs are compared byte for byte with the committed ones. Files that are too large to commit are rebuilt and checked against `SHA256SUMS` or `JSON_DIGESTS`. What each report still names but the tree does not hold is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list` to see it.
+The checkers for NC1/NC2 (degrees 752 and 1533), NC Max, Neighbour-Sum, Stuttering (415) and the Difference-and-Say (489: both the core and the global upper bound), and the Minimal Rulebases screens, were moved out of the original archives in December 2026. No project is now archive-only. They run unmodified, in a temporary copy, and their regenerated outputs are compared byte for byte with the committed ones. Files that are too large to commit are rebuilt and checked against `SHA256SUMS` or `JSON_DIGESTS`. What each report still names but the tree does not hold is tracked by `scripts/known_missing.txt`; run `python3 scripts/audit_refs.py --list` to see it.
 
 Shared documents: [POLYNOMIALS.md](POLYNOMIALS.md) explains the growth-polynomial CSV format and how growth polynomials differ from population recurrences. [PROJECT_INDEX.md](PROJECT_INDEX.md) is the original handoff index; its paths refer to the archive layout.

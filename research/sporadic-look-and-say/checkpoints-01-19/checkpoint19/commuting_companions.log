@@ -1,0 +1,6 @@
+branch (2, 3, 7) norm quadratic 0x3e7564070 reversible kernel dimension 0 norm is unique nonzero False
+(2, 3, 7) (frame size, binary rank, isotropic, recovered probes, probes in span, commuting shell probes, noncommuting recovered) Counter({(8, 7, False, 56, 56, 0, 56): 135})
+(3, 3, 4) (frame size, binary rank, isotropic, recovered probes, probes in span, commuting shell probes, noncommuting recovered) Counter({(2, 2, False, 2, 2, 2, 2): 6})
+(3, 5, 11) (frame size, binary rank, isotropic, recovered probes, probes in span, commuting shell probes, noncommuting recovered) Counter({(4, 4, False, 12, 12, 56, 12): 990, (12, 11, False, 132, 132, 0, 132): 1})
+branch (4, 3, 5) norm quadratic 0x1ecc3769e270a8540000 reversible kernel dimension 1 norm is unique nonzero True
+(4, 3, 5) (frame size, binary rank, isotropic, recovered probes, probes in span, commuting shell probes, noncommuting recovered) Counter({(6, 6, True, 30, 30, 30, 0): 1701})

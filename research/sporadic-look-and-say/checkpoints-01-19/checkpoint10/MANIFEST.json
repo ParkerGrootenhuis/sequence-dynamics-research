@@ -1,0 +1,74 @@
+{
+  "CHECKPOINT_10.md": {
+    "bytes": 22756,
+    "sha256": "55027bcc5f2a0bc2ec680f8008d902c85b549eb295f6d39d43856d5c57baf25e"
+  },
+  "PROTOCOL.md": {
+    "bytes": 847,
+    "sha256": "65189aac562a48ed8e193a0325788ec5405ea781b10447b684d84aee6914d96e"
+  },
+  "START_HERE.md": {
+    "bytes": 1267,
+    "sha256": "d3d4659ea9c2b7814870931d6c14a0e9d77d95796647374bb0b41c30ea0c8bab"
+  },
+  "apply_six.log": {
+    "bytes": 1273,
+    "sha256": "33ffc924f8deb6cb6ab073b45f14060bdcedf3acf768fd8b51c87d193e625336"
+  },
+  "apply_six.py": {
+    "bytes": 3974,
+    "sha256": "631578ec56d0ab744dca55a97e2477dddb8e8bd17a34357e607f7f104be724dc"
+  },
+  "direct_triality.log": {
+    "bytes": 1273,
+    "sha256": "f8d74a6e7d60f86c4e0d7a1eb5b1ade3abe9e13e5203fe8d9fd315e142fdc60e"
+  },
+  "direct_triality.py": {
+    "bytes": 3747,
+    "sha256": "13085981605081c498475ba659a86d0e4bd627461732c4fc19e7685b3810798e"
+  },
+  "finite_generators.log": {
+    "bytes": 3290,
+    "sha256": "e48d6c559e2bdb9ac217e23797a8cad5ecf8258cacd2cce6df17f496eec97ec8"
+  },
+  "finite_generators.py": {
+    "bytes": 5429,
+    "sha256": "699fba8a341ec37d2590dd34f8804f16b6e27822a0b36a3afa50fd9279bb024e"
+  },
+  "greedy_bridge.log": {
+    "bytes": 1042,
+    "sha256": "97be34f539baf119f2bd39e01335295798f83d1db3416989b616dc476a5a651e"
+  },
+  "greedy_bridge.py": {
+    "bytes": 2432,
+    "sha256": "db789ef89396e598da8817766094f76831b3b8f0861f6c6d641464fee4b2d69f"
+  },
+  "greedy_bridge_complete.log": {
+    "bytes": 3570,
+    "sha256": "cc756756c58324fbb8da7361c2ad745fb61e4d0955f9dbd53311c1a822d186b5"
+  },
+  "inspect_tau.log": {
+    "bytes": 15617,
+    "sha256": "c9fe56b2beae11adef8e985d1367928f33ea12cefe2090af84e9fe6067d49761"
+  },
+  "inspect_tau.py": {
+    "bytes": 949,
+    "sha256": "7686863bf01d5f41ccd3f47fe967f707fb48c76db95f872ace0a62f9b057d65f"
+  },
+  "six_generators.json": {
+    "bytes": 43404,
+    "sha256": "b061d44c4c7af816f9058551a54536748f18e75bd93b6ad96da5ab7a2e1860e3"
+  },
+  "six_generators_greedy.json": {
+    "bytes": 43456,
+    "sha256": "d6b78d08ed0a716b05bbd888a31e0bb1deca21374d9d36896390bd55f8fae6e0"
+  },
+  "verify_greedy_actions.log": {
+    "bytes": 1304,
+    "sha256": "cac3edbe7d01793bfa7791af1239efd06548c2dd655305090734c24fda2961d8"
+  },
+  "verify_greedy_actions.py": {
+    "bytes": 239,
+    "sha256": "1a60206b0770f263d70fc56f4a3ae79f4686cba39d3ec3dccf66895f55fc35bb"
+  }
+}

@@ -1,0 +1,62 @@
+top moment identity (2*m - n)*(m**2 + 2*m - n) =0
+next moment residual -m**4*(m - 4)*(m - 2)*(m - 1)**2/(3*(m + 2)**2*(m + 3)**2) =0
+dual weight 1 inconsistent moments
+dual weight 2 inconsistent moments
+dual weight 3 inconsistent moments
+dual weight 4 inconsistent moments
+dual weight 5 inconsistent moments
+dual weight 6 inconsistent moments
+dual weight 7 inconsistent moments
+Hamming bound forces dual dimension <=12; selforthogonality forces equality
+code delta7 n 8 distance 4 blocks 14 strength up to cap 3 saturation target 3
+code delta21 n 16 distance 4 blocks 28 strength up to cap 1 saturation target 3
+code delta127 n 16 distance 4 blocks 28 strength up to cap 1 saturation target 3
+code delta73 n 24 distance 4 blocks 42 strength up to cap 1 saturation target 3
+code delta379 n 24 distance 8 blocks 759 strength up to cap 5 saturation target 5
+  complete tetrads 10626 partitions 1771 quad max 5
+code delta471 n 24 distance 4 blocks 6 strength up to cap 1 saturation target 3
+code delta823 n 24 distance 4 blocks 12 strength up to cap 1 saturation target 3
+code delta1367 n 24 distance 4 blocks 30 strength up to cap 1 saturation target 3
+code delta2047 n 24 distance 4 blocks 66 strength up to cap 1 saturation target 3
+code delta273 n 32 distance 4 blocks 56 strength up to cap 1 saturation target 3
+code delta607 n 32 distance 8 blocks 620 strength up to cap 3 saturation target 5
+  complete tetrads 0 partitions 0 quad max 4
+code delta1831 n 32 distance 4 blocks 8 strength up to cap 1 saturation target 3
+code delta5461 n 32 distance 4 blocks 56 strength up to cap 1 saturation target 3
+code delta8031 n 32 distance 4 blocks 8 strength up to cap 1 saturation target 3
+code delta22391 n 32 distance 4 blocks 24 strength up to cap 1 saturation target 3
+code delta32767 n 32 distance 4 blocks 120 strength up to cap 1 saturation target 3
+code delta1057 n 40 distance 4 blocks 70 strength up to cap 1 saturation target 3
+code delta1735 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 0 partitions 0 quad max 3
+code delta2447 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 0 partitions 0 quad max 2
+code delta7239 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta21653 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta22507 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 30 partitions 3 quad max 9
+code delta31903 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta40635 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 0 partitions 0 quad max 3
+code delta48083 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 10 partitions 1 quad max 9
+code delta48819 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 0 partitions 0 quad max 3
+code delta71611 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 10 partitions 1 quad max 9
+code delta78775 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 70 partitions 7 quad max 9
+code delta95581 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta103355 n 40 distance 8 blocks 285 strength up to cap 1 saturation target 5
+  complete tetrads 10 partitions 1 quad max 9
+code delta109931 n 40 distance 4 blocks 30 strength up to cap 1 saturation target 3
+code delta130431 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta209719 n 40 distance 4 blocks 40 strength up to cap 1 saturation target 3
+code delta349527 n 40 distance 4 blocks 90 strength up to cap 1 saturation target 3
+code delta359903 n 40 distance 4 blocks 10 strength up to cap 1 saturation target 3
+code delta524287 n 40 distance 4 blocks 190 strength up to cap 1 saturation target 3
+saturated Type-II delta representatives [(8, 7, 4), (24, 379, 8)]
+code cyc001/RM n 32 distance 8 blocks 620 strength up to cap 3 saturation target 5
+  complete tetrads 1240 partitions 155 quad max 7
+RM partition example [113, 4210818, 42991620, 84411392, 134252800, 537137664, 1075847176, 2416115712]
+all assertions passed

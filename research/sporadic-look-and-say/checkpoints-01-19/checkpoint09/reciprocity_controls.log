@@ -1,0 +1,15 @@
+Hamming q 2 n 7 r 3 k 4 forms [{'hermitian': False, 'rank': 1, 'one_coordinate_solutions': 1, 'balanced': True, 'already_self_dual': False}]
+Hamming q 2 n 15 r 4 k 11 forms [{'hermitian': False, 'rank': 7, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 2 n 31 r 5 k 26 forms [{'hermitian': False, 'rank': 21, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 3 n 4 r 2 k 2 forms [{'hermitian': False, 'rank': 0, 'one_coordinate_solutions': 1, 'balanced': False, 'already_self_dual': True}]
+Hamming q 3 n 13 r 3 k 10 forms [{'hermitian': False, 'rank': 7, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 4 n 5 r 2 k 3 forms [{'hermitian': False, 'rank': 2, 'one_coordinate_solutions': 0, 'balanced': True, 'already_self_dual': False}, {'hermitian': True, 'rank': 1, 'one_coordinate_solutions': 3, 'balanced': True, 'already_self_dual': False}]
+Hamming q 4 n 21 r 3 k 18 forms [{'hermitian': False, 'rank': 16, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}, {'hermitian': True, 'rank': 15, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 5 n 6 r 2 k 4 forms [{'hermitian': False, 'rank': 3, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 5 n 31 r 3 k 28 forms [{'hermitian': False, 'rank': 26, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+Hamming q 7 n 8 r 2 k 6 forms [{'hermitian': False, 'rank': 5, 'one_coordinate_solutions': 0, 'balanced': False, 'already_self_dual': False}]
+ternary rank-0 branch weight enumerator {0: 1, 3: 8} Construction A min norm 1, 8 vectors
+quaternary all 3^5 gauge choices (Euclidean rank/extensions, Hermitian rank/extensions) Counter({(3, 0, 1, 3): 198, (2, 0, 1, 3): 45})
+ternary Golay real Construction A: rank12 det1 min norm2 kissing 264
+quaternary hexacode Eisenstein lift: rank12 determinant 729 min norm4 kissing 756
+all assertions passed

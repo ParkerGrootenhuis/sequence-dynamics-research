@@ -1,0 +1,7 @@
+DAG verified 3069 retained 117 other SCC internal row sums <=1
+rows checked 25
+rows checked 50
+rows checked 75
+rows checked 100
+all 13689 entries verified; exact max path sum bound 3563727 longest path 316
+numeric Collatz bounds 1.486343964363105 1.4863439643631065

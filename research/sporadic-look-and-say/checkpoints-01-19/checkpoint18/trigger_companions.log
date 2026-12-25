@@ -1,0 +1,4 @@
+companion (2, 3, 7) rank 8 Counter({(8, 7, ((1, 64, 64, 0, 120), (1, 64, 192, 128, 248))): 135})
+companion (3, 3, 4) rank 4 Counter({(2, 2, ((1, 2, 2, 0, 4), (1, 2, 6, 4, 8))): 6})
+companion (3, 5, 11) rank 12 Counter({(4, 4, (('no eligible plateau',),)): 990, (12, 11, (('no eligible plateau',),)): 1})
+companion (4, 3, 5) rank 12 Counter({(6, 6, ((6, 32, 32, 0, 378), (6, 32, 96, 64, 762))): 1701})

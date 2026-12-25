@@ -1,0 +1,74 @@
+{
+  "CHECKPOINT_18.md": {
+    "bytes": 26238,
+    "sha256": "2947ff0fe25f9f11c7dc5f4846873e40bfe49a274ae7722a626bac6cd006a9ee"
+  },
+  "START_HERE.md": {
+    "bytes": 850,
+    "sha256": "facf3f1e985b367675b601fb8dfd13cd4b9d1c40a8e73095cd8c1bff437e5793"
+  },
+  "common_joins.log": {
+    "bytes": 576,
+    "sha256": "1d1b98706eb846001da3696192f5ccf5e3377d6e0a84e222d856454a79c25022"
+  },
+  "common_joins.py": {
+    "bytes": 2200,
+    "sha256": "f39ef1ae7507eb72bb8d536cfb52232140e2b3ff9317d6713e15d9389670d083"
+  },
+  "common_sign_solver.log": {
+    "bytes": 693,
+    "sha256": "66f2ba446a36ab6e103b96802e12fc920a11f1f965cda0d73ada05eaafb49e2e"
+  },
+  "common_sign_solver.py": {
+    "bytes": 2870,
+    "sha256": "2c0b6c27f67e4cf01854c1894be0bc0f7c1a4642ff2239d25acaed7612aeaafe"
+  },
+  "puncture.log": {
+    "bytes": 649,
+    "sha256": "0779bc0e75b235e4ff5bfca5279c2169ff42244d26df35659e15cbcbd0239f19"
+  },
+  "puncture_exchange.py": {
+    "bytes": 5295,
+    "sha256": "cb3461703258a632aeec23f09216b6896c393cbbfa468e5bd456e2bf15b23cb6"
+  },
+  "puncture_witness.json": {
+    "bytes": 11922,
+    "sha256": "3b0aa80471724f6e32a93aa43aa5c6c51967a3141cd06da5284ad7ebfe3a2790"
+  },
+  "reciprocal_trigger.py": {
+    "bytes": 3049,
+    "sha256": "4188220ed5ff0ffaa01a33b1bd40054b1dd39cd7dd4a8136e441bf965a262e10"
+  },
+  "root_character.log": {
+    "bytes": 649,
+    "sha256": "2f7320bd86b8bdcf65a622acaf6596770ddeb204f3910c6abe675d5cf6306d24"
+  },
+  "root_character.py": {
+    "bytes": 2576,
+    "sha256": "4be37630bab2cc9b2c87bc522e64f2f8aa1d70554980d4d6e10407bb2ae1fcfc"
+  },
+  "root_character_cyclic.log": {
+    "bytes": 360,
+    "sha256": "646a510b74205ef832dd1ce215f479817419e49f59c05573992d91cd4fd5a635"
+  },
+  "square_certificate.log": {
+    "bytes": 451,
+    "sha256": "69e1569ca0576ab0caac504cd9015e273710209268fcba16e5c54e9b81bb2a5f"
+  },
+  "trigger.log": {
+    "bytes": 959,
+    "sha256": "a8ef5b1a046c990caffa1eb1c2106e0753ec3cf9247e9b4ec62d325a66e7e765"
+  },
+  "trigger_companions.log": {
+    "bytes": 401,
+    "sha256": "bbcd55f56bfd6da9e0327e76c3e61ea8ba9d024e38919af2fe92e636c8290376"
+  },
+  "trigger_controls.log": {
+    "bytes": 44,
+    "sha256": "3feb99f35e83ce3189654a5f9b8ddaddf57e2f00c48d81476304fd630a987596"
+  },
+  "trigger_greedy.log": {
+    "bytes": 991,
+    "sha256": "fbb717829857d0f6e122dfdd8ffead7cc292f275a97ff68428f2c52d866f9a3d"
+  }
+}

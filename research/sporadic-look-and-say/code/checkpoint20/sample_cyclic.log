@@ -1,0 +1,29 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+sample 0 projection rank 12 probes 60 plateau () signatures 66948 collisions 44544
+sample 1 projection rank 11 probes 60 plateau () signatures 66663 collisions 44064
+sample 2 projection rank 11 probes 48 plateau () signatures 60387 collisions 56532
+sample 3 projection rank 11 probes 96 plateau () signatures 71086 collisions 33092
+sample 4 projection rank 10 probes 48 plateau () signatures 60357 collisions 56292
+sample 5 projection rank 11 probes 36 plateau () signatures 51420 collisions 80658
+sample 6 projection rank 10 probes 48 plateau () signatures 60339 collisions 56220
+sample 7 projection rank 9 probes 36 plateau () signatures 51288 collisions 79902
+sample 8 projection rank 11 probes 60 plateau () signatures 66663 collisions 44064
+sample 9 projection rank 11 probes 48 plateau () signatures 60375 collisions 56364
+sample 10 projection rank 10 probes 48 plateau () signatures 60372 collisions 56412
+sample 11 projection rank 12 probes 36 plateau () signatures 51486 collisions 81036
+sample 12 projection rank 10 probes 48 plateau () signatures 60357 collisions 56292
+sample 13 projection rank 10 probes 48 plateau () signatures 60372 collisions 56412
+sample 14 projection rank 10 probes 48 plateau () signatures 60501 collisions 57588
+sample 15 projection rank 11 probes 60 plateau () signatures 66889 collisions 44327
+sample 16 projection rank 10 probes 48 plateau () signatures 60387 collisions 56532
+sample 17 projection rank 11 probes 48 plateau () signatures 60402 collisions 56652
+sample 18 projection rank 12 probes 60 plateau () signatures 66712 collisions 43991
+sample 19 projection rank 12 probes 36 plateau () signatures 51222 collisions 79524
+sample 20 projection rank 12 probes 48 plateau () signatures 60387 collisions 56532
+sample 21 projection rank 9 probes 48 plateau () signatures 60354 collisions 56340
+sample 22 projection rank 11 probes 48 plateau () signatures 60384 collisions 56580
+sample 23 projection rank 11 probes 36 plateau () signatures 51684 collisions 82170
+uniform sample of 24 from 351678650799042888750 contexts; (plateau,complete separation) Counter({(False, False): 24})
+expected total 351678650799042888750

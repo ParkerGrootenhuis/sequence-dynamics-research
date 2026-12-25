@@ -1,0 +1,30 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+sample 0 projection rank 11 probes 36 plateau () signatures 51420 collisions 80658
+sample 1 projection rank 11 probes 60 plateau () signatures 66663 collisions 44064
+sample 2 projection rank 9 probes 96 plateau () signatures 70864 collisions 33596
+sample 3 projection rank 11 probes 72 plateau () signatures 69735 collisions 37956
+sample 4 projection rank 10 probes 36 plateau () signatures 51420 collisions 80658
+sample 5 projection rank 11 probes 60 plateau () signatures 66879 collisions 44037
+sample 6 projection rank 10 probes 36 plateau () signatures 51486 collisions 81036
+sample 7 projection rank 11 probes 36 plateau () signatures 51552 collisions 81414
+sample 8 projection rank 11 probes 36 plateau () signatures 51420 collisions 80658
+sample 9 projection rank 10 probes 60 plateau () signatures 66840 collisions 44400
+sample 10 projection rank 10 probes 48 plateau () signatures 60372 collisions 56412
+sample 11 projection rank 11 probes 72 plateau () signatures 69735 collisions 37956
+sample 12 projection rank 11 probes 36 plateau () signatures 51552 collisions 81414
+sample 13 projection rank 10 probes 60 plateau () signatures 66771 collisions 44208
+sample 14 projection rank 12 probes 60 plateau () signatures 66840 collisions 44400
+sample 15 projection rank 12 probes 60 plateau () signatures 66771 collisions 44208
+sample 16 projection rank 9 probes 72 plateau () signatures 69667 collisions 37847
+sample 17 projection rank 10 probes 48 plateau () signatures 60372 collisions 56412
+sample 18 projection rank 12 probes 36 plateau () signatures 51420 collisions 80658
+sample 19 projection rank 10 probes 48 plateau () signatures 60369 collisions 56460
+sample 20 projection rank 11 probes 60 plateau () signatures 66771 collisions 44208
+sample 21 projection rank 10 probes 48 plateau () signatures 60387 collisions 56532
+sample 22 projection rank 11 probes 48 plateau () signatures 60357 collisions 56292
+sample 23 projection rank 9 probes 84 plateau () signatures 76659 collisions 24186
+uniform sample of 24 from 351678650799042888750 contexts; (plateau,complete separation) Counter({(False, False): 24})
+expected total 351678650799042888750

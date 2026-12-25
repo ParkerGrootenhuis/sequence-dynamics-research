@@ -1,0 +1,4 @@
+seed determinant 68719476736 verified difference steps 355
+target sign codeword 0x0 target size 37 depth 20
+depth histogram of certificate [(0, 24), (1, 76), (2, 85), (3, 71), (4, 52), (5, 26), (6, 12), (7, 5), (8, 2), (9, 2), (10, 2), (11, 3), (12, 3), (13, 3), (14, 2), (15, 3), (16, 3), (17, 2), (18, 1), (19, 1), (20, 1)]
+certificate complete; by the 37-seed theorem and rank lower bound the exact minimum is 24
