@@ -12,7 +12,7 @@ The open problem is item 4 of [the limit rule](SLIP_LIMIT.md#5-what-is-missing):
 | The growth from any circle is carried by a steady state; the growth from 1 on a line too, if it is above 1 | **Theorem** |
 | Every slip S ≥ 1 has a loop, so "every steady state of slip S becomes independent" is false | **Theorem** |
 | From independent Markov rows, the first three steps of slip S tend to those of the limit rule | **Theorem** |
-| So does [any fixed number of steps](FIXED_STEPS.md), if no two ancestors meet; for the fourth step from uniform rows this is checked | **Theorem**, new and not reviewed |
+| So does [any fixed number of steps](FIXED_STEPS.md), if no two ancestors meet; for the fourth step from uniform rows this is checked | **Theorem**, new; read by two other Claude sessions, not by a person |
 | The defect in W falls from 10⁻² at S = 4 to the noise, about 3·10⁻⁵, at S ≈ 48 | **Empirical** |
 | The growth approaches λ* in a damped wave: 6·10⁻⁵ below it at S = 28–32, 1·10⁻⁵ above it at S = 48–64, no difference seen at S = 128 (error 0.03·10⁻⁵), 256 and 1024 (error 0.14·10⁻⁵) | **Empirical** |
 | A small excess is left at S = 80 and 96, +0.35 and +0.20 (0.03 each) in units of 10⁻⁵, where one generation makes none. The calculation of later generations passes a [test planned in advance](LARGE_SLIPS_TEST_2026-12-25.md), narrowly | **Empirical** |
@@ -209,7 +209,7 @@ The timing and the sign are right: nothing after one step, a clear effect from t
 
 ## 7. What would finish it
 
-Two things, both open: **W** (or H) for steady states that carry the growth, and, if one wants more than ρ_S, that the run laws of the orbit converge. The fourth step, long the first place to push, is [done](FIXED_STEPS.md), and so is every fixed number of steps if no two ancestors meet. What is left is control for all times: once slip S is close to the limit rule's steady state, show that it stays close.
+Two things, both open: **W** (or H) for steady states that carry the growth, and, if one wants more than ρ_S, that the run laws of the orbit converge. The fourth step, long the first place to push, is [done](FIXED_STEPS.md) for uniform rows, and for other random rows if g₂g₃ ≠ 1 + g₃. So is every fixed number of steps, if no two ancestors meet. What is left is control for all times: once slip S is close to the limit rule's steady state, show that it stays close.
 
 ## 8. Corrections
 

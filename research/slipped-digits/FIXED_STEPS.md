@@ -1,6 +1,6 @@
 # Any fixed number of steps: large slips follow the limit rule
 
-**Status: Theorem, proved here, for every fixed number of steps, with one condition that can be checked.** For the fourth step from uniform random rows the condition is checked exactly. By Claude (Opus 5.6), 25 December 2026, for Parker Grootenhuis. **Not reviewed** by a person or by a second session. No search for earlier work has been made.
+**Status: Theorem, proved here, for every fixed number of steps, with one condition that can be checked.** For the fourth step from uniform random rows the condition is checked exactly. By Claude (Opus 5.6), 25 December 2026, for Parker Grootenhuis. Read by two other Claude sessions, which tried to break it and found no gap ([below](#the-two-reviews)). **Not reviewed by a person.** No search for earlier work has been made.
 
 **What it says.** Start from independent random rows and make T steps of slip S. If S is large enough, these T steps look like T steps of [the limit rule](SLIP_LIMIT.md). [Theorem 5](ONE_STEP.md#3-which-steady-state) had this for three steps, and the fourth was the first open one.
 
@@ -71,7 +71,7 @@ Let F be a function of finitely many neighbouring aligned pairs, with values in 
 
 **Lemma 3.** Let ε > 0. There are constants K, κ > 0, independent of S, such that the following holds. Fix 2^t places, any two of them at least 3L apart, and fix the answers. Then the probability that Ψ_t gives a possible block over which the average of F differs from ⟨F⟩_t by more than ε is at most K e^(−κL).
 
-*Proof.* The stretches have length L + 2t and gaps of at least L between them, for large S. The chain a_0 is irreducible with period 1, so the joint law of the stretches has a density of at most 2 with respect to independent stretches. For independent stretches Ψ_t runs the chain of two independent copies of Z_t (of a_0 itself, if t = 0) from some starting state. All its randomness is fresh: no place of a_0 is used twice. For a finite irreducible chain, the average of a function over L steps is further than ε/2 from its stationary mean with probability at most K′e^(−κL), whatever the starting state. This is the classical exponential bound for finite Markov chains. The stationary mean is ⟨F⟩_t, by Lemma 1. A block of L places at the end of which F looks a few places further changes the average by O(1/L). ∎
+*Proof.* The stretches have length L + 2t and gaps of at least L between them, for large S. The chain a_0 is irreducible with period 1, so the joint law of the stretches has a density of at most 2 with respect to independent stretches. For independent stretches Ψ_t runs the chain of two independent copies of Z_t (of a_0 itself, if t = 0) from some starting state. The answers only restrict that state. The chain has no other states than those of Lemma 1: pairs of irreducible chains of period 1, pairs of neighbouring states, and runs made from them leave none outside. All its randomness is fresh: no place of a_0 is used twice. For a finite irreducible chain, the average of a function over L steps is further than ε/2 from its stationary mean with probability at most K′e^(−κL), whatever the starting state. This is the classical exponential bound for finite Markov chains. The stationary mean is ⟨F⟩_t, by Lemma 1. A block of L places at the end of which F looks a few places further changes the average by O(1/L). ∎
 
 ### All choices at once
 
@@ -109,9 +109,11 @@ P_t is stationary, so the mean of F at one place equals the mean of its block av
 | Uniform rows | 7 | **Numerical**: g_4, g_5, g_6 = 1.265950, 1.269910, 1.268042 in floating point; the closest are 0.004 · S apart |
 | Rows close enough to the steady state X* | 12 | Computer-assisted, using the draft proofs that [X* is unique](ONE_STATE.md) and of [its first digits](PROVEN_DIGITS.md): the closest are 1.0·10⁻⁵ · S apart, and the uncertainty is below 6.5·10⁻⁶ · S |
 
-The last line is for Markov chains of high order, close to X* on long words, in which every word is possible. Their first growths are as close to λ* as one likes.
+The last line is for Markov chains of high order, close to X* on long words, in which every word is possible. Their first growths are as close to λ* as one likes. It is a statement about the limit S → ∞ only: with distances of 10⁻⁵ · S it says nothing about slips that can be computed.
 
-- **The condition is not empty.** A search over Markov rows found g_2 up to 1.99, and g_2 g_3 = 1 + g_3 needs g_2 ≥ 1.5. So it may fail for exceptional starts. Even then the two ancestors should lie about √S apart by chance, which would be enough [Guess].
+**Every T, near the steady state.** Multiply the condition for growths λ* by λ*^(T−1). It then says that λ* is not a root of a nonzero polynomial of degree at most T − 2 with all coefficients in {−1, 0, 1}. So if λ* is no such root, Theorem 6 covers T steps from all rows close enough to X*, where *close enough* depends on T. In particular, **if λ* is transcendental, every fixed T is covered.** Whether it is, is [open](WHAT_KIND_OF_NUMBER.md). (Found in the first review.)
+
+- **The condition does fail for some rows.** The number g_2 g_3 − 1 − g_3 is negative for uniform rows and positive for other allowed rows (exact fractions, in the check program). It changes continuously from one to the other, so it is zero somewhere between. Even there the two ancestors should lie about √S apart by chance, which would be enough [Guess]. The second review tested such a start: the growth of step 4 was off by +226, +94, +49, +27, +9 and +7 · 10⁻⁵ at S = 64, 256, 1024, 4096, 16384 and 65536 (errors 2 to 5; its program is not kept here). So the steps still seem to converge, but slowly, roughly like 1/√S.
 - **It cannot be avoided for ever.** 2^t ancestors share a stretch of length O(S). From t ≈ log₂ S on they must overlap.
 
 ## Test in simulations [Empirical]
@@ -129,7 +131,14 @@ Growth of step t of slip S minus the growth of step t of the limit rule, from un
 | 128 | +0.9 (1.3) | −0.1 (1.0) | −0.8 (0.8) | **−0.9** (0.7) | +0.6 (0.6) | −0.2 (0.6) |
 | 1000 | +1.5 (1.2) | +0.3 (1.0) | +0.1 (0.9) | **−0.0** (0.5) | +0.1 (0.5) | +1.2 (0.5) |
 
-Step 4 is the first one whose two rows share a stretch of the start. It is far off at S = 8 and is within 2.4 standard errors from S = 32 on. The one value that stands out is step 3 at S = 48, 3.4 errors off. Among 48 values that is unusual, and it was not followed up. The formula for the ancestors was compared with a real circle at S = 10⁶: the seven ancestors tested after four steps were found within 0.001 · S of it.
+Step 4 is the first one whose two rows share a stretch of the start. It is far off at S = 8 and is within 2.4 standard errors from S = 32 on. Among the 20 values of steps 1 to 4 from S = 32 on, only step 3 at S = 48 stands out, 3.4 errors off. Two repeats with 200 new circles each gave +0.44 (0.28) and +0.54 (0.31) there, so the +2.7 was mostly chance; a small effect is not excluded. The formula for the ancestors was compared with a real circle at S = 10⁶: the seven ancestors tested after four steps were found within 0.001 · S of it.
+
+## The two reviews
+
+Both were made on 25 December 2026 by separate Claude sessions (Opus 5.6), with their own programs. Neither found a gap. They may share a blind spot with the author, so this does not replace a mathematician's reading.
+
+- **The first** ([notes in pull request 103](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/103)) rebuilt 720 blocks exactly from their ancestors' stretches, as Lemma 2 says, and confirmed the chains of Lemma 1 for t = 1 and 2 by listing all their states. It asked for the sentence on starting states in Lemma 3, and added the remark on every T.
+- **The second** worked out the ancestors and the condition before reading the proof. It showed that the condition can fail, corrected two sentences elsewhere that left the condition out, and found that the check program would not have noticed a step without insertions or a slip in the wrong direction. It does now.
 
 ## What is left
 
@@ -141,7 +150,7 @@ Step 4 is the first one whose two rows share a stretch of the start. It is far o
 
 | Command | What it does | Time |
 |---|---|---|
-| `python3 code/one-step/fixed_steps_check.py` | The two loops, the exact growths, the distances between ancestors, a small test of their formula | 2 s |
+| `python3 code/one-step/fixed_steps_check.py` | The two loops, the exact growths, the distances between ancestors, rows that change the sign of g_2 g_3 − 1 − g_3, the step against a literal one, a small test of the ancestors' formula | 3 s |
 | `python code/one-step/fixed_steps_sim.py` | The table, and the ancestors at S = 10⁶. Needs PyTorch and a graphics card | 3 min |
 
 CI runs the first (`slipped-digits-fixed-steps`).
