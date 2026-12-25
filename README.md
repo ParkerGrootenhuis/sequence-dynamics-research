@@ -101,6 +101,7 @@ Every project folder has a README listing its files. See the [research index](re
 ```
 README.md            this guide
 CONVENTIONS.md       status labels, folder template, how to add a project
+HANDOFF.md           how we work, where things stand, what to try next
 research/<project>/  one folder per project: README, reports, code, data
 research/POLYNOMIALS.md   growth-polynomial CSV conventions (shared)
 archive/             how to get the original working archives from the git history, and what is in them

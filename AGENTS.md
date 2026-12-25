@@ -1,4 +1,8 @@
-# AI agent commit attribution
+# For AI agents
+
+New here? Read [HANDOFF.md](HANDOFF.md) first: how we work, where things stand, and what to try next.
+
+## Commit attribution
 
 These instructions apply to any AI agent that creates commits in this repository, such as OpenAI Codex or Anthropic's Claude.
 

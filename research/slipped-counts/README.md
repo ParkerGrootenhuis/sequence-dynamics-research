@@ -29,6 +29,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Other pages | |
 |---|---|
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
+| [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
 | [The limit rule](SLIP_LIMIT.md) | The constant that very large slips seem to share |
 | [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
 | [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
@@ -56,6 +57,9 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |
+| They do if a [single step](ONE_STEP.md) of a large slip cannot tell its counts and digits from independent ones | **Theorem**, using the draft proof that the limit rule has one steady state |
+| The growth approaches the constant in a damped wave: below it near S = 30, above it near S = 56 | **Empirical** |
+| Every S ≥ 1 has a [loop](ONE_STEP.md#3-which-steady-state) | **Theorem** |
 | The number of [different neighbourhoods](NEIGHBOURHOODS.md) predicts the degree within a small factor | **Empirical** |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
