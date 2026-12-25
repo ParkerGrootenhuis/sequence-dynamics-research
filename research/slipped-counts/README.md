@@ -137,6 +137,18 @@ Some circles map to themselves. Besides 22, the ones found are these blocks, rep
 
 So line and circle do not always agree: `11331222` is a loop on a circle for S = 1, but grows on a line.
 
+**Frozen stretches melt.** A loop is frozen because the whole circle repeats its block. What if a long stretch of the blocks sits in a circle that also contains something else? **[Finite]** Then the rest grows and the stretch melts, at a steady rate on average:
+
+| S | Block | Symbols lost per step, depending on the rest |
+|---|---|---|
+| 1 | `11331222` | 2 or 4 |
+| 1 | `1122133222` | 1.3 or 3.3 |
+| 2 | `11222133` | about 5.3 |
+| 2 | `1133221222` | 2 to 2.4 |
+| 3 | `1133113312221222` | 2.4 to 8 |
+
+All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). No proof is known. It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
+
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
 
 ### The circle shows the degree without extras
@@ -278,6 +290,7 @@ Two ideas in that paper are close to ones used here:
 | [code/slip_verify.cpp](code/slip_verify.cpp), with starts from [code/slip_starts.py](code/slip_starts.py) | Proves the lists of cuts in [data/slips/](data/slips/), rebuilds the grammars and checks line and circle | seconds; 2 min for slip 3 |
 | [code/slip_reject.py](code/slip_reject.py) | Bad certificates are refused, and so is the older encoding | 1 min |
 | [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
+| [code/thaw.py](code/thaw.py) | Frozen stretches in growing circles melt | 10 s; 2 min with 100 words per block |
 | [code/word_recurrence.cpp](code/word_recurrence.cpp) | The shortest recurrence of the word lengths on lines and circles, and the lone 3 | seconds |
 | [code/pack_graph.py](code/pack_graph.py), [code/circle_recurrence_gpu.py](code/circle_recurrence_gpu.py) | The same for slip 3, on a graphics card | minutes |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
@@ -288,6 +301,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements`, `slipped-counts-word-recurrence` and `slipped-counts-bases`. `slipped-counts-slip-3` is run by hand.
+On every push, CI runs `slipped-counts-rule`, `slipped-counts-grammars` (S = 0, 1, 2, all starts), `slipped-counts-small`, `slipped-counts-reject`, `slipped-counts-circle-elements`, `slipped-counts-word-recurrence`, `slipped-counts-thaw` and `slipped-counts-bases`. `slipped-counts-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)
