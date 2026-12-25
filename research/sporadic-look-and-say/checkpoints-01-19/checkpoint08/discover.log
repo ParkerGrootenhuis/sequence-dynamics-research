@@ -1,0 +1,5 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+balanced perfect extension 8 distance 4 doubly even True self-dual True odd-sector min norm 2 rootless False
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+balanced perfect extension 24 distance 8 doubly even True self-dual True odd-sector min norm 4 rootless True
+first rootless balanced perfect extension found; columns [1, 2, 4, 8, 16, 32, 63, 64, 128, 256, 455, 512, 729, 874, 948, 1024, 1259, 1393, 1437, 1660, 1678, 1831, 2002]

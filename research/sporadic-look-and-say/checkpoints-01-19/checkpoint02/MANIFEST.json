@@ -1,0 +1,38 @@
+{
+  "extraspecial.py": {
+    "bytes": 3725,
+    "sha256": "c0e8f896940f947fb590159fafe9e9a970d9021a1224b0c35d67fa494d20e7d7"
+  },
+  "lattice_rewrite.py": {
+    "bytes": 3840,
+    "sha256": "03ab1c72501cff81bb45958ddde67eafdcb698af92f81339d5c8ad5d8bee4a5b"
+  },
+  "extraspecial.log": {
+    "bytes": 795,
+    "sha256": "624dcdc7c37d39ff715ec6299e3969d784eb1394e8bb8f91456f6783d3056e2a"
+  },
+  "graded_rewrite.py": {
+    "bytes": 2431,
+    "sha256": "543aeac95937a80d23a7dba01485520211df55f182d31da49a10dac885c26641"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "CHECKPOINT_02.md": {
+    "bytes": 12951,
+    "sha256": "551afd9a8373a4b1163613162e3fd391ba673d5a9074a07f6d931f18ab1d7744"
+  },
+  "graded_rewrite.log": {
+    "bytes": 1389,
+    "sha256": "5d9ee7430f4f07081c940a19447e5fdee343384a0daed4fc3746b2436bcb5ac6"
+  },
+  "lattice_rewrite.log": {
+    "bytes": 730,
+    "sha256": "8d38ff1aa8ce827d717c9d822edf90c61d4ca3f2d82d58db28624c068d97192a"
+  },
+  "START_HERE.md": {
+    "bytes": 639,
+    "sha256": "65e535ec0ee42c0179b90640b2d923fac66137955758873d42df2e595fc3791b"
+  }
+}

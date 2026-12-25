@@ -1,0 +1,6 @@
+branch (2, 3, 7) closure hist {(56, 120): 135} final separations {(120, 120, 0): 135}
+branch (3, 3, 4) closure hist {(2,): 6} final separations {(2, 3, 1): 6}
+branch (3, 5, 11) closure hist {(12, 132): 990, (132,): 1} final separations {(132, 132, 0): 991}
+branch (4, 3, 5) closure hist {(30, 186, 378): 1701} final separations {(378, 378, 0): 1701}
+K12 one-probe distinguishable pairs histogram {0: 30, 10: 96, 15: 192, 17: 60}
+K12 minimal arbitrary shortest probe count 4 witness raw probes [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0], [0, 1, 0, -1, 0, -1, 0, 0, 0, 0, 0, -1]]

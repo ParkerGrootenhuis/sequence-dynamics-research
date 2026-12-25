@@ -1,0 +1,12 @@
+budget 1 32 prefixes match prior column rule; direct overlap checks 683
+all exactly filled description spaces (n,syndrome size,code dim,trivial,Type-II,self-dual): [(1, 2, 0, True, True, False), (3, 4, 1, True, True, False), (7, 8, 4, False, True, True), (15, 16, 11, False, False, False), (31, 32, 26, False, False, False)]
+nontrivial perfect self-dual Type-II events [(7, 8, 4, False, True, True)]
+budget 2 32 prefixes match prior column rule; direct overlap checks 931
+all exactly filled description spaces (n,syndrome size,code dim,trivial,Type-II,self-dual): [(1, 2, 0, True, True, False), (2, 4, 0, True, True, False), (5, 16, 1, True, False, False)]
+nontrivial perfect self-dual Type-II events []
+budget 3 32 prefixes match prior column rule; direct overlap checks 710
+all exactly filled description spaces (n,syndrome size,code dim,trivial,Type-II,self-dual): [(1, 2, 0, True, True, False), (2, 4, 0, True, True, False), (3, 8, 0, True, True, False), (7, 64, 1, True, True, False), (23, 2048, 12, False, True, True)]
+nontrivial perfect self-dual Type-II events [(23, 2048, 12, False, True, True)]
+budget 4 32 prefixes match prior column rule; direct overlap checks 663
+all exactly filled description spaces (n,syndrome size,code dim,trivial,Type-II,self-dual): [(1, 2, 0, True, True, False), (2, 4, 0, True, True, False), (3, 8, 0, True, True, False), (4, 16, 0, True, True, False), (9, 256, 1, True, False, False)]
+nontrivial perfect self-dual Type-II events []

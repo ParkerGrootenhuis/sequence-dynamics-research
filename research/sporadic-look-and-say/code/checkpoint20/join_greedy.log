@@ -1,0 +1,5 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+Leech (conflicting shortest probes per candidate, number of candidates) Counter({((0, 552), (256, 48576), (276, 49152)): 5}) fourth trace witnesses Counter({256: 5, 276: 5})

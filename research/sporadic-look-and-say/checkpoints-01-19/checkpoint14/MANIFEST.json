@@ -1,0 +1,66 @@
+{
+  "CHECKPOINT_14.md": {
+    "bytes": 33088,
+    "sha256": "5ad92b3c90f66e64019f64fad469e301224329636142020bfde4e15adcc91014"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1535,
+    "sha256": "443ccaa53426ddf0ee9fbd33798092b88d03444cea46ad7c2e11509482838049"
+  },
+  "START_HERE.md": {
+    "bytes": 1291,
+    "sha256": "a2f69359dec81a6f7bf02cfd5e6ee95407e309bf3abd55499d3e5a9e84637f26"
+  },
+  "sector_forcing.log": {
+    "bytes": 1585,
+    "sha256": "f207b489ed2dd41b82ea6ad9b99c47c30144085ba08c5a68df42d2053d102b77"
+  },
+  "sector_forcing.py": {
+    "bytes": 5693,
+    "sha256": "cdf1949b314b82dd05f98cc91f29a23e1cfc54c016799670ea4a4bfe4e38a7f1"
+  },
+  "sector_forcing_greedy.log": {
+    "bytes": 1617,
+    "sha256": "5daead2efea773ef9712b805c29e5dae3b714c65b36f0ac5e1120c940eb3948d"
+  },
+  "square_laws.log": {
+    "bytes": 711,
+    "sha256": "48156c0060be18b19680739d527d2352d01f454e0294989cca8db5952aec0143"
+  },
+  "square_laws.py": {
+    "bytes": 4917,
+    "sha256": "fe9cd732c7f678940ce9c273fc4d427332cb30825802d2faf579f42957849025"
+  },
+  "square_laws_greedy.log": {
+    "bytes": 742,
+    "sha256": "58de9592aa5ea897315ee4a87fa322b3676acc3d4bd1c8405bf2edf4b2d9d730"
+  },
+  "square_witness.json": {
+    "bytes": 89086,
+    "sha256": "33ed104870b7d0074df77d2f2390d66f2b0c4871b9671a1e4f742820e9750592"
+  },
+  "square_witness_greedy.json": {
+    "bytes": 89103,
+    "sha256": "236492414ea74ce5ee6f8e6eb63614bdc85805aa2cdb8ac2eeee3ecc475c8726"
+  },
+  "trivial_branch.log": {
+    "bytes": 472,
+    "sha256": "281773eb6a610da797a54b467365ed3329af1f5305fdc811a221586fec00b2f7"
+  },
+  "trivial_branch.py": {
+    "bytes": 2496,
+    "sha256": "7702e8714bc98516dbb5f224b1cf41163c9e26a597b60a9da8e5f808359f53a8"
+  },
+  "verify_square_certificate.log": {
+    "bytes": 118,
+    "sha256": "1a0d4c04d79ddac27f005044e67d1bb737909a32604d46ff3dec2567fbe93b06"
+  },
+  "verify_square_certificate.py": {
+    "bytes": 2420,
+    "sha256": "4a416f7a48d4c3410ca862b43e40be4135eaba3a42f871f09c9946dd0b7c66c4"
+  },
+  "verify_square_certificate_greedy.log": {
+    "bytes": 333,
+    "sha256": "50a5c2fd8546d6176007ef0c67fbe9242831174d5cd4f1358c60d6e7010ad898"
+  }
+}

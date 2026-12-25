@@ -1,0 +1,70 @@
+{
+  "CHECKPOINT_09.md": {
+    "bytes": 24339,
+    "sha256": "c73d38fc28aafc0eb6a7cba2a00b273aedf60a668864defdd8a10d54472babaa"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1195,
+    "sha256": "ff8bc98cae6da42ae7779a6f88c773e3a06f9a1344b7334005fd28ac7dc9f4f3"
+  },
+  "START_HERE.md": {
+    "bytes": 1183,
+    "sha256": "7a3129a85333363c2e8cc6ef6ea0d2aa20d4483fcd1c5925626d305d2b16b12e"
+  },
+  "exceptional_symmetry.json": {
+    "bytes": 38341,
+    "sha256": "e8d04122f2373b2c0e32da3f6757bc49012f4bf2deccb8b38e61f089bcf3e58e"
+  },
+  "exceptional_symmetry.log": {
+    "bytes": 990,
+    "sha256": "ce2d167114681de833e1e7f05afab81574480c50e73e7428dbe3a0a975a869ad"
+  },
+  "exceptional_symmetry.py": {
+    "bytes": 2832,
+    "sha256": "05ee97afa476b6ed24c0a2127d19d2f7a45b10a2afe9f5e452bc6ad46a7c8c28"
+  },
+  "field_greedy.json": {
+    "bytes": 778172,
+    "sha256": "780521714e4ada5ef83d9df3d7d2bc78651ab397ccaef14bf52f0290893c763f"
+  },
+  "field_greedy.log": {
+    "bytes": 5256,
+    "sha256": "638194fc0b8c8f89e1355009355661df98007acff91a9d7477e68724297fb77e"
+  },
+  "field_greedy.py": {
+    "bytes": 6854,
+    "sha256": "335eeb9c0a52f1e7ad70761db4638013902308f00dfd080df2cc214866d81996"
+  },
+  "projective_certificate.json": {
+    "bytes": 33703,
+    "sha256": "e451b5f6fcf62430d0f09294754e71f202d27dc2c90081e140f639e5da7e629c"
+  },
+  "projective_certificate.log": {
+    "bytes": 556,
+    "sha256": "80d78abe8bb2a9da5fd2405bd187d49908173d459145554525127b1f79a204cf"
+  },
+  "projective_certificate.py": {
+    "bytes": 4268,
+    "sha256": "878950a5eb60291a571ec36087bae5723ba3a58d8b663969a7063eea0279ec6a"
+  },
+  "reciprocity_controls.json": {
+    "bytes": 3085,
+    "sha256": "e5484957ff744e660a882ebcfade203af0c032b8595b87045f41e350682b7e4e"
+  },
+  "reciprocity_controls.log": {
+    "bytes": 2048,
+    "sha256": "40054e862a7a1042df377a06d825a9b73a0ff304f24141f0fc8755fe6b3ecf48"
+  },
+  "reciprocity_controls.py": {
+    "bytes": 2477,
+    "sha256": "4c52f38fade5dbe8d9d43016ec449b77f88c46624aba44f6afba6d84ee9de410"
+  },
+  "verify_projective_certificate.log": {
+    "bytes": 110,
+    "sha256": "a84f9a60dfb9409589c36b29d2be9d3eb8cb96c49570dc1cfc8c7154ba7e5327"
+  },
+  "verify_projective_certificate.py": {
+    "bytes": 1568,
+    "sha256": "4b95d1c65a65676a7705feb1657ce7fd6f731d4ced87da0ee93487663110715d"
+  }
+}

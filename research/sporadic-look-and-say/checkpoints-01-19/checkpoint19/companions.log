@@ -1,0 +1,9 @@
+branch (2, 3, 7) lines 120 real rank 8 norm/residue catalog {16: 120, 32: 135} first collision raw norm 32 / 8
+(8, 7, 120, 0, 1, 0, (1,)) : 135
+branch (3, 3, 4) lines 4 real rank 4 norm/residue catalog {3: 4, 6: 6} first collision raw norm 6 / 3
+(2, 2, 3, 1, 2, 2, (1,)) : 6
+branch (3, 5, 11) lines 132 real rank 12 norm/residue catalog {6: 132, 12: 991} first collision raw norm 12 / 3
+(4, 4, 17, 2020, 56, 56, ()) : 990
+(12, 11, 132, 0, 1, 0, ()) : 1
+branch (4, 3, 5) lines 378 real rank 12 norm/residue catalog {8: 378, 12: 2016, 16: 1701} first collision raw norm 16 / 2
+(6, 6, 348, 30, 2, 0, (6,)) : 1701

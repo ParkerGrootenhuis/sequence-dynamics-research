@@ -1,0 +1,6 @@
+progress 10 0 2 0.0
+progress 10 1000 1214 2.0
+progress 10 2000 2275 4.7
+progress 10 3000 3234 7.8
+progress 10 4000 4063 11.6
+RESULT 10 4320 words 4141 maxlen 155 total length 131274 time 12.832033157348633

@@ -1,0 +1,14 @@
+step,side,method,tail_dimension,prefix_length,full_dimension,tail_nonzeros
+1,shift,subcol,1887,62,1949,22273
+2,shift,subcol,1885,63,1948,25494
+3,shift,subcol,1883,64,1947,27083
+4,shift,subrow,1883,65,1948,26166
+5,shift,subrow,1883,66,1949,24052
+6,shift,tcover_rev,1882,67,1949,26324
+7,shift,subcol,1879,68,1947,27815
+8,shift,tcover,1878,69,1947,29647
+9,shift,subcol,1876,70,1946,28540
+10,shift,subcol,1874,71,1945,29860
+11,shift,subcol,1872,72,1944,31634
+12,s,subcol,1871,72,1943,34267
+13,s,subcol,1870,72,1942,36488

@@ -11,7 +11,7 @@ Each run emits the largest of its own and its neighbours' lengths. **Status: pro
 | [data/verification.txt](data/verification.txt) | Expected output of `verify_exact.py` |
 | [data/prior_maximum.csv](data/prior_maximum.csv) | Independent earlier census the counts are compared with (input) |
 | [data/population.csv](data/population.csv), [data/polynomial.csv](data/polynomial.csv), [data/stable_graph.json](data/stable_graph.json), [data/generating_function.txt](data/generating_function.txt) | Outputs of `verify_exact.py`, committed for comparison |
-| [NC_Max_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/NC_Max_exact_growth_handoff.zip) | Original exact-growth archive (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
+| [NC_Max_exact_growth_handoff.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/nc-max/NC_Max_exact_growth_handoff.zip) | Original exact-growth archive ([kept in the git history](../../archive/README.md)) |
 
 ## Checking
 
@@ -25,4 +25,4 @@ The programs in `code/` are byte-identical to the archive, where they sat beside
 
 This runs the checker in a temporary copy, requires its output to equal `data/verification.txt`, and requires each regenerated file to equal its committed copy byte for byte. About two seconds. It also runs in CI as `nc-max` ([checks](../../scripts/checks.tsv)).
 
-Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, [kept in the git history](../../archive/README.md). [Back to the research index](../README.md)

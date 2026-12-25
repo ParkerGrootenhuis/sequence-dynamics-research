@@ -1,0 +1,1 @@
+Read CHECKPOINT_42.md. RG42 proves a predictive shielding criterion and a gap-birth budget reduction; verifies the observed RG41 tie at its birth. Full proof open, subjective estimate 94%. Prior RG41 archive and all earlier proof reports preserved. Run shielding.py, trace_tie.py 100000, predict_tie.py as described in report.

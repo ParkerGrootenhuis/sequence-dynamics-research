@@ -21,7 +21,7 @@ build/
 *.bin
 *.dump
 
-# Restored handoff (rebuilt from archive/handoff.zip.00N by archive/restore.py)
+# Restored handoff (written by archive/originals.py)
 archive/Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip
 
 # Editors and OS

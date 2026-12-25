@@ -34,9 +34,8 @@ case ${1:-geometry} in
         ;;
     linear|history)
         if [[ $1 == history ]]; then
-            : "${HANDOFF20:?Set HANDOFF20 to the absolute path of the checkpoint 20 working ZIP}"
-            python -m zipfile -e "$HANDOFF20" "$work"
-            cp -R checkpoint21 "$work/"
+            cp -R ../checkpoints-01-19/checkpoint* checkpoint20 checkpoint21 "$work/"
+            cp ../CHECKPOINT_20.md "$work/checkpoint20/"
         fi
         cp -R checkpoint2{2,3} "$work/"
         cd "$work"

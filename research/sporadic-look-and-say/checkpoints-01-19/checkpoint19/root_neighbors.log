@@ -1,0 +1,7 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+unmodified parent root lines 24 isotropic True cross results (k,zero projections,number plateau counts) Counter({(2, 22, 0): 276})
+neighbor residue weight 0 root lines 24 isotropic True cross results (k,zero projections,number plateau counts) Counter({(2, 22, 0): 276})
+neighbor residue weight 8 root lines 24 isotropic True cross results (k,zero projections,number plateau counts) Counter({(2, 22, 0): 276})
+neighbor residue weight 12 root lines 36 isotropic True cross results (k,zero projections,number plateau counts) Counter({(2, 30, 1): 594})
+neighbor residue weight 16 root lines 24 isotropic True cross results (k,zero projections,number plateau counts) Counter({(2, 22, 0): 276})

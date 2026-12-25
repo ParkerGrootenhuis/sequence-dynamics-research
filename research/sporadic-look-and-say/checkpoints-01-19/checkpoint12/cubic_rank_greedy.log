@@ -1,0 +1,6 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+sextet cubic rank 3 witnesses [('D', 0), ('D+D', 0, 1), ('D+D', 0, 4)] rows [[-60, 12, 4, 12, 12, 4], [-96, -32, 32, 32, 32, 0], [-120, -72, 56, 24, 72, 8]]
+unit-annihilating invariant matrix cubic dimension 1 basis [253/1728, -11/576, 1/288, 11/24, -1/24, 1]
+one incident offdiag-diagonal contraction kills remaining matrix parameter

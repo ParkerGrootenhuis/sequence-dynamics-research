@@ -1,0 +1,74 @@
+{
+  "CHECKPOINT_17.md": {
+    "bytes": 13051,
+    "sha256": "b4e888562770f4d6c5b827e2059f0885bf5b3e3b23c3a05d52bceb43c4d2d159"
+  },
+  "START_HERE.md": {
+    "bytes": 625,
+    "sha256": "741d31b85a7730ab9e60e9555c29f78746a7aa3688160e6229b3c9bc3a0d9749"
+  },
+  "companions.log": {
+    "bytes": 265,
+    "sha256": "b7ecb1bcd91a11370ccf84f277130c52ac99b4baab074138f7941dcbb74c50a5"
+  },
+  "cyclic.log": {
+    "bytes": 1279,
+    "sha256": "bd37b26a9d95da2a785737b5ca867b9dda88d3099d82388396a882a26a489c8a"
+  },
+  "exchange.json": {
+    "bytes": 3067,
+    "sha256": "8cba472c7195b3da8c720a4b2fd137cce6390592b3f22c7b29a5fd02828d3d6e"
+  },
+  "exchange.log": {
+    "bytes": 2822,
+    "sha256": "1b7efea1bdd3a4ee0167d077cb83e04c38ee4d49f40ed18f68f9cb790a424ff2"
+  },
+  "exchange_greedy.json": {
+    "bytes": 3067,
+    "sha256": "8cba472c7195b3da8c720a4b2fd137cce6390592b3f22c7b29a5fd02828d3d6e"
+  },
+  "exchange_greedy.log": {
+    "bytes": 2853,
+    "sha256": "4d9daec6cb9c82ca03be1af89b34aa5ac6261b574feee15f052ab0d237441f4a"
+  },
+  "greedy.log": {
+    "bytes": 1311,
+    "sha256": "1ee997856a42eb633adf066d0bf26dd99480c6712abfbd749963424aea03c025"
+  },
+  "obstruction.log": {
+    "bytes": 780,
+    "sha256": "2525128b5462cc0d8cc9085fda99492b185c127e15fca4ffa69daf7a14441034"
+  },
+  "obstruction.py": {
+    "bytes": 623,
+    "sha256": "2381b56d0d9ff745df5d694f0eb95666496d6cf40f4f4eff979745f9e231f0e3"
+  },
+  "repeat.log": {
+    "bytes": 764,
+    "sha256": "1c8496e0870f181a442ca10d9553cc8e943270fa001fd3a8411910e7304282ed"
+  },
+  "repeat.py": {
+    "bytes": 581,
+    "sha256": "a07002afad7933637c23b27d95c8b8d046565816c5f09783b1534eec47d79df4"
+  },
+  "single_exchange.py": {
+    "bytes": 646,
+    "sha256": "a5a946e7c785ad4ffd1a98e75356866c824db1e4ae5806a9547bc339e1c10666"
+  },
+  "small.log": {
+    "bytes": 79,
+    "sha256": "0133e846d6da97b6eb83e89e41c9558e7231006182d36cd455916f5aa88807e3"
+  },
+  "symmetry.py": {
+    "bytes": 4919,
+    "sha256": "34bb42ee4a58465526a62ce004ed02bc0290dbb846b52d3052821adf4ea4001a"
+  },
+  "verify.log": {
+    "bytes": 662,
+    "sha256": "fe97a44b729224f2bcd77474ee872f163940f22c52cb36a0534c20125f28855e"
+  },
+  "verify_exchange.py": {
+    "bytes": 1047,
+    "sha256": "6b9280d34f80860e962c993958503a64301617de2af117fe3688d87fad76ad6a"
+  }
+}

@@ -108,3 +108,5 @@ manual	nc4-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project 
 manual	nc-variants-exact-rederive	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rederive
 manual	nc-variants-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rebuild
 manual	algebraic-profile-roots-large	.	python3 research/algebraic-profile/code/roots_table.py large
+slow	archive-originals	.	d=$(mktemp -d) && python3 archive/originals.py all $d | scripts/expect.sh "^verified .*Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip" && test $(ls $d | wc -l) = 10
+slow	sporadic-history	research/sporadic-look-and-say	bash code/reproduce.sh history | ../../scripts/expect.sh "^independent cyclic coordinates complete"

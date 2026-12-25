@@ -1,0 +1,9 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+integral lattice basis determinant 68719476736 hyperbolic pairs [('0x1', '0x800001'), ('0x3', '0x2000'), ('0x6', '0x4002'), ('0xc', '0xa006'), ('0x18', '0x1400f'), ('0x36', '0x1001'), ('0x63', '0x52065'), ('0xf6', '0x280fb'), ('0x149', '0x8c09b'), ('0x31d', '0x29321f'), ('0x63a', '0x4e2383'), ('0xbc1', '0x1c530b')]
+group order 33554432 twisted ground dimension 4096 composition checks 10000
+representative norm4 norm 4 order 2 grade2 trace 4372
+representative norm6 norm 6 order 4 grade2 trace 276
+representative norm8 norm 8 order 2 grade2 trace 276
+all assertions passed

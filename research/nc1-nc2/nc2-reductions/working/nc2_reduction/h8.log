@@ -1,0 +1,6 @@
+progress 8 0 2 0.0
+progress 8 1000 1208 1.2
+progress 8 2000 2281 2.7
+progress 8 3000 3238 4.5
+progress 8 4000 4073 6.8
+RESULT 8 4339 words 4240 maxlen 262 total length 179470 time 7.585618734359741

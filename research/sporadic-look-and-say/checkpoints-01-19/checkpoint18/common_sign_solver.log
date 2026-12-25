@@ -1,0 +1,17 @@
+code 7 3
+degree 1 variables 4 rank 4 feasible True nullity 0
+unique tag 0x7
+code 15 3
+degree 1 variables 11 rank 11 feasible True nullity 0
+unique tag 0x4b7
+code 23 7
+degree 1 variables 12 rank 12 feasible True nullity 0
+unique tag 0x25f
+lattice cyclic
+degree 1 variables 24 rank 24 feasible True nullity 0
+degree 2 variables 300 rank 299 feasible True nullity 1
+unique nonzero sign law 0x8821042028000340293fda17827d78d980ab9078981b8c02a58024f8011d400400000800000
+lattice _greedy
+degree 1 variables 24 rank 24 feasible True nullity 0
+degree 2 variables 300 rank 299 feasible True nullity 1
+unique nonzero sign law 0x5020240ca88c0c083344801a60f01afe54a714463a1d2882e89026d401ac600400000800000

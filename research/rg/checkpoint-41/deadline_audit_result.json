@@ -1,0 +1,100 @@
+{
+  "final": 100000000000000000000000000000000000,
+  "stats": {
+    "face_checks": 7227160,
+    "captures": 10901,
+    "states": 44772,
+    "max_pair_capacity": 1,
+    "max_simultaneous_live_deadlines": 2,
+    "initial_cuts": 47,
+    "equal_deadline_births": 1,
+    "visible_births": 1,
+    "jump_prefix_literal": 496,
+    "expiry_pair_capacity": 0,
+    "jumps": 10985,
+    "bounded_blocks": 10751,
+    "terminal_resets": 176,
+    "literal_comparisons": 33786,
+    "E2": 0,
+    "Es": 0,
+    "odd_pair_births": 1,
+    "odd_barrier_splits": 1,
+    "external": 149
+  },
+  "ties": [
+    {
+      "t": 57712,
+      "deadline": 94355,
+      "new": 248,
+      "visible": true,
+      "existing": [
+        247
+      ],
+      "ordered_deadlines": [
+        87195,
+        85197,
+        83205,
+        81219,
+        79239,
+        77265,
+        75297,
+        73335,
+        71379,
+        69429,
+        67485,
+        65547,
+        63615,
+        61689,
+        59769,
+        57855,
+        90269,
+        87279,
+        84295,
+        81317,
+        78345,
+        75379,
+        72419,
+        69465,
+        66517,
+        63575,
+        60639,
+        94355,
+        89671,
+        84993,
+        80321,
+        75655,
+        70995,
+        66341,
+        61693,
+        94355,
+        86871,
+        79393,
+        71921,
+        64474,
+        93838,
+        74308,
+        89754,
+        97798,
+        103276,
+        93348,
+        88091,
+        106909,
+        80884
+      ]
+    }
+  ],
+  "events": [],
+  "minface": 1460,
+  "P0": 0,
+  "P": 0,
+  "shield_events": [
+    {
+      "t": 61696,
+      "new_deadline": 101845,
+      "split_deadlines": [
+        94355
+      ],
+      "cut": 253
+    }
+  ]
+}

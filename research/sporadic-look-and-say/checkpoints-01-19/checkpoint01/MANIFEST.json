@@ -1,0 +1,22 @@
+{
+  "cyclic_extensions.log": {
+    "bytes": 1062,
+    "sha256": "c0f6b4d72bd4718c1264e46c70a50afb6389ad79e2ad1fc05bfa05d957d90472"
+  },
+  "cyclic_extensions.py": {
+    "bytes": 1281,
+    "sha256": "45cd7ac7f2ac903ca936dbe3234197a0e396d7aa4ee347ea22ee00bcf7b6aec8"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "CHECKPOINT_01.md": {
+    "bytes": 6302,
+    "sha256": "9e2ba5de131edf3b0d2f521c640072150d5ef329f562c9632416862ad3b204f6"
+  },
+  "verification.log": {
+    "bytes": 2216,
+    "sha256": "0d8a7f3fe8b1fc2b7b9b6de23c861c11e91dbfe7a500d8b24b38c4ee60523278"
+  }
+}

@@ -1,0 +1,17 @@
+  base 0 orbit 12 candidate cell 12 calls 108
+  base 1 orbit 11 candidate cell 11 calls 84
+  base 2 orbit 10 candidate cell 10 calls 70
+  base 3 orbit 9 candidate cell 9 calls 52
+  base 4 orbit 8 candidate cell 8 calls 41
+  base 5 orbit 1 candidate cell 6 calls 5
+  exact group order 95040 stabilizer factors [12, 11, 10, 9, 8, 1] total calls 360
+q 3 design order 95040 all generating permutations lift linearly True projective identity lifts 1
+full monomial linear group order 190080
+  base 0 orbit 6 candidate cell 6 calls 25
+  base 1 orbit 5 candidate cell 5 calls 16
+  base 2 orbit 4 candidate cell 4 calls 9
+  base 3 orbit 3 candidate cell 3 calls 4
+  base 4 orbit 2 candidate cell 2 calls 1
+  exact group order 720 stabilizer factors [6, 5, 4, 3, 2] total calls 55
+q 4 design order 720 all generating permutations lift linearly False projective identity lifts 1
+linear projective permutations 360 Frobenius projective permutations 360 linear monomial group 1080 semilinear group 2160

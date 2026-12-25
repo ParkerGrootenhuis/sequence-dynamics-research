@@ -1,0 +1,9 @@
+progress 10122 captures 15 visible 0 ties 0 E2 0 Es 0
+progress 1017826178 captures 1218 visible 1 ties 1 E2 0 Es 0
+progress 100160802839966 captures 2601 visible 1 ties 1 E2 0 Es 0
+progress 10138948042457486944 captures 4155 visible 1 ties 1 E2 0 Es 0
+progress 1008256070641141495725280 captures 5973 visible 1 ties 1 E2 0 Es 0
+progress 100037740737468883162231759504 captures 8036 visible 1 ties 1 E2 0 Es 0
+progress 10054352258754784002883984084357888 captures 10403 visible 1 ties 1 E2 0 Es 0
+PASS final 100000000000000000000000000000000000 maxlen 425 maxlive 111 minface 1460 min_global_deadline_gap 0 {'face_checks': 7227160, 'captures': 10901, 'states': 44772, 'max_simultaneous_live_deadlines': 2, 'initial_cuts': 47, 'equal_deadline_births': 1, 'visible_births': 1, 'jump_prefix_literal': 496, 'jumps': 10985, 'bounded_blocks': 10751, 'terminal_resets': 176, 'literal_comparisons': 33786, 'E2': 0, 'Es': 0, 'external': 149}
+ties [(57712, 94355, True)] events []

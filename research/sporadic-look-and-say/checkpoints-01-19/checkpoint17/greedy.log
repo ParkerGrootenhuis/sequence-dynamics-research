@@ -1,0 +1,14 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+w 0x1 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0x26a96c candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0x168660 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0xd14c31 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0xcf2d72 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected

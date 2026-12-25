@@ -1,0 +1,20 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+integral lattice basis determinant 68719476736 hyperbolic pairs [('0x1', '0x800001'), ('0x3', '0x2000'), ('0x6', '0x4002'), ('0xc', '0xa006'), ('0x18', '0x1400f'), ('0x36', '0x1001'), ('0x63', '0x52065'), ('0xf6', '0x280fb'), ('0x149', '0x8c09b'), ('0x31d', '0x29321f'), ('0x63a', '0x4e2383'), ('0xbc1', '0x1c530b')]
+frame subspace dimension 12 shell lines 552 projection rank 12
+U graph columns (original X_i -> Z) ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+original ground vector signs Counter({0: 4096}) norm denominator 64
+degree 1 graph 3 permutation (0, 2, 1, 3) new equation 1 - a basis [a - 1]
+degree 1 patterns 5 nonzero comparisons 8 distinct polynomial residuals 1 ideal updates 1 finite rational roots None
+degree 2 graph 25 permutation (0, 2, 1, 3) new equation -409*a**2 - 88*a - 576*c**2 - 2304*c*d - 4608*d**2 + 288*k**2 + 434 basis [a - 1, c**2 + 4*c*d + 8*d**2 - k**2/2 + 7/64]
+degree 2 graph 26 permutation (0, 2, 1, 3) new equation -121*a**2 - 88*a - 576*c**2 - 2304*c*d - 2304*d**2 + 290 basis [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16]
+degree 2 patterns 41 nonzero comparisons 80 distinct polynomial residuals 6 ideal updates 2 finite rational roots None
+degree 3 graph 155 permutation (0, 2, 1, 3) new equation -6655*a**2*t - 2057*a**2 - 4840*a*t - 1496*a - 41472*c**2 - 165888*c*d - 165888*d**2 + 16841*t + 4039 basis [a - 1, c**2 + 4*c*d + k**2/2 - 25/64, d**2 - k**2/8 + 1/16, t - 1]
+degree 3 patterns 345 nonzero comparisons 776 distinct polynomial residuals 28 ideal updates 1 finite rational roots None
+degree 4 graph 2062 permutation (0, 2, 1, 3) new equation -282293*a**3*t - 41635*a**3 - 155892*a**2*t - 31596*a**2 - 1368576*a*c**2 - 7464960*a*c*d - 11280384*a*d**2 - 29040*a*t - 8976*a - 497664*c**2 - 1990656*c*d - 2654208*d**2 + 497664*k**2 + 565235*t + 91117 basis [a - 1, c + 3*d*k**2/2 - d, d**2 - k**2/8 + 1/16, k**4 - 2*k**2 + 1, t - 1]
+degree 4 graph 3001 permutation (0, 2, 3, 1) new equation -(56113*a**4 + 21296*a**3 - 48009*a**2 - 16984*a + 2654208*c**2*d**2 - 82944*c**2*k**2 + 10616832*c*d**3 - 331776*c*d*k**2 + 10616832*d**4 - 663552*d**2*k**2 - 3344)/4 basis [a - 1, c + d/2, d**2 - 1/16, k**2 - 1, t - 1]
+degree 4 graph 3199 permutation (0, 2, 1, 3) new equation -72*a*c*d - 45*a*d**2 + 256*c**3*k + 832*c**2*d*k + 712*c*d**2*k + 144*d**3*k basis [a - 1, c - k/8, d + k/4, k**2 - 1, t - 1]
+degree 4 patterns 3799 nonzero comparisons 8848 distinct polynomial residuals 121 ideal updates 3 finite rational roots [(1, -1/8, 1/4, -1, 1), (1, 1/8, -1/4, 1, 1)]
+STOP: one sign-gauge orbit after degree 4 roots [(1, -1/8, 1/4, -1, 1), (1, 1/8, -1/4, 1, 1)]
+post-hoc match to known normalized Griess coefficients: exact

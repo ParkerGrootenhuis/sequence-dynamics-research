@@ -1,0 +1,6 @@
+VERIFIED 3363 ordered rows 7638 adjacency pairs
+VERIFIED populations 0..200, exact words 0..24
+population quotient [106, 1866, 2689, 2930, 2999, 3046, 3088, 3123, 3152, 3177, 3190, 3203, 3215, 3221, 3222, 3222]
+ordered word quotient [3081, 3148, 3187, 3220, 3250, 3275, 3297, 3318, 3339, 3358, 3363, 3363]
+states 3363 words 3081 max 132 median 25 total 96894 population 3222 ordered 3363 cuts 5010
+last arrival 51 count 1

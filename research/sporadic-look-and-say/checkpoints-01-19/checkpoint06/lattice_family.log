@@ -1,0 +1,35 @@
+rank 24 mask 379 octads 759 octad span 12 pair multiplicities [(77, 276)] point multiplicities [(253, 24)]
+  octad intersections [(0, 11385), (2, 170016), (4, 106260)] shell shapes two/octad/odd 1104 97152 98304 total 196560
+rank 32 mask 607 octads 620 octad span 16 pair multiplicities [(35, 496)] point multiplicities [(155, 32)]
+  octad intersections [(0, 26970), (2, 138880), (4, 26040)] shell shapes two/octad/odd 1984 79360 65536 total 146880
+rank 40 mask 1735 octads 285 octad span 20 pair multiplicities [(1, 20), (4, 80), (7, 180), (10, 220), (13, 160), (16, 80), (19, 20), (22, 20)] point multiplicities [(57, 40)]
+  octad intersections [(0, 11640), (2, 25740), (4, 3090)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 2 lattice abs-dot2 valency histogram [(176, 640), (272, 5120), (368, 10320), (464, 5120), (560, 13120), (752, 3280), (944, 880), (1136, 640), (1328, 320), (1520, 80), (1712, 80)]
+rank 40 mask 2447 octads 285 octad span 20 pair multiplicities [(0, 20), (9, 380), (12, 380)] point multiplicities [(57, 40)]
+  octad intersections [(0, 10260), (2, 28500), (4, 1710)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 2 lattice abs-dot2 valency histogram [(304, 36560), (880, 1520), (1072, 1520)]
+rank 40 mask 22507 octads 285 octad span 18 pair multiplicities [(5, 320), (11, 320), (17, 120), (41, 20)] point multiplicities [(57, 40)]
+  octad intersections [(0, 13950), (2, 21120), (4, 5400)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 8 lattice abs-dot2 valency histogram [(624, 29440), (1008, 8960), (1392, 1120), (2928, 80)]
+rank 40 mask 40635 octads 285 octad span 20 pair multiplicities [(3, 40), (6, 160), (9, 240), (12, 200), (15, 80), (18, 40), (21, 20)] point multiplicities [(57, 40)]
+  octad intersections [(0, 11340), (2, 26340), (4, 2790)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 2 lattice abs-dot2 valency histogram [(304, 5760), (400, 15360), (496, 15520), (688, 640), (880, 960), (1072, 800), (1264, 320), (1456, 160), (1648, 80)]
+rank 40 mask 48083 octads 285 octad span 19 pair multiplicities [(9, 740), (33, 40)] point multiplicities [(57, 40)]
+  octad intersections [(0, 12510), (2, 24000), (4, 3960)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 4 lattice abs-dot2 valency histogram [(496, 30720), (880, 8720), (2416, 160)]
+rank 40 mask 48819 octads 285 octad span 20 pair multiplicities [(2, 20), (5, 120), (8, 180), (11, 240), (14, 180), (17, 20), (20, 20)] point multiplicities [(57, 40)]
+  octad intersections [(0, 11160), (2, 26700), (4, 2610)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 2 lattice abs-dot2 valency histogram [(240, 2560), (336, 10240), (432, 18640), (528, 5120), (624, 480), (816, 720), (1008, 960), (1200, 720), (1392, 80), (1584, 80)]
+rank 40 mask 71611 octads 285 octad span 19 pair multiplicities [(5, 240), (11, 480), (17, 20), (29, 40)] point multiplicities [(57, 40)]
+  octad intersections [(0, 12510), (2, 24000), (4, 3960)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 4 lattice abs-dot2 valency histogram [(432, 20480), (624, 13120), (1008, 5760), (1392, 80), (2160, 160)]
+rank 40 mask 78775 octads 285 octad span 17 pair multiplicities [(7, 640), (25, 140)] point multiplicities [(57, 40)]
+  octad intersections [(0, 14430), (2, 20160), (4, 5880)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 16 lattice abs-dot2 valency histogram [(752, 38400), (1904, 1200)]
+rank 40 mask 103355 octads 285 octad span 17 pair multiplicities [(1, 400), (19, 320), (25, 60)] point multiplicities [(57, 40)]
+  octad intersections [(0, 18750), (2, 11520), (4, 10200)] shell shapes two/octad/odd 3120 36480 0 total 39600
+  shell-span index 16 lattice abs-dot2 valency histogram [(368, 4800), (1328, 30720), (1520, 3840), (1904, 240)]
+all 9 length40 type-II distance-eight affine representatives inequivalent by pair incidence
+distinct lattice valency histograms 9 among 9 rank40 outputs
+rank32 exact odd population 65536 first-wave octads 79360 second-wave two-coordinate vectors 1984 total 146880
+all assertions passed

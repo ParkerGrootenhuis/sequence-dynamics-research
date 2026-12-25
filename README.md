@@ -103,7 +103,7 @@ README.md            this guide
 CONVENTIONS.md       status labels, folder template, how to add a project
 research/<project>/  one folder per project: README, reports, code, data
 research/POLYNOMIALS.md   growth-polynomial CSV conventions (shared)
-archive/             how to get the complete 17 December 2026 handoff (attached to a release)
+archive/             how to get the original working archives from the git history, and what is in them
 ```
 
 ## Reproducing results
@@ -120,7 +120,7 @@ scripts/check_all.sh slow     # every slow check; expect well over an hour
 scripts/check_all.sh --list   # every check and its tier
 ```
 
-The checks are declared in [scripts/checks.tsv](scripts/checks.tsv); the fast tier runs on every push and pull request; the slow tier runs when started by hand from the Actions tab (Checks → Run workflow) ([workflow](.github/workflows/checks.yml)). Which projects ship their checkers in the tree, and which keep them only in the release archive, is listed in the [research index](research/README.md#which-results-can-be-checked-from-a-clone). Working archives for each project, and the complete handoff with all historical dependencies and the full NC2 working tree, are attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2); see the [archive instructions](archive/).
+The checks are declared in [scripts/checks.tsv](scripts/checks.tsv); the fast tier runs on every push and pull request; the slow tier runs when started by hand from the Actions tab (Checks → Run workflow) ([workflow](.github/workflows/checks.yml)). What each project's checks cover is listed in the [research index](research/README.md#which-results-can-be-checked-from-a-clone). The original working archives, with all historical dependencies and the full NC2 working tree, are kept in the git history; see the [archive instructions](archive/README.md).
 
 Conway's own look-and-say sequence appears as a classical reference only. The [polynomial guide](research/POLYNOMIALS.md) explains how growth polynomials differ from population recurrences.
 

@@ -1,0 +1,8 @@
+largest SCC 3186 other sizes Counter({1: 34, 2: 1, 3186: 1, 3: 1})
+eliminated 500 remaining 2686
+eliminated 1000 remaining 2186
+eliminated 1500 remaining 1686
+eliminated 2000 remaining 1186
+eliminated 2500 remaining 686
+eliminated 3000 remaining 186
+final 117 eliminated 3069 entries 11467 monomials 1452892 max degree 316 max multiplicity 35786

@@ -11,7 +11,7 @@ Reconstruction of Comes's result. **Status: reconstructed** (degree-415 growth p
 | [code/recover_polynomial.py](code/recover_polynomial.py) | Rediscovers the polynomial from the length sequence by modular Berlekamp–Massey and CRT, strips cyclotomic factors, writes the CSV |
 | [data/verified.log](data/verified.log) | Expected output of `verify_stutter.py` |
 | [data/SHA256SUMS](data/SHA256SUMS) | Hashes of the regenerated `grammar.json` (1.07 MB), `lengths.txt` and `recurrence.csv`, which are rebuilt rather than committed |
-| [Stuttering_look_and_say_reconstruction.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/Stuttering_look_and_say_reconstruction.zip) | Working files and literature material (archive) (download from the [release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2)) |
+| [Stuttering_look_and_say_reconstruction.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/raw/v0.1.0-rg44-nc2/research/stuttering-look-and-say/Stuttering_look_and_say_reconstruction.zip) | Working files and literature material (archive, [kept in the git history](../../archive/README.md)) |
 
 ## What is and is not checked here
 
@@ -37,4 +37,4 @@ The programs are byte-identical to the archive, where they read and wrote files 
 
 `sha256sum` is GNU coreutils; on macOS use `shasum -a 256`. Both run in CI as `stuttering-verify` and `stuttering-rederive` ([checks](../../scripts/checks.tsv)).
 
-Archives (`.zip`) are the original working packages, attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2). [Back to the research index](../README.md)
+Archives (`.zip`) are the original working packages, [kept in the git history](../../archive/README.md). [Back to the research index](../README.md)

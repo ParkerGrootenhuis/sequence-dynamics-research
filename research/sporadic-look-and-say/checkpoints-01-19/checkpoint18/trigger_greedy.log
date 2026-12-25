@@ -1,0 +1,9 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+w 0x1 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0x26a96c (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0x168660 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0xd14c31 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0xcf2d72 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))

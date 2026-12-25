@@ -1,0 +1,5 @@
+K12 all unordered shortest pairs, all four signs: commuting vs noncommuting Counter({0: 41013, 1: 30240})
+1000 random triples, all six closed trace orders identical
+dense check 0 raw trace numerators 256 256 denominator 1024
+dense check 1 raw trace numerators 256 128 denominator 1024
+K12 (conflicting shortest probes per candidate, number of candidates) Counter({((0, 30), (10, 96), (15, 192), (16, 60)): 1701}) fourth trace witnesses Counter({10: 1701, 15: 1701, 16: 1701})

@@ -1,0 +1,9 @@
+test D rank 1 purity gap 0
+test D rank 24 purity gap 79488
+test D rank 2 purity gap 2592
+test D rank 3 purity gap 14112
+trace-norm comparison: 4416*s**2 = 1104*ell**2 => ell^2=4s^2
+trivial representation: traceless A acts by zero, cross transfer forces k=0
+mixed Gram comparison forces rank(D)=1 so tr(D^2)=ell^2
+whole channel HS norms: 184*s**2 + 8 versus 276*ell**2 + 8 gap after trace match -920*s**2
+no trivial 24-dimensional multiplicity for nonzero shell anisotropy

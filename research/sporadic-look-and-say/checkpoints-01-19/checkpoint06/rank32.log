@@ -1,0 +1,8 @@
+HNF determinant 281474976710656 frame singular rank 16 adapted w label 65536 r label 1
+shell lines 73440 character shell counts [(0, 32147), (1, 32768), (64, 620), (992, 1)]
+even character codeword weight classes [(0, 1), (8, 620), (12, 13888), (16, 18259)]
+zero-character spectrum (analytic multiplicities) [(0, 993), (8, 496), (64, 31), (256, 1)] zero-character cube blocks verified
+full N=128ad spectrum [(0, 74340), (8, 64512), (64, 651), (256, 1)] dimension 139504
+cube verified octad blocks 620 paired odd cycles 32768 single even blocks 32147
+witness E_(1,0) -> -sqrt(2) S_(1); tau conjugates z to zQ_w
+tau trace 10480 sigma=tau*r order exactly 3; all assertions passed

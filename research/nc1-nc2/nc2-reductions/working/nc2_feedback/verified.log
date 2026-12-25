@@ -1,0 +1,5 @@
+verified all 61 exact integer factorizations, prefix, initial and output transforms
+full grammar 1950 reachable 1950 tail 1889 prefix 61 edges 22779
+independent exact counts 0..400 agree
+feedback certificate: core 3183 retained 113 acyclic 3070
+sparse circuit weighted edges 6776 maximum first-return path length 349

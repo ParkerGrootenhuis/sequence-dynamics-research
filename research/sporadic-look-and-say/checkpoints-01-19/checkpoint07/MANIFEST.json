@@ -1,0 +1,62 @@
+{
+  "CHECKPOINT_07.md": {
+    "bytes": 30042,
+    "sha256": "7b1f9a9e951cc2dd112034d6e797520d595cf8a1b07f472d482090707bb8673b"
+  },
+  "PROTOCOL.md": {
+    "bytes": 1006,
+    "sha256": "62784e976149c6d22d6ba9f955f1fde7f4c74c0a9e29e28b0d31f80c3b13dc93"
+  },
+  "START_HERE.md": {
+    "bytes": 936,
+    "sha256": "e1497b3b5a07b15bb31d9806937329a8c14581154a2ef17bf9dcaa4fbb9ca907"
+  },
+  "code_group_certificate.json": {
+    "bytes": 108305,
+    "sha256": "6bdbbb97e104addafe1710b2668fa08e31ef5822454499efaf913e508b130a5c"
+  },
+  "code_symmetry.log": {
+    "bytes": 5986,
+    "sha256": "1b1c5d82cba83c534a3ffaeab7b70bcf84917cf26629f7eda475085eafd73e1c"
+  },
+  "code_symmetry.py": {
+    "bytes": 7607,
+    "sha256": "ad9c2c86e4fd136cea866e8bd635b31ce739fad010e1a2206171fb3f14a7b91b"
+  },
+  "delta.py": {
+    "bytes": 3423,
+    "sha256": "3624acd31ada04cc568f108393d7d5d671e52759bb3fff8003fc7988f66189b0"
+  },
+  "delta_orbits.tsv": {
+    "bytes": 12289,
+    "sha256": "ea3dd11dd156120930a41734b6b7f3c162cf94da530219869221af849c1305a9"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "frame_analysis.log": {
+    "bytes": 694,
+    "sha256": "3ccc0faa3a419c95954fb744bbdfdf5666b05a16a9a3c0b8fa18a3a94845bc76"
+  },
+  "frame_analysis.py": {
+    "bytes": 3089,
+    "sha256": "746d5f571ea6ffb1ce80bf152996068e476ef00acb7e0a7361872bdbfa250050"
+  },
+  "lattice_family.py": {
+    "bytes": 4975,
+    "sha256": "75915407adba5fa513898cebadbfa906b6da533b6bb889beecf5043b8f72fe7a"
+  },
+  "rank32.py": {
+    "bytes": 9209,
+    "sha256": "abb0663052e9a76d92bb15caaa664a23aa5eb3f627ee6d18cf352b217b8a3718"
+  },
+  "saturation.log": {
+    "bytes": 4257,
+    "sha256": "308d4654474b4b55fa4a4bd891c552fa306ab9b9cd7b2a3f183b8cd80d9e6547"
+  },
+  "saturation.py": {
+    "bytes": 4297,
+    "sha256": "f5a08b87ac03dc7af3a71cc6221b3149d5ebd8b184cd2f4fa53f7e3da593028d"
+  }
+}

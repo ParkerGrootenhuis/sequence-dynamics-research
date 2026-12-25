@@ -25,7 +25,7 @@ a C/C++ compiler or GMP, as each check's tier says.
 
 ## How archived checkers are run
 
-Most checkers came from the release archives, where each sat beside its inputs and wrote
+Most checkers came from the original archives, where each sat beside its inputs and wrote
 its outputs next to itself. They are committed byte-identical to the archive, for
 provenance, and run through `scratch_run.sh`: the listed files are copied into a temporary
 directory, the command runs there, and each regenerated output must equal its committed copy

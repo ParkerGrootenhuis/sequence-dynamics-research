@@ -1,0 +1,3 @@
+progress 10122 captures 15 visible 0 ties 0 E2 0 Es 0
+PASS final 1000000 maxlen 197 maxlive 51 minface 1460 min_global_deadline_gap 0 P0 0 P_final 0 {'face_checks': 197002, 'captures': 484, 'states': 2023, 'max_pair_capacity': 1, 'max_simultaneous_live_deadlines': 2, 'initial_cuts': 47, 'equal_deadline_births': 1, 'visible_births': 1, 'jump_prefix_literal': 496, 'expiry_pair_capacity': 0, 'jumps': 491, 'bounded_blocks': 473, 'terminal_resets': 12, 'literal_comparisons': 1531, 'E2': 0, 'Es': 0, 'odd_pair_births': 1, 'odd_barrier_splits': 1, 'external': 12}
+ties [(57712, 94355, True)] events [] shield_events [{'t': 61696, 'new_deadline': 101845, 'split_deadlines': [94355], 'cut': 253}]

@@ -1,0 +1,8 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+w 0x1 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0x79137 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0x7b8df5 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0xf1f312 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))
+w 0x9ca676 (m,exception span size,eligible labels,ordered partners,states) before/after ((24, 2048, 2048, 0, 98580), (24, 2048, 6144, 4096, 196884))

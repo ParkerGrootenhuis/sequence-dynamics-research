@@ -1,0 +1,4 @@
+cyclic control n 24 Construction-A basis determinant 4096 quotient reps 4096 all singular nonzero classes by residue weight {0: 2047, 8: 1554432, 12: 5275648, 16: 1554432, 24: 4096}
+excluded via retained roots 8386559 remaining possible classes 4096
+direct shell sizes 98304 1104 97152
+only retained orbit: even neighbor representative [-3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] basis determinant 68719476736 exact equality to prior generated Leech lattice; shortest shell 196560

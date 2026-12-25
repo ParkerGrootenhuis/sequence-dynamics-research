@@ -1,0 +1,4 @@
+length 7 distance 3 codewords 16 tag graph connected 15 perfect deletions 8 old transitive witnesses 7 new exchange verified Fourier fixed True dual intersection 16
+length 15 distance 3 codewords 2048 tag graph connected 2047 perfect deletions 16 old transitive witnesses 15 new exchange verified Fourier fixed False dual intersection 32
+nonlinear switched length 15 component size 128 linearity counterexample (43, 642) unique tag derived by graph, all 16 punctures perfect
+length 23 distance 7 codewords 4096 tag graph connected 4095 perfect deletions 24 old transitive witnesses 23 new exchange verified Fourier fixed True dual intersection 4096

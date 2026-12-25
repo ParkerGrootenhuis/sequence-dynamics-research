@@ -1,0 +1,10 @@
+unique states 3818 words 3506 max length 109 median 24.0 total 105494
+VERIFIED 3818 ordered rows 8073 adjacency pairs
+VERIFIED populations 0..200, exact words 0..24
+population quotient [97, 1993, 3019, 3330, 3416, 3459, 3488, 3511, 3539, 3566, 3600, 3630, 3659, 3668, 3668]
+ordered word quotient [3506, 3575, 3619, 3659, 3691, 3716, 3737, 3763, 3787, 3809, 3818, 3818]
+maximal
+timed grammar 1993 branching 2005 ports 9 max duration 5833 timed rule edges
+optimized
+timed grammar 2024 branching 2044 ports 8 max duration 5957 timed rule edges
+last arrival 51 count 1

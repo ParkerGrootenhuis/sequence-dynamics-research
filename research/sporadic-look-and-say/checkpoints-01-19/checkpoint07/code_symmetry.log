@@ -1,0 +1,118 @@
+code delta607 t4 signature ((0, 11160), (1, 12400), (2, 7440), (3, 3720), (4, 1240))
+code cyc000 t4 signature ((0, 11160), (1, 12400), (2, 7440), (3, 3720), (4, 1240))
+  equivalent to delta607 calls 10
+code cyc001 t4 signature ((1, 34720), (7, 1240))
+code cyc010 t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code cyc011 t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code cyc100 t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code cyc101 t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code cyc110 t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code cyc111 t4 signature ((0, 11160), (1, 12400), (2, 7440), (3, 3720), (4, 1240))
+  equivalent to delta607 calls 7
+code RM(2,5) t4 signature ((1, 34720), (7, 1240))
+  equivalent to cyc001 calls 18
+code QR31 t4 signature ((0, 11160), (1, 12400), (2, 7440), (3, 3720), (4, 1240))
+  equivalent to delta607 calls 7
+rank32 classes [['delta607', 'cyc000', 'cyc111', 'QR31'], ['cyc001', 'cyc010', 'cyc011', 'cyc100', 'cyc101', 'cyc110', 'RM(2,5)']]
+automorphism search delta607 n 32 minword rank 16
+  base 0 orbit 32 candidate cell 32 calls 273
+  base 1 orbit 31 candidate cell 31 calls 234
+  base 2 orbit 15 candidate cell 30 calls 101
+  exact group order 14880 stabilizer factors [32, 31, 15] total calls 608
+automorphism search cyc001 n 32 minword rank 16
+  base 0 orbit 32 candidate cell 32 calls 527
+  base 1 orbit 31 candidate cell 31 calls 480
+  base 2 orbit 30 candidate cell 30 calls 435
+  base 3 orbit 28 candidate cell 28 calls 351
+  base 4 orbit 24 candidate cell 24 calls 207
+  base 5 orbit 16 candidate cell 16 calls 15
+  exact group order 319979520 stabilizer factors [32, 31, 30, 28, 24, 16] total calls 2015
+automorphism search golay_delta379 n 24 minword rank 12
+  base 0 orbit 24 candidate cell 24 calls 423
+  base 1 orbit 23 candidate cell 23 calls 374
+  base 2 orbit 22 candidate cell 22 calls 345
+  base 3 orbit 21 candidate cell 21 calls 300
+  base 4 orbit 20 candidate cell 20 calls 275
+  base 15 orbit 3 candidate cell 3 calls 26
+  base 21 orbit 1 candidate cell 2 calls 18
+  base 5 orbit 16 candidate cell 16 calls 15
+  exact group order 244823040 stabilizer factors [24, 23, 22, 21, 20, 3, 1, 16] total calls 1776
+automorphism search delta1735 n 40 minword rank 20
+  base 0 orbit 40 candidate cell 40 calls 195
+  exact group order 40 stabilizer factors [40] total calls 195
+automorphism search delta2447 n 40 minword rank 20
+  base 0 orbit 40 candidate cell 40 calls 305
+  base 1 orbit 19 candidate cell 19 calls 107
+  base 2 orbit 9 candidate cell 18 calls 33
+  exact group order 6840 stabilizer factors [40, 19, 9] total calls 445
+automorphism search delta22507 n 40 minword rank 18
+  base 0 orbit 40 candidate cell 40 calls 1174
+  base 5 orbit 6 candidate cell 6 calls 142
+  base 10 orbit 4 candidate cell 4 calls 77
+  base 1 orbit 16 candidate cell 16 calls 331
+  base 4 orbit 2 candidate cell 2 calls 21
+  base 6 orbit 2 candidate cell 2 calls 17
+  base 9 orbit 2 candidate cell 2 calls 16
+  base 11 orbit 2 candidate cell 2 calls 13
+  base 2 orbit 2 candidate cell 2 calls 11
+  base 7 orbit 1 candidate cell 2 calls 1
+  base 12 orbit 2 candidate cell 2 calls 5
+  base 3 orbit 1 candidate cell 2 calls 1
+  exact group order 983040 stabilizer factors [40, 6, 4, 16, 2, 2, 2, 2, 2, 1, 2, 1] total calls 1809
+automorphism search delta40635 n 40 minword rank 20
+  base 0 orbit 40 candidate cell 40 calls 195
+  exact group order 40 stabilizer factors [40] total calls 195
+automorphism search delta48083 n 40 minword rank 19
+  base 0 orbit 40 candidate cell 40 calls 819
+  base 21 orbit 2 candidate cell 2 calls 20
+  base 1 orbit 36 candidate cell 36 calls 595
+  base 2 orbit 16 candidate cell 16 calls 195
+  base 6 orbit 2 candidate cell 2 calls 9
+  base 3 orbit 8 candidate cell 8 calls 35
+  base 4 orbit 2 candidate cell 2 calls 1
+  exact group order 1474560 stabilizer factors [40, 2, 36, 16, 2, 8, 2] total calls 1674
+automorphism search delta48819 n 40 minword rank 20
+  base 0 orbit 40 candidate cell 40 calls 234
+  exact group order 40 stabilizer factors [40] total calls 234
+automorphism search delta71611 n 40 minword rank 19
+  base 0 orbit 40 candidate cell 40 calls 3959
+  base 20 orbit 1 candidate cell 2 calls 146
+  base 4 orbit 8 candidate cell 12 calls 199
+  base 1 orbit 4 candidate cell 8 calls 55
+  base 3 orbit 2 candidate cell 2 calls 13
+  base 2 orbit 2 candidate cell 2 calls 9
+  base 5 orbit 2 candidate cell 2 calls 5
+  base 6 orbit 2 candidate cell 2 calls 1
+  exact group order 20480 stabilizer factors [40, 1, 8, 4, 2, 2, 2, 2] total calls 4387
+automorphism search delta78775 n 40 minword rank 17
+  base 0 orbit 40 candidate cell 40 calls 1409
+  base 5 orbit 7 candidate cell 7 calls 204
+  base 10 orbit 6 candidate cell 6 calls 167
+  base 15 orbit 4 candidate cell 4 calls 96
+  base 1 orbit 32 candidate cell 32 calls 887
+  base 2 orbit 24 candidate cell 24 calls 475
+  base 3 orbit 16 candidate cell 16 calls 191
+  base 4 orbit 1 candidate cell 8 calls 7
+  exact group order 82575360 stabilizer factors [40, 7, 6, 4, 32, 24, 16, 1] total calls 3436
+automorphism search delta103355 n 40 minword rank 17
+  base 0 orbit 40 candidate cell 40 calls 9601
+  base 10 orbit 3 candidate cell 3 calls 475
+  base 25 orbit 2 candidate cell 2 calls 438
+  base 2 orbit 16 candidate cell 16 calls 522
+  base 12 orbit 3 candidate cell 3 calls 77
+  base 27 orbit 1 candidate cell 2 calls 1
+  base 4 orbit 4 candidate cell 4 calls 69
+  base 1 orbit 20 candidate cell 20 calls 4368
+  base 11 orbit 3 candidate cell 3 calls 448
+  base 26 orbit 1 candidate cell 2 calls 402
+  base 3 orbit 16 candidate cell 16 calls 235
+  base 13 orbit 1 candidate cell 3 calls 16
+  base 28 orbit 1 candidate cell 2 calls 1
+  base 5 orbit 1 candidate cell 4 calls 3
+  exact group order 44236800 stabilizer factors [40, 3, 2, 16, 3, 1, 4, 20, 3, 1, 16, 1, 1, 1] total calls 16656
+all group orders and witnesses verified

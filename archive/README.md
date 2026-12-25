@@ -1,15 +1,30 @@
-# Complete research handoff
+# The original working archives
 
-The 17 December 2026 RG44 and NC2 release archive, including the earlier sequence projects, is attached to the [v0.1.0-rg44-nc2 release](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/tag/v0.1.0-rg44-nc2).
+Ten ZIP files hold the working material of the first projects, up to 17 December 2026. The largest, `Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip` (107 MB), contains earlier versions of everything else and opens with `START_HERE.md`; its `restore_originals.py` rebuilds historical packages.
 
-1. Download [Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/releases/download/v0.1.0-rg44-nc2/Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip) (107,354,812 bytes).
-2. Check its SHA-256 digest: `8dc7aa5837dcca706ba8f2a516c63783cdda518bc3e953b89649f52cca0a797b`.
-3. Extract it and open `START_HERE.md`. The separate `restore_originals.py` inside the ZIP rebuilds historical packages.
+**You do not need them to read or check the results.** All reports, and the programs and data that the checks use, are in [research/](../research/). The one exception, by choice, is the RG-F verifiers.
 
-The per-project working archives are attached to the same release; each project README links to its own.
+## How to get them
 
-## The five-part copy
+They are part of the git history, under the tag `v0.1.0-rg44-nc2`. From a clone:
 
-Earlier revisions of this repository stored the same file as five parts, `handoff.zip.001` to `handoff.zip.005`. They were removed from the tree after the release was published, and they remain in the git history. If you have the parts, put them next to [restore.py](restore.py) and run `python3 restore.py` (Windows: `py restore.py`). The script joins them, checks the SHA-256 digest and the ZIP entry checksums, and writes the same file.
+```sh
+python3 archive/originals.py              # list them
+python3 archive/originals.py NC_Max       # write one, checked against its digest
+python3 archive/originals.py all originals   # write all ten (122 MB) into the folder "originals"
+```
 
-[Browse reports directly](../research/)
+A shallow clone fetches the tag first. Without git, open the link in a project's README, or take the path from [ORIGINALS.tsv](ORIGINALS.tsv) and open it on GitHub at that tag. There the 107 MB file is stored as five parts, `archive/handoff.zip.001` to `.005`; joined in this order they are the ZIP.
+
+**The tag must stay.** It is what keeps these files. The GitHub releases are not needed for them.
+
+## What is in them
+
+[CONTENTS.tsv](CONTENTS.tsv) lists every different file in all ten archives, including archives inside archives: 1,306 files. It gives the size, the digest, and the place of the same file in the tree, if there is one.
+
+| Status | Files | What they are |
+|---|---|---|
+| `same` | 640 | Identical in the tree |
+| `only here` | 666 (342 MB) | Large intermediate data, exploration scripts and logs, earlier versions, and the RG-F working files; no check needs them |
+
+[ORIGINALS.tsv](ORIGINALS.tsv) has the digests of the ZIPs. [RELEASE_NOTES.md](RELEASE_NOTES.md) keeps the notes of the GitHub releases.

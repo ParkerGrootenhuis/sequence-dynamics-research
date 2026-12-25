@@ -1,0 +1,10 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+direct shell sizes 98304 1104 97152
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+eligible multiplicity 24 labels 2048 old same-size nonzero labels 2048 old ordered partner counts {0: 2048} missing eligible 2048 new type closure sizes [1, 2049, 4096] new dimensions 98304
+five frames: no old triples, minimum one extra binary label direction, same closure

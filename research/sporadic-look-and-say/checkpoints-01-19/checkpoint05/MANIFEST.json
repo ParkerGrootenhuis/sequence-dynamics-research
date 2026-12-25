@@ -1,0 +1,82 @@
+{
+  "CHECKPOINT_05.md": {
+    "bytes": 23353,
+    "sha256": "0738edade93369e41dcd89c2d166dcf0ddb57f4744d2a3ef3fadc3e1e1ab3ed1"
+  },
+  "START_HERE.md": {
+    "bytes": 925,
+    "sha256": "4ed0094eea9ccf24cb94a2aaed38d2732a285d91e0e613ee9a2e313c0613b7fb"
+  },
+  "algebra.py": {
+    "bytes": 6753,
+    "sha256": "25708d670f810dffaab4f84de9ed1d99bcafd899988a9cbdfeebac8ea01acce9"
+  },
+  "difference_parity.py": {
+    "bytes": 3058,
+    "sha256": "78e186c0da93d0a2cb05e87d0bc51c20ff729a4137f3c03b7f25b0bfcc96885e"
+  },
+  "extraspecial.py": {
+    "bytes": 3725,
+    "sha256": "c0e8f896940f947fb590159fafe9e9a970d9021a1224b0c35d67fa494d20e7d7"
+  },
+  "lattice_rewrite.py": {
+    "bytes": 3840,
+    "sha256": "03ab1c72501cff81bb45958ddde67eafdcb698af92f81339d5c8ad5d8bee4a5b"
+  },
+  "lifts.py": {
+    "bytes": 3474,
+    "sha256": "4d31254f236dcafd83d1a478a54bc8cda88808f1d3944cf45dfca4eaefc74e3c"
+  },
+  "mixing.py": {
+    "bytes": 13009,
+    "sha256": "cf9d67861092d0d51023b70956710c40f74938ee458a99e68edecf817ce9469a"
+  },
+  "rigidity.log": {
+    "bytes": 1367,
+    "sha256": "01a8614eea25224b0c32ea541c6f3a3923d62cdb64719f71a39c21791da89478"
+  },
+  "rigidity.py": {
+    "bytes": 4038,
+    "sha256": "31b03821161596a894173fdc74ec925fd0627bf4d20c0bf001cb6241cf39b422"
+  },
+  "seed24.py": {
+    "bytes": 7653,
+    "sha256": "44c27642697c9ee8ca98f7544a2fdc362b7486b70e97fdb94e9dab2c53ef9a59"
+  },
+  "seed24_certificate.json": {
+    "bytes": 4792,
+    "sha256": "0431bc9503bc4d87c590d1bb004d96afb2eef9d7ce91a8712b4af94e5c30fe6c"
+  },
+  "seed24_compact.log": {
+    "bytes": 2538,
+    "sha256": "e82b03647688d79be1bff5a6e0fc399301a6f6627ddabb21373d29f1de86099a"
+  },
+  "seed24_targeted.log": {
+    "bytes": 1851,
+    "sha256": "23c19d1856e3b44d238923501eba64eed3ef7b420f96ca0769deda5e2610a6ae"
+  },
+  "seed24_targeted.py": {
+    "bytes": 8536,
+    "sha256": "3e44f059e7881419faf40940b165fc84a3689d069678a1153901ece03817e72c"
+  },
+  "seed37.py": {
+    "bytes": 3615,
+    "sha256": "53d99a6884979ba5fed27687f8e273b392d47da3e844b8ab9ac2194dc671461f"
+  },
+  "seed_search.log": {
+    "bytes": 299,
+    "sha256": "d066bdf779f434a76de5aeef9119c118b01bdbeb3bc9051934f9df43e55abcb4"
+  },
+  "seed_search.py": {
+    "bytes": 3344,
+    "sha256": "fc7d2a6893af606cb92ab5643af2682f00e62b3344898be24b40aeb9e7392b23"
+  },
+  "verify_seed24_certificate.log": {
+    "bytes": 416,
+    "sha256": "b46e10ee86b19eee64e83d8d76ad8db36e8f7982b668eccc6e550f88ffa4f969"
+  },
+  "verify_seed24_certificate.py": {
+    "bytes": 2721,
+    "sha256": "41d570b65b8b50e577b17e7383be574719efd0b6d0b3ef56e4b140ff48a033f3"
+  }
+}

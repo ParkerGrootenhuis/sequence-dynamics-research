@@ -1,0 +1,13 @@
+299 independent reversible shortest-vector tests verified; norm form spans kernel; full shell enumeration unnecessary
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+first rootless balanced perfect extension, N 24 distance 8 code dimension 12
+299 independent reversible shortest-vector tests verified; norm form spans kernel; full shell enumeration unnecessary
+kernel rank 1 possible square vectors [1]
+kernel rank 2 possible square vectors []
+kernel rank 3 possible square vectors []
+kernel rank 4 possible square vectors []
+kernel rank 5 possible square vectors []
+kernel rank 6 possible square vectors []
+kernel rank 7 possible square vectors []
+kernel rank 8 possible square vectors []

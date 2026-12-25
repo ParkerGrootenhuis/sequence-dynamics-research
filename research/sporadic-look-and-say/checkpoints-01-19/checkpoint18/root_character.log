@@ -1,0 +1,10 @@
+arithmetic candidate 7 budget 1 radius 1 actual rank 3 perfect True
+length-free dimension 8 shortest lines 120
+degree 1 variables 8 rank 5 feasible False nullity 3
+no linear character makes every shortest root odd
+arithmetic candidate 23 budget 5 radius 3 actual rank 11 perfect True
+length-free dimension 24 shortest lines 24
+degree 1 variables 24 rank 12 feasible True nullity 12
+root-excluding singular characters 4096 all conjugate under coordinate signs
+direct shell sizes 98304 1104 97152
+recovered neighbor exact previous basis 68719476736 shortest shell 196560 shift [-3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]

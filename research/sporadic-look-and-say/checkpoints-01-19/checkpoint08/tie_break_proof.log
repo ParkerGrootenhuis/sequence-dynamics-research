@@ -1,0 +1,25 @@
+step 1 rank 1 choices 1 all equivalent fixing new coordinate
+step 2 rank 2 choices 1 all equivalent fixing new coordinate
+step 3 rank 3 choices 1 all equivalent fixing new coordinate
+step 4 rank 4 choices 1 all equivalent fixing new coordinate
+step 5 rank 5 choices 1 all equivalent fixing new coordinate
+step 6 rank 6 choices 1 all equivalent fixing new coordinate
+step 7 rank 6 choices 1 all equivalent fixing new coordinate
+step 8 rank 7 choices 1 all equivalent fixing new coordinate
+step 9 rank 8 choices 1 all equivalent fixing new coordinate
+step 10 rank 9 choices 1 all equivalent fixing new coordinate
+step 11 rank 9 choices 35 all equivalent fixing new coordinate
+step 12 rank 10 choices 1 all equivalent fixing new coordinate
+step 13 rank 10 choices 54 all equivalent fixing new coordinate
+step 14 rank 10 choices 16 all equivalent fixing new coordinate
+step 15 rank 10 choices 1 all equivalent fixing new coordinate
+step 16 rank 11 choices 1 all equivalent fixing new coordinate
+step 17 rank 11 choices 28 all equivalent fixing new coordinate
+step 18 rank 11 choices 12 all equivalent fixing new coordinate
+step 19 rank 11 choices 5 all equivalent fixing new coordinate
+step 20 rank 11 choices 4 all equivalent fixing new coordinate
+step 21 rank 11 choices 3 all equivalent fixing new coordinate
+step 22 rank 11 choices 2 all equivalent fixing new coordinate
+step 23 rank 11 choices 1 all equivalent fixing new coordinate
+exact equivalence to earlier delta379 [0, 1, 2, 3, 4, 15, 23, 5, 16, 14, 8, 18, 17, 22, 12, 9, 20, 7, 6, 19, 11, 13, 10, 21] calls 28
+total nontrivial choice witnesses 159 all passed

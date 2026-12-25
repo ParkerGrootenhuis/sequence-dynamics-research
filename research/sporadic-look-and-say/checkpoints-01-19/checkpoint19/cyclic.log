@@ -1,0 +1,8 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+seed 68789 chosen partner 0 first collision norm 64 /8 w 0x870c6f result (24, 12, 98280, 0, 1, 0, (24,))
+seed 93005 chosen partner 2 first collision norm 64 /8 w 0x7ebcde result (24, 12, 98280, 0, 1, 0, (24,))
+seed 13319 chosen partner 2 first collision norm 64 /8 w 0x71bd7f result (24, 12, 98280, 0, 1, 0, (24,))
+seed 42361 chosen partner 1 first collision norm 64 /8 w 0xcfe219 result (24, 12, 98280, 0, 1, 0, (24,))
+seed 83809 chosen partner 0 first collision norm 64 /8 w 0x20669c result (24, 12, 98280, 0, 1, 0, (24,))

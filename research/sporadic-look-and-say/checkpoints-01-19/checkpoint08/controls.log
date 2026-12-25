@@ -1,0 +1,16 @@
+forced rank increase at 7 final rank 11 perfect True
+forced rank increase at 11 final rank 11 perfect True
+forced rank increase at 13 final rank 11 perfect True
+forced rank increase at 14 final rank 11 perfect True
+forced rank increase at 15 final rank 11 perfect True
+forced rank increase at 17 final rank 12 perfect False
+forced rank increase at 18 final rank 12 perfect False
+forced rank increase at 19 final rank 12 perfect False
+forced rank increase at 20 final rank 12 perfect False
+forced rank increase at 21 final rank 12 perfect False
+forced rank increase at 22 final rank 12 perfect False
+forced rank increase at 23 final rank 12 perfect False
+fixed length 8 distance 4 trials 30 dimension and unresolved {(4, False): 30}
+fixed length 24 distance 8 trials 100 dimension and unresolved {(12, False): 14, (10, False): 86}
+fixed length 32 distance 8 trials 30 dimension and unresolved {(16, False): 10, (15, False): 20}
+all assertions passed

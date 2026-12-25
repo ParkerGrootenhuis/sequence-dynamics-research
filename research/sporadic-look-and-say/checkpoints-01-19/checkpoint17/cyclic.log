@@ -1,0 +1,13 @@
+seed [0, 1, 2, 3, 5, 14, 17] code words 4096 octads 759
+odd seed family 98304 difference additions 1104 97152 shell 196560
+shell shapes [(((0, 16), (2, 8)), 97152), (((0, 22), (4, 2)), 1104), (((1, 23), (3, 1)), 98304)]
+w 0x1 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0x79137 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0x7b8df5 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0xf1f312 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
+w 0x9ca676 candidate (multiplicity,mask,exception rank) ((24, 1, 11),) U 2048 quotient permutations 6 triples 4194304 new states 98304
+scalar comparison admits at least [23, 24] single-count perturbation rejected
