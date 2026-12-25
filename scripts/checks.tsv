@@ -23,6 +23,8 @@ fast	stuttering-verify	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scra
 fast	stuttering-rederive	research/stuttering-look-and-say	"$REPO_ROOT/scripts/scratch_run.sh" -c "code/reconstruct.py code/recover_polynomial.py" -r "python3 reconstruct.py >/dev/null && python3 recover_polynomial.py" -e . -o "Stuttering_look_and_say.csv"
 fast	roman-line	research/roman-look-and-say	python3 code/prove_line.py | ../../scripts/expect.sh "^data files agree"
 fast	roman-circles	research/roman-look-and-say	python3 code/prove_circles.py | ../../scripts/expect.sh "^PROVED: 58 fall into a loop"
+fast	roman-letter-first-line	research/roman-look-and-say	python3 code/prove_line.py letter-first | ../../scripts/expect.sh "^data files agree"
+fast	roman-letter-first-circles	research/roman-look-and-say	python3 code/prove_circles.py letter-first | ../../scripts/expect.sh "^PROVED: 30 fall into a loop"
 slow	roman-other-starts	research/roman-look-and-say	python3 code/other_starts.py | diff - data/other_starts.txt
 fast	nc1-nc2-irreducibility	.	scripts/checks/nc1-nc2.sh irreducibility
 fast	nc1-nc2-intervals	.	scripts/checks/nc1-nc2.sh intervals

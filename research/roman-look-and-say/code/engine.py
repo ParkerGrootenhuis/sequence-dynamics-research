@@ -1,4 +1,8 @@
-"""Exact machinery for Roman look-and-say (4 = IV). Standard library only. The idea is explained in ../REPORT.md.
+"""Exact machinery for Roman look-and-say. Standard library only. The idea is explained in ../REPORT.md.
+
+The usual rule is count first, 4 = IV. With the argument letter-first, the programs treat the rule of ../OTHER_RULES.md
+instead: letter first, then the count, 4 = IIII. All words of that rule are written backwards here, so that signals travel
+to the left in both rules.
 
 A word is a row of blocks I^a V^b. The only thing a block needs to know about the rest of the word is, at each step,
 whether the block on its right has a = 5. Written as a string of 0s and 1s, for ever, this is the block's SIGNAL.
@@ -16,9 +20,12 @@ from collections import deque
 from functools import lru_cache
 
 sys.setrecursionlimit(100000)
+LETTER_FIRST = 'letter-first' in sys.argv[1:]
 K = 8          # smallest m in a family
 H = 420        # length of the finite strings used for guessing
 P17 = [-1, -1, -1, 0, 1, 0, -1, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1]      # lowest degree first
+P26 = [-2, 2, -2, 2, -2, 1, -3, 3, -3, 1, -1, 1, -1, 0, 0, 0, 0, 0, 0, -1, 1, -1, 1, -1, 1, -1, 1]
+POLY = P26 if LETTER_FIRST else P17
 CYCLOTOMIC = [[1, 1], [-1, 1], [-1, 1], [1, 0, 1], [1, 1, 1], [1] * 5]
 
 
@@ -36,9 +43,12 @@ RUN = re.compile(r'(.)\1*')
 
 
 def say(word, circle=False):
+    """one step; for the letter-first rule the word and the result are both written backwards"""
     if circle and len(set(word)) > 1:
         i = next(i for i in range(len(word)) if word[i] != word[i - 1])
         word = word[i:] + word[:i]
+    if LETTER_FIRST:
+        return RUN.sub(lambda m: roman(len(m[0])).replace('IV', 'IIII').replace('IX', 'VIIII')[::-1] + m[1], word)
     return RUN.sub(lambda m: roman(len(m[0])) + m[1], word)
 
 
@@ -46,6 +56,9 @@ def say(word, circle=False):
 def moves(a, b, bit):
     """new block split off on the left (or None), and the block that carries on; bit is the first bit of the signal"""
     nb = 1 + (bit == '1')
+    if LETTER_FIRST:
+        assert 1 <= a <= 7, 'a run of eight would appear'
+        return (None, (a + 1 + b, nb)) if a <= 4 else (None if a == 5 else (a - 5, 1), (1 + b, nb))
     if a <= 3:
         assert a + 1 + b <= 5, 'a run of six would appear'
         return None, (a + 1 + b, nb)
@@ -60,7 +73,7 @@ def out(a, b, s):
         return e
     new, last = moves(a, b, s[0])
     r = out(*last, s[1:])
-    return e + (out(1, 1, r[:len(s) - 1]) if new else r)
+    return e + (out(*new, r[:len(s) - 1]) if new else r)
 
 
 # ---- signals ----------------------------------------------------------------------------------------------------------

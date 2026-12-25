@@ -1,7 +1,8 @@
-"""The same proof for circles: every circular start of up to 10 letters I and V. Standard library only, a few seconds."""
+"""The same proof for circles: every circular start of up to 10 letters I and V. Standard library only, a few seconds.
+The argument letter-first selects the other rule, as in prove_line.py."""
 import itertools
 
-from engine import (CYCLOTOMIC, H, P17, SENT, FSENT, add, check_all, close, fill, guess, inst, last_failure, multiply, out,
+from engine import (H, POLY, SENT, FSENT, add, check_all, close, fill, guess, inst, last_failure, multiply, out,
                     plain, prepare, say, schema, solve, unknown)
 
 
@@ -57,23 +58,24 @@ for w, (_, xs) in growing.items():             # what each block sends is what i
         assert (o[1] if o[0] == 'P' else inst(o[1:], r[2])) == xs[i - 1][2], w
 print('closed list: %d states and %d families; all %d exact checks passed' % (len(plain), len(schema), checks))
 bound, n_terms, series = solve()
-orders = {17: [], 18: []}
+orders = {}
 for w, (s, xs) in growing.items():
     L = [sum(v) for v in zip(*(series['C', x] for x in xs))]
     for n in range(40):
         assert L[n] == len(s)
         s = say(s, circle=True)
-    for q in (P17, multiply(P17, [-1, 1])):
+    for q in (POLY, multiply(POLY, [-1, 1]), multiply(POLY, [-1, 0, 1])):
         last = last_failure(q, L, bound)
         if last is not None and last < 200:
-            orders[len(q) - 1].append(w)
+            orders[len(q) - 1] = orders.get(len(q) - 1, 0) + 1
             break
     else:
         raise AssertionError(w)
 print('degree bound %d' % bound)
 print('circular starts of 1 to 10 letters I and V, turned copies counted once:', len(starts))
-print('PROVED: %d grow by the root of the polynomial of degree 17 (recurrence of order 17: %d, order 18: %d)'
-      % (len(growing), len(orders[17]), len(orders[18])))
+assert sum(orders.values()) == len(growing)
+print('PROVED: %d grow by the root of the polynomial of degree %d (%s)' % (len(growing), len(POLY) - 1, ', '.join(
+    'recurrence of order %d: %d' % v for v in sorted(orders.items()))))
 print('PROVED: %d fall into a loop and never grow' % len(loops))
 print('not covered, because another letter is present after 20 steps: %d (%s)' % (len(other), ', '.join(other)))
 assert len(growing) + len(loops) + len(other) == len(starts)

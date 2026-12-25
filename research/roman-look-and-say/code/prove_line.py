@@ -1,23 +1,31 @@
-"""Proof for start I on a line: the lengths, the recurrence and the growth. Standard library only, a few seconds."""
+"""Proof for start I on a line: the lengths, the recurrence and the growth. Standard library only, a few seconds.
+
+python3 prove_line.py                 count first, 4 = IV
+python3 prove_line.py letter-first    letter first, 4 = IIII (see engine.py)
+"""
 import csv
 import itertools
 import os
 from fractions import Fraction
 
 import engine as e
-from engine import (CYCLOTOMIC, H, K, P17, SENT, EQ, FSENT, M, add, add_schema, check_all, close, cut, errors, fill, first, fit,
+from engine import (CYCLOTOMIC, H, K, LETTER_FIRST, POLY, SENT, EQ, FSENT, M, add, add_schema, check_all, close, cut, errors, fill, first, fit,
                     guess, has_b, last_failure, moves, multiply, norm, out, plain, prepare, say, schema, shift, solve, term,
                     unknown)
 
-# ---- the right end: a tail I^1, I^2, I^3, I^4, and then a block IV and a new tail I ------------------------------------
-x = '0' * H
-for _ in range(120):
-    x = ('0000' + out(1, 1, x))[:H]
-TAIL = guess(x)                                # what the tail sends
-START = (1, 1, TAIL)                           # term 5 is this block (IV) followed by the tail I
-add(START)
-close()
-assert TAIL[0][:4] == '0000' and SENT[START] == norm(TAIL[0][4:], TAIL[1])       # SENT itself is proved by check_all()
+# ---- the right end -----------------------------------------------------------------------------------------------------
+if LETTER_FIRST:                               # the tail runs I, II, III, IIII, IIIII, I, ... and gives a V each time
+    TAIL = norm('', '00001')
+    START, FIRST = (0, 1, TAIL), 6             # term 6 is a single V and the tail I
+else:                                          # a tail I^1, I^2, I^3, I^4, and then a block IV and a new tail I
+    x = '0' * H
+    for _ in range(120):
+        x = ('0000' + out(1, 1, x))[:H]
+    TAIL = guess(x)                                # what the tail sends
+    START, FIRST = (1, 1, TAIL), 5             # term 5 is this block (IV) followed by the tail I
+    add(START)
+    close()
+    assert TAIL[0][:4] == '0000' and SENT[START] == norm(TAIL[0][4:], TAIL[1])       # SENT itself is proved by check_all()
 
 # ---- signals with several runs (01)^(p k + q), for every k >= K0 ----------------------------------------------------------
 K0 = K - 1
@@ -110,7 +118,7 @@ def sent(a, b, w):
             return nz([w[0]] + sent(2, 2, nz(w[1:])))
     new, last = moves(a, b, head(w))
     s = sent(*last, tail_of(w))
-    return nz(['1' if a == 5 else '0'] + (sent(1, 1, s) if new else s))
+    return nz(['1' if a == 5 else '0'] + (sent(*new, s) if new else s))
 
 
 assert moves(5, 2, '0') == (None, (3, 1)) and moves(3, 1, '1') == (None, (5, 2))
@@ -122,7 +130,7 @@ def kids(a, b, w):
         return [(b, 1 + (head(w) == '1'), tail_of(w))]
     new, last = moves(a, b, head(w))
     d = tail_of(w)
-    return ([(1, 1, sent(*last, d))] if new else []) + [(*last, d)]
+    return ([(*new, sent(*last, d))] if new else []) + [(*last, d)]
 
 
 def concrete(w):
@@ -142,11 +150,13 @@ def next_first(a, b, w):
 
 
 def S(p, q):
+    if LETTER_FIRST:                           # 0000 (01)^k 0000 (01)^(2k+1) 0000 01010000 01010000 ...
+        return nz(['0000', (p, q), '0000', (2 * p, 2 * q + 1), norm('0000', '01010000')])
     """signal of first block number k = p*k + q:  00001 (01)^k 00001 (01)^(2k+2) 000 0101000 0101000 ..."""
     return nz(['00001', (p, q), '00001', (2 * p, 2 * q + 2), norm('000', '0101000')])
 
 
-n, w = next_first(1, 1, [TAIL])
+n, w = next_first(*START[:2], [TAIL])
 gaps, signals = [n], [w]
 while len(signals) <= K0:
     n, w = next_first(0, 1, signals[-1])
@@ -198,8 +208,12 @@ heads = [(t, unknown('C', (0, 1, concrete(w)))) for t, w in zip(births[:K0], sig
 start = unknown('C', START)
 fill()
 EQ['E'] = {0: 1}, {'E': {2: 1}}
-EQ['N'] = {0: 1, 1: 2, 2: 3, 3: 4}, {start: {0: 1}, 'N': {4: 1}}      # the tail, and a new block IV every 4 steps
-total = {'N': {0: 1}}
+if LETTER_FIRST:                               # the tail alone, and one first V
+    EQ['N'] = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5}, {'N': {5: 1}}
+    total = {'N': {0: 1}, start: {0: 1}}
+else:                                          # the tail, and a new block IV every 4 steps
+    EQ['N'] = {0: 1, 1: 2, 2: 3, 3: 4}, {start: {0: 1}, 'N': {4: 1}}
+    total = {'N': {0: 1}}
 for t, k in heads:
     term(total, k, t)
 for al in sorted({t[0] for t in terms}):       # sum over k >= K0, one first block every 4 steps
@@ -225,69 +239,102 @@ print('linear system: %d unknown series, degree bound %d' % (len(EQ), bound))
 word, lengths = 'I', []
 for i in range(110):
     lengths.append(len(word))
-    assert i < 4 or L[i - 4] == len(word)
+    assert i < FIRST - 1 or L[i - FIRST + 1] == len(word)
     word = say(word)
-print('the series gives the length of the literal word for terms 5 to 110')
-Q = multiply(P17, *CYCLOTOMIC)
+print('the series gives the length of the literal word for terms %d to 110' % FIRST)
+Q = multiply(POLY, *CYCLOTOMIC)
 last = last_failure(Q, L, bound)
 assert last is not None and errors(Q, L)[last] != 0
-print('THEOREM: the recurrence of order %d holds from term %d on (it fails at term %d)' % (len(Q) - 1, last + 6, last + 5))
+print('THEOREM: the recurrence of order %d holds from term %d on (it fails at term %d)' % (len(Q) - 1, last + FIRST + 1, last + FIRST))
 for i in range(len(CYCLOTOMIC) + 1):           # no factor can be left out
-    f = [P17] + CYCLOTOMIC
+    f = [POLY] + CYCLOTOMIC
     assert any(errors(multiply(*f[:i], *f[i + 1:]), L)[last + 1:])
 print('no factor can be left out, so the recurrence is the shortest one')
 
 
-# ---- the polynomial of degree 17 --------------------------------------------------------------------------------------------
-def powmod(b, n, f, p):
-    def mulmod(u, v):
-        r = [0] * (len(u) + len(v) - 1)
-        for i, s in enumerate(u):
-            for j, t in enumerate(v):
-                r[i + j] += s * t
-        for i in range(len(r) - 1, len(f) - 2, -1):
-            c = r[i] % p
-            for j, t in enumerate(f):
-                r[i - len(f) + 1 + j] -= c * t
-        return [v % p for v in r[:len(f) - 1]]
-    r = [1]
-    while n:
-        if n & 1:
-            r = mulmod(r, b)
-        b = mulmod(b, b)
-        n >>= 1
-    return r + [0] * (len(f) - 1 - len(r))
+# ---- the polynomial ----------------------------------------------------------------------------------------------------------
+def divide(u, f, p):
+    """quotient and remainder modulo p"""
+    u, quotient, inverse = [v % p for v in u], [], pow(f[-1], -1, p)
+    while len(u) >= len(f):
+        c = u[-1] * inverse % p
+        quotient.append(c)
+        for i, t in enumerate(f):
+            u[len(u) - len(f) + i] = (u[len(u) - len(f) + i] - c * t) % p
+        u.pop()
+    while u and not u[-1]:
+        u.pop()
+    return quotient[::-1], u
 
 
-# degree 17 is prime: irreducible mod p when x^(p^17) = x and x^p - x has no common factor with f, that is, f has no root mod p
-xs = [0, 1] + [0] * 15
-prime = next(p for p in range(2, 1000) if all(p % d for d in range(2, p))
-             and all(sum(c * v ** i for i, c in enumerate(P17)) % p for v in range(p)) and powmod([0, 1], p ** 17, P17, p) == xs)
-print('the polynomial of degree 17 is irreducible, because it is irreducible modulo %d' % prime)
+def common(u, v, p):
+    while v:
+        u, v = v, divide(u, v, p)[1]
+    return u
+
+
+def factor_degrees(f, p):
+    """degrees of the irreducible factors modulo p, or None if a factor is repeated"""
+    if len(common(f, divide([i * c for i, c in enumerate(f)][1:], f, p)[1], p)) != 1:
+        return None
+    found, h, d = [], [0, 1], 0
+    while len(f) > 1:
+        d += 1
+        r, b, n = [1], h, p                    # h = x^(p^d) modulo f
+        while n:
+            if n & 1:
+                r = divide(multiply(r, b), f, p)[1]
+            b = divide(multiply(b, b), f, p)[1]
+            n >>= 1
+        h = r
+        t = h + [0] * (2 - len(h))
+        t[1] -= 1
+        g = common(f, divide(t, f, p)[1], p)
+        if len(g) > 1:
+            found += [d] * ((len(g) - 1) // d)
+            f = divide(f, g, p)[0]
+            h = divide(h, f, p)[1] if len(f) > 1 else h
+    return found
+
+
+# A factor over the whole numbers has a degree that is a sum of factor degrees modulo every prime.
+degree, possible = len(POLY) - 1, set(range(len(POLY)))
+for prime in (3, 5, 7, 11, 13, 17, 19, 23):
+    found = factor_degrees(POLY, prime)
+    if found:
+        sums = {0}
+        for d in found:
+            sums |= {s + d for s in sums}
+        possible &= sums
+assert POLY[-1] == 1 and possible == {0, degree}
+print('the polynomial of degree %d is irreducible, by its factors modulo small primes' % degree)
 
 
 def value(v):
-    return sum(c * v ** i for i, c in enumerate(P17))
+    return sum(c * v ** i for i, c in enumerate(POLY))
 
 
-low, high = Fraction(10980785015, 10 ** 10), Fraction(10980785016, 10 ** 10)
+low = Fraction(11353635195 if LETTER_FIRST else 10980785015, 10 ** 10)
+high = low + Fraction(1, 10 ** 10)
 assert value(low) < 0 < value(high)
 # Every other root is smaller. Graeffe's step replaces the roots by their squares; after 9 steps they are 512th powers.
-g = P17
+g = POLY
 for _ in range(9):
     h = [c * (-1) ** i for i, c in enumerate(g)]
-    g = [-c for c in multiply(g, h)[::2]]
-assert g[17] == 1
-# Pellet's test at r: |g16| r^16 larger than all other terms together means that 16 roots are below r and one is above it.
-r = Fraction(109, 100) ** 512
-assert abs(g[16]) * r ** 16 > sum(abs(c) * r ** i for i, c in enumerate(g) if i != 16)
-print('its largest root lies between 1.0980785015 and 1.0980785016; the other 16 have size below 1.09')
+    g = [c * (-1) ** degree for c in multiply(g, h)[::2]]
+assert g[degree] == 1
+# Pellet's test at r: |g_d-1| r^(d-1) larger than all other terms together means that d - 1 roots are below r and one is above it.
+size = Fraction(113 if LETTER_FIRST else 109, 100)
+r = size ** 512
+assert abs(g[degree - 1]) * r ** (degree - 1) > sum(abs(c) * r ** i for i, c in enumerate(g) if i != degree - 1)
+print('its largest root lies between %.10f and %.10f; the other %d have size below %s' % (low, high, degree - 1, float(size)))
 print('PROVED: growth of Roman look-and-say from I = that root')
 
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-with open(os.path.join(path, 'Roman_look_and_say.csv'), newline='') as f:
-    assert [tuple(map(int, row)) for row in csv.reader(f)] == [(i, P17[i]) for i in range(17, -1, -1)]
-with open(os.path.join(path, 'lengths_from_I.csv'), newline='') as f:
-    rows = list(csv.reader(f))[1:]
-assert [int(row[1]) for row in rows] == lengths[:len(rows)] and len(rows) == 100
+with open(os.path.join(path, 'Roman_letter_first.csv' if LETTER_FIRST else 'Roman_look_and_say.csv'), newline='') as f:
+    assert [tuple(map(int, row)) for row in csv.reader(f)] == [(i, POLY[i]) for i in range(degree, -1, -1)]
+if not LETTER_FIRST:
+    with open(os.path.join(path, 'lengths_from_I.csv'), newline='') as f:
+        rows = list(csv.reader(f))[1:]
+    assert [int(row[1]) for row in rows] == lengths[:len(rows)] and len(rows) == 100
 print('data files agree')

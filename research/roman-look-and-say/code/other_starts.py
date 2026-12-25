@@ -1,4 +1,4 @@
-"""Numerical only: other starts, the spelling 4 = IIII, and ordinary cuts. About a minute on 16 processors.
+"""Numerical only: other starts, the two rules without fast growth, and ordinary cuts. About a minute on 16 processors.
 Finds the shortest recurrence of the lengths modulo the prime 2^61 - 1 and looks for the polynomial of degree 17 in it."""
 import itertools
 import re
@@ -52,12 +52,15 @@ def job(a):
     return w, circle, len(c) - 1, len(x) - 2 * (len(c) - 1), ok, len(ones) == 1
 
 
-def linear(w):
-    """spelling 4 = IIII: is the growth per 60 steps constant at the end of 900 steps?"""
+def linear(w, letter_first=False):
+    """count first with 4 = IIII, or letter first with 4 = IV: is the growth per 60 steps constant at the end of 900 steps?"""
     lengths = []
     for _ in range(901):
         lengths.append(len(w))
-        w = re.sub(r'(.)\1*', lambda m: roman(len(m[0])).replace('IV', 'IIII').replace('IX', 'VIIII') + m[1], w)
+        if letter_first:
+            w = re.sub(r'(.)\1*', lambda m: m[1] + roman(len(m[0])), w)
+        else:
+            w = re.sub(r'(.)\1*', lambda m: roman(len(m[0])).replace('IV', 'IIII').replace('IX', 'VIIII') + m[1], w)
     d = {lengths[i + 60] - lengths[i] for i in range(780, 841)}
     return lengths[-1], sorted(d)
 
@@ -97,6 +100,8 @@ if __name__ == '__main__':
     print('  the six circles not covered by prove_circles.py all have it')
     for w in ('I', 'II', 'V', 'X', 'IIX'):
         print('spelling 4 = IIII, start %s: length %d after 900 steps, growth per 60 steps at the end %s' % ((w,) + linear(w)))
+    for w in ('I', 'II', 'V', 'X', 'IIX'):
+        print('letter first, 4 = IV, start %s: length %d after 900 steps, growth per 60 steps at the end %s' % ((w,) + linear(w, True)))
     c = ordinary_cuts(61)
     print('ordinary cuts in term 61 from I: %d places, all clash after at most %d steps' % (len(c), max(c)))
     assert max(c) < 60
