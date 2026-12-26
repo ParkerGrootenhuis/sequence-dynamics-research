@@ -253,7 +253,7 @@ Other rules range from 1.3 states per degree (look-and-say, Conway's 92 elements
 
 No grammar can have fewer states than the degree.
 
-**Why 434 pieces and not Conway's 92 elements?** From 1, our grammar for S = 0 has 434 pieces. Both lists rebuild the same words. Conway cuts wherever the two sides never affect each other, and never between a count and its digit. Our program cuts only at the 129 patterns it is given. It may cut between a count and its digit, and it lists the same word again if a cut beside it is at another point of its cycle. For S = 0 Conway's elements are the natural list, and [another program](CIRCLE_THEOREM.md) here finds them by itself.
+**Why 434 pieces and not Conway's 92 elements?** From 1, our grammar for S = 0 has 434 pieces. Both lists rebuild the same words. Conway cuts wherever the two sides never affect each other, and never between a count and its digit. Our program cuts only at the 129 patterns it is given. It may cut between a count and its digit, and it lists the same word again if a cut beside it is at another point of its cycle. So the extra pieces come from our program, not from the rule: it was made for every slip, and does not look for the tidiest cuts. For S = 0 Conway's elements are the natural list, and [another program](CIRCLE_THEOREM.md) here finds them by itself.
 
 *The simplest example is hydrogen*, Conway's element `22`, which says itself again: "two 2s". In our list four different pieces have the word `22`:
 
