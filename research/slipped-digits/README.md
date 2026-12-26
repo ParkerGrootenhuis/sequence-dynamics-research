@@ -59,7 +59,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | From 1, the lengths grow like a constant times ρᵗ, with ρ as in the table, for S = 0 to 3 | **Theorem**, computer-assisted |
 | The degrees for S = 0, 1, 2 | **Theorem**, computer-assisted |
 | The same ρ on a circle, and from thousands of other starts | **Theorem**, computer-assisted |
-| On a circle, a bounded number of new stretches per extra run forces a recurrence and bounds the degree | **Theorem**, [draft proof](CLOSED_WALKS.md) |
+| On a circle, few different stretches (fewer than quadratically many) force a recurrence | **Theorem**, [draft proof](CLOSED_WALKS.md) |
+| From 132 on a circle, the order is at most 169, 4,498, 35,781 and 1,778,673 for S = 0 to 3 | **Theorem**, [computer-assisted](CLOSED_WALKS.md#a-finite-certificate), draft proof |
 | Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
 | Degree 618,365 for S = 3 | **Finite**: computed twice, [not proved](#the-proofs-for-s--1-2-and-3) |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |

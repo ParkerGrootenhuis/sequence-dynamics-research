@@ -1,0 +1,7 @@
+S=0 r=90 start 132: arrows 14970 (11566 in the first word), corners 14802, parts 1, spare at least 13 | order at most 169 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=0 r=90 start 1232: arrows 14970 (11690 in the first word), corners 14802, parts 1, spare at least 13 | order at most 169 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=1 r=90 start 132: arrows 369983 (78932 in the first word), corners 365486, parts 1, spare at least 2 | order at most 4498 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=1 r=90 start 1232: arrows 369983 (77837 in the first word), corners 365486, parts 1, spare at least 2 | order at most 4498 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=2 r=90 start 132: arrows 2848039 (98647 in the first word), corners 2812259, parts 1, spare at least 4 | order at most 35781 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=2 r=90 start 1232: arrows 2848039 (79461 in the first word), corners 2812259, parts 1, spare at least 4 | order at most 35781 | matrix agrees with 3 real steps: yes, every end is a corner: yes
+S=3 r=90 start 132: arrows 133847459 (100217 in the first word), corners 132068787, parts 1, spare at least 1 | order at most 1778673 | matrix agrees with 3 real steps: yes, every end is a corner: yes

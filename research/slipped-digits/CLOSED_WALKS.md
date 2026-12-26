@@ -1,6 +1,6 @@
 # Few different stretches force a recurrence
 
-**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)). That session then read this version and found no gap, but it is not a neutral reader.
+**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)). That session then read this version and found no gap, but it is not a neutral reader. ChatGPT also read it, found no gap, and added two results: [fewer than quadratically many stretches are enough](#less-than-quadratic-is-enough) and [a finite certificate](#a-finite-certificate).
 
 In short: write down how often each stretch of n runs occurs in a circular word. These numbers are not free, because the word is a closed walk. If few new stretches appear when n grows by one, the numbers lie in a space of small dimension, and one step of the rule becomes a linear map on it. So the lengths follow a recurrence, and its order is at most the number of new stretches plus the number of separate parts.
 
@@ -54,9 +54,45 @@ In particular it is enough that the number of stretches of n letters is at most 
 
 Turned round: **if the lengths of a local rule on a circle follow no recurrence, then s(n) tends to infinity**, and the number of different stretches grows faster than any multiple of n.
 
+## Less than quadratic is enough
+
+This stronger version is ChatGPT's (issue 114). Let p(n) = |Lₙ|.
+
+**Theorem. Let the rule be local, and let p(n)/n² come arbitrarily close to 0. Then the lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some generation on.** This gives no bound for its order.
+
+*Proof.* If k = 0, each letter is replaced by a fixed word, and the counts of the letters follow a fixed matrix. Let k ≥ 1 and d(n) = dim V(n).
+
+- *One equality is enough.* If d(n + k) = d(n) for a single n, then π from V(n + k) to V(n) is one-to-one, and steps 6 and 7 give the recurrence. They use no other lengths.
+- *Suppose there is no recurrence.* Then d(n + k) ≥ d(n) + 1 for every n, so d(n + 1) ≥ 1 + ⌊n/k⌋ ≥ n/k.
+- No part of any Gₙ is a single ring, as that would give a recurrence by the proof above. So c(n) ≤ s(n), and with step 2: 2s(n) ≥ s(n) + c(n) ≥ d(n + 1) ≥ n/k.
+- Adding up from 1 to n − 1 gives p(n) ≥ n(n − 1)/(4k). So p(n)/n² stays away from 0. ∎
+
+## A finite certificate
+
+The theorems above need all lengths n. For one given start a finite computation can be enough. This is also ChatGPT's idea.
+
+**Theorem. Let r > k, and let E be a finite set of stretches of r letters that contains all those of the word w_T. Suppose that every e in E, taken alone, determines all stretches of r letters that begin in the image of its first letter, and that these are again in E. Then from generation T on the lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1. Its order is at most (arrows) − (corners) + (parts) of the graph whose arrows are the stretches in E.**
+
+*Proof.* Every position of the image of w lies in the block of exactly one letter of w. So the counts of the stretches in E for w_t₊₁ are M times those for w_t, where the entry of M for (u, e) says how many times u begins in the first block of e. By induction this holds for all t ≥ T. The rational span of these count vectors is mapped into itself by M and lies in the space of step 2. The rest is as in step 7. ∎
+
+[code/walks/exact.cpp](code/walks/exact.cpp) searches for such a set for slipped look-and-say. It compares stretches in full, not by fingerprints.
+
+**[Finite] With r = 90 it succeeds for S = 0 to 3 from the start 132:**
+
+| S | Arrows | Corners | Parts | Order at most | Degree |
+|---|---|---|---|---|---|
+| 0 | 14,970 | 14,802 | 1 | 169 | 71 |
+| 1 | 369,983 | 365,486 | 1 | 4,498 | 1,757 |
+| 2 | 2,848,039 | 2,812,259 | 1 | 35,781 | 13,697 |
+| 3 | 133,847,459 | 132,068,787 | 1 | 1,778,673 | 618,365 (computed, not proved) |
+
+For S = 0 to 2 the start 1232 gives the same numbers. As a test, the program compares M with the counts in three real steps. ChatGPT's own program, with r = 100, gives 173, 4,494 and 35,829 for S = 0, 1 and 2; those runs were repeated here. That these starts follow a recurrence was known from the [grammars](README.md#the-proofs-for-s--1-2-and-3); this proof needs no cuts. It does not give the exact order or degree, and it covers only the starts that were computed.
+
+**What could stop it.** A stretch of r runs determines enough if its first r − k runs make at least k + 1 = S + 2 runs more than they are. So for a given start there is a certificate, and a recurrence, as soon as for some r every stretch of r − k runs in the late words gains that many runs in one step. Only stretches that hardly grow, of every length, could prevent it.
+
 ## The gap
 
-The original idea took all stretches of all words. That fails: a short early word w_t, read round and round, gives long stretches that occur nowhere else, so for large n each early word is a separate ring of Gₙ. For a growing word the number of rings then grows without limit with n, roughly like log n. Taking only stretches that occur in infinitely many words removes them.
+The original idea took all stretches of all words. That fails: a short early word w_t, read round and round, gives long stretches that occur nowhere else, so for large n each early word is a separate ring of Gₙ. So the number of rings can grow without limit with n. (It need not: the rule a → aa has a single ring for every n.) Taking only stretches that occur in infinitely many words removes them.
 
 ## What it says about slipped look-and-say
 
@@ -71,7 +107,7 @@ The counts are from the [complete lists](DISTINCT_STRETCHES.md) at 90 to 100 run
 
 - **It gives one half of the pattern** that the degree follows the number of new stretches: if there is one connected part and the number does not change any more, the degree is at most the number of new stretches plus one. Why it is 2.4 to 2.9 times smaller, and not a hundred times, is not explained.
 - **The table counts slightly more than the theorem does.** The lists hold every stretch of every word from some generation on, also those that occur a few times and never again. The theorem counts only stretches that occur in infinitely many words, and its s(n) could differ from the table's.
-- **It proves no degree and no recurrence for any slip.** For that, s(n) must be bounded for infinitely many n. The table covers lengths up to 100 only. That s(n) is bounded for every S is a natural **conjecture**.
+- **The first two theorems alone prove nothing for a slip**, since they need a bound for infinitely many n, and the table covers lengths up to 100 only. The [certificate](#a-finite-certificate) does prove recurrences, for single starts. That s(n) is bounded for every S and every start is a natural **conjecture**.
 - **It does not apply to half slips**, which read the runs in pairs and are not local.
 
 ## Test [Empirical]
@@ -88,7 +124,7 @@ Steps 1 to 6 work word for word for several circles together, with one closed wa
 | 1 | 480 | 16 | 4,363 | 2,123 | 2,124 |
 | 1 | 480 | 24 | 4,489 | 2,248 | 2,248 |
 
-The bound holds in every row. When the last two columns agree, one step is linear on these words. The ranks were found with enough different words (345 and 4,886) not to be cut off by their number. They are above the degrees, 71 and 1,757, because many circles were taken together and because the count vectors also contain parts that do not grow. The words are finite samples, so this tests the argument and does not replace it.
+The bound holds in every row. When the last two columns agree, no sign was found that one step is not linear on these words. That is weaker than showing that it is linear: the ranks are taken modulo a prime and after a random projection, which can hide a difference. The ranks were found with enough different words (345 and 4,886) not to be cut off by their number. They are above the degrees, 71 and 1,757, because many circles were taken together and because the count vectors also contain parts that do not grow. The words are finite samples, so this tests the argument and does not replace it.
 
 ## Earlier work
 
@@ -97,5 +133,7 @@ The ingredients are known. The graphs Gₙ are called Rauzy graphs, and their cl
 ## Reproducing
 
 [code/walks/walks.cpp](code/walks/walks.cpp) makes the test; its output is in [data/walks/walks.txt](data/walks/walks.txt). The commands are `./walks 0 40 200000 2000000 4 6 8 14 20 30` and `./walks 1 480 20000 200000 8 16 24`, together a few minutes. CI runs a smaller one for S = 0, as `slipped-digits-closed-walks`.
+
+[code/walks/exact.cpp](code/walks/exact.cpp) finds the certificates; its output is in [data/walks/certificates.txt](data/walks/certificates.txt). For example `./exact 2 90 1e5 132 23`. S = 0 to 2 take seconds and are repeated by CI, as `slipped-digits-certificates`. S = 3 (`./exact 3 90 1e5 132 28`) takes about a minute and 8 GB and is not run by CI.
 
 [Slipped look-and-say](README.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Research index](../README.md)

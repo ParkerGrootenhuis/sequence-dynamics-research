@@ -4,9 +4,9 @@
 // Takes random circles, all their words of FROM to TO runs, and for each N the vectors that count every stretch of N runs. Prints
 //   s, c    new stretches from N-1 to N runs, and connected parts of the graph with the stretches of N-1 runs as corners
 //   bound   s + c, which the rank may not exceed
-//   rank    of the count vectors; then the rank when each vector is joined to that of the next word. If both ranks are equal, every
-//           linear relation between the vectors carries over to the next words, so one step is linear on their span.
-// Ranks are taken modulo 2^31-1 after a random projection to slightly more coordinates than vectors. Both can only lower a rank.
+//   rank    of the count vectors; then the rank when each vector is joined to that of the next word. If the second
+//           is larger, one step is not linear on their span. If they are equal, no sign of that was found.
+// Ranks are taken modulo 2^31-1 after a random projection to slightly more coordinates than vectors. Both can only lower a rank, so both can hide a difference.
 #include <bits/stdc++.h>
 #include <omp.h>
 using namespace std; typedef uint64_t u; typedef vector<int8_t> B; const u Q = 2147483647;
@@ -28,5 +28,5 @@ int main(int c, char** a) {
             sort(G[i].begin(), G[i].end()); G[i].erase(unique(G[i].begin(), G[i].end()), G[i].end()); G[i].shrink_to_fit(); }
         unordered_map<u, u> up; unordered_set<u> ed; function<u(u)> root = [&](u x) { while (up[x] != x) x = up[x] = up[up[x]]; return x; }; for (auto& z : G) for (auto& e : z) if (ed.insert(e[0]).second) { up.try_emplace(e[1], e[1]); up.try_emplace(e[2], e[2]); u x = root(e[1]), y = root(e[2]); if (x != y) up[x] = y; }
         size_t cc = 0; for (auto& x : up) cc += x.first == x.second; size_t bound = ed.size() - up.size() + cc; vector<vector<u>> X, Y; for (int i : from) { X.push_back(P[i]); auto z = P[i]; z.insert(z.end(), P[i + 1].begin(), P[i + 1].end()); Y.push_back(z); }
-        set<vector<u>> dis(X.begin(), X.end()); printf("[%zu different rows] ", dis.size()); int r1 = rnk(X), r2 = rnk(Y); printf("n=%2d  stretches %7zu  s=%zu c=%zu  bound %zu  rank %d %s  with next word %d %s\n", n, ed.size(), ed.size() - up.size(), cc, bound, r1, size_t(r1) <= bound ? "ok" : "VIOLATED", r2, r1 == r2 ? "-> one step is linear" : ""); fflush(stdout); }
+        set<vector<u>> dis(X.begin(), X.end()); printf("[%zu different rows] ", dis.size()); int r1 = rnk(X), r2 = rnk(Y); printf("n=%2d  stretches %7zu  s=%zu c=%zu  bound %zu  rank %d %s  with next word %d %s\n", n, ed.size(), ed.size() - up.size(), cc, bound, r1, size_t(r1) <= bound ? "ok" : "VIOLATED", r2, r1 == r2 ? "-> no rank increase found" : ""); fflush(stdout); }
 }
