@@ -1,0 +1,15 @@
+decimal S=0 from 132: 14970 stretches of 90 runs, three real steps right
+  1 part, 169 loops, shrunk to 478 arcs, loops go to loops: yes
+  shortest recurrence of a random loop: order 81, roots of unity of order { 1 2 3 6 12 }, rest 71
+  one pattern: yes (20 + 66 steps)
+  die 79, survive 90 (150 random loops tried)
+decimal S=1 from 132: 369983 stretches of 90 runs, three real steps right
+  1 part, 4498 loops, shrunk to 13300 arcs, loops go to loops: yes
+  shortest recurrence of a random loop: order 1768, roots of unity of order { 1 11 }, rest 1757
+  one pattern: yes (60 + 130 steps)
+  die 2730, survive 1768 (2000 random loops tried)
+decimal S=2 from 132: 2848039 stretches of 90 runs, three real steps right
+  1 part, 35781 loops, shrunk to 105722 arcs, loops go to loops: yes
+  shortest recurrence of a random loop: order 13697, roots of unity of order { }, rest 13697
+  one pattern: yes (40 + 149 steps)
+  die 22084, survive 13697 (14400 random loops tried)

@@ -4,7 +4,7 @@
 
 Write down all stretches of n neighbouring runs in the late words of a rule. When n grows by one, a nearly constant number of new stretches appears. In twelve predictions made in advance, the degree was about that number divided by 2 ([PREDICTIONS_2.md](PREDICTIONS_2.md)). [CLOSED_WALKS.md](CLOSED_WALKS.md) proves that the degree is at most that number plus one, if the stretches form one connected graph. Why it is about half was open.
 
-**In short:** the new stretches count *loops* in a graph. Many loops are only there because a stretch of n runs shows too little. One step after another, the rule wipes them out. Those that are left bound the degree. In 13 of the 14 rules tested, the degree is exactly the number of loops left, minus some that only repeat in a fixed rhythm. In the 14th, one more small factor has to be left out.
+**In short:** the new stretches count *loops* in a graph. Many loops are only there because a stretch of n runs shows too little. One step after another, the rule wipes them out. Those that are left bound the degree. In 14 of the 15 rules tested, the degree is exactly the number of loops left, minus some that only repeat in a fixed rhythm. In the 15th, one more small factor has to be left out.
 
 ## Loops
 
@@ -73,6 +73,7 @@ This is enough: if M were not onto as a map from U to U, there would be a weight
 |---|---|---|---|---|---|---|---|---|---|
 | base 10, S = 0 | 132 | 90 | 169 | 79 | 90 | 19 | **71** | 71 | yes |
 | base 10, S = 1 | 132 | 90 | 4,498 | 2,730 | 1,768 | 11 | **1,757** | 1,757 | yes |
+| base 10, S = 2 | 132 | 90 | 35,781 | 22,084 | 13,697 | 0 | **13,697** | 13,697 | yes |
 | base 3, S = 1 | 102 | 90 | 394 | 203 | 191 | 0 | **191** | 191 | yes |
 | base 3, S = 2 | 102 | 60 | 340 | 191 | 149 | 0 | **149** | 149 | yes |
 | base 2, S = 1 | 100 | 120 | 108 | 48 | 60 | 0 | **60** | 60 | yes |
@@ -86,7 +87,7 @@ This is enough: if M were not onto as a map from U to U, there would be a weight
 | doubled, S = 0 | 102 | 90 | 136 | 41 | 95 | 31 | **64** | 64 | not shown |
 | negabinary, S = 1 | 100 | 120 | 79 | 46 | 33 | 10 | **23** = 3 + 20 | 23 | not shown |
 
-All rows but one are exact: the characteristic polynomial was computed with whole numbers and factored. For base 10 with S = 1 it was computed modulo 2³¹ − 1.
+All rows but two are exact: the characteristic polynomial was computed with whole numbers and factored. Base 10 with S = 1 and 2 was done [modulo 2³¹ − 1](#large-rules).
 
 - **Twelve degrees are now exact.** In every exact row but negabinary the rest is one polynomial that cannot be factored. The words grow, so by Theorem 1 the growth constant is a root of it, and its degree is the number in the table. For the rules of PREDICTIONS_2.md this had not been tested.
 - **Negabinary has degree 20, not 23.** Its rest is a factor of degree 3, with largest root 1.3247…, times one of degree 20, with largest root 1.3608794850… . The measured growth is above 1.37 and still falling slowly, so it belongs to the larger root.
@@ -96,10 +97,10 @@ All rows but one are exact: the characteristic polynomial was computed with whol
 
 ## What this does not say
 
-- **It is not a shortcut.** The complete list of stretches is needed. For S = 3 that would be 1,778,673 loops, and for S = 4 far more.
+- **It is not a shortcut.** The complete list of stretches is needed. For S = 3 that is 1,778,673 loops, which was not tried, and for S = 4 far more.
 - **No formula in S.** Base 3 has degree 191 for S = 1 and 149 for S = 2.
 - **Why the rest cannot be factored** is not explained, and for negabinary it can.
-- **Why about half of the loops die** is open. In the table it is between 30% and 61%.
+- **Why about half of the loops die** is open. In the table it is between 30% and 62%. In base 10 it is 47%, 61% and 62% for S = 0, 1 and 2.
 
 ## Earlier work
 
@@ -116,9 +117,20 @@ We did not find this used for look-and-say, or to explain the degree of its grow
 - *The graph and the matrix.* For each rule the program makes the list E, checks (G), and compares the counts it predicts with three real steps of the word.
 - *One pattern.* The program looks for a stretch a such that all late stretches come from a after some fixed number of steps, and such that the stretches from which a does *not* come after another fixed number of steps contain no closed walk. Then every long enough stretch contains one from which a comes. So some steps later every long stretch contains everything.
 - *Known numbers.* The largest roots agree with the growth constants in [BASES.md](BASES.md) for base 2 with S = 1 and base 3 with S = 1 and 2, and with Conway's.
-- *A second count.* An earlier program found the survivors of base 10, S = 1, as ranks of matrix powers modulo two other primes, with the same result. It is not kept here. The list of stretches was made by the same method in both, so it has not been checked by an independent program. Its size for S = 0 and 1 agrees with CLOSED_WALKS.md.
+- *One method for the lists.* Both programs below make the list of stretches in the same way, so the lists have not been checked by an independent program. Their sizes for base 10 with S = 0, 1 and 2 agree with [CLOSED_WALKS.md](CLOSED_WALKS.md#a-finite-certificate).
 
-[code/walks/surviving_loops.py](code/walks/surviving_loops.py) does one rule, and [surviving_loops.sh](code/walks/surviving_loops.sh) all but base 10 with S = 1, in a few seconds. CI repeats that as `slipped-digits-surviving-loops`. The output is in [data/walks/surviving_loops.txt](data/walks/surviving_loops.txt). The slow check `slipped-digits-surviving-loops-1` does base 10 with S = 1, in about 3 minutes.
+[surviving_loops.py](code/walks/surviving_loops.py) does one rule, and [surviving_loops.sh](code/walks/surviving_loops.sh) all but base 10 with S = 1 and 2, in a few seconds. The output is in [data/walks/surviving_loops.txt](data/walks/surviving_loops.txt).
+
+### Large rules
+
+For base 10 with S = 2 the graph has 2,848,039 arrows. Most lie on chains without branches, and a circulation has the same number all along a chain. So [surviving_loops_big.cpp](code/walks/surviving_loops_big.cpp) shrinks each chain to one arc, which leaves 105,722. It then does two things, modulo 2³¹ − 1:
+
+1. *The shortest recurrence of a random loop.* This gives the rest and the rhythm, but a factor that occurs several times may be seen less often. For S = 0 it finds the order 81, not 90, as some roots of unity repeat.
+2. *The number of survivors,* as the rank of what is left of many random loops after 120 steps.
+
+Both can only come out too small, and only by bad luck. For S = 0, 1 and 2 the ranks are 90, 1,768 and 13,697. For S = 0 this is the exact count from the other program. The output is in [data/walks/surviving_loops_big.txt](data/walks/surviving_loops_big.txt).
+
+CI runs `slipped-digits-surviving-loops` and `slipped-digits-surviving-loops-big`, which leaves out the rank for S = 2. The manual check `slipped-digits-surviving-loops-2` includes it. It takes about 3 minutes on 24 threads.
 ## Where to look for a mistake
 
 1. Step 3, "g has bounded sums": is every late stretch really in the image of a late stretch?

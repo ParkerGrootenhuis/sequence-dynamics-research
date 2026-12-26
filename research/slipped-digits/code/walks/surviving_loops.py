@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Which loops of the graph of stretches survive the rule?   See SURVIVING_LOOPS.md.
 
-Usage: python3 surviving_loops.py RULE S START R [PRIME]
+Usage: python3 surviving_loops.py RULE S START R
 
 RULE is a way to write counts (below), S the slip, START a circle, R the length of the stretches in runs.
-Without PRIME the characteristic polynomial is computed over the whole numbers and factored.
-With PRIME it is computed modulo that prime, for large rules, and only roots of unity are split off.
+The characteristic polynomial is computed over the whole numbers and factored.  For large rules see surviving_loops_big.cpp.
 Needs numpy, scipy and python-flint.
 """
 import sys
@@ -26,7 +25,6 @@ NUMERALS = {n: [""] + s.split() for n, s in {
     "doubled": "11 22 33 44 55 66 77 88 99",
 }.items()}
 rule, S, start, R = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
-prime = int(sys.argv[5]) if len(sys.argv) > 5 else None
 SAY = [[int(c) for c in s] for s in NUMERALS[rule]]
 
 
@@ -144,37 +142,22 @@ for lo in range(0, D, 500):  # in slices, to save memory
 print(f"{rule} S={S} from {start}: {E} stretches of {R} runs, {parts} part, {D} loops, three real steps {'right' if right else 'WRONG'}")
 
 # ---- the characteristic polynomial
-if prime is None:
-    p = flint.fmpz_mat([[int(v) for v in row] for row in M]).charpoly()
-    dead, unity, rest, large = 0, Counter(), [], []
-    cyclotomic = {}
-    for n in range(1, 1000):
-        cyclotomic[str(flint.fmpz_poly.cyclotomic(n))] = n
-    for f, times in p.factor()[1]:
-        if str(f) in ("x", "-x"):
-            dead = times
-        elif str(f) in cyclotomic:
-            unity[cyclotomic[str(f)]] = times
-        else:
-            rest += [f.degree()] * times
-            large.append((f.degree(), max(abs(complex(z)) for z, _ in f.complex_roots())))
-    trivial = sum(flint.fmpz_poly.cyclotomic(n).degree() * t for n, t in unity.items())
-    print(f"  die {dead}, survive {D - dead}: roots of unity {trivial} {dict(sorted(unity.items()))}, rest {sum(rest)} = irreducible {sorted(rest)}")
-    print("  largest root of each: " + ", ".join(f"degree {d}: {z:.10f}" for d, z in sorted(large)))
-else:
-    p = flint.nmod_mat(D, D, [int(v) % prime for v in M.ravel()], prime).charpoly()
-    dead = 0
-    while p[dead] == 0:
-        dead += 1
-    p = flint.nmod_poly([int(p[i]) for i in range(dead, D + 1)], prime)
-    unity = Counter()
-    for n in range(1, 300):
-        c = flint.nmod_poly([int(v) for v in flint.fmpz_poly.cyclotomic(n).coeffs()], prime)
-        while p.degree() >= c.degree() and p % c == 0:
-            p = p // c
-            unity[n] += 1
-    trivial = D - dead - p.degree()
-    print(f"  modulo {prime}: die {dead}, survive {D - dead}: roots of unity {trivial} {dict(unity)}, rest {p.degree()}")
+p = flint.fmpz_mat([[int(v) for v in row] for row in M]).charpoly()
+dead, unity, rest, large = 0, Counter(), [], []
+cyclotomic = {}
+for n in range(1, 1000):
+    cyclotomic[str(flint.fmpz_poly.cyclotomic(n))] = n
+for f, times in p.factor()[1]:
+    if str(f) in ("x", "-x"):
+        dead = times
+    elif str(f) in cyclotomic:
+        unity[cyclotomic[str(f)]] = times
+    else:
+        rest += [f.degree()] * times
+        large.append((f.degree(), max(abs(complex(z)) for z, _ in f.complex_roots())))
+trivial = sum(flint.fmpz_poly.cyclotomic(n).degree() * t for n, t in unity.items())
+print(f"  die {dead}, survive {D - dead}: roots of unity {trivial} {dict(sorted(unity.items()))}, rest {sum(rest)} = irreducible {sorted(rest)}")
+print("  largest root of each: " + ", ".join(f"degree {d}: {z:.10f}" for d, z in sorted(large)))
 
 # ---- do the late words have one pattern?
 
