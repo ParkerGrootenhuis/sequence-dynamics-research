@@ -87,10 +87,10 @@ The predictions and these rules stay as they are. The results will be added belo
 | Straight | 12 of 12 | 1.17 | 1.48 |
 | Curve | 9 of 12 | 2.44 | 8.97 |
 
-- **How sure the degrees are.** Each rule was solved with two different lists of cuts, and the degrees agreed. Base 10 with S = 0 and 1 and base 3 with S = 1 gave the known 71, 1,757 and 191 again. Irreducibility was not tested, so none of the twelve is proved to be the degree of the growth constant.
+- **How sure the degrees are.** Each rule was solved with two different lists of cuts, and the degrees agreed. Base 10 with S = 0 and 1 and base 3 with S = 1 gave the known 71, 1,757 and 191 again. Irreducibility was not tested, so none of the twelve is proved to be the degree of the growth constant. *Added on 26 December 2026:* [nine of them were factored since](SURVIVING_LOOPS.md#results). Eight are the exact degree. *negabinary* is not: 23 = 3 + 20, and its growth constant has degree 20. The verdict above stays as it was judged.
 - **There is no single constant.** [Empirical, seen afterwards] Counted between 24 and 40 runs, ten of the twelve rules gain 1.84 to 2.18 stretches per run for each degree, which suggested exactly 2. Longer stretches say otherwise: between 100 and 200 runs *factorial* with S = 2 gains 2.13, *gray* 2.88 and *negabinary* 3.42, and these numbers hardly change up to 1,600 runs. So "about 2" is a tendency of these rules and not a law. (For the rules of larger degree, words of 8 million runs are too short to say.)
 - **What was left out.** The small rules, and the unsettled ones apart from *bijective2*, have degrees of at most 14. *bijective2* with S = 0 would have been a bad miss: the formula gives 416, and the degree is 1,840. Its count had not settled, which is why it did not count. In a word of 101 million runs the formula gives 829, and it was still rising.
-- **What this does not show.** It gives no reason for the formula. All rules here are still slipped look-and-say, on a circle; only the numerals are new. And it works only when the count settles in a word that fits in a computer.
+- **What this does not show.** It gives no reason for the formula ([a part of one](SURVIVING_LOOPS.md) was found later). All rules here are still slipped look-and-say, on a circle; only the numerals are new. And it works only when the count settles in a word that fits in a computer.
 
 ## Reproducing
 
