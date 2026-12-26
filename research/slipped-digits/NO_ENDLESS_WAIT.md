@@ -1,6 +1,6 @@
 # For slips 1 to 34, every circle follows a recurrence
 
-**Status: draft proof, computer-assisted.** Asked by Parker, 26 December 2026. By Claude and ChatGPT: the mirror lemma and the proof for the digit 2 are ChatGPT's, the search by cuts is Claude's. ChatGPT and another Claude session read an [earlier version](#the-earlier-search), for slips 1 to 32. The other session found that "frozen piece" was used in two meanings, and the [proof of the theorem](#proof-of-the-theorem) was written out again after that. Claude has checked ChatGPT's new part. Nobody else has read the search by cuts or the new text of the proof yet, and no person has read any of it. The page puts together [FROZEN_PIECES.md](FROZEN_PIECES.md), [MELTING.md](MELTING.md) and [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md).
+**Status: draft proof, computer-assisted.** Asked by Parker, 26 December 2026. By Claude and ChatGPT: the mirror lemma and the proof for the digit 2 are ChatGPT's, the search by cuts is Claude's. ChatGPT and another Claude session read an [earlier version](#the-earlier-search), for slips 1 to 32. The other session found that "frozen piece" was used in two meanings, and the [proof of the theorem](#proof-of-the-theorem) was written out again after that. It then read the whole page again, with the mirror, the search by cuts, the digit 2 and the new text of the proof, and found no gap. Slip 34 rests on [one program only](#the-checks). No person has read any of it. The page puts together [FROZEN_PIECES.md](FROZEN_PIECES.md), [MELTING.md](MELTING.md) and [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md).
 
 > **Theorem.** Let S be one of the slips 1 to 34. Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Its lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some generation on. One recurrence serves all circles of the same slip, and there are only finitely many growth rates.
 
@@ -49,7 +49,7 @@ So an endless wait would be a choice of cuts that never meets a contradiction be
 | Ways to cut, v_0 = 2 | 2 | 1 | 2 | 1 | 2 | 1 | 1 |
 | Ways to cut, v_0 = 3 | 20 | 818 | 28,686 | 1,035,430 | 34,407,948 | 1,196,359,296 | 19,854,758,552 |
 
-(Only cuts for which the counts in the groups 1 to S do not break (∗) already. Without this there are about (1 + √2)^S.)
+(Left out are the cuts whose counts in the groups 1 to S would break (∗) wherever the group S + 1 starts. With them there would be about (1 + √2)^S. Still counted are cuts that break (∗) because of the slot at which the group S + 1 really starts. They fail at once. Without them there are 36, 1 and 665 for S = 10, in place of 71, 1 and 818.)
 
 So for these slips there is no endless wait, and for each of them a number W such that no wait is longer than W steps. The search does not give W. ∎
 
@@ -111,7 +111,9 @@ So the ends of J come from the ends of P exactly as MELTING.md follows them.
 
 - [cuts.cpp](code/melting/cuts.cpp) makes the table. [cuts_second.py](code/melting/cuts_second.py) does the same for S = 1 to 12 without any shortcut: it tries all cuts, also those that fail at once, then writes both texts out and compares the groups. It finds no endless wait and no crossing either.
 - [digit_two.py](code/melting/digit_two.py), by ChatGPT, does the four cases for the digit 2, for S = 8 to 99. cuts.cpp, run for the digit 2 alone up to S = 70, fails at the same places.
-- The [earlier search](#the-earlier-search) shares neither the idea nor the code, and gives the same answer for S = 7 to 32. S = 33 and 34 rest on cuts.cpp alone.
+- The [earlier search](#the-earlier-search) shares neither the idea nor the code, and gives the same answer for S = 7 to 32. It does not cover S = 33 and 34.
+- The other Claude session wrote its own program for the search by cuts (not kept here). It does not use the mirror, and found no endless wait and no crossing for S = 1 to 28 and S = 33. **So S = 33 has been confirmed by a second program. S = 34 has not:** it rests on cuts.cpp alone.
+- That session also tried the claim that only a 3 at a digit can go wrong on all short rows: up to 7 digits, with all counts and all cuts, 208,848 cases. There was no exception.
 - The exact search over all waits in MELTING.md, for S = 1 to 6, agrees too.
 
 CI runs the fast checks `slipped-digits-cuts` (S = 1 to 24), `slipped-digits-cuts-second` and `slipped-digits-digit-two`. The slow check `slipped-digits-cuts-30` does S = 25 to 30, and the manual one `slipped-digits-cuts-34` does S = 31 to 34, in about 3 minutes on 16 cores. The output is in [data/no_endless_wait.txt](data/no_endless_wait.txt).
