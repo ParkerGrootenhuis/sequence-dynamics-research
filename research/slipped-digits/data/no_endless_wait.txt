@@ -1,0 +1,30 @@
+# endless.cpp
+S=7: an endless wait is IMPOSSIBLE; read up to place 22, 2543 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=8: an endless wait is IMPOSSIBLE; read up to place 30, 6196 nodes, 0 at the crossing, 0 of them open, least distance from it 0
+S=9: an endless wait is IMPOSSIBLE; read up to place 30, 15003 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=10: an endless wait is IMPOSSIBLE; read up to place 34, 36453 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=11: an endless wait is IMPOSSIBLE; read up to place 36, 88428 nodes, 1 at the crossing, 0 of them open, least distance from it -1
+S=12: an endless wait is IMPOSSIBLE; read up to place 39, 214347 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=13: an endless wait is IMPOSSIBLE; read up to place 42, 519059 nodes, 0 at the crossing, 0 of them open, least distance from it 0
+S=14: an endless wait is IMPOSSIBLE; read up to place 45, 1256982 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=15: an endless wait is IMPOSSIBLE; read up to place 49, 3040913 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=16: an endless wait is IMPOSSIBLE; read up to place 49, 7358664 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=17: an endless wait is IMPOSSIBLE; read up to place 58, 17789504 nodes, 0 at the crossing, 0 of them open, least distance from it 3
+S=18: an endless wait is IMPOSSIBLE; read up to place 57, 43012699 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=19: an endless wait is IMPOSSIBLE; read up to place 60, 103942063 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=20: an endless wait is IMPOSSIBLE; read up to place 64, 251217710 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=21: an endless wait is IMPOSSIBLE; read up to place 70, 606899686 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=22: an endless wait is IMPOSSIBLE; read up to place 72, 1466231618 nodes, 0 at the crossing, 0 of them open, least distance from it 3
+S=23: an endless wait is IMPOSSIBLE; read up to place 73, 3541439598 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=24: an endless wait is IMPOSSIBLE; read up to place 75, 8554276394 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+# endless_second.py
+S=3: no endless wait; read up to place 8, 65 nodes, 2 at the crossing
+S=4: no endless wait; read up to place 11, 178 nodes, 1 at the crossing
+S=5: no endless wait; read up to place 17, 452 nodes, 0 at the crossing
+S=6: no endless wait; read up to place 23, 1116 nodes, 1 at the crossing
+S=7: no endless wait; read up to place 22, 2723 nodes, 0 at the crossing
+S=8: no endless wait; read up to place 30, 6637 nodes, 0 at the crossing
+S=9: no endless wait; read up to place 30, 16074 nodes, 0 at the crossing
+S=10: no endless wait; read up to place 34, 39045 nodes, 0 at the crossing
+S=11: no endless wait; read up to place 36, 94692 nodes, 1 at the crossing
+S=12: no endless wait; read up to place 39, 229476 nodes, 0 at the crossing

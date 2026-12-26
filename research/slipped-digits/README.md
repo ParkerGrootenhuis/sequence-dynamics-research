@@ -56,6 +56,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [Why frozen pieces melt: an argument for every slip](MELTING.md) | Unfinished. Draft proofs by hand for every slip, but for how long the right end can wait before it melts |
 | [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | A draft proof, computer-assisted, for all slips at once |
+| [For slips 1 to 24, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. One question is left for larger slips |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
