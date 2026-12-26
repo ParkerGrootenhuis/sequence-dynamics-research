@@ -48,9 +48,9 @@ With the [known degrees](README.md) step 5 says that for large n there are at le
 
 ## Every growing circle: at most n log n
 
-For all other starts a weaker bound follows from [FROZEN_PIECES.md](FROZEN_PIECES.md), also a draft proof. This is ChatGPT's argument for S = 1; it works in the same way for S = 2 to 4.
+For all other starts a weaker bound follows from [FROZEN_PIECES.md](FROZEN_PIECES.md), also a draft proof. This is ChatGPT's argument for S = 1; it works in the same way for S = 2 to 5.
 
-> **Corollary.** Let S be 1 to 4. For the growing circles of that theorem, all together, p(n) is at most a multiple of n·log n.
+> **Corollary.** Let S be 1 to 5. For the growing circles of that theorem, all together, p(n) is at most a multiple of n·log n.
 
 *Proof.* There the step, taken five times, is a substitution on a finite set of stretches, and there is an M such that every M neighbouring runs gain at least one run in five steps. So M neighbours have n descendants after a number of rounds of order log n. Take a stretch of n ≥ 2 runs in a late word and go back that many rounds: it lies within the descendants of M + 1 neighbours. If it lies within the descendants of a single run, go forward again until, for the first time, it does not. At that moment it touches the descendants of two or more neighbours. There are at most B of them, a fixed number: either the M + 1 from the start, or the images of one run in one round, which are at most 32. The stretch is given by the labels of all the neighbours it touches, the number of rounds left, and its place across the first border between them. For the labels there is a bounded number of possibilities, for the rounds a multiple of log n, and for the place at most n − 1. ∎
 

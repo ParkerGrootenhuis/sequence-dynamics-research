@@ -106,12 +106,12 @@ Call a stretch *slow* if it makes at most S + 1 extra runs in one step. If the l
 | 7 | 123 | 133 | 136 | 142 | 1 |
 
 - For S = 0 to 4 the length has stopped rising. For S = 2, 3 and 4 it asks for r = 66, 89 and 109, and the complete lists had no unclear case at 70, 90 and [110](DISTINCT_STRETCHES.md#the-complete-list-for-slip-4).
-- For S = 5 it did not rise between 100 billion and 1 trillion runs. That suggests a recurrence, with r = 127, but the longest ones are rare and a longer one may still come.
+- For S = 5 it did not rise between 100 billion and 1 trillion runs. That suggests a recurrence, with r = 127, but the longest ones are rare and a longer one may still come. A recurrence for every growing circle now follows [in another way](FROZEN_PIECES.md), as a draft.
 - For S = 6 and 7 the words are too short to tell.
 
-So no slip is seen to break, and none from 5 on is settled. **Open: is the length of slow stretches bounded for every S and every start that grows?** On [loops](README.md#loops), circles that never grow, every stretch is slow, so a proof has to use that the word grows.
+So no slip is seen to break, and none from 6 on is settled. **Open: is the length of slow stretches bounded for every S and every start that grows?** On [loops](README.md#loops), circles that never grow, every stretch is slow, so a proof has to use that the word grows.
 
-**For S = 1 a weaker statement is enough and is proved**, as a draft: in late words every stretch of 166 runs makes a new run within *five* steps. So [every circle of slip 1 follows a recurrence](FROZEN_PIECES.md). The same is shown there for S = 2 to 4, with other bounds.
+**For S = 1 a weaker statement is enough and is proved**, as a draft: in late words every stretch of 166 runs makes a new run within *five* steps. So [every circle of slip 1 follows a recurrence](FROZEN_PIECES.md). The same is shown there for S = 2 to 5, with other bounds.
 
 ## The gap
 
