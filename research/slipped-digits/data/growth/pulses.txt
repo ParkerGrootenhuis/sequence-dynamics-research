@@ -1,0 +1,170 @@
+# 2,000 circles each for slips 1 and 2 (odd_circles.cpp)
+S=1 n=24: 66938 stretches in one long word, 75175 normal
+S=1 n=24, 2000 circles, 3000 steps: none left 1905, repeating 95, neither 0, lost 0; settled after at most 47; at most 369 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 88 circles
+  2 separate places left: 6 circles
+  3 separate places left: 1 circles
+  kind seen 103 times: period 10, odd places 48 49 49 50 53 56 53 52 52 55
+      111 3 22 3 11 2 33 22 11 33 1 2 3 11 22 33 
+      3 1 22 3 11 222 3 222 11 3 111 22 3 2 1 222 
+      33 11 2 33 22 11 33 2 11 2 1 3 1 2 3 11 
+      222 3 11 222 3 222 11 3 22 111 2 111 3 111 22 3 
+      33 22 11 2 33 2 11 3 2 11 33 2 11 22 33 11 
+      3 22 11 22 1 3 22 111 3 222 11 3 222 1 222 3 
+      11 2 11 2 33 2 11 33 22 11 33 1 2 3 11 2 
+      22 11 22 1 3 222 1 2 3 222 11 3 111 22 3 11 
+      11 2 11 33 1 2 111 2 33 22 11 33 2 11 22 33 
+      222 11 3 11 3 2 11 222 3 222 11 3 222 1 222 3 
+S=2 n=24: 270444 stretches in one long word, 504424 normal
+S=2 n=24, 2000 circles, 3000 steps: none left 1986, repeating 14, neither 0, lost 0; settled after at most 61; at most 276 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 14 circles
+  kind seen 5 times: period 2, odd places 21 21
+      2 1 3 2 11 2 111 3 1 22 1 2 3 111 2 3 
+      2 3 11 2 11 2 3 111 2 11 3 2 1 3 11 22 
+  kind seen 9 times: period 2, odd places 21 22
+      3 2 11 22 11 3 1 2 111 3 22 3 11 2 11 22 
+      11 2 111 33 11 22 11 3 22 1 3 2 1 22 111 2 
+# the list of patterns that can last (odd_slips.cpp, endless)
+S=1 k=18 n=12 L=4: states 84500
+endless both ways: 1079 (after 62 rounds)
+longest frozen stretch among the 16 runs whose fate is known: length (where: right edge, left edge, inside) -> how many
+  1 left: 1
+  1 inside: 4
+  2 inside: 4
+  3 right: 1
+  4 right: 2
+  5 inside: 1
+  5 right: 9
+  6 inside: 1
+  6 right: 19
+  7 inside: 2
+  7 right: 23
+  8 inside: 1
+  8 right: 24
+  9 right: 24
+  10 right: 24
+  11 right: 24
+  12 right: 21
+  13 right: 19
+  14 right: 13
+  15 right: 11
+  16 right: 851
+  cycle part: 4 states, 4 arrows, period 4, frozen at the right edge 6 to 8 of 16
+  cycle part: 4 states, 4 arrows, period 4, frozen at the right edge 8 to 10 of 16
+  cycle part: 10 states, 10 arrows, period 10, frozen at the right edge 0 to 3 of 16
+  cycle part: 6 states, 7 arrows, period 5, frozen at the right edge 0 to 9 of 16
+  cycle part: 6 states, 7 arrows, period 5, frozen at the right edge 0 to 8 of 16
+  cycle part: 11 states, 12 arrows, period 10, frozen at the right edge 0 to 7 of 16
+  cycle part: 6 states, 7 arrows, period 5, frozen at the right edge 0 to 8 of 16
+  cycle part: 5 states, 5 arrows, period 5, frozen at the right edge 4 to 7 of 16
+  cycle part: 4 states, 4 arrows, period 4, frozen at the right edge 7 to 9 of 16
+  cycle part: 4 states, 4 arrows, period 4, frozen at the right edge 5 to 7 of 16
+  cycle parts with only frozen runs: 494
+  on no cycle: 168
+  states that keep adding odd places: 27, each with a frozen stretch of at least 5 runs at the right end
+S=2 k=20 n=14 L=3: states 517857
+endless both ways: 2156 (after 63 rounds)
+longest frozen stretch among the 17 runs whose fate is known: length (where: right edge, left edge, inside) -> how many
+  1 left: 1
+  1 inside: 9
+  2 right: 2
+  3 inside: 4
+  3 right: 2
+  6 right: 1
+  7 right: 2
+  8 right: 5
+  9 right: 8
+  10 right: 12
+  11 right: 15
+  12 right: 16
+  13 right: 16
+  14 right: 15
+  15 right: 10
+  16 right: 7
+  17 right: 2031
+  cycle part: 5 states, 5 arrows, period 5, frozen at the right edge 10 to 12 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 0 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 2 of 17
+  cycle part: 11 states, 11 arrows, period 11, frozen at the right edge 6 to 11 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 0 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 0 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 2 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 1 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 0 to 0 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 1 to 3 of 17
+  cycle part: 2 states, 2 arrows, period 2, frozen at the right edge 1 to 3 of 17
+  cycle parts with only frozen runs: 963
+  on no cycle: 91
+  states that keep adding odd places: 16, each with a frozen stretch of at least 6 runs at the right end
+# the long runs (odd_circles.cpp)
+S=1 n=24: 66938 stretches in one long word, 75175 normal
+S=1 n=24, 300000 circles, 3000 steps: none left 283359, repeating 16641, neither 0, lost 0; settled after at most 50; at most 472 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 16107 circles
+  2 separate places left: 523 circles
+  3 separate places left: 11 circles
+  kind seen 17186 times: period 10, odd places 48 49 49 50 53 56 53 52 52 55
+      111 3 22 3 11 2 33 22 11 33 1 2 3 11 22 33 
+      3 1 22 3 11 222 3 222 11 3 111 22 3 2 1 222 
+      33 11 2 33 22 11 33 2 11 2 1 3 1 2 3 11 
+      222 3 11 222 3 222 11 3 22 111 2 111 3 111 22 3 
+      33 22 11 2 33 2 11 3 2 11 33 2 11 22 33 11 
+      3 22 11 22 1 3 22 111 3 222 11 3 222 1 222 3 
+      11 2 11 2 33 2 11 33 22 11 33 1 2 3 11 2 
+      22 11 22 1 3 222 1 2 3 222 11 3 111 22 3 11 
+      11 2 11 33 1 2 111 2 33 22 11 33 2 11 22 33 
+      222 11 3 11 3 2 11 222 3 222 11 3 222 1 222 3 
+S=2 n=24: 270444 stretches in one long word, 504424 normal
+S=2 n=24, 500000 circles, 3000 steps: none left 496942, repeating 3058, neither 0, lost 0; settled after at most 65; at most 454 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 3053 circles
+  2 separate places left: 5 circles
+  kind seen 1738 times: period 2, odd places 21 21
+      2 1 3 2 11 2 111 3 1 22 1 2 3 111 2 3 
+      2 3 11 2 11 2 3 111 2 11 3 2 1 3 11 22 
+  kind seen 1325 times: period 2, odd places 21 22
+      3 2 11 22 11 3 1 2 111 3 22 3 11 2 11 22 
+      11 2 111 33 11 22 11 3 22 1 3 2 1 22 111 2 
+S=3 n=24: 1988143 stretches in one long word, 17374900 normal
+S=3 n=24, 1000000 circles, 3000 steps: none left 999857, repeating 143, neither 0, lost 0; settled after at most 112; at most 384 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 143 circles
+  kind seen 143 times: period 22, odd places 22 23 29 33 34 37 35 33 34 34 35 37 37 39 39 41 31 38 39 30 28 26
+      1 22 111 2 11 22 1 3 1 2 11 2 3 222 1 222 
+      11 222 11 2 111 2 11 2 3 111 2 3 11 2 33 22 
+      11 22 111 2 3 11 2 1 3 2 11 22 3 2 1 3 
+      11 2 1 3 111 22 1 2 3 1 2 111 2 1 3 1 
+      2 11 3 22 11 3 111 2 111 2 33 111 2 111 2 11 
+      22 11 222 11 33 2 11 33 11 22 3 11 2 33 11 222 
+      22 1 2 3 222 11 3 2 11 22 3 2 1 3 2 1 
+      1 3 1 22 1 2 3 1 2 111 2 1 3 1 2 11 
+      3 111 22 11 3 111 2 111 2 33 111 2 111 2 11 2 
+      3 11 3 2 11 33 11 22 3 11 2 33 11 22 111 2 
+      2 3 222 11 3 2 11 22 3 2 1 22 33 111 2 11 
+      1 22 1 2 3 1 2 111 22 3 22 3 11 22 3 2 
+      3 111 2 111 2 33 2 11 22 11 22 3 22 1 3 11 
+      11 2 3 111 3 111 3 222 11 3 11 22 3 11 3 2 
+      2 33 11 33 2 11 3 222 11 3 2 11 2 1 3 2 
+      2 11 33 22 11 3 1 22 11 3 1 2 111 22 1 2 
+      22 1 2 3 111 2 11 33 2 11 2 111 2 11 22 1 
+      111 2 3 11 22 3 2 11 22 11 33 2 11 222 11 2 
+      3 2 1 22 1 3 11 222 3 222 11 22 1 33 22 11 
+      2 11 22 3 11 33 1 222 3 1 22 1 222 1 2 3 
+      2 11 22 1 22 1 33 11 3 11 22 1 33 11 2 111 
+      22 11 22 1 22 11 2 3 2 11 3 2 1 22 11 33 
+S=4 n=24: 3026630 stretches in one long word, 185475154 normal
+S=4 n=24, 1000000 circles, 3000 steps: none left 999996, repeating 4, neither 0, lost 0; settled after at most 125; at most 267 odd places; agrees with the full circle 100 of 100
+  1 separate places left: 4 circles
+  kind seen 4 times: period 15, odd places 23 25 29 33 33 33 31 31 29 31 29 32 32 26 27
+      33 22 11 3 11 222 1 2 3 222 1 222 11 2 33 11 
+      3 2 11 222 11 2 1 3 2 11 3 11 22 11 22 1 
+      2 3 1 2 111 2 11 22 11 2 3 222 1 2 3 111 
+      3 2 1 3 2 1 222 11 2 11 3 2 111 2 1 33 
+      2 3 1 2 3 1 22 11 2 11 3 2 111 3 22 11 
+      2 1 22 1 3 2 11 2 11 3 2 11 2 3 222 11 
+      11 22 11 2 3 1 2 11 22 111 33 22 11 2 1 3 
+      11 2 111 2 11 222 33 1 222 1 22 111 3 1 2 111 
+      1 3 22 11 2 3 11 22 33 11 2 111 2 3 11 3 
+      222 1 222 3 11 3 2 1 3 11 22 111 22 3 11 2 
+      22 3 1 2 3 11 22 111 2 1 3 2 11 2 33 2 
+      1 3 2 1 3 111 2 11 22 11 2 3 1 2 11 3 
+      33 1 22 1 2 3 2 11 2 111 2 11 22 1 3 2 
+      22 111 3 111 22 11 2 33 1 22 1 22 111 2 11 22 
+      33 1 222 11 3 2 11 22 11 22 33 11 22 1 222 1 

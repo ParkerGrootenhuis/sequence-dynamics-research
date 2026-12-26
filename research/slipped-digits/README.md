@@ -52,6 +52,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
 | [For slips 1 and 2, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
+| [What is left of the start: pulses](PULSES.md) | In 2.8 million random circles, slips 1 to 4, all that does not fit disappears or becomes one of very few small cycles that never multiply |
 | [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
