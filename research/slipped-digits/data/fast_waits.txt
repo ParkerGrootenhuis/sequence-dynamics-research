@@ -1,0 +1,4 @@
+S=1: agreement 4000, gain 2923, wall 1037, before 18; largest gain 2; wrong 0
+S=2: agreement 4000, gain 1051, wall 177, before 3; largest gain 3; wrong 0
+S=3: agreement 4000, gain 436, wall 27, before 0; largest gain 4; wrong 0
+S=4: agreement 4000, gain 191, wall 5, before 0; largest gain 5; wrong 0
