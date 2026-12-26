@@ -1,6 +1,6 @@
 # For slip 1, every circle follows a recurrence
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. The finite checks were done with two different programs each. ChatGPT and another Claude session read the argument in its first form. Both found the same gap in step 2 and nothing else wrong, and both made finite checks again with programs of their own. The step now follows ChatGPT's repair, and the [common recurrence](#one-recurrence-for-all) is ChatGPT's too.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. The finite checks were done with two different programs each. ChatGPT and another Claude session read the argument in its first form. Both found the same gap in step 2 and nothing else wrong, and both made finite checks again with programs of their own. The step now follows ChatGPT's repair, and the [common recurrence](#one-recurrence-for-all) is ChatGPT's too. The other Claude session then read these two new parts and found no gap.
 
 > **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either one step does not change it, or it grows for ever, at least exponentially. In both cases its lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some generation on.
 
@@ -41,7 +41,7 @@ For facts 3 and 4 a *state* holds the end of the piece and the next W runs outsi
 
 **1. A circle that is not frozen never becomes frozen.** If the whole row is frozen after a step, fact 2, used for longer and longer stretches of the repeated row, says that the whole row was frozen before.
 
-**2. Every long frozen piece has a parent.** Read the circle as an endless repeated row. The *block* of a run is what it becomes in one step: one or two runs. Let J be a longest-possible (maximal) frozen piece after the step, of at least 45 runs. *Then there is a maximal frozen piece P before the step, all of whose runs but the last two stay as they are, and J is the maximal frozen piece around them.*
+**2. Every long frozen piece has a parent.** Read the circle as an endless repeated row. The *block* of a run is what it becomes in one step: one or two runs. Call a frozen piece *maximal* if it cannot be extended at either end. Let J be a maximal frozen piece after the step, of at least 45 runs. *Then there is a maximal frozen piece P before the step, all of whose runs but the last two stay as they are, and J is the maximal frozen piece around them.*
 
 - J may cut through a block at each end. Leave those out: the other blocks in J come from a stretch I of at least (45 − 2)/2, so at least 22 runs.
 - What I decides by itself lies in J, so it is frozen. By fact 2, I without 2 runs on the left and 4 on the right was a frozen piece, of at least 16 runs. Let P be its maximal extension.
