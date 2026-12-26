@@ -81,3 +81,5 @@ rows: quiet 4 states 21089 edges 27803 changed 7667
 rows: quiet 5 states 272 edges 352 changed 0
 rows: fixed states 272 edges 352 changed 0
 rows: preimage states 272 edges 352 changed 0
+S=5 left: 4076350 lines checked, 4075719 can occur. In T steps the left end gains at most 5 T + 1 runs
+S=5 right: 61800916 lines checked, 61797728 can occur. In T steps the right end loses at least (41 T - 929)/8 runs

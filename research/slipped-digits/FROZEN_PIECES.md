@@ -1,12 +1,12 @@
-# For slips 1 to 4, every circle follows a recurrence
+# For slips 1 to 5, every circle follows a recurrence
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. The proof is written out for slip 1 and has been reviewed as described here. [Slips 2 to 4](#slips-2-3-and-4) were added later. ChatGPT read that part too and found no gap. The finite checks were done with two different programs each. ChatGPT and another Claude session read the argument in its first form. Both found the same gap in step 2 and nothing else wrong, and both made finite checks again with programs of their own. The step now follows ChatGPT's repair, and the [common recurrence](#one-recurrence-for-all) is ChatGPT's too. The other Claude session then read these two new parts and found no gap.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. The proof is written out for slip 1 and has been reviewed as described here. [Slips 2 to 5](#slips-2-to-5) were added later. ChatGPT read that part for S = 2 to 4 and found no gap. S = 5 uses the same argument with new certificates. Another Claude session reviewed that, found no gap, and confirmed facts 1 and 2 for S = 5 and 6 with a solver. It also made the certificates for both ends at S = 5 again and checked them, with the same results. Every finite check was done with two different programs. ChatGPT and another Claude session read the argument in its first form. Both found the same gap in step 2 and nothing else wrong, and both made finite checks again with programs of their own. The step now follows ChatGPT's repair, and the [common recurrence](#one-recurrence-for-all) is ChatGPT's too. The other Claude session then read these two new parts and found no gap.
 
 > **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either one step does not change it, or it grows for ever, at least exponentially. In both cases its lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some generation on.
 
 So the growth rate of every such circle is an algebraic integer ([step 8 there](CLOSED_WALKS.md#theorem); that the rate exists as a limit is shown [below](#one-recurrence-for-all)). Until now this was known [start by start](CLOSED_WALKS.md#a-finite-certificate). In short: only long *frozen pieces* could prevent a recurrence. Long ones cannot appear from nothing (short ones can), and those that are there melt faster than they grow.
 
-**What it does not say.** It does not say that all circles grow at the same rate, gives no useful bound for the order of the recurrence, and does not cover other digits, longer runs, lines, or slips from 5 on.
+**What it does not say.** It does not say that all circles grow at the same rate, gives no useful bound for the order of the recurrence, and does not cover other digits, longer runs, lines, or slips from 6 on.
 
 ## Setting
 
@@ -77,9 +77,9 @@ For the rates, let v be the vector of counts of one circle. The entries of Mʲv 
 
 It is not known whether there is more than one rate. All circles that were computed have the same one.
 
-## Slips 2, 3 and 4
+## Slips 2 to 5
 
-> **Theorem.** For S = 2, 3 and 4 the theorem and the corollary hold as well, with a recurrence of its own for each slip.
+> **Theorem.** For S = 2, 3, 4 and 5 the theorem and the corollary hold as well, with a recurrence of its own for each slip.
 
 Now a run depends on itself and the S + 1 runs to its right, the frozen windows have S + 2 runs, and the last S + 1 runs of a frozen piece can change.
 
@@ -91,8 +91,9 @@ Now a run depends on itself and the S + 1 runs to its right, the frozen windows 
 | 2 | 2T + 1 | (9T − 86)/4 | 91 | 4,123; 23,369 |
 | 3 | 3T + 1 | (13T − 157)/4 | 162 | 39,700; 313,402 |
 | 4 | 4T + 1 | (33T − 541)/8 | 550 | 413,146; 4,648,752 |
+| 5 | 5T + 1 | (41T − 929)/8 | 938 | 4,076,350; 61,800,916 |
 
-*What a certificate is.* For the right end a state x consists of the last 2(S + 1) runs of the piece and some runs outside it, as many as are needed: up to 22 for S = 4. Every state gets a whole number h(x) ≤ 0, such that for every state y that can follow x
+*What a certificate is.* For the right end a state x consists of the last 2(S + 1) runs of the piece and some runs outside it, as many as are needed: up to 22 for S = 4 and 29 for S = 5. The rates 5/4, 9/4, 13/4, 33/8 and 41/8 were chosen, a little above S; the true worst rates may be higher. Every state gets a whole number h(x) ≤ 0, such that for every state y that can follow x
 
 q · (runs lost in x) − p + h(y) ≥ h(x).
 
@@ -116,13 +117,13 @@ This covers S = 1 again, with other numbers. How the bounds go on is a natural q
 |---|---|---|---|
 | 0 | yes | | none |
 | 1, 2, 3, 4 | yes | yes | yes |
-| 5, 6 | yes, by [frozen_rows.cpp](code/frozen/frozen_rows.cpp) only | yes, likewise | yes |
+| 5, 6 | yes, by [frozen_rows.cpp](code/frozen/frozen_rows.cpp) and [facts_sat.py](code/frozen/facts_sat.py) | yes, likewise | yes |
 
 In each case four steps are not enough. So **for S = 1 to 6 a circle as in the theorem is either frozen from the start or grows for ever**: there are no longer cycles, and no circle settles down later. For S = 0 there is nothing to melt. No endless row goes five steps without a new run, so there is also a bound for how long a finite stretch without one can be: if there were such stretches of every length, there would be an endless row too, by taking a limit of them. With that bound steps 5 and 6 give a recurrence for every such circle, which [Conway's theorem on a circle](CIRCLE_THEOREM.md) says more precisely.
 
 **Open:**
 
-- S = 5 and beyond. Does the right end always lose more than S runs per step in the long run?
+- S = 6 and beyond. Does the right end always lose more than S runs per step in the long run, and does the left end always gain at most ST + 1?
 - Why five steps, for each of these slips? Is it five for every slip?
 - In frozen_rows.cpp the graph of the frozen rows has 17 · 2^(S − 2) states and 22 · 2^(S − 2) arrows for S = 2 to 6. Why does it double?
 - Do all growing circles of one slip grow at the same rate?
@@ -136,11 +137,22 @@ In each case four steps are not enough. So **for S = 1 to 6 a circle as in the t
 - **The rule.** listing.py compares the run form with writing out the words, on 3,638 random circles.
 - **Real rows [Empirical].** About 70,000 neighbours were tried on each side of real frozen pieces, changed step by step to make the melting slow or the gain large. None broke a bound. The largest gains found were 2, 3, 11 and 21 runs in 1, 2, 10 and 20 steps, which is the bound. The least loss found in 70 steps was 101 runs; the bound is 98.
 
-- **Slips 2 to 4.** The certificates are made by [ends.cpp](code/frozen/ends.cpp) and checked by [check_ends.py](code/frozen/check_ends.py), which shares no code with it. It works out the frozen windows itself, takes every step by writing out the counts and digits, and compares numbers exactly. It rejected a certificate in which the lowest h had been raised. Python leaves out such checks when it is started with -O; the program then refuses to run (ChatGPT found that it did not).
-- **Facts 1 and 2 for S = 1 to 6** also by [frozen_rows.cpp](code/frozen/frozen_rows.cpp), which is ChatGPT's. It follows every row through five steps with the lengths it had on the way, marks the runs that the first step changes, and finds none left. It uses none of the methods of machine.py for simplifying or comparing machines. Claude read it and got the same output.
+- **Slips 2 to 5.** The certificates are made by [ends.cpp](code/frozen/ends.cpp) and checked by [check_ends.py](code/frozen/check_ends.py), which shares no code with it. It works out the frozen windows itself, takes every step by writing out the counts and digits, and compares numbers exactly. It rejected a certificate in which the lowest h had been raised. Python leaves out such checks when it is started with -O; the program then refuses to run (ChatGPT found that it did not).
+- **Facts 1 and 2 for S = 1 to 6** also by [frozen_rows.cpp](code/frozen/frozen_rows.cpp), which is ChatGPT's. It follows every row through five steps with the lengths it had on the way, marks the runs that the first step changes, and finds none left. It uses none of the methods of machine.py for simplifying or comparing machines. Claude read it and got the same output. For S = 5 machine.py was stopped at 18 GB of memory, without a result.
+- **Facts 1 and 2 as finite questions** by [facts_sat.py](code/frozen/facts_sat.py), written by the other Claude session. It asks a solver (CaDiCaL) for a finite stretch that breaks the fact at one run, with A runs known to its left and B to its right. It found none from these sizes on, and the same answers were obtained again here:
+
+  | S | Fact 1 | Fact 2 |
+  |---|---|---|
+  | 1 | (7, 6) | (2, 3) |
+  | 2 | (12, 7) | (3, 4) |
+  | 5 | (27, 12) | (6, 7) |
+  | 6 | (60, 40), not the smallest | (14, 14), not the smallest |
+
+  In an endless row every run has such surroundings, so both facts follow. With four steps in place of five the solver finds examples for S = 1, 2, 5 and 6. The sizes speak of a run that does not change, not of the frozen windows used above, so they are not the margins of facts 1 and 2.
+- **The right ends once more** by [check_right.cpp](code/frozen/check_right.cpp), a second checker for the certificates of the right end. It shares no code with ends.cpp or check_ends.py and keeps about 20 bytes for a line, so S = 5 takes 11 seconds and 1.6 GB instead of 12 minutes and 11 GB. It rejected four certificates that had been spoiled: a raised h, a missing line, a doubled line and a false rate.
 
 ## Reproducing
 
-`python3 code/frozen/listing.py` takes about 12 seconds. `g++ -O3 -march=native -fopenmp -std=c++17 -o melt code/frozen/melt.cpp && ./melt 8 70` takes about 10 seconds and 800 MB. `python3 code/frozen/machine.py S` takes seconds for S up to 3 and half a minute for S = 4. `python3 code/frozen/listing.py words` repeats ChatGPT's two counts in half a minute; it is a slow check, `slipped-digits-frozen-words`. CI runs the others, except S = 4, as `slipped-digits-frozen-pieces` and `slipped-digits-frozen-melt`. `python3 code/frozen/melt_second.py 100` needs PyTorch and is run by hand. The certificates are made again and checked by CI for S = 1 to 3, as `slipped-digits-frozen-ends`, in a few seconds. CI also runs `frozen_rows.cpp` for S = 1 to 6, as `slipped-digits-frozen-rows`. S = 4 takes about a minute and 130 MB of disk; it is a slow check, `slipped-digits-frozen-ends-4`. The outputs are in [data/frozen/results.txt](data/frozen/results.txt).
+`python3 code/frozen/listing.py` takes about 12 seconds. `g++ -O3 -march=native -fopenmp -std=c++17 -o melt code/frozen/melt.cpp && ./melt 8 70` takes about 10 seconds and 800 MB. `python3 code/frozen/machine.py S` takes seconds for S up to 3 and half a minute for S = 4. `python3 code/frozen/listing.py words` repeats ChatGPT's two counts in half a minute; it is a slow check, `slipped-digits-frozen-words`. CI runs the others, except S = 4, as `slipped-digits-frozen-pieces` and `slipped-digits-frozen-melt`. `python3 code/frozen/melt_second.py 100` needs PyTorch and is run by hand. The certificates are made again and checked by CI for S = 1 to 3, as `slipped-digits-frozen-ends`, in a few seconds. CI also runs `frozen_rows.cpp` for S = 1 to 6, as `slipped-digits-frozen-rows`. S = 4 takes about a minute and 130 MB of disk; it is a slow check, `slipped-digits-frozen-ends-4`. S = 5 is run by hand, as `slipped-digits-frozen-ends-5`: 3 minutes on 24 threads and 5 GB to find the certificates, then 13 minutes and 11 GB to check them, and 2 GB of disk. `slipped-digits-frozen-right-5` makes the right end's certificate and checks it with `check_right.cpp` only, in about 4 minutes and 5 GB; CI runs that checker for S = 1 to 3, as `slipped-digits-frozen-right`. `pip install python-sat` and `python3 code/frozen/facts_sat.py 5 90` repeat the solver's answers for S = 5 in about a minute; that is `slipped-digits-frozen-facts-sat`, run by hand. The outputs are in [data/frozen/results.txt](data/frozen/results.txt).
 
 [Slipped look-and-say](README.md) · [Few stretches force a recurrence](CLOSED_WALKS.md) · [Conway's theorem on a circle](CIRCLE_THEOREM.md) · [Research index](../README.md)

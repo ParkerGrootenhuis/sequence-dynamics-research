@@ -52,7 +52,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
 | [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
-| [For slips 1 to 4, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
+| [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
@@ -68,8 +68,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
 | Degree 618,365 for S = 3 | **Finite**: computed twice, [not proved](#the-proofs-for-s--1-2-and-3) |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
-| S = 1 to 4: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
-| S = 1 to 4: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
+| S = 1 to 5: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
+| S = 1 to 5: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
 | S = 0 to 3, from 132 and 1232 on a circle: the number of different stretches of n runs grows in proportion to n | **Theorem**, [computer-assisted](LINEAR_STRETCHES.md), draft proof |
 | S = 1 to 6: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
@@ -175,7 +175,7 @@ So line and circle do not always agree: `11331222` is a loop on a circle for S =
 | 2 | `1133221222` | 2 to 2.4 |
 | 3 | `1133113312221222` | 2.4 to 8 |
 
-All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 4 there is now a [draft proof](FROZEN_PIECES.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
+All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 5 there is now a [draft proof](FROZEN_PIECES.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
 
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
 
