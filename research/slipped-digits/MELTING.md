@@ -9,7 +9,7 @@
 | The left end gains at most ST + 1 runs in T steps | **[Theorem, draft proof]** for every S |
 | Once the right end has lost a run in a step, it loses S or S + 1 runs in every later step | **[Theorem, draft proof]** for every S |
 | It cannot lose exactly S too many times in a row | **[Theorem, draft proof]** for every S, by ChatGPT |
-| The right end does start to lose runs | **[Finite]** for S = 1 to 6, within 9 steps, and [for S = 7 to 32](NO_ENDLESS_WAIT.md). **Partial** by hand for S ≥ 3. **Open** for every S |
+| The right end does start to lose runs | **[Finite]** for S = 1 to 6, within 9 steps, and [for S = 7 to 34](NO_ENDLESS_WAIT.md). **For every S** if the first run that is not frozen has the digit 2, by ChatGPT. **Partial** by hand for S ≥ 3. **Open** for every S |
 
 ## Words
 
@@ -173,7 +173,7 @@ The first version said only that such a wait cannot last for ever, and it needed
 
 ## What is missing
 
-For S = 1 to 32 nothing is missing any more: see [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md). For larger S it is **the wait at the start,** with insertions behind the places 1 to S + 1. One needs that it always ends. If it does, there is a bound for each S, by taking limits of rows.
+For S = 1 to 34 nothing is missing any more: see [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md). For larger S it is **the wait at the start,** with insertions behind the places 1 to S + 1. One needs that it always ends. For every S this is known if the run at place 0 has the digit 2. The digits 1 and 3 are open. If it does, there is a bound for each S, by taking limits of rows.
 
 The other thing that was missing, facts 1 and 2 of FROZEN_PIECES.md for every slip, now has a [draft proof](EVERY_SLIP_FACTS.md). So with the wait, every circle of 1s, 2s and 3s without longer runs should follow a recurrence, for every slip.
 

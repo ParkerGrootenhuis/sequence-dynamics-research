@@ -123,7 +123,7 @@ In each case four steps are not enough. So **for S = 1 to 6 a circle as in the t
 
 **Open:**
 
-- S = 6 and beyond. (Up to S = 32 there is now a [draft proof](NO_ENDLESS_WAIT.md) of the theorem.) Does the right end always lose more than S runs per step in the long run, and does the left end always gain at most ST + 1? The second is answered by a [draft proof by hand](MELTING.md), the first in part.
+- S = 6 and beyond. (Up to S = 34 there is now a [draft proof](NO_ENDLESS_WAIT.md) of the theorem.) Does the right end always lose more than S runs per step in the long run, and does the left end always gain at most ST + 1? The second is answered by a [draft proof by hand](MELTING.md), the first in part.
 - Why five steps, for each of these slips? Five are enough for every slip, by a [draft proof](EVERY_SLIP_FACTS.md) of ChatGPT's. Are four too few for every slip? That is known for S = 1 to 8.
 - In frozen_rows.cpp the graph of the frozen rows has 17 · 2^(S − 2) states and 22 · 2^(S − 2) arrows for S = 2 to 6. Why does it double?
 - Do all growing circles of one slip grow at the same rate? For slips 1 and 2 they do, by a [draft proof](GROWTH_RATE.md).
