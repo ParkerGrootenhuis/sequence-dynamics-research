@@ -130,7 +130,7 @@ The counts are from the [complete lists](DISTINCT_STRETCHES.md) at 90 to 100 run
 
 - **It gives one half of the pattern** that the degree follows the number of new stretches: if there is one connected part and the number does not change any more, the degree is at most the number of new stretches plus one. Why it is 2.4 to 2.9 times smaller, and not a hundred times, is not explained.
 - **The table counts slightly more than the theorem does.** The lists hold every stretch of every word from some generation on, also those that occur a few times and never again. The theorem counts only stretches that occur in infinitely many words, and its s(n) could differ from the table's.
-- **The first two theorems alone prove nothing for a slip**, since they need a bound for infinitely many n, and the table covers lengths up to 100 only. The [certificate](#a-finite-certificate) does prove recurrences, for single starts. That s(n) is bounded for every S and every start is a natural **conjecture**.
+- **The first two theorems alone prove nothing for a slip**, since they need a bound for infinitely many n, and the table covers lengths up to 100 only. The [certificate](#a-finite-certificate) does prove recurrences, for single starts. That s(n) is bounded for every S and every start is a natural **conjecture**. For S = 0 to 3 and the starts 132 and 1232 there is a [draft proof](LINEAR_STRETCHES.md).
 - **It does not apply to half slips**, which read the runs in pairs and are not local.
 
 ## Test [Empirical]

@@ -89,4 +89,4 @@ The list for S = 3 and 100 runs took 33.5 seconds on one thread and 2.6 seconds 
 
 CI repeats the lists for S = 0, 1 and 2 at 100 runs and the table, as `slipped-digits-distinct-stretches`. It also compares the smaller program with them for S = 1 and 2 (`slipped-digits-distinct-compact`). The lists for S = 3 and 4 and the long words are not run by CI.
 
-[Slipped look-and-say](README.md) · [Few stretches force a recurrence](CLOSED_WALKS.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Twelve predictions](PREDICTIONS_2.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Linear for every length](LINEAR_STRETCHES.md) · [Few stretches force a recurrence](CLOSED_WALKS.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Twelve predictions](PREDICTIONS_2.md) · [Research index](../README.md)
