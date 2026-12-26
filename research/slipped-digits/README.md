@@ -58,6 +58,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Why frozen pieces melt: an argument for every slip](MELTING.md) | Unfinished. Draft proofs by hand for every slip, but for how long the right end can wait before it melts |
 | [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A draft proof for all slips at once, with a small graph found by ChatGPT |
 | [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
+| [An endless wait with two insertions](TWO_INSERTIONS.md) | Two partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
