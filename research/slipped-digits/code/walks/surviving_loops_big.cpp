@@ -1,12 +1,13 @@
 // Surviving loops of base 10 for larger slips, modulo 2^31 - 1.   See SURVIVING_LOOPS.md.
 //
 // g++ -O3 -march=native -fopenmp -std=c++20 -o big surviving_loops_big.cpp
-// ./big S START R TERMS COLUMNS
+// ./big S START R COLUMNS
 //
 // Lists all stretches of R runs, shrinks each chain of the graph to one arc, and then finds
-//   1. the shortest recurrence that a random loop follows under the rule (from TERMS numbers, after 300 steps), and
-//   2. how many loops survive 120 steps, as the rank of what comes from COLUMNS random loops.  COLUMNS = 0 leaves this out.
-// Both can only be too small, and only by bad luck, if TERMS is over twice the order and COLUMNS over the rank.
+//   1. the shortest recurrence that a random loop follows under the rule.  It is found from twice as many numbers as there
+//      are loops, so it is the true one.  Without factors x, its order is a lower bound for the number of survivors.
+//   2. the rank of what comes from COLUMNS random loops in 120 steps.  Unless the random numbers are unlucky, this is an
+//      upper bound: loops that die later than that are still in it.  COLUMNS = 0 leaves this out.
 // Times go to stderr.
 #include <algorithm>
 #include <array>
@@ -94,9 +95,9 @@ vector<u64> shortest_recurrence(const vector<u64>& s) {  // Berlekamp-Massey; th
 }
 
 int main(int argc, char** argv) {
-    if (argc < 6) return puts("usage: big S START R TERMS COLUMNS"), 2;
+    if (argc < 5) return puts("usage: big S START R COLUMNS"), 2;
     S = atoi(argv[1]), R = atoi(argv[3]);
-    int terms = atoi(argv[4]), K = atoi(argv[5]);
+    int K = atoi(argv[4]);
     auto begin = chrono::steady_clock::now();
     auto clock = [&](const char* what) {
         fflush(stdout);
@@ -243,7 +244,7 @@ int main(int argc, char** argv) {
     clock("graph");
 
     // ---- 1. the shortest recurrence
-    const int skip = 300;
+    const int skip = 300, terms = 2 * D;
     vector<u64> sequence;
     vector<u32> u(Q);
     u64 s = 99991;
@@ -262,8 +263,11 @@ int main(int argc, char** argv) {
         swap(z, y);
     }
     vector<u64> p = shortest_recurrence(sequence);
+    size_t zeros = 0;
+    while (!p[zeros]) zeros++;
+    p.erase(p.begin(), p.begin() + zeros);
     size_t whole = p.size() - 1;
-    printf("  shortest recurrence of a random loop: order %zu, roots of unity of order {", whole);
+    printf("  shortest recurrence of a random loop, from %d numbers: order %zu, so at least %zu survive\n  it has roots of unity of order {", terms, whole, whole);
     for (int n = 1; n < 400; n++)
         for (vector<u64> f = cyclotomic(n); f.size() <= p.size();) {
             vector<u64> rest = p, q(p.size() - f.size() + 1);
@@ -383,6 +387,6 @@ int main(int argc, char** argv) {
         }
         rank++;
     }
-    printf("  die %zu, survive %d (%d random loops tried)\n", D - rank, rank, K);
+    printf("  rank after 120 steps: %d, of %d random loops\n", rank, K);
     clock("rank");
 }

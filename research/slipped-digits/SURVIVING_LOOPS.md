@@ -1,6 +1,6 @@
 # Why the degree is smaller than the number of new stretches
 
-**Status: draft proof, with computer checks.** Asked by Parker, 26 December 2026. Written by Claude. Nobody else has read it. The main idea is [known mathematics](#earlier-work); what is ours is the use for look-and-say and the numbers.
+**Status: draft proof, with computer checks.** Asked by Parker, 26 December 2026. Written by Claude. ChatGPT read the proofs and the programs, without running the large computations. It found no gap in the two theorems, corrected what was said about the [large rules](#large-rules), and added the [growth](#what-always-holds) in Theorem 1 and the last step of the one-pattern check. No person has read it. The main idea is [known mathematics](#earlier-work); what is ours is the use for look-and-say and the numbers.
 
 Write down all stretches of n neighbouring runs in the late words of a rule. When n grows by one, a nearly constant number of new stretches appears. In twelve predictions made in advance, the degree was about that number divided by 2 ([PREDICTIONS_2.md](PREDICTIONS_2.md)). [CLOSED_WALKS.md](CLOSED_WALKS.md) proves that the degree is at most that number plus one, if the stretches form one connected graph. Why it is about half was open.
 
@@ -24,11 +24,13 @@ Let E be made of exactly the stretches that come from the word w_T in this way. 
 
 ## What always holds
 
-> **Theorem 1.** Let u be the number of eigenvalues of M on Z that are not 0, counted with multiplicity. From some generation on, the lengths follow a linear recurrence of order u with integer coefficients and leading coefficient 1. So the degree of the growth constant is at most u.
+> **Theorem 1.** Let u be the number of eigenvalues of M on Z that are not 0, counted with multiplicity. From some generation on, the lengths follow a linear recurrence of order u with integer coefficients and leading coefficient 1. The growth constant is the largest real root of its polynomial. So its degree is at most u.
 
-*Proof.* The counts x_t of the stretches in w_t lie in Z, and x_{t+1} = M x_t for t ≥ T. M maps the whole-number vectors in Z to such vectors. So its characteristic polynomial on Z has integer coefficients and leading coefficient 1. Write it as x^d · P(x) with P(0) ≠ 0, so P has the degree u. By Cayley–Hamilton P(M) x_t = 0 for all t ≥ T + d. The length is a fixed linear function of x_t. ∎
+*Proof.* The counts x_t of the stretches in w_t lie in Z, and x_{t+1} = M x_t for t ≥ T. M maps the whole-number vectors in Z to such vectors. So its characteristic polynomial on Z has integer coefficients and leading coefficient 1. Write it as x^d · P(x) with P(0) ≠ 0, so P has the degree u. By Cayley–Hamilton P(M) x_t = 0 for all t ≥ T + d. The length is a fixed linear function of x_t.
 
-So d loops *die*: after d steps nothing is left of them. The other u *survive*. The degree is u exactly if P cannot be factored. Otherwise it is the degree of one factor of P.
+*The growth (ChatGPT).* Let A be the rule on all combinations of stretches in E, not only on Z. It is a matrix without negative entries. Let ρ be its spectral radius, and p a weight on the stretches with p ≥ 0, p ≠ 0 and p(A x) = ρ p(x) for all x. That exists by Perron and Frobenius. Every stretch in E comes from the word w_T. So for some k the vector A^k x_T is positive at a place where p is, and ρ^k p(x_T) = p(A^k x_T) > 0. So p is not 0 on Z, as x_T lies in Z. So ρ is an eigenvalue of M on Z as well, and no eigenvalue there is larger. Finally, each run has a length of at least 1. So the length at time T + t is at least c · p(x_{T+t}) = c ρ^t p(x_T) for some c > 0. It cannot grow at a larger rate than ρ either. So its t-th root tends to ρ. ∎
+
+So d loops *die*: after d steps nothing is left of them. The other u *survive*. The degree is u exactly if P cannot be factored. Otherwise it is the degree of the factor of P with the largest real root.
 
 ## Survivors can be seen in the words alone
 
@@ -59,8 +61,8 @@ Let N be any length and r + m > N. So for each e the stretches of N + 1 runs tha
 This is enough: if M were not onto as a map from U to U, there would be a weight that is 0 on M U but not on U, against (∗). As U has finite dimension, M is then also one-to-one.
 
 - *g∘M has bounded sums.* The images of Z_N in Z shrink as N grows, and stop, as the dimension is finite. So for some N the image of Z_N is U. Then g∘M adds up to 0 on every closed walk of G_N. So each corner of G_N can be given a number such that g∘M of an arrow is the difference of the numbers at its ends. So the sums of g∘M along all stretches in all L_n lie between fixed bounds.
-- *g has bounded sums.* Every stretch in L_n lies, but for a bounded number of runs, in the image of a stretch from some L_{n′}. For it occurs in infinitely many w_t, so in the images of infinitely many w_{t−1}, and only finitely many stretches can be its origin. So one of them comes back infinitely often. The sum of g over the image of a stretch is the sum of g∘M over the stretch. Blocks have bounded lengths, so the ends add a bounded amount.
-- *Between equal places the sum is 0.* The sums of g along stretches take finitely many values: g has finitely many values, and we may take them to be whole numbers, because U is given by equations with whole numbers. Let c be the largest sum, and let it occur along the stretch q. Take a stretch in which q occurs twice, first at a and later at b. The sum from a to the end of the second q is at most c. So the sum S from a to b is at most 0. Suppose S < 0 for one such stretch v. By the one-pattern condition, v occurs as often as we like in long stretches. Between successive copies of q the sum is never above 0, and each separate copy of v lowers it by at least 1. So there would be sums as low as we like, a contradiction. So S = 0 always.
+- *g has bounded sums.* Every stretch in L_n lies, but for a bounded number of runs, in the image of a stretch from some L_{n′}. For it occurs in infinitely many w_t, so in the images of infinitely many w_{t−1}, and only finitely many stretches can be its origin. So one of them comes back infinitely often. The sum of g over the image of a stretch is the sum of g∘M over the stretch. Blocks have bounded lengths, so the ends add a bounded amount, however long the stretch is.
+- *Between equal places the sum is 0.* The sums of g along stretches take finitely many values: g has finitely many values, and we may take them to be whole numbers, because U is given by equations with whole numbers. Let c be the largest sum, and let it occur along the stretch q. Take a stretch in which q occurs twice, first at a and later at b. The sum from a to the end of the second q is at most c. It is the sum S from a to b, plus c for the second q. So S is at most 0, also if the two copies overlap. Suppose S < 0 for one such stretch v. By the one-pattern condition, v occurs as often as we like in long stretches. Between successive copies of q the sum is never above 0, and each separate copy of v lowers it by at least 1. So there would be sums as low as we like, a contradiction. So S = 0 always.
 - *So g is 0 on U.* Let N be so large that every stretch in L_N contains a full copy of q and the r runs from each of its places that are used. Give a corner of G_N the sum of g from its beginning to a copy of q in it. By the last point it does not matter which copy. So g of an arrow of G_N is the difference of the numbers at its ends, and g adds up to 0 on each closed walk of G_N. These span Z_N, so g is 0 on U. ∎
 
 **4. The count.** By 2 and 3, M is invertible on U. So U = M^m U lies in M^m Z for all m, that is in M^∞. With step 1, U = M^∞, and its dimension is u. ∎
@@ -89,8 +91,8 @@ This is enough: if M were not onto as a map from U to U, there would be a weight
 
 All rows but two are exact: the characteristic polynomial was computed with whole numbers and factored. Base 10 with S = 1 and 2 was done [modulo 2³¹ − 1](#large-rules).
 
-- **Twelve degrees are now exact.** In every exact row but negabinary the rest is one polynomial that cannot be factored. The words grow, so by Theorem 1 the growth constant is a root of it, and its degree is the number in the table. For the rules of PREDICTIONS_2.md this had not been tested.
-- **Negabinary has degree 20, not 23.** Its rest is a factor of degree 3, with largest root 1.3247…, times one of degree 20, with largest root 1.3608794850… . The measured growth is above 1.37 and still falling slowly, so it belongs to the larger root.
+- **Twelve degrees are now exact.** In every exact row but negabinary the rest is one polynomial that cannot be factored. By Theorem 1 the growth constant is a root of it, and its degree is the number in the table. For the rules of PREDICTIONS_2.md this had not been tested.
+- **Negabinary has degree 20, not 23.** Its rest is a factor of degree 3, with largest root 1.3247…, times one of degree 20, with largest root 1.3608794850… . Counted exactly, the first has no real root above 4/3 and the second has one. By Theorem 1 the growth constant is the largest real root, so it belongs to the second.
 - **The number of loops depends on r; the survivors need not.** At base 10, S = 0, r = 60 gives 175 loops and r = 90 gives 169. Both leave 90.
 - **Without one pattern** only Theorem 1 applies. Negabinary has a smaller pattern inside a larger one. In the other two the set of late stretches does not settle down within 400 steps. For factorial it changes with a period of 3.
 - **It depends on the start.** From 1011001010, gray leaves a rest of 52, not 33 (modulo a prime). Its late words contain the pattern of the start 100 and a second one.
@@ -115,7 +117,7 @@ We did not find this used for look-and-say, or to explain the degree of its grow
 ## The checks
 
 - *The graph and the matrix.* For each rule the program makes the list E, checks (G), and compares the counts it predicts with three real steps of the word.
-- *One pattern.* The program looks for a stretch a such that all late stretches come from a after some fixed number of steps, and such that the stretches from which a does *not* come after another fixed number of steps contain no closed walk. Then every long enough stretch contains one from which a comes. So some steps later every long stretch contains everything.
+- *One pattern.* The program looks for a stretch a such that all late stretches come from a after some fixed number of steps, and such that the stretches from which a does *not* come after another fixed number of steps contain no closed walk. Then every long enough stretch contains one from which a comes. So some steps later every long stretch contains all late stretches of r runs. *For longer stretches (ChatGPT):* take a length b, and j with r + j ≥ b. By (G) every late stretch of b runs begins, at a fixed place, in what a late stretch of r runs decides about j steps later. That stretch of r runs is found in every long enough late stretch, so j steps later the one of b runs is too. There are finitely many of them, so one length is enough for all.
 - *Known numbers.* The largest roots agree with the growth constants in [BASES.md](BASES.md) for base 2 with S = 1 and base 3 with S = 1 and 2, and with Conway's.
 - *One method for the lists.* Both programs below make the list of stretches in the same way, so the lists have not been checked by an independent program. Their sizes for base 10 with S = 0, 1 and 2 agree with [CLOSED_WALKS.md](CLOSED_WALKS.md#a-finite-certificate).
 
@@ -125,17 +127,26 @@ We did not find this used for look-and-say, or to explain the degree of its grow
 
 For base 10 with S = 2 the graph has 2,848,039 arrows. Most lie on chains without branches, and a circulation has the same number all along a chain. So [surviving_loops_big.cpp](code/walks/surviving_loops_big.cpp) shrinks each chain to one arc, which leaves 105,722. It then does two things, modulo 2³¹ − 1:
 
-1. *The shortest recurrence of a random loop.* This gives the rest and the rhythm, but a factor that occurs several times may be seen less often. For S = 0 it finds the order 81, not 90, as some roots of unity repeat.
-2. *The number of survivors,* as the rank of what is left of many random loops after 120 steps.
+1. *The shortest recurrence of a random loop,* from twice as many numbers as there are loops. So it is the true one for that loop modulo the prime. It has no factor x, so its order is a **lower bound** for the number of survivors. It can be too small: if a factor occurs several times, it may be seen less often.
+2. *The rank of what is left of many random loops after 120 steps.* All survivors are still in it, so unless the random numbers or the prime are unlucky this is an **upper bound**. Loops that need more than 120 steps to die would be counted too.
 
-Both can only come out too small, and only by bad luck. For S = 0, 1 and 2 the ranks are 90, 1,768 and 13,697. For S = 0 this is the exact count from the other program. The output is in [data/walks/surviving_loops_big.txt](data/walks/surviving_loops_big.txt).
+| Base 10 | At least | At most (but for bad luck) |
+|---|---|---|
+| S = 0 | 81 | 90 |
+| S = 1 | 1,768 | 1,768 |
+| S = 2 | 13,697 | 13,697 |
 
+For S = 1 and 2 the two agree. For S = 0 some roots of unity repeat, and the exact count of the other program is 90. The output is in [data/walks/surviving_loops_big.txt](data/walks/surviving_loops_big.txt).
+
+An earlier version of this page said that the rank can only come out too small. That was wrong, as ChatGPT found.
 CI runs `slipped-digits-surviving-loops` and `slipped-digits-surviving-loops-big`, which leaves out the rank for S = 2. The manual check `slipped-digits-surviving-loops-2` includes it. It takes about 3 minutes on 24 threads.
 ## Where to look for a mistake
 
 1. Step 3, "g has bounded sums": is every late stretch really in the image of a late stretch?
 2. Step 3, the sums between two copies of q, if copies of q overlap.
 3. Step 1: (G) must hold at every run of the image, not only at the first.
-4. The one-pattern check: does it prove the condition for all n, and not only for stretches of r runs?
+4. The one-pattern check, and its last step to stretches of any length.
+
+ChatGPT looked at all four and found no gap.
 
 [Slipped look-and-say](README.md) · [Few stretches force a recurrence](CLOSED_WALKS.md) · [Twelve predictions](PREDICTIONS_2.md) · [Research index](../README.md)

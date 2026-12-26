@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The table of SURVIVING_LOOPS.md without base 10, S = 1.   [Finite, exact]
-# Usage: bash surviving_loops.sh > ../../data/walks/surviving_loops.txt      (needs numpy, scipy, python-flint)
+# Usage: bash surviving_loops.sh > ../../data/walks/surviving_loops.txt      (needs numpy, sympy, python-flint)
 set -euo pipefail
 cd "$(dirname "$0")"
 work="$(mktemp -d)"

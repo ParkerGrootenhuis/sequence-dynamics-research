@@ -17,6 +17,7 @@ binary S=1 from 100: 12365 stretches of 120 runs, 1 part, 108 loops, three real 
 negabinary S=1 from 100: 8966 stretches of 120 runs, 1 part, 79 loops, three real steps right
   die 46, survive 33: roots of unity 10 {3: 1, 6: 2, 12: 1}, rest 23 = irreducible [3, 20]
   largest root of each: degree 3: 1.3247179572, degree 20: 1.3608794850
+  real roots from 4/3 on, counted exactly: degree 20: 1, degree 3: 0
   late stretches 8966, one pattern: not shown
 gray S=1 from 100: 27877 stretches of 300 runs, 1 part, 96 loops, three real steps right
   die 52, survive 44: roots of unity 11 {1: 1, 3: 1, 15: 1}, rest 33 = irreducible [33]

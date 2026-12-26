@@ -5,13 +5,15 @@ Usage: python3 surviving_loops.py RULE S START R
 
 RULE is a way to write counts (below), S the slip, START a circle, R the length of the stretches in runs.
 The characteristic polynomial is computed over the whole numbers and factored.  For large rules see surviving_loops_big.cpp.
-Needs numpy, scipy and python-flint.
+Needs numpy, sympy and python-flint.
 """
 import sys
 from collections import Counter, deque
+from fractions import Fraction
 from itertools import groupby
 import numpy as np
 import flint
+import sympy
 
 NUMERALS = {n: [""] + s.split() for n, s in {
     "decimal": "1 2 3 4 5 6 7 8 9",
@@ -143,7 +145,7 @@ print(f"{rule} S={S} from {start}: {E} stretches of {R} runs, {parts} part, {D} 
 
 # ---- the characteristic polynomial
 p = flint.fmpz_mat([[int(v) for v in row] for row in M]).charpoly()
-dead, unity, rest, large = 0, Counter(), [], []
+dead, unity, rest, large, factors = 0, Counter(), [], [], []
 cyclotomic = {}
 for n in range(1, 1000):
     cyclotomic[str(flint.fmpz_poly.cyclotomic(n))] = n
@@ -155,10 +157,18 @@ for f, times in p.factor()[1]:
     else:
         rest += [f.degree()] * times
         large.append((f.degree(), max(abs(complex(z)) for z, _ in f.complex_roots())))
+        factors.append(f)
 trivial = sum(flint.fmpz_poly.cyclotomic(n).degree() * t for n, t in unity.items())
 print(f"  die {dead}, survive {D - dead}: roots of unity {trivial} {dict(sorted(unity.items()))}, rest {sum(rest)} = irreducible {sorted(rest)}")
 print("  largest root of each: " + ", ".join(f"degree {d}: {z:.10f}" for d, z in sorted(large)))
-
+if len(factors) > 1:  # which factor has the largest real root?  Exact counts of the real roots above a simple fraction
+    top = sorted(z for _, z in large)[-2:]
+    cut = Fraction(sum(top) / 2).limit_denominator(10)
+    above = []
+    for f in factors:
+        g = sympy.Poly([int(c) for c in reversed(f.coeffs())], sympy.Symbol("x"))
+        above.append(f"degree {f.degree()}: {g.count_roots(sympy.Rational(cut.numerator, cut.denominator), None)}")
+    print(f"  real roots from {cut} on, counted exactly: " + ", ".join(sorted(above)))
 # ---- do the late words have one pattern?
 
 
