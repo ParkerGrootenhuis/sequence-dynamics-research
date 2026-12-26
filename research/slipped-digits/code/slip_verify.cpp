@@ -44,7 +44,9 @@
 //   - exactly one component of the grammar grows exponentially, and its period is 1;
 //   - every start that is not a loop leads to it;
 //   - each start's lengths equal those of a separate direct implementation up to 20,000 symbols, and
-//     up to 3,000,000 symbols for the first start.
+//     up to 3,000,000 symbols for the first start;
+//   - the words themselves are equal too, symbol by symbol: every state is replaced by its ordered list of
+//     children, and the words of the states are written one after another (on a circle: up to rotation).
 // So the lengths of all these starts grow like constants times the same rho^t (Perron-Frobenius).
 //
 // Exit status 0 means that all of this holds, every cut is justified, and the set of states reachable
@@ -318,21 +320,23 @@ int main(int argc, char** argv) {
     for (auto& l : loops) { printf("  circular loop "); for (char x : l.first) putchar('0' + x); puts(""); }
     if (states.empty()) { puts("every start is a loop"); return 1; }
     fflush(stdout);
-    vector<vector<pair<int, int>>> edges; size_t longest = 0;
+    vector<vector<pair<int, int>>> edges; vector<vector<int>> ordered; size_t longest = 0;
     for (size_t i = 0; i < states.size(); i++) {
         longest = max(longest, states[i].word.size());
         if (states.size() > MAX_STATES || longest > MAX_WORD) { printf("NOT CLOSED: %zu states, longest word %zu\n", states.size(), longest); if (getenv("SLIP_DUMP")) { for (char x : states.back().word) putchar('0' + x); puts(""); } return 1; }
         string b = step(states[i]);
         int left = left_drivers.next[states[i].left], right = right_drivers.next[states[i].right];
-        map<int, int> children; size_t from = 0;
+        map<int, int> children; vector<int> row; size_t from = 0;
         for (size_t j = 1; j < b.size(); j++) {
             if (b[j] == b[j - 1]) continue;
             int d = find_cut(b, j);
             if (d < 0) continue;
-            children[id({b.substr(from, j - from), left, cuts[d].right_driver})]++;
+            row.push_back(id({b.substr(from, j - from), left, cuts[d].right_driver}));
             from = j; left = cuts[d].left_driver;
         }
-        children[id({b.substr(from), left, right})]++;
+        row.push_back(id({b.substr(from), left, right}));
+        for (int x : row) children[x]++;
+        ordered.push_back(row);
         edges.emplace_back(children.begin(), children.end());
     }
     printf("closed: %zu states, longest word %zu\n", states.size(), longest); fflush(stdout);
@@ -390,25 +394,31 @@ int main(int argc, char** argv) {
         vector<char> leads(n, 0); todo.clear();
         for (int i = 0; i < n; i++) if (comp[i] == main) { leads[i] = 1; todo.push_back(i); }
         while (!todo.empty()) { int x = todo.back(); todo.pop_back(); for (int y : back[x]) if (!leads[y]) { leads[y] = 1; todo.push_back(y); } }
-        size_t lead[3] = {0, 0, 0}, wrong = 0;
+        size_t lead[3] = {0, 0, 0}, wrong = 0, wrong_words = 0;
         for (size_t z = 0; z < starts.size(); z++) {
             const Start& s = starts[z];
             if (s.state < 0) continue;
             lead[s.kind] += leads[s.state];
             string a = s.word; for (int t = 0; t < s.steps; t++) a = advance(s, a);
             map<int, uint64_t> now{{s.state, 1}};
+            vector<int> pieces{s.state};
             for (;;) {
+                string joined; for (int x : pieces) joined += states[x].word;
+                if (s.kind == CIRCLE ? joined.size() != a.size() || (a + a).find(joined) == string::npos : joined != a) { wrong_words++; break; }
                 uint64_t total = 0; for (auto& x : now) total += x.second * states[x.first].word.size();
                 if (total != a.size()) { wrong++; break; }
                 if (total > (z ? 20000 : 3000000)) break;
                 map<int, uint64_t> then; for (auto& x : now) for (auto& e : edges[x.first]) then[e.first] += x.second * e.second;
                 now.swap(then); a = advance(s, a);
+                vector<int> after; for (int x : pieces) after.insert(after.end(), ordered[x].begin(), ordered[x].end());
+                pieces.swap(after);
             }
         }
         bool all = true; for (int k = 0; k < 3; k++) all &= lead[k] + loops_of[k] == total_of[k];
         printf("starts that lead to it: %zu lines, %zu circles, %zu padded lines; %s; wrong lengths: %zu\n", lead[LINE], lead[CIRCLE], lead[PADDED],
-               all ? "all others are loops" : "SOME START NEITHER GROWS NOR LOOPS", wrong); fflush(stdout);
-        if (!all || wrong) return 1;
+               all ? "all others are loops" : "SOME START NEITHER GROWS NOR LOOPS", wrong);
+        printf("wrong words: %zu\n", wrong_words); fflush(stdout);
+        if (!all || wrong || wrong_words) return 1;
     }
     puts("VERIFIED");
 
