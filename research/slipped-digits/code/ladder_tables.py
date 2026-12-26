@@ -8,7 +8,7 @@ between neighbouring old digits at most one count is inserted. So words of n new
   j counts, all used:  n new counts for (n+1)/2 <= j <= n+1 ;  n new digits for (n-1)/2 <= j <= n-1
   m digits, all used:  (n+1)/2 <= m <= n ,
 and each of these does occur. The tables stop at 15 old letters. Written for this repository, after ChatGPT found that a missing digit link went unnoticed."""
-import math, os, sys
+import json, math, os, sys
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'ladder'); FILES = ('links_counts', 'links_digits'); LONG = 15
 
 
@@ -68,7 +68,14 @@ def test():
             for f in FILES:
                 M = open(os.path.join(DATA, f)).readlines(); open(os.path.join(d, 'data', 'ladder', f), 'w').writelines(l for l in M if l != L[where[k][0]])
             for p in programs: r = run(p); assert r.returncode and 'LINKS: the entry' in r.stderr, (p, k)
-    print('ALL THREE CLOSING PROGRAMS STOP when a link is removed')
+        for f in FILES: shutil.copy(os.path.join(DATA, f), os.path.join(d, 'data', 'ladder', f))
+        p = os.path.join(d, 'data', 'one-state', 'insertions.json'); whole = json.load(open(p))
+        for m, i in (('13', 0), ('9', 9), ('4', None)):
+            M = {k: list(v) for k, v in whole.items()}
+            if i is None: del M[m]
+            else: del M[m][i]
+            json.dump(M, open(p, 'w')); r = run('one_state.py'); assert r.returncode and 'INSERTIONS: the list for %s gaps' % m in r.stderr, m
+    print('ALL THREE CLOSING PROGRAMS STOP when a link is removed, and one_state.py when a chance of insertions is')
 
 
 if __name__ == '__main__': test()
