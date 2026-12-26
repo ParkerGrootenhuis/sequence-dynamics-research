@@ -47,7 +47,7 @@ Roughly in order of promise. None of these is started unless it says so.
 4. **More proved digits of 1.26541030380713.** It is proved to lie within 0.0000006 of 1.2654103. The independent chain in pull request 94 suggests about three more are within reach.
 5. **Melting.** Prove that a frozen stretch in a growing circle always melts ([500 cases](research/slipped-digits/README.md#loops) all did).
 6. **A large-slip constant for [slipped stuttering](research/slipped-digits/STUTTER.md).** Does it have one, and is it a different number? Not tested.
-7. **Slip 4.** Its degree is [predicted](research/slipped-digits/DISTINCT_STRETCHES.md) to be about 7.5 million, so a grammar is probably far larger than the 1.6 million states of slip 3. A first step would be the complete list of its stretches, which needs a more compact way to store them.
+7. **Slip 4.** Its degree is [predicted](research/slipped-digits/DISTINCT_STRETCHES.md) to be about 7.5 million, so a grammar is probably far larger than the 1.6 million states of slip 3. The complete list of its stretches of 110 runs exists, compared by fingerprints, and suggests about 8 million. A list that compares whole stretches would prove a recurrence.
 8. **A paper.** The best topic seems to be the rule itself and its first exact results: definition, S = 1 and 2, circles, and why the degree is so much larger than Conway's 71. The limit rule could be a second paper. Both need a mathematician's reading first.
 
 ## Mistakes worth not repeating
