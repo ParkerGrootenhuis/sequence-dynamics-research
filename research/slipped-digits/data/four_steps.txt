@@ -1,0 +1,6 @@
+# four_steps.py
+S = 0 mod 4: digits 1232, lengths 2133 -> 2132 -> 2123 -> 2222 -> 1313 -> a new run
+S = 1 mod 4: digits 2123, lengths 2221 -> 3221 -> 3212 -> 2222 -> 3131 -> a new run
+S = 2 mod 4: digits 3212, lengths 1222 -> 1223 -> 2123 -> 2222 -> 1313 -> a new run
+S = 3 mod 4: digits 3212, lengths 3123 -> 3122 -> 2123 -> 2222 -> 1313 -> a new run
+written out for S = 1 to 400: 4 runs for four steps, more after the fifth
