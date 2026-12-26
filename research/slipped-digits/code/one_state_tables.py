@@ -2,6 +2,7 @@
 
   LADDER_DIR=DIR python3 one_state_tables.py K [K ...]       writes DIR/table_K.json ; needs DIR/state from ladder_laws.py 12
                  python3 one_state_tables.py compare K ...   compares DIR/table_K.json with ../data/one-state
+  LADDER_DIR=DIR python3 one_state_tables.py support         checks that every word left out because its stored share is 0 is impossible
 Times on 16 cores: K=7 a few seconds, K=8 some minutes, K=9 about 20 minutes and 12 GB. BLOCK (default 8e7) sets the memory use.
 
 Written from the rule itself. It shares no code with the ladder programs, or with the first version of these tables, which gave the
@@ -123,6 +124,22 @@ def language(n, ok):
     return w
 
 
+def odd_ones(w, n):
+    """which words of n counts have an odd number of 1s between any two neighbouring 3s. At a steady state all do: PROVEN_DIGITS.md, "Possible words" """
+    ok = np.ones(len(w), bool); seen = np.zeros(len(w), bool); odd = np.zeros(len(w), bool)
+    for i in range(n):
+        x = w//3**(n-1-i) % 3; three = x == 2; ok &= ~(three & seen & ~odd); odd = np.where(three, False, odd ^ (x == 0)); seen |= three
+    return ok
+
+
+def support(n, ok, share=None):
+    """Level leaves out all events whose count word has stored share 0. That is right only if no steady state contains the word, as then its
+    difference is 0 too. Here every such word of the language is checked with the exact rule. Returns how many were left out."""
+    w = language(n, ok); out = w[(C_law(n) if share is None else share)[w] == 0]
+    if odd_ones(out, n).any(): raise SystemExit('SUPPORT: a word of %d counts has stored share 0 but is not excluded by the rule for 3s' % n)
+    return len(out)
+
+
 one = lambda M: float(np.abs(M).sum(0).max())
 up = lambda x: float(x)*(1+1e-9)
 
@@ -160,6 +177,7 @@ class Level:
         assert np.array_equal(np.unique(np.r_[L.cw//3, L.cw % 3**K]), L.ck)
         C = C_law(K+1); assert C.sum()-C[L.cw].sum() < 1e-13; L.C = C[L.cw]; L.V = V_law(K)[L.vk]
         L.Ck = C_law(K)[L.ck]; L.X = np.r_[L.Ck, L.V]
+        for n in range(1, K+2): support(n, ok)                                         # the filter "good" below
         L.head = np.searchsorted(L.ck, L.cw//3); L.tail = np.searchsorted(L.ck, L.cw % 3**K)
         # events as sparse linear maps
         A = sp.csr_matrix((N, N)); E = sp.csr_matrix((N, k)); starts = 0.
@@ -359,8 +377,21 @@ def compare(Ks):
     print('tables agree with the stored ones' if worst < 2e-3 else 'TABLES DIFFER', '(largest difference %.1e, relative, or in units of 1e-4 for smaller entries)' % worst); sys.exit(worst >= 2e-3)
 
 
+def support_test():
+    ok = allowed7(); print('words left out, for 1 to 10 counts:', *[support(n, ok) for n in range(1, 11)]); tried = 0
+    for n in range(1, 11):                                                                # a possible word whose share is set to 0 must be noticed
+        w = language(n, ok); w = w[odd_ones(w, n)]
+        for x in w[::max(1, len(w)//20)]:
+            s = C_law(n).copy(); s[x] = 0
+            try: support(n, ok, s)
+            except SystemExit: tried += 1
+            else: raise SystemExit('SUPPORT TEST FAILED')
+    print('SUPPORT CONFIRMED: every word left out is impossible; %d planted gaps were noticed' % tried); sys.exit()
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'compare': compare(map(int, sys.argv[2:]))
+    if sys.argv[1] == 'support': support_test()
     for K in map(int, sys.argv[1:]):
         L = Level(K); out = dict(eps=L.eps, events=L.nev)
         for cross, ts in ((False, PLAN[K].get('light', [])), (True, PLAN[K]['cross'])):

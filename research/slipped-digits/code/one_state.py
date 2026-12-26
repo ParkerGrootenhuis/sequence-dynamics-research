@@ -24,6 +24,8 @@ for k, x in ladder_tables.read().items():                           # stops if a
     if k[0] in ('U1', 'U2'): (one if k[0] == 'U1' else none)[k[1]] = x*G0*W
     else: {'counts': cc, 'digits': cv, 'from digits': vv}[k[0]][k[1], k[2]] = x*G0*W
 INS = {int(k): v for k, v in json.load(open(os.path.join(ONE, 'insertions.json'))).items()}
+for m in range(1, 14):                                              # a missing or shortened list would make a chance look smaller
+    if len(INS.get(m, [])) != m+1 or min(INS[m]) <= 0 or abs(sum(INS[m])-1) > 1e-7: raise SystemExit('INSERTIONS: the list for %d gaps is not complete' % m)
 few = lambda m, i: min(1., W*sum(INS[m][:i+1])) if i >= 0 else 0.
 NONE_C = lambda gaps: cc[min(gaps, 13)+1, min(gaps, 13)+2]                          # given counts: chance of no insertion in so many gaps, worst word (n outputs, n+1 counts, n-1 gaps)
 # expected outputs, with digits (counts) drawn from the stored law; 0 if impossible. n outputs from exactly j given counts / m given digits

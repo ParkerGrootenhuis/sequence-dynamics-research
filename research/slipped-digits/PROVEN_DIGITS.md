@@ -76,7 +76,7 @@ The distances allowed in LADDER.md are smaller than this box at 13 counts, so th
 
 The links take the worst case over all possible words. Here a row of counts is called **possible** if each of its pieces of at most 7 letters is: a piece passes if all its shorter pieces pass and one step of the rule can produce it from letters whose pieces pass. (`possible` in [code/ladder_laws.py](code/ladder_laws.py). For digits the only condition is that neighbours differ.) Every word that occurs at a steady state is possible. The converse is false: 312121213 is possible in this sense but never occurs. That does no harm, since the worst case is then taken over a larger set.
 
-There is also an exact rule, found in the [review](ONE_STATE_REVIEW.md) of this proof. The proof does not need it.
+There is also an exact rule, found in the [review](ONE_STATE_REVIEW.md) of the proof of one steady state. The proof on this page does not need it; the [tables of that other proof](ONE_STATE.md) do.
 
 > **[Theorem, draft proof]** After one step of the limit rule, the number of 1s between two neighbouring 3s in the row of counts is always odd.
 
