@@ -98,6 +98,7 @@ fast	slipped-digits-predicted-degrees	.	bash research/slipped-digits/code/predic
 fast	sandpile-identity	.	python3 research/sandpile-source/code/check_identity.py
 fast	sandpile-terms	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/s" research/sandpile-source/code/sandpile.cpp && "$d/s" 200 | cmp - <(head -n 200 research/sandpile-source/data/b328506.txt)
 fast	sandpile-edge	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/e" research/sandpile-source/code/edge.cpp && "$d/e" 200 | scripts/expect.sh "^PASSED"
+fast	sandpile-rings	.	d=$(mktemp -d) && s=research/sandpile-source && g++ -O2 -std=c++20 -pthread -o "$d/r" $s/code/rings.cpp && "$d/r" 200 1 "$d/x" && cmp "$d/x.rings.tsv" <(head -n 201 $s/data/rings_2000.tsv) && python3 $s/code/rings_test.py | cmp - $s/data/rings_test.txt
 fast	sandpile-structure	.	python3 research/sandpile-source/code/check_structure.py
 fast	sandpile-limit-lemmas	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/limit_lemmas.cpp && "$d/l" 100 50 100 | scripts/expect.sh "^PASSED"
 fast	sandpile-local-settling	.	d=$(mktemp -d) && g++ -O2 -std=c++17 -o "$d/l" research/sandpile-source/code/local_settling.cpp && "$d/l" 24 | scripts/expect.sh "^PASSED"
