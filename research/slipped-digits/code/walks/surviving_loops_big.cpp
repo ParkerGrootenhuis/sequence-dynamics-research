@@ -6,8 +6,9 @@
 // Lists all stretches of R runs, shrinks each chain of the graph to one arc, and then finds
 //   1. the shortest recurrence that a random loop follows under the rule.  It is found from twice as many numbers as there
 //      are loops, so it is the true one.  Without factors x, its order is a lower bound for the number of survivors.
-//   2. the rank of what comes from COLUMNS random loops in 120 steps.  Unless the random numbers are unlucky, this is an
-//      upper bound: loops that die later than that are still in it.  COLUMNS = 0 leaves this out.
+//   2. the rank of what comes from COLUMNS random loops in 120 steps.  This is a probabilistic estimate from above, not a
+//      certified bound: unlucky random numbers can hide survivors.  Loops that die later than that are still in it.
+//      COLUMNS = 0 leaves this out.
 // Times go to stderr.
 #include <algorithm>
 #include <array>

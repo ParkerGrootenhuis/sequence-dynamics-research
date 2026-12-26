@@ -127,10 +127,10 @@ We did not find this used for look-and-say, or to explain the degree of its grow
 
 For base 10 with S = 2 the graph has 2,848,039 arrows. Most lie on chains without branches, and a circulation has the same number all along a chain. So [surviving_loops_big.cpp](code/walks/surviving_loops_big.cpp) shrinks each chain to one arc, which leaves 105,722. It then does two things, modulo 2³¹ − 1:
 
-1. *The shortest recurrence of a random loop,* from twice as many numbers as there are loops. So it is the true one for that loop modulo the prime. It has no factor x, so its order is a **lower bound** for the number of survivors. It can be too small: if a factor occurs several times, it may be seen less often.
-2. *The rank of what is left of many random loops after 120 steps.* All survivors are still in it, so unless the random numbers or the prime are unlucky this is an **upper bound**. Loops that need more than 120 steps to die would be counted too.
+1. *The shortest recurrence of a random loop,* from twice as many numbers as there are loops. So it is the true one for that loop modulo the prime. It has no factor x, so its order is a **certified lower bound** for the number of survivors. It can be too small: if a factor occurs several times, it may be seen less often.
+2. *The rank of what is left of many random loops after 120 steps.* This is a **probabilistic estimate from above**, not a certified bound. All survivors are still there after 120 steps, but unlucky random numbers or an unlucky prime could hide some. Loops that need more than 120 steps to die would be counted too.
 
-| Base 10 | At least | At most (but for bad luck) |
+| Base 10 | Certified: at least | Estimated: at most |
 |---|---|---|
 | S = 0 | 81 | 90 |
 | S = 1 | 1,768 | 1,768 |
