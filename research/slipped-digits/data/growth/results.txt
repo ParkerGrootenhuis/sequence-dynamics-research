@@ -1,5 +1,5 @@
 # odd.cpp all, odd.cpp test
-main list: 369983 stretches of 90 runs, all reached from one and reaching it, period 1, growth 1.2124522620 to 1.2124522620
+main list: 369983 stretches of 90 runs, all reached from one and reaching it, period 1, spare runs 2, growth 1.2124522620 to 1.2124522620
 late: 157967 stretches of 18 runs last, normal of 12 runs 23921, states 84500, V(200) up to 1238, b up to 7, V(220) <= V(200) + 20 b
 stage 12 to 14: normal 31725, odd 7726, states 53299, none left after 18 steps, at most 121 in all
 stage 14 to 18: normal 48841, odd 18340, states 80300, none left after 11 steps, at most 48 in all
@@ -19,3 +19,16 @@ stage 24 -> 35: odd 54162, states 97843, none left after 6 steps, at most 35 in 
 stage 35 -> 50: odd 57397, states 80144, none left after 5 steps, at most 24 in all
 stage 50 -> 70: odd 64278, states 78267, none left after 4 steps, at most 15 in all
 stage 70 -> 90: odd 42221, states 47253, none left after 3 steps, at most 11 in all
+# odd_third.cpp
+1 132 N 369983 spare 2 reachable 369983
+core 369983 period 1 excess 78269
+root bounds / 10^14: 121245226195833 121245226195983
+normal 23921 states 84500
+V200 max 1238 b max 7
+12 -> 14 normal 31725 states 53299 tau 18
+14 -> 18 normal 48841 states 80300 tau 11
+18 -> 24 normal 75175 states 64953 tau 7
+24 -> 35 normal 123882 states 97843 tau 6
+35 -> 50 normal 190609 states 80144 tau 5
+50 -> 70 normal 280071 states 78267 tau 4
+70 -> 90 normal 369983 states 47253 tau 3

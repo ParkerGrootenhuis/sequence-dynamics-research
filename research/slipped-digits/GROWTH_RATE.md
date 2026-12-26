@@ -1,8 +1,8 @@
 # For slip 1, all growing circles grow at the same rate
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by anyone else. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with two programs that share no code, both by Claude.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT.
 
-> **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ = 1.2124522620… is the same for all these circles. So is the share of every stretch of up to 90 runs, in the limit.
+> **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ ≈ 1.2124522620 is the same for all these circles. So is the share of every stretch of runs, of any length, in the limit.
 
 λ is the growth factor of the start 132, of [degree 1,757](README.md#the-proofs-for-s--1-2-and-3). By FROZEN_PIECES.md the other circles are those that a step does not change. So the start decides only whether a circle grows at all, and the constant c.
 
@@ -40,7 +40,7 @@ Take as states those of them that have an odd stretch of 12 runs at place L = 4.
 
 V₂₂₀ ≤ V₂₀₀ + 20b.
 
-Then V₂₂₀₊₂₀ⱼ = Φ²⁰V₂₀₀₊₂₀ⱼ ≤ Φ²⁰(V₂₀₀ + 20jb) ≤ V₂₂₀ + 20jb ≤ V₂₀₀ + 20(j + 1)b by induction. The up to 19 steps in between only add another bounded function. So V_t ≤ C(1 + t), and D₁₂(T + t) ≤ C(1 + t)·D₁₂(T).
+Then V₂₂₀₊₂₀ⱼ = Φ²⁰V₂₀₀₊₂₀ⱼ ≤ Φ²⁰(V₂₀₀ + 20jb) ≤ V₂₂₀ + 20jb ≤ V₂₀₀ + 20(j + 1)b by induction. For the steps in between let t = 200 + 20j + r with 0 ≤ r < 20. Then V_t = Φ^r V₂₀₀₊₂₀ⱼ ≤ Φ^r V₂₀₀ + 20jb. As V₂₀₀ ≤ 1,238 and a state has at most six children, V_t ≤ 1238·6^r + 140j. So V_t ≤ C(1 + t), and D₁₂(T + t) ≤ C(1 + t)·D₁₂(T).
 
 A straight line is the best to hope for in this way: the left end of a frozen piece can gain a run at every step. That the right end loses more is not used here.
 
@@ -63,10 +63,10 @@ Let D_m(t) ≤ C(1 + t), for some C that may depend on the circle, and let n > m
 Then D_n(t) ≤ C′(1 + t) as well:
 
 - Call an odd stretch of n runs *clear* if its surroundings are one of the states, and *disturbed* if not. A disturbed one has an odd stretch of m runs within reach. So there are at most (n + 8)·D_m(t) disturbed ones.
-- Follow a clear one back through its parents. By V_τ = 0 there cannot be τ + 1 clear ones in a row, from parent to child. So within τ steps one comes to a disturbed one, except in the first τ steps after T.
-- A disturbed one has at most six children, and a clear one has at most V_s descendants in s steps along clear ones, which is bounded.
+- Follow an odd stretch back through its parents. By V_τ = 0 there cannot be τ + 1 clear ones in a row, from parent to child. So for t ≥ T + τ one of the stretches from 0 to τ steps back is disturbed.
+- A disturbed one has at most six children, so at most 6^j descendants after j steps, whether these are clear or not.
 
-So D_n(t) is at most a constant times the sum of D_m over the last τ + 1 steps. After seven stages, **D₉₀(t) ≤ C(1 + t)**.
+So D_n(t) ≤ (n + 8)·(D_m(t) + 6·D_m(t − 1) + … + 6^τ·D_m(t − τ)) ≤ C′(1 + t). This form of the argument is ChatGPT's. After seven stages, **D₉₀(t) ≤ C(1 + t)**.
 
 From n = 35 on, Aₙ was found to be exactly the set of stretches of n runs in E. This is not needed.
 
@@ -84,20 +84,40 @@ So M has a largest eigenvalue λ, with a positive left eigenvector u, and λ^(�
 
 - A stretch in E gives M's share, and only odd stretches can give more. So x_t₊₁ = M·x_t + e_t, where e_t ≥ 0 has a sum of at most 2·D₉₀(t) ≤ 2C(1 + t).
 - u·x_t·λ^(−t) never falls, and is positive from T on by step 3.
-- What the e_t add to it is at most a constant times the sum of (1 + t)·λ^(−t), which is finite. So it converges to some c₀ > 0, and x_t·λ^(−t) converges to c₀ times the right eigenvector of M, scaled so that u times it is 1.
+- With A = M/λ and time counted from T on, λ^(−t)·x_t = A^t·x₀ + the sum over s < t of A^(t−1−s)·λ^(−s−1)·e_s. The powers of A are bounded and converge, and the sum of λ^(−s−1)·|e_s| is finite, as |e_s| is at most a constant times 1 + s. So λ^(−t)·x_t converges to a multiple of the right eigenvector of M. The multiple is positive, because u·x_t·λ^(−t) never falls.
 - The number of runs is the sum of the entries of x_t plus D₉₀(t), and D₉₀(t)·λ^(−t) goes to 0. ∎
 
-The digits and lengths of the runs have limiting shares too, so the number of digits also grows like a constant times λ^t.
+The digits and lengths of the runs have limiting shares too, so the number of digits also grows like a constant times λ^t. The same goes for the shares of all stretches of up to 90 runs.
+
+## Every length
+
+This part is ChatGPT's; Claude checked it. Longer stretches have the same limiting shares in all growing circles too.
+
+**[Finite]** Let a be in E, let Y(a) be the blocks of its first 88 runs, one after the other, and b(a) the length of its first block. Then |Y(a)| − (b(a) − 1) ≥ 92. So from the *last* run of the first block on, 92 runs are known, two more than needed.
+
+**Lemma.** Let a stretch a in E occur somewhere in a circle. After j steps, the descendants of its first run, and at least 90 + 2j runs from the last of these descendants on, depend on a only.
+
+*Proof.* Compare with a place where a occurs in a late word of 132, whose stretches of 90 runs are all in E, now and later. Let the two agree for D ≥ 90 runs from the last descendant on; at first D = 90. In the next step the blocks of the first D − 2 of them agree. The last 90 of the D runs are a stretch in E, because they are one in the word of 132, and they give at least 92 known runs. The D − 90 runs before them give at least one each. So the two agree for at least D + 2 runs from the last run of the first block on. If D = 90 this is the finite statement itself. Nothing was assumed about the circle beyond a. ∎
+
+Now let w be a stretch of n > 90 runs, and take j with 90 + 2j ≥ n. By the lemma, the number H(a) of times that w begins at a descendant, j steps later, of the first run of a depends on a only. Every place has one ancestor j steps before, and an odd ancestor has at most 2^j descendants. So after t + j steps w occurs
+
+> Σ H(a)·x_t(a) + R_t times, with 0 ≤ R_t ≤ 2^j·D₉₀(t).
+
+As j is fixed, R_t·λ^(−t) goes to 0, and the share of w converges to λ^(−j)·Σ H(a)·v(a). Here v is the right eigenvector of M, scaled to have the sum 1. This does not depend on the circle. ∎
+
+The limit is 0 for a stretch that never comes from the main list. Such stretches may stay for ever. So this does not say that all growing circles have the same stretches in the end, only the same shares.
 
 ## The checks
 
 - [odd.cpp](code/growth/odd.cpp) does all finite checks. It compares stretches by fingerprints of 61 bits.
-- [odd_second.cpp](code/growth/odd_second.cpp) does them again, except for the common divisor and the value of λ. It shares no code with the first, compares stretches in full, and makes a step by writing out lengths and digits as text. All counts of stretches and states and all τ agree.
+- [odd_second.cpp](code/growth/odd_second.cpp) does them again, except for the common divisor, the two spare runs and the value of λ. It compares stretches in full, and makes a step by writing out lengths and digits as text.
+- [odd_third.cpp](code/growth/odd_third.cpp) is ChatGPT's and does all of them. It compares stretches in full and finds what can last in another way, by removing what nothing can produce any more. It proves 1.21245226195833 ≤ λ ≤ 1.21245226195983 with whole numbers.
+- All counts of stretches and states and all τ agree.
 - **The choice of the parent matters in step 1.** With the *last* odd stretch as the parent, the test of step 1 failed in every setting tried. The bound is then cruder, as less is known of the right surroundings. The proof needs only one choice that works. In step 2 both choices work, and the second program uses the last one there.
-- Both programs refuse claims that are too strong: V₂₀₁ ≤ V₂₀₀ + cb in step 1 (both), and the pair 9 → 10 in step 2 (odd.cpp), where odd stretches need not die out.
+- The first two programs refuse claims that are too strong: V₂₀₁ ≤ V₂₀₀ + cb in step 1 (both), and the pair 9 → 10 in step 2 (odd.cpp), where odd stretches need not die out.
 - **[Empirical]** 200 random growing circles of 2 to 61 runs, followed to a million runs: 151 had no odd stretch of 90 runs at all, and the others had at most 491.
 
-`g++ -O3 -pthread -std=c++17 -o odd code/growth/odd.cpp && ./odd all` takes about 35 seconds and 300 MB; CI runs it as `slipped-digits-one-rate`. The second program takes about as long and 400 MB, and `./odd test` a minute and a half; they are the slow checks `slipped-digits-one-rate-second` and `slipped-digits-one-rate-test`. The outputs are in [data/growth/results.txt](data/growth/results.txt).
+`g++ -O3 -std=c++17 -o odd3 code/growth/odd_third.cpp && ./odd3` takes about 25 seconds and 500 MB; CI runs it as `slipped-digits-one-rate`. The slow checks `slipped-digits-one-rate-first` and `slipped-digits-one-rate-second` run the other two, in about 35 seconds each, and `slipped-digits-one-rate-test` the random circles, in a minute and a half. The outputs are in [data/growth/results.txt](data/growth/results.txt).
 
 ## Open
 
