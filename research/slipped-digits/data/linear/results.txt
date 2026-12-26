@@ -1,0 +1,27 @@
+S=0 r=96 start 132: stretches 15976, spare 15, reached 15976, core 11540, inner arrows minus core 3545, period 1, outside 4436 settled yes after 3 with at most 2, other start inside: yes | CERTIFICATE
+0 132 N 16664 spare 16 reachable 16664
+core 12024 period 1 excess 3686
+outside 4640 stable at 3 max 2
+S=0 r=96 start 1232: stretches 15976, spare 15, reached 15976, core 11540, inner arrows minus core 3545, period 1, outside 4436 settled yes after 3 with at most 2, other start inside: yes | CERTIFICATE
+0 1232 N 16664 spare 16 reachable 16664
+core 12024 period 1 excess 3686
+outside 4640 stable at 3 max 2
+S=1 r=96 start 132: stretches 396986, spare 4, reached 396986, core 396986, inner arrows minus core 84067, period 1, outside 0 settled yes after 0 with at most 0, other start inside: yes | CERTIFICATE
+1 132 N 414949 spare 4 reachable 414949
+core 414949 period 1 excess 87898
+outside 0 stable at 0 max 0
+S=1 r=96 start 1232: stretches 396986, spare 4, reached 396986, core 396986, inner arrows minus core 84067, period 1, outside 0 settled yes after 0 with at most 0, other start inside: yes | CERTIFICATE
+1 1232 N 414949 spare 4 reachable 414949
+core 414949 period 1 excess 87898
+outside 0 stable at 0 max 0
+S=2 r=96 start 132: stretches 3062924, spare 4, reached 3062924, core 3062836, inner arrows minus core 814991, period 1, outside 88 settled yes after 0 with at most 1, other start inside: yes | CERTIFICATE
+2 132 N 3206208 spare 6 reachable 3206208
+core 3206118 period 1 excess 852875
+outside 90 stable at 0 max 1
+S=2 r=96 start 1232: stretches 3062924, spare 4, reached 3062924, core 3062836, inner arrows minus core 814991, period 1, outside 88 settled yes after 0 with at most 1, other start inside: yes | CERTIFICATE
+2 1232 N 3206208 spare 6 reachable 3206208
+core 3206118 period 1 excess 852875
+outside 90 stable at 0 max 1
+S=3 r=90 start 132: stretches 133847459, spare 1, reached 133847459, core 133847459, inner arrows minus core 33644808, period 1, outside 0 settled yes after 0 with at most 0, other start inside: yes | CERTIFICATE
+S=3 r=90 start 1232: stretches 133847459, spare 1, reached 133847459, core 133847459, inner arrows minus core 33644808, period 1, outside 0 settled yes after 0 with at most 0, other start inside: yes | CERTIFICATE
+S=3 r=96 start 132: stretches 144519645, spare 1, reached 144519645, core 144519645, inner arrows minus core 36318821, period 1, outside 0 settled yes after 0 with at most 0, other start inside: yes | CERTIFICATE
