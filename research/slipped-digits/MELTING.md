@@ -9,7 +9,7 @@
 | The left end gains at most ST + 1 runs in T steps | **[Theorem, draft proof]** for every S |
 | Once the right end has lost a run in a step, it loses S or S + 1 runs in every later step | **[Theorem, draft proof]** for every S |
 | It cannot lose exactly S too many times in a row | **[Finite]** for S = 1 to 15. **Open** for every S |
-| The right end does start to lose runs | **Open.** The longest wait seen is 6 steps |
+| The right end does start to lose runs | **[Finite]** for S = 1 to 5, within 9 steps. **Partial** by hand for S ≥ 3. Open for every S |
 
 ## Words
 
@@ -88,10 +88,39 @@ So for S = 1 to 15 a frozen stretch melts once its right end has begun to lose r
 
 The bound has to grow with S. If one looks only at a few places next to each q′ and forgets that the pieces belong to one row, the chain can go on for ever. So a proof for every S must use that the row closes up after S places.
 
-## What is missing
+## The wait at the start
 
-1. **Neutral steps for every S.** Show that a chain always ends. The formula suggests about two rounds for each place between q′ and q′ − S.
-2. **The wait at the start.** As long as q ≥ b + S + 2, nothing is lost. The longest such wait seen was 6 steps, for S = 1. For every S one needs that it always ends, and soon enough.
+As long as q ≥ b + S + 2, a step loses nothing. Call a row of such steps a *wait*.
+
+**If q ≥ b + S + 3, the wait is over.** The run (d, 1) inserted behind run b + 1 has d = k_{b+S+2}, and that length does not change. So run b + 1 is frozen now, a gain of 1. The run (d, 1) at place b + 2 sees d at distance S, so its length changes. The next step is good.
+
+**So a longer wait has q = b + S + 2 at every step.** Count the places from run b + 1 = place 0, and let v be its digit. At step t a run with the digit d_t is inserted behind it, where d_t is the length at place S + 1. That length changes at every step, and it is never v. So with digits 1, 2 and 3, d_t alternates between the other two, a < b. The lengths at the places 1 to S do not change, and place 1 has the length 1.
+
+**[Finite]** The longest possible waits, exactly:
+
+| S | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Steps | 6 | 5 | 5 | 7 | 8 |
+
+So for S = 1 to 5 the right end always begins to lose runs within 9 steps. Together with the table above, frozen stretches melt for these slips, now without the large certificates.
+
+> **Partial result, for every S ≥ 3.** A wait cannot last for ever if no run is inserted behind the places 1 to S + 2.
+
+*Proof.* Suppose it does. Let λ_m(t) be the length at place m at step t. The run at place j has come from place 1 step by step, so its digit is d_{t−j}, for j ≤ S + 3 and t large. For j ≤ S + 2,
+
+> λ_{j+1}(t + 1) = 1 + [λ_{j+S}(t) = d_{t−j}] + [λ_{j+S+1}(t) = d_{t−j}],  (∗)
+
+and λ_{j+S+1}(t) is a or b, as nothing is inserted.
+
+1. *The places S + 1 to 2S alternate between a and b.* For S + 1 this is d_t itself. Let it be true for place j + S, with 1 ≤ j ≤ S − 1. Then the first bracket in (∗) is the same at every step. So is the left side, a place up to S. So the second bracket is too, and place j + S + 1 alternates.
+2. *j = S.* The left side is d_{t+1}, and the first bracket is a constant c. So a = 1 + c and b = 2 + c, and place 2S + 1 has the length d_{t−S} exactly if d_{t+1} = b.
+3. *j = S + 1.* As d_{t−S−1} is the other one of the two values, the first bracket is now 1 exactly if d_t = b. The left side alternates, by 1. If it were d_{t+1}, then for d_t = a it would be b = 2 + c ≤ 2, so c = 0, and for d_t = b it would be a = 1, but it is at least 2. So it is d_t, and in both cases the second bracket is c.
+4. *j = S + 2.* So the first bracket is always 1 − c, as d_{t−S−2} is again the other value. The left side alternates by 1, as S + 3 ≤ 2S. It takes the values 1 + c and 2 + c. So the second bracket would have to be both 2c − 1 and 2c. For c = 0 the first is −1, and for c = 1 the second is 2. That is a contradiction. ∎
+
+If runs are inserted behind these places too, the digits there no longer simply alternate, and the argument does not apply. The exact search for S = 1 to 5 allows such insertions.
+
+## What is missing1. **Neutral steps for every S.** Show that a chain always ends. The formula suggests about two rounds for each place between q′ and q′ − S.
+2. **The wait at the start,** with insertions further to the right. One needs that it always ends. If it does, there is a bound for each S, by taking limits of rows.
 3. **Facts 1 and 2** of FROZEN_PIECES.md, which say that long frozen pieces do not appear from nothing. They are checked by computer for S = 1 to 6.
 
 With these three, every circle of 1s, 2s and 3s without longer runs would follow a recurrence, for every slip.
@@ -102,6 +131,6 @@ With these three, every circle of 1s, 2s and 3s without longer runs would follow
 - **[Empirical]** [left_test.cpp](code/melting/left_test.cpp): 164 million steps at left ends, for ten slips from 1 to 12, partly with digits up to 5. No step gained more than S + 1, none gained anything after one that gained S + 1, and the total was never more than ST + 1.
 - **[Empirical]** [right_test.cpp](code/melting/right_test.cpp): 1.8 million rows for nine slips from 1 to 13, 14 steps each. The loss was always as in statements 1 to 3.
 
-CI runs the two table programs as `slipped-digits-melting-neutral` and `slipped-digits-melting-neutral-second`, up to S = 14 and S = 9. The slow checks are `slipped-digits-melting-tests` and `slipped-digits-melting-neutral-15`. The outputs are in [data/melting.txt](data/melting.txt).
+CI runs the two table programs as `slipped-digits-melting-neutral` and `slipped-digits-melting-neutral-second`, up to S = 14 and S = 9, and the waits up to S = 4 as `slipped-digits-melting-wait`. The slow checks are `slipped-digits-melting-tests`, `slipped-digits-melting-neutral-15` and `slipped-digits-melting-wait-5`. The outputs are in [data/melting.txt](data/melting.txt).
 
 [Back to slipped look-and-say](README.md)
