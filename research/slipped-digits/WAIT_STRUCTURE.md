@@ -1,6 +1,6 @@
 # What an endless wait must look like
 
-**Status: draft proofs, computer-assisted.** Asked by Parker, 26 December 2026. The results for the digit 1 are ChatGPT's ([issue 130](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/130)); Claude checked them line by line and with programs of its own. The results for the digit 3 are Claude's, and nobody else has read them yet. No person has read any of it.
+**Status: draft proofs, computer-assisted.** Asked by Parker, 26 December 2026. The results for the digit 1 are ChatGPT's ([issue 130](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/130)); Claude checked them line by line and with programs of its own. The results for the digit 3 are Claude's. Another Claude session then read all the proofs line by line, for both digits. It found no gap, and it repeated the checks with a program of its own. No person has read any of it.
 
 [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md) leaves one question for slips S above 34: can the right end of a frozen piece *wait* for ever before it melts? It cannot if the first run that is not frozen has the digit v_0 = 2. For the digits 1 and 3 this is open. Here are partial answers that hold **for every slip**: two about waits with exactly two insertions near the place where the waiting happens, and [two rules](#any-number-of-insertions-the-gap-rules) for any number of them.
 
@@ -78,16 +78,16 @@ For i > a the count c_i is v_{i−1} or v_i. One of these is always 3.
 
   Both break (∗). ∎
 
-**What is left for the digit 3.** For S = 24 there are about 17.5 million ways to cut in all:
+**What is left for the digit 3.** For S = 24 there are 12,943,253 ways to cut that do not break (∗) at once, already with the mirrored counts:
 
-| Lone counts among the groups 1 to S | Share | |
-|---|---|---|
-| 1 | 48% | Open |
-| 2, the group S + 1 starts at a digit | 6% | No endless wait, by this proof |
-| 2, the group S + 1 starts at a count | 3% | Open |
-| 3 or more | 43% | Open |
+| Lone counts among the groups 1 to S | Cuts | Share | |
+|---|---|---|---|
+| 1 | 8,388,608 | 65% | Open |
+| 2, the group S + 1 starts at a digit | 1,048,576 | 8% | No endless wait, by this proof |
+| 2, the group S + 1 starts at a count | 442,730 | 3% | Open |
+| 3 or more | 3,063,339 | 24% | Open |
 
-The case of one lone count looks like the hard one. There the digits only alternate, and c_2, c_3, … may be *any* string of 1s and 2s. All of them fail in the slips that were tried, but later and later as S grows.
+(The numbers were counted by two programs, which are not kept here.) The case of one lone count is the largest and looks like the hard one. There the digits only alternate, and c_2, c_3, … may be *any* string of 1s and 2s. All of them fail in the slips that were tried, but later and later as S grows.
 
 ## Any number of insertions: the gap rules
 
