@@ -14,7 +14,7 @@ If no case was unclear, the list contains every stretch of r runs of every later
 
 **What it shows.** If no case was unclear, each stretch determines all stretches that begin in the block made by its first run. Every position of the new word lies in exactly one such block. So the numbers of times the stretches occur in the next word are a fixed whole-number matrix times those in this word, and **the lengths from that start satisfy a linear recurrence**. (An earlier version of this page said that a complete list is no evidence for a finite degree. That is true only of a list with unclear cases. ChatGPT found the mistake, in issue 114.)
 
-The recurrence has at most as many terms as there are independent counts: the new stretches per extra run plus the number of connected parts of the graph in which stretches of r runs are arrows between stretches of r − 1 runs. This says nothing about other starts, and it does not give the exact degree.
+The recurrence has at most as many terms as there are independent counts: the new stretches per extra run plus the number of connected parts of the graph in which stretches of r runs are arrows between stretches of r − 1 runs. This says nothing about other starts, and it does not give the exact degree. The [full argument](CLOSED_WALKS.md#a-finite-certificate) is on its own page, with lists for S = 0 to 3 that compare whole stretches.
 ## The lists for slips 0 to 3 [Finite]
 
 | S | Different stretches of 100 runs | New per extra run, from 90 to 100 | Degree | New per degree |
@@ -89,4 +89,4 @@ The list for S = 3 and 100 runs took 33.5 seconds on one thread and 2.6 seconds 
 
 CI repeats the lists for S = 0, 1 and 2 at 100 runs and the table, as `slipped-digits-distinct-stretches`. It also compares the smaller program with them for S = 1 and 2 (`slipped-digits-distinct-compact`). The lists for S = 3 and 4 and the long words are not run by CI.
 
-[Slipped look-and-say](README.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Twelve predictions](PREDICTIONS_2.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Few stretches force a recurrence](CLOSED_WALKS.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Twelve predictions](PREDICTIONS_2.md) · [Research index](../README.md)
