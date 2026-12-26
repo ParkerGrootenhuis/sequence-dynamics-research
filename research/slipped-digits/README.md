@@ -60,6 +60,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
 | [What an endless wait must look like](WAIT_STRUCTURE.md) | Partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
+| [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -347,7 +348,7 @@ In *expanding cellular automata* new cells appear between old ones, as new runs 
 
 ## Next steps
 
-1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words usually gain about two new stretches per run for each degree, though not always.
+1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words usually gain about two new stretches per run for each degree, though not always. [Part of the answer](SURVIVING_LOOPS.md): the rule wipes out about half of the loops that they make. Why half is open.
 2. Explain why the number of neighbourhoods follows the degree so closely.
 3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
 
