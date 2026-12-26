@@ -1,6 +1,6 @@
 # For slips 1 and 2, all growing circles grow at the same rate
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). Another Claude session then tried to break the proof without that section, found no gap, and also repeated all finite checks except the two spare runs with its own program. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT. All this is about slip 1, which comes first here. [Slip 2](#slip-2) was added later by Claude and has not been reviewed yet.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). Another Claude session then tried to break the proof without that section, found no gap, and also repeated all finite checks except the two spare runs with its own program. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT. All this is about slip 1, which comes first here. [Slip 2](#slip-2) was added later by Claude. ChatGPT reviewed that part too, found no gap, and gave a shorter third step, a program of its own and [the last theorem](#very-long-stretches).
 
 > **Theorem (slip 1).** *([Slip 2](#slip-2) is the same with its own λ.)* Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ ≈ 1.2124522620 is the same for all these circles. So is the share of every stretch of runs, of any length, in the limit.
 
@@ -109,7 +109,7 @@ The limit is 0 for a stretch that never comes from the main list. Such stretches
 
 ## Slip 2
 
-> **Theorem (slip 2).** The theorem holds for S = 2 as well, with λ ≈ 1.26476704.
+> **Theorem (slip 2).** The theorem holds for S = 2 as well, with λ ≈ 1.264767044754.
 
 This is the growth factor of the start 132 for S = 2, of [degree 13,697](README.md#the-proofs-for-s--1-2-and-3). That a circle which a step changes grows at least exponentially is again a [draft proof](FROZEN_PIECES.md#slips-2-to-5). The proof is the one above, with other numbers and one new point.
 
@@ -133,23 +133,50 @@ This is the growth factor of the start 132 for S = 2, of [degree 13,697](README.
 
 So D₉₀(t) ≤ C(1 + t), for some C that depends on the circle.
 
-**The new point: the main list is not one piece.** It has 2,848,039 stretches. **[Finite]** Of these, 2,847,954 form the *core* K: each is reached from every other one, and the lengths of the closed ways have no common divisor. The other 85 come from the core and never lead back to it, and each has at most one descendant among the 85 after any number of steps. 28 of them form a loop, in which each gives exactly the next. For slip 1 there is nothing outside the core.
+**The new point: the main list is not one piece.** It has 2,848,039 stretches. **[Finite]** Of these, 2,847,954 form the *core* K: each is reached from every other one, and the lengths of the closed ways have no common divisor. The other 85 come from the core and never lead back to it, and each has at most one descendant among the 85 after any number of steps. 28 of them form a loop, in which each gives exactly the next. The other 57 enter it after at most 21 steps. For slip 1 there is nothing outside the core.
 
 Let x_t count the stretches in K, y_t the 85 others, and let M be the matrix of K alone, with the largest eigenvalue λ.
 
-*Step 3: a stretch of the core occurs.* Suppose that none ever does. New stretches outside K then come from the 85, at most one descendant for each, or from odd ones, at most 2·D₉₀(t) in a step. So |y_t| ≤ |y₀| + the sum over s < t of 2C(1 + s), which grows at most like t². The number of runs is |y_t| + D₉₀(t), and that contradicts its exponential growth.
+*Step 3: stretches of the core occur.* **[Finite]** All 85 stretches outside K begin with a run of 1s. Neighbouring runs have different digits, so at most half of the N runs of a circle are runs of 1s. Every other run begins a stretch of K or an odd one. So at least N/2 − D₉₀(t) stretches of K occur, and that is positive from some time on, as N grows exponentially. (This argument is ChatGPT's.)
 
 *Step 4.* Nothing outside K gives a stretch of K, except the odd ones. So x_t₊₁ = M·x_t + e_t with |e_t| ≤ 2C(1 + t), and as before λ^(−t)·x_t converges to a positive multiple of the right eigenvector of M. For the others y_t₊₁ = P·y_t + B·x_t + e′_t. Here B says what the core gives them, and |e′_t| ≤ 2C(1 + t). The powers of P are bounded and λ > 1, so λ^(−t)·y_t converges too, to the same multiple of a fixed vector, the sum over j ≥ 0 of λ^(−j−1)·P^j·B applied to the eigenvector of M. As D₉₀(t)·λ^(−t) goes to 0, the number of runs is c·λ^t·(1 + o(1)) with c > 0, and all shares have the same limits in all these circles. ∎
 
 *Every length.* **[Finite]** For S = 2 the blocks of the first 87 runs of a stretch in E give at least 94 known runs from the last run of the first block on. So the lemma holds with 90 + 4j in place of 90 + 2j, by the same proof, and the rest does not change. Here v is the limit of the shares on all of E.
 
-**The checks.** [odd_slips.cpp](code/growth/odd_slips.cpp) is odd.cpp for any slip. [odd_slips_second.cpp](code/growth/odd_slips_second.cpp) is ChatGPT's odd_third.cpp, which Claude changed so that it works for any slip. So the two share no code, but the changes in both are Claude's. The second compares stretches in full, and proves 1.26476704446 < λ < 1.26476704538 with whole numbers. All counts of stretches and states and all τ agree. For S = 1 both give the numbers above again.
+**The checks for slip 2.** [odd_slips.cpp](code/growth/odd_slips.cpp) is odd.cpp for any slip. [odd_slips_second.cpp](code/growth/odd_slips_second.cpp) is ChatGPT's odd_third.cpp, which Claude changed so that it works for any slip. So the two share no code, but the changes in both are Claude's. The second compares stretches in full. [slip_2_third.cpp](code/growth/slip_2_third.cpp) is ChatGPT's own. It checks the main list, its pieces and the 85, but not steps 1 and 2, and proves 1.264767044754373972627 < λ < 1.264767044754373972636 with whole numbers. All counts of stretches and states and all τ agree. For S = 1 both give the numbers above again.
 
 **[Empirical]** 200 random growing circles for S = 2, followed to a million runs: 108 had no odd stretch of 90 runs, and the others had at most 867.
 
-[slip_2.sh](code/growth/slip_2.sh) runs all finite checks with one of the programs, four at a time, in 3 to 5 minutes and up to 9 GB. The slow checks are `slipped-digits-one-rate-2-first`, `-2-second` and `-2-test`, and the outputs are in [data/growth/results_slip_2.txt](data/growth/results_slip_2.txt).
+[slip_2.sh](code/growth/slip_2.sh) runs all finite checks with one of the programs, four at a time, in 3 to 5 minutes and up to 9 GB. The slow checks are `slipped-digits-one-rate-2-first`, `-2-second`, `-2-third` and `-2-test`, and the outputs are in [data/growth/results_slip_2.txt](data/growth/results_slip_2.txt).
+
+## Very long stretches
+
+This part is ChatGPT's as well; Claude checked it. It is for S = 1 and S = 2. The section on every length is about one fixed length. The lengths may also grow with the circle.
+
+> **Theorem.** Let N_t be the number of runs of a growing circle, and let the lengths n_t ≥ 1 be such that n_t/N_t → 0. Choose a run at random, each with the same chance, and read n_t runs from there. Let P_t be the distribution of what is read. For every length n there is a distribution μₙ, the same for all growing circles of that slip, such that the total variation distance between P_t and μ at length n_t goes to 0.
+
+So even stretches of N/ln N runs have nearly the same statistics in all of them, taken all together.
+
+*Proof.* Let A be the matrix of the main list E, all of it, and v ≥ 0 its eigenvector for λ with sum 1. Let x_r count the stretches of E after r steps, so that x_r/(cλ^r) → v and N_r/(cλ^r) → 1. Let ε_r be the least upper bound, from step r on, of the sum of the two errors. The norm |·| is the sum of the absolute values. C is the least upper bound of |λ^(−j)·A^j·e_a| over all j and all a in E, where e_a stands for one stretch a. It is finite, as λ is a simple eigenvalue and the only one of that size.
+
+*Blocks.* Let t = r + j. Every run at time r has a block of descendants at time t, and these blocks fill the circle in order. If a stretch a of E begins at the run, its block W(a) depends on a and j only, and has |A^j·e_a| runs. Let H be the matrix whose column a counts the stretches of n runs that lie completely inside W(a). Its column sums are max(0, |W(a)| − n + 1), at most Cλ^j. Put Q = λ^(−j)·H·v. As A^j·v = λ^j·v,
+
+> 0 ≤ 1 − |Q| ≤ (n − 1)·λ^(−j).
+
+*Compare the circle with Q.* Let P be the true distribution of stretches of n runs at time t, and F = H·x_r/N_t the part of it that lies completely inside the blocks of stretches in E. So 0 ≤ F ≤ P. Let r be so large that N_t ≥ cλ^t/2. Then |F − Q| ≤ 2(C + 1)·ε_r, for all j and n. What F leaves out, also in odd blocks and across borders, is only what is missing to the sum 1:
+
+> |P − Q| ≤ 1 − |F| + |F − Q| ≤ (n − 1)·λ^(−j) + 4(C + 1)·ε_r.
+
+*The limit.* For fixed j and n let r → ∞. Then P tends to the limiting shares μₙ of the section on every length, so |μₙ − Q| ≤ (n − 1)·λ^(−j). Together, for all j and n and all large r,
+
+> ½·|P − μₙ| ≤ (n − 1)·λ^(−j) + 2(C + 1)·ε_r.
+
+Now take r as the whole part of ½·log_λ(λ^t/n_t), and j = t − r. As n_t/λ^t → 0, r → ∞ and n_t·λ^(−j) ≤ √(n_t/λ^t) → 0. ∎
+
+The point is that no bound depends on the number of possible stretches, which grows with n.
 
 ## The checks for slip 1
+
 - [odd.cpp](code/growth/odd.cpp) does all finite checks. It compares stretches by fingerprints of 61 bits.
 - [odd_second.cpp](code/growth/odd_second.cpp) does them again, except for the common divisor, the two spare runs and the value of λ. It compares stretches in full, and makes a step by writing out lengths and digits as text.
 - [odd_third.cpp](code/growth/odd_third.cpp) is ChatGPT's and does all of them. It compares stretches in full and finds what can last in another way, by removing what nothing can produce any more. It proves 1.21245226195833 ≤ λ ≤ 1.21245226195983 with whole numbers.

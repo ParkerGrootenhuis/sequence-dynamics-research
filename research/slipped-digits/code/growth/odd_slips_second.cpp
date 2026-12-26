@@ -36,7 +36,7 @@ Set extend(const Set& A,const Set& words) {
     }
     return B;
 }
-// Enumerate all length-(k+2) paths using the overlap graph on A.
+// Enumerate all length-(k+S+1) paths using the overlap graph on A.
 Set outputs(const Set& A) {
     int k=A.begin()->size(); Set B;
     Set W=A; for(int i=0;i<=S;i++) W=extend(A,W);
@@ -48,7 +48,7 @@ Set outputs(const Set& A) {
     }
     return B;
 }
-// A hyperedge (three consecutive windows -> one output) is a witness.
+// A hyperedge (S+2 consecutive windows -> one output) is a witness.
 // When one of the inputs disappears, discard each affected witness once.
 Set late(int K){
     Set A{""};
@@ -166,7 +166,7 @@ int main(int argc, char** argv) {
         // Outside the core: x_t(i) = number of descendants after t steps of i along stretches outside the core. x_200 = x_(200+p) makes it bounded for ever.
         Vec x(n, 1), old; int p = 0, top = 0; auto next = [&](const Vec& a) { Vec c(n, 0); for (int i = 0; i < n; i++) if (!core[i]) for (int y : adj[i]) if (y >= 0 && !core[y]) c[i] += a[y]; return c; }; for (int i = 0; i < n; i++) x[i] = !core[i];
         for (int t = 0; t < 200; t++) x = next(x), top = max(top, *max_element(x.begin(), x.end())); old = x; do { x = next(x); p++; assert(p < 5000); } while (x != old);
-        cout << "S=" << S << " main list " << n << " spare " << spare << " core " << size << " period " << period << " outside " << n - size << ", of them made by the core or later " << reached - size << ", at most " << top << " descendants outside, repeating after " << p << endl;
+        cout << "S=" << S << " main list " << n << " spare " << spare << " core " << size << " period " << period << " outside " << n - size << ", of them made by the core or later " << reached - size << ", at most " << top << " descendants outside; their number, not the stretches, repeats after " << p << endl;
         vector<double> u(n, 0), v(n, 0); for (int i = 0; i < n; i++) u[i] = core[i]; for (int t = 0; t < (S == 1 ? 400 : 1200); t++) { double s = 0; for (int i = 0; i < n; i++) if (core[i]) { v[i] = 0; for (int y : adj[i]) if (y >= 0 && core[y]) v[i] += u[y]; s += v[i]; } for (auto& a : v) a *= size / s; swap(u, v); }
         using W = __int128; vector<W> weight(n, 0); double small = 1e9, large = 0; for (int i = 0; i < n; i++) if (core[i]) small = min(small, u[i]), large = max(large, u[i]); for (int i = 0; i < n; i++) if (core[i]) { weight[i] = W(u[i] / large * 1e23); assert(weight[i] > 0); } long long lo = LLONG_MAX, hi = 0;
         for (int i = 0; i < n; i++) if (core[i]) { W a = 0; for (int y : adj[i]) if (y >= 0 && core[y]) a += weight[y]; a *= 100000000000000LL; lo = min(lo, (long long)(a / weight[i])); hi = max(hi, (long long)((a + weight[i] - 1) / weight[i])); }

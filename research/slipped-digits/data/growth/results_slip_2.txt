@@ -18,7 +18,7 @@ stage 45 to 55: normal 1598382, odd 188411, states 255063, none left after 3 ste
 stage 55 to 70: normal 2133271, odd 330624, states 420264, none left after 3 steps, at most 5 in all
 stage 70 to 90: normal 2848039, odd 432305, states 512773, none left after 3 steps, at most 4 in all
 # odd_slips_second.cpp, by slip_2.sh
-S=2 main list 2848039 spare 4 core 2847954 period 1 outside 85, of them made by the core or later 85, at most 1 descendants outside, repeating after 1
+S=2 main list 2848039 spare 4 core 2847954 period 1 outside 85, of them made by the core or later 85, at most 1 descendants outside; their number, not the stretches, repeats after 1
 S=2 rate between 126476704446867 and 126476704537386 / 10^14
 S=2 late 20 14 3: last 1084316 normal 187395 states 517857 V200 max 3475 b max 19
 S=2 stage 14 16 4 3: normal 238560 odd 87444 states 631772 tau 47
@@ -32,3 +32,35 @@ S=2 stage 55 70 4 3: normal 2133271 odd 330624 states 420264 tau 3
 S=2 stage 70 90 4 3: normal 2848039 odd 432305 states 512773 tau 3
 # test of odd_slips.cpp
 test: 200 random growing circles (0 frozen ones skipped) at a million runs: odd stretches of 90 runs: none for 108 circles, median 0, at most 867; last step within 9.0e-04 of the rate
+# slip_2_third.cpp
+2848039 spare 4
+components 59 first 2847954
+period 1 accessible 2848039
+digit 1 count 85
+pairs 0
+length sequence 2312212222232223122122222322
+0 steps: 28
+1 steps: 4
+2 steps: 4
+3 steps: 6
+4 steps: 6
+5 steps: 7
+6 steps: 5
+7 steps: 2
+8 steps: 2
+9 steps: 1
+10 steps: 1
+11 steps: 1
+12 steps: 1
+13 steps: 1
+14 steps: 1
+15 steps: 1
+16 steps: 2
+17 steps: 2
+18 steps: 2
+19 steps: 2
+20 steps: 3
+21 steps: 3
+distinct length cycles 14
+600 lo 1264767044754373972626130 hi 1264767044754373972637109 /1e24
+1200 lo 1264767044754373972627641 hi 1264767044754373972635272 /1e24
