@@ -1,3 +1,7 @@
+# five_steps.py, and the same from five_steps_second.py
+states 1628 arrows 5424 loops 0
+components, size: how many {1: 1406, 4: 4, 5: 4, 12: 4, 138: 1}
+in the component of 138 both entries of every pair are equal; every other one has a row with the pair (0,1) or (1,0) throughout
 # no_new_run.py
 row -1: 23328 states, 1492992 arrows; 6048 on cycles; 256 after merging, 4096 arrows; places with a change in row 0: 0
 row 0: 4928 states, 36384 arrows; 2126 on cycles; 472 after merging, 3179 arrows; places with a change in row 0: 276

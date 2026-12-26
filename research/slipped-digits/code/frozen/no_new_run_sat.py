@@ -1,6 +1,6 @@
 """EVERY_SLIP_FACTS.md, part 2, with a solver. Needs: python3 -m pip install python-sat  [Finite]
 
-Suppose a row makes no new run in steps 0 to 6, and the leftmost place whose length changes in step 0 is place 0.
+Suppose a row makes no new run in steps 0 to 6, and no place to the left of place 0 changes its length in step 0, but place 0 does.
 rows(S): impossible for slip S, on a finite part of the row.     grid(): impossible for every slip S >= 12 at once.
 periods(): no part of the proof. Tests part 1 in another way, for grids that repeat along x with period 2 to 14.
 """
@@ -57,7 +57,7 @@ def rows(S, T, before=0):
         if i + S + 1 <= right:
             r.sees(i, i + 1, i + S, i + S + 1)
     for t in range(T - before):
-        for i in range(-left, -t * (S + 1)):    # t steps later the leftmost change is at place -t(S + 1)
+        for i in range(-left, -t * (S + 1)):    # t steps later nothing changes strictly left of place -t(S + 1)
             r.same(i, before + t)
     r.changes(0, before)
     return r.possible()
