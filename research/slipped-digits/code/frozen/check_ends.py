@@ -7,6 +7,7 @@ every line x and every line y that can follow it, runs(x) + h(y) >= h(x), where 
 import sys, itertools, time
 from collections import defaultdict, Counter
 from fractions import Fraction
+if not __debug__: sys.exit('the checks are assertions, which python -O leaves out: run without -O')
 t0 = time.time(); write = sys.argv[1] == 'windows'; lines = None if write else open(sys.argv[1])
 S, side, p, q = (sys.argv[2], 'right', 0, 0) if write else lines.readline().split(); S, p, q = int(S), int(p), int(q); K = S + 1
 RUN = [(v, k) for v in (1, 2, 3) for k in (1, 2, 3)]
