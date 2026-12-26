@@ -69,7 +69,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
 | S = 1 to 4: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
 | S = 1 to 4: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
-| S = 1 to 4: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
+| S = 1 to 6: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |

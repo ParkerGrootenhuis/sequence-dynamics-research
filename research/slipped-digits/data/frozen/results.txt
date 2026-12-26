@@ -33,3 +33,51 @@ S=3 left: 39700 lines checked, 39603 can occur. In T steps the left end gains at
 S=3 right: 313402 lines checked, 313124 can occur. In T steps the right end loses at least (13 T - 157)/4 runs
 S=4 left: 413146 lines checked, 412902 can occur. In T steps the left end gains at most 4 T + 1 runs
 S=4 right: 4648752 lines checked, 4647808 can occur. In T steps the right end loses at least (33 T - 541)/8 runs
+rows: S=1
+rows: quiet 1 states 27 edges 108 changed 72
+rows: quiet 2 states 67 edges 175 changed 101
+rows: quiet 3 states 76 edges 132 changed 64
+rows: quiet 4 states 17 edges 22 changed 2
+rows: quiet 5 states 9 edges 12 changed 0
+rows: fixed states 9 edges 12 changed 0
+rows: preimage states 9 edges 12 changed 0
+rows: S=2
+rows: quiet 1 states 81 edges 324 changed 216
+rows: quiet 2 states 322 edges 838 changed 488
+rows: quiet 3 states 383 edges 659 changed 321
+rows: quiet 4 states 70 edges 89 changed 12
+rows: quiet 5 states 17 edges 22 changed 0
+rows: fixed states 17 edges 22 changed 0
+rows: preimage states 17 edges 22 changed 0
+rows: S=3
+rows: quiet 1 states 243 edges 972 changed 648
+rows: quiet 2 states 1564 edges 4050 changed 2374
+rows: quiet 3 states 2208 edges 3934 changed 1934
+rows: quiet 4 states 355 edges 465 changed 116
+rows: quiet 5 states 34 edges 44 changed 0
+rows: fixed states 34 edges 44 changed 0
+rows: preimage states 34 edges 44 changed 0
+rows: S=4
+rows: quiet 1 states 729 edges 2916 changed 1944
+rows: quiet 2 states 7620 edges 19693 changed 11593
+rows: quiet 3 states 11574 edges 20242 changed 9850
+rows: quiet 4 states 1162 edges 1535 changed 369
+rows: quiet 5 states 68 edges 88 changed 0
+rows: fixed states 68 edges 88 changed 0
+rows: preimage states 68 edges 88 changed 0
+rows: S=5
+rows: quiet 1 states 2187 edges 8748 changed 5832
+rows: quiet 2 states 37259 edges 96080 changed 56694
+rows: quiet 3 states 67668 edges 119929 changed 59020
+rows: quiet 4 states 6210 edges 8139 changed 2239
+rows: quiet 5 states 136 edges 176 changed 0
+rows: fixed states 136 edges 176 changed 0
+rows: preimage states 136 edges 176 changed 0
+rows: S=6
+rows: quiet 1 states 6561 edges 26244 changed 17496
+rows: quiet 2 states 182419 edges 469960 changed 277800
+rows: quiet 3 states 357950 edges 627291 changed 306786
+rows: quiet 4 states 21089 edges 27803 changed 7667
+rows: quiet 5 states 272 edges 352 changed 0
+rows: fixed states 272 edges 352 changed 0
+rows: preimage states 272 edges 352 changed 0
