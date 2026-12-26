@@ -51,6 +51,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
+| [For slip 1, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
 | [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
@@ -72,7 +73,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S = 1 to 5: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
 | S = 0 to 3, from 132 and 1232 on a circle: the number of different stretches of n runs grows in proportion to n | **Theorem**, [computer-assisted](LINEAR_STRETCHES.md), draft proof |
 | S = 1 to 6: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
-| S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
+| S = 1: every circle of 1s, 2s and 3s without longer runs is a loop from the start or grows at the usual rate | **Theorem**, [computer-assisted](GROWTH_RATE.md), draft proof |
+| S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** beyond that |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |
 | They do if a [single step](ONE_STEP.md) of a large slip cannot tell its counts and digits from independent ones | **Theorem**, using the draft proof that the limit rule has one steady state |

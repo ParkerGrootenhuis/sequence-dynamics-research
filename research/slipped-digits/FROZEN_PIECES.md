@@ -75,7 +75,7 @@ This is ChatGPT's addition.
 
 For the rates, let v be the vector of counts of one circle. The entries of Mʲv add up to a number whose j-th root tends to the largest spectral radius ρ among the strongly connected parts of M that can be reached from v. It cannot be more, and by going to that part along a fixed path and using its positive left eigenvector it is not less, for every j, also if the part is periodic. The number of runs never falls, which takes care of the four generations in between, and the length is between one and three times the number of runs. So the lengths grow at the rate ρ^(1/5), and M has finitely many strongly connected parts. ∎
 
-It is not known whether there is more than one rate. All circles that were computed have the same one.
+For slip 1 there is only one rate, by a later [draft proof](GROWTH_RATE.md). For the other slips it is not known whether there is more than one; all circles that were computed have the same one.
 
 ## Slips 2 to 5
 

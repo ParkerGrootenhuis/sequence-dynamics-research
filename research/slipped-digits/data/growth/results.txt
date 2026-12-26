@@ -1,0 +1,21 @@
+# odd.cpp all, odd.cpp test
+main list: 369983 stretches of 90 runs, all reached from one and reaching it, period 1, growth 1.2124522620 to 1.2124522620
+late: 157967 stretches of 18 runs last, normal of 12 runs 23921, states 84500, V(200) up to 1238, b up to 7, V(220) <= V(200) + 20 b
+stage 12 to 14: normal 31725, odd 7726, states 53299, none left after 18 steps, at most 121 in all
+stage 14 to 18: normal 48841, odd 18340, states 80300, none left after 11 steps, at most 48 in all
+stage 18 to 24: normal 75175, odd 26100, states 64953, none left after 7 steps, at most 26 in all
+stage 24 to 35: normal 123882, odd 54162, states 97843, none left after 6 steps, at most 18 in all
+stage 35 to 50: normal 190609, odd 57397, states 80144, none left after 5 steps, at most 13 in all
+stage 50 to 70: normal 280071, odd 64278, states 78267, none left after 4 steps, at most 8 in all
+stage 70 to 90: normal 369983, odd 42221, states 47253, none left after 3 steps, at most 5 in all
+test: 200 random growing circles (0 frozen ones skipped) at a million runs: odd stretches of 90 runs: none for 151 circles, median 0, at most 491; last step within 9.1e-04 of the rate
+# odd_second.cpp all
+core: 369983 stretches, one piece
+late, first parent, L=4, n=12: 157967 windows of 18 last, normal 23921, states 84500, largest after 200 steps 1238, V(200+20) <= V(200) + 20.000 b: yes, b up to 7
+stage 12 -> 14: odd 7726, states 53299, none left after 18 steps, at most 155 in all
+stage 14 -> 18: odd 18340, states 80300, none left after 11 steps, at most 57 in all
+stage 18 -> 24: odd 26100, states 64953, none left after 7 steps, at most 40 in all
+stage 24 -> 35: odd 54162, states 97843, none left after 6 steps, at most 35 in all
+stage 35 -> 50: odd 57397, states 80144, none left after 5 steps, at most 24 in all
+stage 50 -> 70: odd 64278, states 78267, none left after 4 steps, at most 15 in all
+stage 70 -> 90: odd 42221, states 47253, none left after 3 steps, at most 11 in all
