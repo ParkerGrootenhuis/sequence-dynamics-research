@@ -35,3 +35,6 @@ digit 3: S, cases that fail at c_(m+1) and at c_(m+2); all steps of the proof ho
 14 512 512
 15 1455 0
 16 2048 2048
+# wait_gaps.py
+digit 1, S = 4 to 20: 19392 blocks, no exception; longest stretch without a lone count, by delay: 1:1 2:7 3:13 4:7 5:8 6:7 7:4 8:3 9:1
+digit 3, S = 4 to 16: 562760 blocks, no exception; longest stretch without a lone count, by delay: 1:2 2:4 3:9 4:6 5:4 6:3 7:1

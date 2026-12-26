@@ -164,6 +164,6 @@ CI runs endless.cpp and endless_second.py for small slips, as `slipped-digits-no
 
 ## What is missing for every slip
 
-A reason why the search always ends when v_0 is 1 or 3. [TWO_INSERTIONS.md](TWO_INSERTIONS.md) settles small parts of both cases for every slip. The cases that last longest end at about c_{2.8 S}. The question is now quite clean: *choose S lengths, let the rest be forced, and show that sooner or later a group of length 3 has to start at a digit.*
+A reason why the search always ends when v_0 is 1 or 3. [WAIT_STRUCTURE.md](WAIT_STRUCTURE.md) settles small parts of both cases for every slip, and says more about what such a wait would look like. The cases that last longest end at about c_{2.8 S}. The question is now quite clean: *choose S lengths, let the rest be forced, and show that sooner or later a group of length 3 has to start at a digit.*
 
 [Back to slipped look-and-say](README.md)

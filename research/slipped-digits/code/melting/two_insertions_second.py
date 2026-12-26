@@ -1,4 +1,4 @@
-"""TWO_INSERTIONS.md: second program for digit 1, and every step of the proof for digit 3, on real cases.  [Finite]
+"""WAIT_STRUCTURE.md: second program for digit 1, and every step of the proof for digit 3, on real cases.  [Finite]
 
     python3 two_insertions_second.py
 

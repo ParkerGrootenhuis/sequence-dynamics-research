@@ -1,4 +1,4 @@
-"""TWO_INSERTIONS.md, digit 1: the table of the eight-count test.  [Finite]     python3 two_insertions.py
+"""WAIT_STRUCTURE.md, digit 1: the table of the eight-count test.  [Finite]     python3 two_insertions.py
 
 By ChatGPT, as posted in issue 130. Each line: place a of the second insertion, S mod 4, survivors after 1 to 8 counts.
 """

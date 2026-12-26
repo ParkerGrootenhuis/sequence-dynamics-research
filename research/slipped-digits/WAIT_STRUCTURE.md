@@ -1,14 +1,16 @@
-# An endless wait with two insertions
+# What an endless wait must look like
 
-**Status: draft proofs, computer-assisted.** Asked by Parker, 26 December 2026. The result for the digit 1 is ChatGPT's ([issue 130](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/130)); Claude checked it line by line and with a second program. The result for the digit 3 is Claude's, and nobody else has read it yet. No person has read either.
+**Status: draft proofs, computer-assisted.** Asked by Parker, 26 December 2026. The results for the digit 1 are ChatGPT's ([issue 130](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/130)); Claude checked them line by line and with programs of its own. The results for the digit 3 are Claude's, and nobody else has read them yet. No person has read any of it.
 
-[NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md) leaves one question for slips S above 34: can the right end of a frozen piece *wait* for ever before it melts? It cannot if the first run that is not frozen has the digit v_0 = 2. For the digits 1 and 3 this is open. Here are two partial answers. They hold **for every slip**, but only when few runs are inserted near the place where the waiting happens.
+[NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md) leaves one question for slips S above 34: can the right end of a frozen piece *wait* for ever before it melts? It cannot if the first run that is not frozen has the digit v_0 = 2. For the digits 1 and 3 this is open. Here are partial answers that hold **for every slip**: two about waits with exactly two insertions near the place where the waiting happens, and [two rules](#any-number-of-insertions-the-gap-rules) for any number of them.
 
 > **Digit 1 (ChatGPT).** In an endless wait with v_0 = 1 at least two runs are inserted among the groups 1 to S. If there are exactly two, then S is even and the second one is the count c_2.
 
 > **Digit 3 (Claude).** There is no endless wait with v_0 = 3 in which exactly two runs are inserted among the groups 1 to S and the group S + 1 starts at a digit.
 
-Neither extends the theorem on the recurrence beyond slip 34.
+> **The gap rules (ChatGPT for the digit 1, Claude for the digit 3).** As long as the number of insertions so far is not a multiple of 3, a long enough stretch without one forces new ones further on.
+
+None of this extends the theorem on the recurrence beyond slip 34.
 
 ## Words
 
@@ -20,7 +22,7 @@ The counts c_1, c_2, … of one phase are the lengths of the groups S + 1, S + 2
 
 Call a group *even* if it starts at a count, and *odd* if it starts at a digit. A group of odd length changes this for the next group. All of the counts c_1, …, c_m that lie in the groups 1 to S are mirrored, so there the two texts have the lengths c_i and F(c_i).
 
-## The digit 1
+## Exactly two insertions, digit 1
 
 *By ChatGPT.* In phase A let c_1 = 2, so v_1 = 3 and v_2 = 2. The mirror exchanges 2 and 3. For S < 10 the claim is part of the finite search, so let S ≥ 10. One of the two texts has the length 3 for the group S + 1. So that group is even, in both texts. So the groups 1 to S are made of m whole pairs c_i v_i. Each digit is in a group of its own, so S = m + h, where h is the number of lone counts. In particular m ≥ S/2.
 
@@ -39,9 +41,9 @@ Now try all beginnings c_1, …, c_8 that keep to (∗) in both texts. They are 
 
 So S is even and a = 2. ∎
 
-**What is left.** Trying more than eight counts does not settle a = 2: after 60 counts there are 98 beginnings left for S mod 4 = 0, and 102 for S mod 4 = 2. The number of insertions behind place S grows all the time in them, so a finite graph of this kind does not seem possible. ChatGPT also followed this case to the end for all even S up to 256, and all of v_0 = 1 up to S = 41, without finding an endless wait. Claude repeated both with the same programs, the second up to S = 45. These programs are not kept here; the first is in the issue.
+**What is left.** Trying more than eight counts does not settle a = 2: after 60 counts there are 98 beginnings left for S mod 4 = 0, and 102 for S mod 4 = 2. The number of insertions behind place S grows all the time in them, so a finite graph of this kind does not seem possible. ChatGPT found the reason: the counts are too small on average. In phase A the first n of them add up to at most (7n + 4)/4, and in phase B to at most (7n + 10)/4. (In the issue the two phases were exchanged by mistake. These are the corrected bounds; both are reached.) ChatGPT also followed this case to the end for all even S up to 268, and all of v_0 = 1 up to S = 41, without finding an endless wait. Claude repeated both with the same programs, the second up to S = 45. These programs are not kept here; the first is in the issue.
 
-## The digit 3
+## Exactly two insertions, digit 3
 
 In phase A let c_1 = 1, so v_1 = 2 and v_2 = 1. The mirror exchanges 1 and 2, and leaves 3 as it is. The group S + 1 is odd. So the groups 1 to S are c_1 v_1 … v_{m−1} c_m, and as there are m − 1 digits and two lone counts, S = m + 1. Let c_a be the second lone count.
 
@@ -87,11 +89,48 @@ For i > a the count c_i is v_{i−1} or v_i. One of these is always 3.
 
 The case of one lone count looks like the hard one. There the digits only alternate, and c_2, c_3, … may be *any* string of 1s and 2s. All of them fail in the slips that were tried, but later and later as S grows.
 
+## Any number of insertions: the gap rules
+
+A *gap* is a stretch of neighbouring counts c_i in the groups 1 to S with no lone count among them. Its *delay* d is the number of lone counts before it, c_1 included. Two things hold in a gap from c_l to c_r:
+
+- (a) c_i is v_{i−1} or v_i, as it is not lone. Say that it goes *left* or *right*.
+- (b) v_{j+d} = F(v_j) for j = l − 1, …, r, as the digit v_j is in the group j + d.
+
+The counts of the gap are lengths of groups further on, in the text of the other phase. We ask when a lone count must turn up among *those* groups, so that the delay grows there.
+
+> **Digit 1 (ChatGPT).** If 3 does not divide d, any 4d + 3 neighbouring counts in the gap give at least one lone count, in each of the two texts.
+
+> **Digit 3 (Claude, after ChatGPT's proof).** If 3 does not divide d, any 2d + 5 neighbouring counts in the gap give at least one lone count, in at least one of the two texts.
+
+*Both proofs.* Suppose there is no lone count. A group of length 1 is a lone count if it is even. So now, besides (∗), a 1 needs an odd group. We follow whether the two texts are even (0) or odd (1). Let x_i be the lengths in the text we look at; the other text has the lengths F(x_i). (a) and (b) hold for x_i with the digits of its own phase.
+
+*Digit 1.* Only the text of the x_i is without lone counts. We write its kind first:
+
+> 00: 2 → 01, 3 → 10.  01: 3 → 11.  10: 1 → 01, 2 → 11.  11: 1 → 00.
+
+So the x_i are a piece of a chain of the blocks 231, 321 and 3131. Neighbours are different. Of any three neighbours exactly one is a 1, except in 131. And 121 does not occur.
+
+*Digit 3.* Both texts are without lone counts:
+
+> 00: 3 → 11.  11: 1 → 01, 2 → 10.  01: 2 → 00.  10: 1 → 00.
+
+So the x_i are a piece of a chain of the blocks 312 and 321. Neighbours are different, and every third one is a 3.
+
+*Left, then right.* If x_i goes right and x_{i+1} goes left, both are v_i. But neighbours are different. So first all go left, and from some place on all go right. In each of these two parts x_{i+d} = F(x_i), by (b), if both are in the part.
+
+*The end, for the digit 3.* Let one part have at least d + 3 counts. One of its first three is a 3, and d places on there is again F(3) = 3. The 3s stand three places apart, so 3 divides d. So if 3 does not divide d, each part has at most d + 2 counts, and both together at most 2d + 4. ∎
+
+*The end, for the digit 1.* Let one part have at least 2d + 2 counts. Then every three neighbours in it have a copy under F, d places before or after them, in the same part. So 131 does not occur, as its copy would be 121. So every third count is a 1. As F(1) = 1, the shift by d takes 1s to 1s, and 3 divides d. So if 3 does not divide d, each part has at most 2d + 1 counts, and both together at most 4d + 2. ∎
+
+**What this gives and what not.** As long as the delay is not a multiple of 3, new insertions have to come again and again, as far as the gaps are long enough. It does not say that the wait must end. **If 3 divides d the rules fail:** for d = 3 the counts 2 3 1 3 2 1, repeated, fit for the digit 1, and 3 1 2 3 2 1 for the digit 3. These are only local patterns, not endless waits. Something else has to exclude them.
+
 ## The checks
 
 - [two_insertions.py](code/melting/two_insertions.py), by ChatGPT, makes the table for the digit 1, with the numbers left after each of the eight counts.
 - [two_insertions_second.py](code/melting/two_insertions_second.py), by Claude, finds the last column of that table again for S = 10 to 21 from the cuts, with the texts written out. For the digit 3 it goes through all cases for S = 4 to 16 and tests every step of the proof, and the place of the contradiction.
 
-CI runs them as `slipped-digits-two-insertions` and `slipped-digits-two-insertions-second`. The output is in [data/two_insertions.txt](data/two_insertions.txt).
+- [wait_gaps.py](code/melting/wait_gaps.py), by Claude, tests both gap rules on every gap of every way to cut, for S = 4 to 20 (digit 1) and S = 4 to 16 (digit 3), and also the facts (a) and (b).
+
+CI runs them as `slipped-digits-two-insertions`, `slipped-digits-two-insertions-second` and `slipped-digits-wait-gaps`. The output is in [data/wait_structure.txt](data/wait_structure.txt).
 
 [Back to slipped look-and-say](README.md)
