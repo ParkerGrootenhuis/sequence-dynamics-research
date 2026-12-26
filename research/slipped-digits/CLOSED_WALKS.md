@@ -1,6 +1,6 @@
 # Few different stretches force a recurrence
 
-**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)). That session then read this version and found no gap, but it is not a neutral reader. ChatGPT also read it, found no gap, and added two results: [fewer than quadratically many stretches are enough](#less-than-quadratic-is-enough) and [a finite certificate](#a-finite-certificate).
+**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)). That session then read this page, including the two results by ChatGPT, and found no gap, but it is not a neutral reader. With a program of its own it got the same certificates for S = 0 and 1; those for S = 2 and 3 it did not repeat, and it did not read the cited papers. ChatGPT also read it, found no gap, and added two results: [fewer than quadratically many stretches are enough](#less-than-quadratic-is-enough) and [a finite certificate](#a-finite-certificate).
 
 In short: write down how often each stretch of n runs occurs in a circular word. These numbers are not free, because the word is a closed walk. If few new stretches appear when n grows by one, the numbers lie in a space of small dimension, and one step of the rule becomes a linear map on it. So the lengths follow a recurrence, and its order is at most the number of new stretches plus the number of separate parts.
 
