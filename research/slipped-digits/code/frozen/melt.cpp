@@ -25,6 +25,7 @@ int main(int c, char** a) { W = atoi(a[1]); int T = atoi(a[2]);
       #pragma omp critical
       for (auto& [x, n] : h) hist[x] += n; }
     printf("W=%d: %zu left ends, %zu states; melting in one step:", W, left.size(), N); for (auto& [x, n] : hist) printf(" %d:%ld", x, n); printf(" | undecided %ld, longer %ld\n", bad, longer); fflush(stdout);
+    if (bad || longer) { puts("NOT DECIDED: the states are too small for this rule"); return 1; }
     // successors: the left word after the step (known runs) with all frozen extensions
     vector<vector<w32>> succ; map<vector<int>, int> sid; vector<w32> sl(N, 0);
     { vector<R> r, y; for (size_t s = 0; s < N; s++) if (d[s] >= 0) { size_t q = s % p6; r.clear(); for (int x : left[s / p6]) r.push_back({int8_t(x / 3 + 1), int8_t(x % 3 + 1)}); size_t e6 = p6; for (int i = 0; i < 4 && i < W; i++) { e6 /= 6; int x = q / e6 % 6; r.push_back({int8_t((r.back().v + x / 3) % 3 + 1), int8_t(x % 3 + 1)}); }

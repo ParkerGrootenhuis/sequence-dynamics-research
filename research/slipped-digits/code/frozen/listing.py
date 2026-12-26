@@ -105,6 +105,14 @@ if __name__ == '__main__':
     for J in (4, 5):
         if str(J) in part: no_new_run(J)
     if 'before' in part: before()
+    if 'words' in part:                                                               # whole stretches, as in ChatGPT's check
+        def words(ok, n):
+            W = [()]
+            for _ in range(n): W = [(x,) + w for w in W for x in RUNS if (not w or x[0] != w[0][0]) and ok((x,) + w)]
+            return W
+        W = words(later, 9); print('words: 9 runs, frozen after one step: %d, not frozen at runs 3 to 5: %d' % (len(W), sum(w[2:5] not in F for w in W)))
+        W = words(lambda w: still(w[:11], 5), 19); print('words: 19 runs, no new run in 5 steps: %d, not frozen at runs 8 to 10: %d' % (len(W), sum(w[7:10] not in F for w in W)))
     if 'left' in part:
         for W in (3, 4):
-            g = left_end(W, 70); print('4. looking at %d runs, the left end gains at most' % W, ', '.join('%d in %d steps' % (g[t - 1], t) for t in (1, 2, 10, 70)), flush=True)
+            g = left_end(W, 70); assert g == [t + 2 for t in range(70)]                # T + 1 in T steps
+            print('4. looking at %d runs, the left end gains at most' % W, ', '.join('%d in %d steps' % (g[t - 1], t) for t in (1, 2, 10, 70)), flush=True)
