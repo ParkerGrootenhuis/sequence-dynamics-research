@@ -157,10 +157,9 @@ The first version said only that such a wait cannot last for ever, and it needed
 
 ## What is missing
 
-1. **The wait at the start,** with insertions behind the places 1 to S + 1. One needs that it always ends. If it does, there is a bound for each S, by taking limits of rows.
-2. **Facts 1 and 2** of FROZEN_PIECES.md, which say that long frozen pieces do not appear from nothing. They are checked by computer for S = 1 to 6.
+**The wait at the start,** with insertions behind the places 1 to S + 1. One needs that it always ends. If it does, there is a bound for each S, by taking limits of rows.
 
-With these two, every circle of 1s, 2s and 3s without longer runs should follow a recurrence, for every slip.
+The other thing that was missing, facts 1 and 2 of FROZEN_PIECES.md for every slip, now has a [draft proof](EVERY_SLIP_FACTS.md). So with the wait, every circle of 1s, 2s and 3s without longer runs should follow a recurrence, for every slip.
 
 ## The checks
 

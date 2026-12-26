@@ -1,0 +1,29 @@
+# no_new_run.py
+row -1: 23328 states, 1492992 arrows; 6048 on cycles; 256 after merging, 4096 arrows; places with a change in row 0: 0
+row 0: 4928 states, 36384 arrows; 2126 on cycles; 472 after merging, 3179 arrows; places with a change in row 0: 276
+row 1: 3716 states, 20640 arrows; 1088 on cycles; 452 after merging, 2644 arrows; places with a change in row 0: 138
+row 2: 2278 states, 12063 arrows; 728 on cycles; 465 after merging, 3006 arrows; places with a change in row 0: 0
+no insertion in 5 steps: a change between times 2 and 3 lies on no cycle
+# no_new_run_sat.py
+S=1: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=2: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=3: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=4: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=5: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=6: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=7: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=8: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=9: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=10: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=11: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=12: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=13: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=14: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=15: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=16: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=17: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=18: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=19: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+S=20: a leftmost change, no new run in 4 steps: possible, in 5: IMPOSSIBLE, in 7: IMPOSSIBLE; between times 2 and 3, in 5 steps: IMPOSSIBLE
+every S >= 12: a leftmost change, no new run in 6 steps: not decided (possible in the grid), in 7: IMPOSSIBLE
+periods with a change at time 1: [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]  at time 2: []
