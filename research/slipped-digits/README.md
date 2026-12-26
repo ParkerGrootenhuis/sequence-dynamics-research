@@ -293,6 +293,8 @@ The rule, the certificates, the search and the verifier now use plain counts. Af
 
 A first search of the web, arXiv and the OEIS, on 24 December 2026, found no earlier study of the slips S ≥ 1, of the limit rule, or of its constant 1.26541. That does not show that there is none: journals behind a paywall were not searched, and no expert has been asked. No claim of priority is made.
 
+A second search, on 26 December 2026, was about the newer results. It found no look-and-say rule that writes a count next to the digit of another run, none on a circle, and no theorem like [frozen, or a new run in every five steps](EVERY_SLIP_FACTS.md). It has the same limits, and most papers were judged by their abstracts only.
+
 **What is known already**
 
 - S = 0 is Conway's look-and-say, [A005150](https://oeis.org/A005150). S = −1 is [A007651](https://oeis.org/A007651).
@@ -304,6 +306,18 @@ Two ideas in that paper are close to ones used here:
 
 - *Splitting.* He cuts between two pieces when their touching digits can never become equal, and certifies the cuts by following every pair of touching pieces until no new pair appears. [Self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) also check an assumption on a finished list of pieces. The two were found separately.
 - *The extra factor.* He explains why his recurrences have an extra cyclotomic factor: it comes from where the words are cut, through the cycles of the map from a piece to its first descendant. The recurrences for S = 1 and 2 have the extra factor Φ₅, and a cycle of 5 pieces explains it in the same way: [the lone 3](#the-circle-shows-the-degree-without-extras).
+
+**Other look-and-say rules.** None of these abstracts mentions a slip or a circle.
+
+- Brier, Géraud-Stewart, Naccache, Pacco and Troiani repeat every digit twice ([arXiv:2006.06837](https://arxiv.org/abs/2006.06837), 2020). The ratio of successive lengths still tends to Conway's constant.
+- The same authors write the larger of the count and the digit in place of the count ([arXiv:2006.07246](https://arxiv.org/abs/2006.07246), 2020). There every start ends in a cycle, of period at most 9.
+- Dresden and Siehler study Conway's rule in base 3 ([arXiv:2405.11103](https://arxiv.org/abs/2405.11103), 2024).
+
+**Growing strings in general.** In a *Lindenmayer system* all letters of a string are rewritten at the same time. In the kind *with context* the result may depend on a fixed number of neighbours. On a circle with digits and run lengths up to 3, each slip S ≥ 0 is a rule of this kind: the letters are the runs, and a run looks at the S + 1 runs after it and becomes one run or two.
+
+Vitányi showed that no algorithm can tell for every system with context how fast its strings grow, not even if no letter ever disappears ([*Growth of strings in context dependent Lindenmayer systems*](https://ir.cwi.nl/pub/9482/9482D.pdf), 1974). His strings have ends and are not circles. The theorem says nothing against a proof for one family such as the slips. But it suggests that such a proof has to use what is special about look-and-say. The proofs here do.
+
+In *expanding cellular automata* new cells appear between old ones, as new runs do here. Modanese ([arXiv:1902.05487](https://arxiv.org/abs/1902.05487), 2019) asks what they can compute quickly, not how given rows grow.
 
 **Relatives of the limit rule**
 
