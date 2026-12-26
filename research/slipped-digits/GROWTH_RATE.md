@@ -190,7 +190,7 @@ The point is that no bound depends on the number of possible stretches, which gr
 
 ## Open
 
-- The same for slips 3 to 5. The same method may work, but the main lists are much larger: about 134 million stretches of 90 runs for S = 3. Shorter windows, or a proof for all slips at once, would be needed.
+- The same for slips 3 to 5. The same method may work, but the main lists are much larger: about 134 million stretches of 90 runs for S = 3. Shorter windows, or a proof for all slips at once, would be needed. What the odd places turn into, for S = 1 to 4, is [measured here](PULSES.md).
 - What is the loop of 28 stretches for S = 2, and do larger slips have such loops?
 - Circles with digits of 4 or more.
 - What decides the constant c?
