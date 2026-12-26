@@ -162,9 +162,9 @@ Every word that grows does so with the constant ρ in the first table, and the r
 
 > wₜ = π(σᵗ(p₀)),
 
-where p₀ is the first piece, the whole line 1. Each piece is always replaced by the same list, whatever stands beside it. In the usual words this is a *D0L system*, a Lindenmayer system without context, followed by a fixed translation into digits. *Proof:* this is what the certified cuts say, step by step. The program also compares the words symbol by symbol, as far as it compares lengths. The question is ChatGPT's, from [issue 134](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/134).
+where p₀ is the first piece, the whole line 1. Each piece is always replaced by the same list, whatever stands beside it. The same holds on a circle, up to where one starts reading, for all the circles in the table above: from the step where a circle is opened at a cut, or from the start if it is a loop. In the usual words this is a *D0L system*, a Lindenmayer system without context, followed by a fixed translation into digits. *Proof:* this is what the certified cuts say, step by step. The program also compares the words symbol by symbol, as far as it compares lengths. The question is ChatGPT's, from [issue 134](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/134).
 
-Other cuts give another σ for the same words, with [another number of pieces](#the-number-of-states-is-not-a-measure-of-the-rule). The words, the growth constant and its polynomial do not depend on that choice. Whether there is such a finite σ from 1 for every slip is open.
+Other cuts give another σ for the same words, with [another number of pieces](#the-number-of-states-is-not-a-measure-of-the-rule). The words, the growth constant and its polynomial do not depend on that choice. Whether there is such a finite σ for every slip is open, on a line and on a circle.
 
 The outputs are in [data/slips/slip_results.txt](data/slips/slip_results.txt). For S = 3 a grammar for all the lines was not found with the present cuts. ChatGPT made a parallel version from the same verifier in [issue 62](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/62), which added the check of the period. The overhang version was proposed in [issue 53](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/53).
 
