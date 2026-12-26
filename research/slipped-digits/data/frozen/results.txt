@@ -25,3 +25,11 @@ melt: W=8: 25 left ends, 41990400 states; melting in one step: 0:2332800 1:71850
 melt:  least melting after T steps: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:1 10:3 11:4 12:6 20:19 30:36 40:53 50:68 60:83 70:98
 words: 9 runs, frozen after one step: 924, not frozen at runs 3 to 5: 0
 words: 19 runs, no new run in 5 steps: 240480, not frozen at runs 8 to 10: 0
+S=1 left: 417 lines checked, 402 can occur. In T steps the left end gains at most 1 T + 1 runs
+S=1 right: 1519 lines checked, 1494 can occur. In T steps the right end loses at least (5 T - 46)/4 runs
+S=2 left: 4123 lines checked, 4086 can occur. In T steps the left end gains at most 2 T + 1 runs
+S=2 right: 23369 lines checked, 23288 can occur. In T steps the right end loses at least (9 T - 86)/4 runs
+S=3 left: 39700 lines checked, 39603 can occur. In T steps the left end gains at most 3 T + 1 runs
+S=3 right: 313402 lines checked, 313124 can occur. In T steps the right end loses at least (13 T - 157)/4 runs
+S=4 left: 413146 lines checked, 412902 can occur. In T steps the left end gains at most 4 T + 1 runs
+S=4 right: 4648752 lines checked, 4647808 can occur. In T steps the right end loses at least (33 T - 541)/8 runs

@@ -111,7 +111,7 @@ Call a stretch *slow* if it makes at most S + 1 extra runs in one step. If the l
 
 So no slip is seen to break, and none from 5 on is settled. **Open: is the length of slow stretches bounded for every S and every start that grows?** On [loops](README.md#loops), circles that never grow, every stretch is slow, so a proof has to use that the word grows.
 
-**For S = 1 a weaker statement is enough and is proved**, as a draft: in late words every stretch of 166 runs makes a new run within *five* steps. So [every circle of slip 1 follows a recurrence](FROZEN_PIECES.md).
+**For S = 1 a weaker statement is enough and is proved**, as a draft: in late words every stretch of 166 runs makes a new run within *five* steps. So [every circle of slip 1 follows a recurrence](FROZEN_PIECES.md). The same is shown there for S = 2 to 4, with other bounds.
 
 ## The gap
 
