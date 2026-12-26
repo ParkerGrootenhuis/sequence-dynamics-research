@@ -1,0 +1,116 @@
+# endless.cpp
+S=7: an endless wait is IMPOSSIBLE; read up to place 22, 2543 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=8: an endless wait is IMPOSSIBLE; read up to place 30, 6196 nodes, 0 at the crossing, 0 of them open, least distance from it 0
+S=9: an endless wait is IMPOSSIBLE; read up to place 30, 15003 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=10: an endless wait is IMPOSSIBLE; read up to place 34, 36453 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=11: an endless wait is IMPOSSIBLE; read up to place 36, 88428 nodes, 1 at the crossing, 0 of them open, least distance from it -1
+S=12: an endless wait is IMPOSSIBLE; read up to place 39, 214347 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=13: an endless wait is IMPOSSIBLE; read up to place 42, 519059 nodes, 0 at the crossing, 0 of them open, least distance from it 0
+S=14: an endless wait is IMPOSSIBLE; read up to place 45, 1256982 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=15: an endless wait is IMPOSSIBLE; read up to place 49, 3040913 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=16: an endless wait is IMPOSSIBLE; read up to place 49, 7358664 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=17: an endless wait is IMPOSSIBLE; read up to place 58, 17789504 nodes, 0 at the crossing, 0 of them open, least distance from it 3
+S=18: an endless wait is IMPOSSIBLE; read up to place 57, 43012699 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=19: an endless wait is IMPOSSIBLE; read up to place 60, 103942063 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=20: an endless wait is IMPOSSIBLE; read up to place 64, 251217710 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=21: an endless wait is IMPOSSIBLE; read up to place 70, 606899686 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=22: an endless wait is IMPOSSIBLE; read up to place 72, 1466231618 nodes, 0 at the crossing, 0 of them open, least distance from it 3
+S=23: an endless wait is IMPOSSIBLE; read up to place 73, 3541439598 nodes, 0 at the crossing, 0 of them open, least distance from it 2
+S=24: an endless wait is IMPOSSIBLE; read up to place 75, 8554276394 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=25: an endless wait is IMPOSSIBLE; read up to place 78, 20658578909 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=26: an endless wait is IMPOSSIBLE; read up to place 84, 49891005737 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=27: an endless wait is IMPOSSIBLE; read up to place 86, 120474796987 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=28: an endless wait is IMPOSSIBLE; read up to place 90, 290923792577 nodes, 0 at the crossing, 0 of them open, least distance from it 5
+S=29: an endless wait is IMPOSSIBLE; read up to place 92, 702463212626 nodes, 0 at the crossing, 0 of them open, least distance from it 6
+S=30: an endless wait is IMPOSSIBLE; read up to place 104, 1696166920401 nodes, 0 at the crossing, 0 of them open, least distance from it 5
+S=31: an endless wait is IMPOSSIBLE; read up to place 100, 4095357233900 nodes, 0 at the crossing, 0 of them open, least distance from it 7
+S=32: an endless wait is IMPOSSIBLE; read up to place 102, 9888220161042 nodes, 0 at the crossing, 0 of them open, least distance from it 6
+# endless_second.py
+S=3: no endless wait; read up to place 8, 65 nodes, 2 at the crossing, 0 of them open
+S=4: no endless wait; read up to place 11, 178 nodes, 1 at the crossing, 0 of them open
+S=5: no endless wait; read up to place 17, 452 nodes, 0 at the crossing, 0 of them open
+S=6: no endless wait; read up to place 23, 1116 nodes, 1 at the crossing, 0 of them open
+S=7: no endless wait; read up to place 22, 2723 nodes, 0 at the crossing, 0 of them open
+S=8: no endless wait; read up to place 30, 6637 nodes, 0 at the crossing, 0 of them open
+S=9: no endless wait; read up to place 30, 16074 nodes, 0 at the crossing, 0 of them open
+S=10: no endless wait; read up to place 34, 39045 nodes, 0 at the crossing, 0 of them open
+S=11: no endless wait; read up to place 36, 94692 nodes, 1 at the crossing, 0 of them open
+S=12: no endless wait; read up to place 39, 229476 nodes, 0 at the crossing, 0 of them open
+# cuts.cpp
+S=1: no endless wait; ways to cut for v_0 = 1, 2, 3: 1, 1, 1; crossings 0
+S=2: no endless wait; ways to cut for v_0 = 1, 2, 3: 2, 1, 2; crossings 0
+S=3: no endless wait; ways to cut for v_0 = 1, 2, 3: 2, 1, 4; crossings 0
+S=4: no endless wait; ways to cut for v_0 = 1, 2, 3: 3, 1, 10; crossings 0
+S=5: no endless wait; ways to cut for v_0 = 1, 2, 3: 6, 2, 20; crossings 0
+S=6: no endless wait; ways to cut for v_0 = 1, 2, 3: 9, 1, 44; crossings 0
+S=7: no endless wait; ways to cut for v_0 = 1, 2, 3: 16, 2, 88; crossings 0
+S=8: no endless wait; ways to cut for v_0 = 1, 2, 3: 27, 1, 192; crossings 0
+S=9: no endless wait; ways to cut for v_0 = 1, 2, 3: 44, 2, 382; crossings 0
+S=10: no endless wait; ways to cut for v_0 = 1, 2, 3: 71, 1, 818; crossings 0
+S=11: no endless wait; ways to cut for v_0 = 1, 2, 3: 120, 2, 1626; crossings 0
+S=12: no endless wait; ways to cut for v_0 = 1, 2, 3: 194, 1, 3462; crossings 0
+S=13: no endless wait; ways to cut for v_0 = 1, 2, 3: 319, 2, 6862; crossings 0
+S=14: no endless wait; ways to cut for v_0 = 1, 2, 3: 518, 1, 14518; crossings 0
+S=15: no endless wait; ways to cut for v_0 = 1, 2, 3: 858, 2, 28686; crossings 0
+S=16: no endless wait; ways to cut for v_0 = 1, 2, 3: 1388, 1, 60476; crossings 0
+S=17: no endless wait; ways to cut for v_0 = 1, 2, 3: 2297, 2, 119324; crossings 0
+S=18: no endless wait; ways to cut for v_0 = 1, 2, 3: 3749, 1, 250724; crossings 0
+S=19: no endless wait; ways to cut for v_0 = 1, 2, 3: 6155, 2, 494002; crossings 0
+S=20: no endless wait; ways to cut for v_0 = 1, 2, 3: 10063, 1, 1035430; crossings 0
+S=21: no endless wait; ways to cut for v_0 = 1, 2, 3: 16613, 2, 2038406; crossings 0
+S=22: no endless wait; ways to cut for v_0 = 1, 2, 3: 27192, 1, 4262068; crossings 0
+S=23: no endless wait; ways to cut for v_0 = 1, 2, 3: 44742, 2, 8384786; crossings 0
+S=24: no endless wait; ways to cut for v_0 = 1, 2, 3: 73322, 1, 17497898; crossings 0
+S=25: no endless wait; ways to cut for v_0 = 1, 2, 3: 120702, 2, 34407948; crossings 0
+S=26: no endless wait; ways to cut for v_0 = 1, 2, 3: 197904, 1, 71677720; crossings 0
+S=27: no endless wait; ways to cut for v_0 = 1, 2, 3: 325391, 2, 140897602; crossings 0
+S=28: no endless wait; ways to cut for v_0 = 1, 2, 3: 533994, 1, 293075100; crossings 0
+S=29: no endless wait; ways to cut for v_0 = 1, 2, 3: 877664, 2, 575951518; crossings 0
+S=30: no endless wait; ways to cut for v_0 = 1, 2, 3: 1440352, 1, 1196359296; crossings 0
+S=31: no endless wait; ways to cut for v_0 = 1, 2, 3: 2367435, 2, 2350606352; crossings 0
+S=32: no endless wait; ways to cut for v_0 = 1, 2, 3: 3885832, 1, 4876749744; crossings 0
+S=33: no endless wait; ways to cut for v_0 = 1, 2, 3: 6384529, 2, 9580510808; crossings 0
+S=34: no endless wait; ways to cut for v_0 = 1, 2, 3: 10480566, 1, 19854758552; crossings 0
+# cuts_second.py
+S=1 v_0=1: no endless wait; 1 ways to cut, 0 crossings
+S=1 v_0=2: no endless wait; 1 ways to cut, 0 crossings
+S=1 v_0=3: no endless wait; 1 ways to cut, 0 crossings
+S=2 v_0=1: no endless wait; 2 ways to cut, 0 crossings
+S=2 v_0=2: no endless wait; 2 ways to cut, 0 crossings
+S=2 v_0=3: no endless wait; 2 ways to cut, 0 crossings
+S=3 v_0=1: no endless wait; 5 ways to cut, 0 crossings
+S=3 v_0=2: no endless wait; 5 ways to cut, 0 crossings
+S=3 v_0=3: no endless wait; 5 ways to cut, 0 crossings
+S=4 v_0=1: no endless wait; 12 ways to cut, 0 crossings
+S=4 v_0=2: no endless wait; 12 ways to cut, 0 crossings
+S=4 v_0=3: no endless wait; 12 ways to cut, 0 crossings
+S=5 v_0=1: no endless wait; 29 ways to cut, 0 crossings
+S=5 v_0=2: no endless wait; 29 ways to cut, 0 crossings
+S=5 v_0=3: no endless wait; 29 ways to cut, 0 crossings
+S=6 v_0=1: no endless wait; 70 ways to cut, 0 crossings
+S=6 v_0=2: no endless wait; 70 ways to cut, 0 crossings
+S=6 v_0=3: no endless wait; 70 ways to cut, 0 crossings
+S=7 v_0=1: no endless wait; 169 ways to cut, 0 crossings
+S=7 v_0=2: no endless wait; 169 ways to cut, 0 crossings
+S=7 v_0=3: no endless wait; 169 ways to cut, 0 crossings
+S=8 v_0=1: no endless wait; 408 ways to cut, 0 crossings
+S=8 v_0=2: no endless wait; 408 ways to cut, 0 crossings
+S=8 v_0=3: no endless wait; 408 ways to cut, 0 crossings
+S=9 v_0=1: no endless wait; 985 ways to cut, 0 crossings
+S=9 v_0=2: no endless wait; 985 ways to cut, 0 crossings
+S=9 v_0=3: no endless wait; 985 ways to cut, 0 crossings
+S=10 v_0=1: no endless wait; 2378 ways to cut, 0 crossings
+S=10 v_0=2: no endless wait; 2378 ways to cut, 0 crossings
+S=10 v_0=3: no endless wait; 2378 ways to cut, 0 crossings
+S=11 v_0=1: no endless wait; 5741 ways to cut, 0 crossings
+S=11 v_0=2: no endless wait; 5741 ways to cut, 0 crossings
+S=11 v_0=3: no endless wait; 5741 ways to cut, 0 crossings
+S=12 v_0=1: no endless wait; 13860 ways to cut, 0 crossings
+S=12 v_0=2: no endless wait; 13860 ways to cut, 0 crossings
+S=12 v_0=3: no endless wait; 13860 ways to cut, 0 crossings
+# digit_two.py
+8 1 [[], [1]]
+9 -1 [[], []]
+10 -1 [[2], []]
+11 5 [[1], []]
+checked slips 8 through 99
