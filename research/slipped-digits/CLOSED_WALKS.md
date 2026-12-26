@@ -1,6 +1,6 @@
 # Few different stretches force a recurrence
 
-**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)).
+**Status: draft proof.** Written by Claude and not yet read by a person. The idea came from another Claude session; the version below closes a gap in it (see [the gap](#the-gap)). That session then read this version and found no gap, but it is not a neutral reader.
 
 In short: write down how often each stretch of n runs occurs in a circular word. These numbers are not free, because the word is a closed walk. If few new stretches appear when n grows by one, the numbers lie in a space of small dimension, and one step of the rule becomes a linear map on it. So the lengths follow a recurrence, and its order is at most the number of new stretches plus the number of separate parts.
 
@@ -69,7 +69,8 @@ The original idea took all stretches of all words. That fails: a short early wor
 
 The counts are from the [complete lists](DISTINCT_STRETCHES.md) at 90 to 100 runs.
 
-- **It gives one half of the pattern** that the degree follows the number of new stretches: the degree cannot be larger, if there is one connected part and the number does not change any more. Why it is 2.4 to 2.9 times smaller, and not a hundred times, is not explained.
+- **It gives one half of the pattern** that the degree follows the number of new stretches: if there is one connected part and the number does not change any more, the degree is at most the number of new stretches plus one. Why it is 2.4 to 2.9 times smaller, and not a hundred times, is not explained.
+- **The table counts slightly more than the theorem does.** The lists hold every stretch of every word from some generation on, also those that occur a few times and never again. The theorem counts only stretches that occur in infinitely many words, and its s(n) could differ from the table's.
 - **It proves no degree and no recurrence for any slip.** For that, s(n) must be bounded for infinitely many n. The table covers lengths up to 100 only. That s(n) is bounded for every S is a natural **conjecture**.
 - **It does not apply to half slips**, which read the runs in pairs and are not local.
 
