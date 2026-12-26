@@ -50,8 +50,18 @@ Roughly in order of promise. None of these is started unless it says so.
 7. **Slip 4.** Its degree is [predicted](research/slipped-digits/DISTINCT_STRETCHES.md) to be about 7.5 million, so a grammar is probably far larger than the 1.6 million states of slip 3. The complete list of its stretches of 110 runs exists, compared by fingerprints, and suggests about 8 million. A list that compares whole stretches would prove a recurrence.
 8. **A paper.** The best topic seems to be the rule itself and its first exact results: definition, S = 1 and 2, circles, and why the degree is so much larger than Conway's 71. The limit rule could be a second paper. Both need a mathematician's reading first.
 
-## Mistakes worth not repeating
+## Where the sandpile stands
 
+Paused on 26 December 2026 at a natural stop. Simulation is no longer the obstacle: [rings.cpp](research/sandpile-source/code/rings.cpp) reaches ring 2,000 in 3 minutes. What is left, from [issue 123](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/123):
+
+- **What sets the second beat, 0.7280?** It is strongest along [two funnels beside the axis](research/sandpile-source/RING_2000.md). The funnel's upper corner does not have this number.
+- **Is there a definition of the gateway that follows an exact floor rule?** The present one cannot.
+- **A second term for a(n)**: [what it needs](research/sandpile-source/MASS_LAW.md#what-it-says-about-the-distance).
+- **The solid patch behind the flat side**: prove that it is always there. Its least depth stays near 10 up to ring 2,000.
+- Not started: rigorous bounds for the constant C, and other rules in one dimension that might follow Pell's equation.
+- The [limit proof](research/sandpile-source/LIMIT_PROOF.md) needs a reader more than new results.
+
+## Mistakes worth not repeating
 - **A missing entry was read as "impossible".** That makes a proof look better than it is. It happened twice in the same place. Check that every entry that can exist does, and test the check by removing each one.
 - **A bound that depended on the computer.** Linear programs can have several best solutions. All were valid, but the margin changed. Compare what is unique, not what the solver happens to return.
 - **Rounding down.** Several printed bounds were a digit too small.

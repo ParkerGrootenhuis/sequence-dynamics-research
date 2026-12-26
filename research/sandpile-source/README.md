@@ -41,6 +41,8 @@ C = L/2π, where L is the limit of (number of grains)/(greatest distance reached
 
 The error settles near −0.16% rather than 0, as expected, since the pile is neither a disc nor uniform.
 
+**[Theorem, draft proof] The exact form.** t = (N/4π)(ln N + B) + o(N) for a constant B, measured as about 0.222. The [proof](MASS_LAW.md) uses the first five steps of the limit proof.
+
 **[Theorem and Finite] The flat sides are orderly.** Behind the middle of each flat side, the topple counts follow an exact formula that does not depend on n; see [the flat sides](#the-flat-sides).
 
 [data/b328506.txt](data/b328506.txt) lists a(1) to a(800). The first 52 agree with the OEIS entry.
