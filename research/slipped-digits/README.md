@@ -69,7 +69,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | The growth approaches the constant in a damped wave: below it near S = 30, above it near S = 56 | **Empirical** |
 | Every S ≥ 1 has a [loop](ONE_STEP.md#3-which-steady-state) | **Theorem** |
 | The number of [different neighbourhoods](NEIGHBOURHOODS.md) predicts the degree within a small factor | **Empirical** |
-| Slip 4 has degree about 7.5 million ([prediction](DISTINCT_STRETCHES.md)) | **Conjecture** |
+| For S = 4 the lengths from 132 on a circle follow a linear recurrence ([complete list](DISTINCT_STRETCHES.md#the-complete-list-for-slip-4), small chance of a mix-up) | **Empirical** |
+| Slip 4 has degree about 8 million ([predicted before as 7.5](DISTINCT_STRETCHES.md)) | **Conjecture** |
 | Why the degree grows so fast; S = 4 and beyond | **Open** |
 
 ## Simple facts
@@ -212,7 +213,7 @@ Open. Here is what the measurements say. The best guide found so far is [how man
 - Over fifteen rules with known degree (slip 3's estimated), the order by reach is close to the order by degree: rank correlation 0.90.
 - The *time* the effect needs to finish spreading says much less: 0.45 for the mean and 0.17 for the slowest tenth.
 - Within the slips, each further run of reach roughly doubles the degree. Across rules that fails: Consensus and blind sum both reach about 6 runs, with degrees 127 and 7,506.
-- **A prediction to test:** extending the trend gives slip 4 a degree of roughly 5 to 25 million. It rests on four points, one of them an estimate. Counting stretches gives a narrower one, [about 7.5 million](DISTINCT_STRETCHES.md).
+- **A prediction to test:** extending the trend gives slip 4 a degree of roughly 5 to 25 million. It rests on four points, one of them an estimate. Counting stretches gives a narrower one, [about 8 million](DISTINCT_STRETCHES.md).
 
 ### The number of states is not a measure of the rule
 
