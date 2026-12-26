@@ -1,55 +1,65 @@
-"""MELTING.md: how many neutral steps can follow each other? Second program, for small slips.  [Finite]
+"""MELTING.md: how many neutral steps can follow each other? Second program, with real rows as witnesses.  [Finite]
 
-A frozen row is built from right to left, one run at a time. A new run is allowed if the step rule, written out as
-counts and digits, gives this run back and nothing else. Places are numbered 0, 1, 2, ... from right to left.
-
-    python3 neutral_second.py 1 2 3 4 5 6 7
+It builds the rows from the last frozen run to the left (search after ChatGPT's review of pull request 129). Then it takes
+each longest chain, continues the row on both sides, runs the steps by literal counting, and counts the losses of S.
+    python3 neutral_second.py 2 3 4 5 6 7 8
 """
-import itertools
-import sys
-
-
-def stays(digit, length, next_digit, count_before, count_after):
-    """Does the step turn the run into itself? Around its digit the new row reads: count_before digit count_after next_digit."""
-    text = [count_before, digit, count_after, next_digit]
-    runs = [(d, len(list(group))) for d, group in itertools.groupby(text)]
-    # which run holds the digit itself?
-    seen = 0
-    for i, (d, n) in enumerate(runs):
-        if seen <= 1 < seen + n:
-            own = i
-        seen += n
-    if runs[own] != (digit, length):
-        return False
-    # the count after the digit must belong to this run or to the next one, or a new run would stand between them
-    return count_after in (digit, next_digit)
-
-
-def longest(slip, limit=100):
-    """States: (digit of the leftmost run, lengths of the leftmost slip + 1 runs)."""
-    states = {(d, ls) for d in (1, 2, 3) for ls in itertools.product((1, 2, 3), repeat=slip + 1)}
-    place = rounds = 0
-    while rounds < limit:
-        new = set()
-        for next_digit, lengths in states:
-            before, after = lengths[slip - 1], lengths[slip]
-            for digit in {1, 2, 3} - {next_digit}:
-                if place % slip == 0 and (digit != before or digit == 1):
-                    continue                       # digit = the length S runs to the right, and that is 2 or 3
-                if place >= 1 and (place - 1) % slip == 0 and digit + next_digit != 5:
-                    continue                       # to the left of such a run: the other one of 2 and 3
-                for length in (1, 2, 3):
-                    if stays(digit, length, next_digit, before, after):
-                        new.add((digit, (length,) + lengths[:-1]))
-        if not new:
-            return rounds + 1                      # the first neutral step has no condition
-        if place >= 1 and (place - 1) % slip == 0:
-            rounds += 1
-        states = new
-        place += 1
-    return None
-
-
+import random, sys
+from itertools import product, groupby
+D=(1,2,3)
+def step(r,S):   # literal: count, digit interleaved, grouped
+    t=[]
+    for i in range(len(r)-S): t+= [r[i+S][1], r[i][0]]
+    g=[(d,len(list(x))) for d,x in groupby(t)]
+    return g[(r[S][1]!=r[0][0]):-1]
+def frozen(r,i,S):
+    v,k=r[i]; a,b=r[i+S][1],r[i+S+1][1]
+    return k==1+(a==v)+(b==v) and b in (v,r[i+1][0])
+def actual(S):
+    st={}
+    for K in product(D,repeat=S+1):
+        if K[0]==1: continue
+        for v in D:
+            if K[S]==v: continue
+            u=6-v-K[S]          # digit at b+2, so that K[S] is inserted
+            # digits further right: anything with neighbours different
+            row=[(u,K[0])]
+            for x in K[1:]: row.append((next(d for d in D if d!=row[-1][0]),x))
+            s=(v,(1+(K[S-1]==v),)+K[:S]); st.setdefault(s,[(v,s[1][0])]+row)
+    t=0; last=st
+    while True:
+        for j in range(S):
+            new={}
+            for (v,L),row in st.items():
+                a,b=L[-2:]
+                for u in ([d for d in D if d!=v] if b==v else [b]):
+                    if j==S-2 and (u!=a or u==1): continue
+                    if j==S-1 and u+v!=5: continue
+                    k=1+(a==u)+(b==u); new.setdefault((u,(k,)+L[:-1]),[(u,k)]+row)
+            st=new
+        t+=1
+        if not st: return t,last
+        last=st
+def replay(S,row,n):
+    # extend to the left by frozen runs, extend right at random, run and measure the losses
+    rng=random.Random(1); right=len(row); r=list(row)
+    for _ in range(S*4+6):
+        v=r[0][0]; a,b=r[S-1][1],r[S][1]; u=rng.choice([d for d in D if d!=v]) if b==v else b
+        r=[(u,1+(a==u)+(b==u))]+r
+    for _ in range((n+3)*(S+3)): r.append((rng.choice([d for d in D if d!=r[-1][0]]),rng.choice(D)))
+    def end(r):
+        i=0
+        while frozen(r,i,S): i+=1
+        return i
+    e=end(r); c=0
+    while True:
+        r=step(r,S); f=end(r)
+        if e-f!=S: return c
+        c+=1; e=f
 if __name__ == "__main__":
-    for s in map(int, sys.argv[1:]):
-        print(f"S={s}: at most {longest(s)} neutral steps in a row", flush=True)
+    for S in map(int, sys.argv[1:]):
+        n, last = actual(S)
+        got = [replay(S, r, n) for r in last.values()]
+        if min(got) != n or max(got) != n:
+            sys.exit(f"S={S}: bound {n}, but the real rows give {got}")
+        print(f"S={S}: at most {n} neutral steps in a row, reached by {len(got)} real row(s)", flush=True)

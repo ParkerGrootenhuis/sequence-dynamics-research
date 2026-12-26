@@ -54,7 +54,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [For slips 1 and 2, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
 | [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
-| [Why frozen pieces melt: an argument for every slip](MELTING.md) | Unfinished. The left end is done by hand for every slip, the right end in part |
+| [Why frozen pieces melt: an argument for every slip](MELTING.md) | Unfinished. Draft proofs by hand for every slip, but for how long the right end can wait before it melts |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
