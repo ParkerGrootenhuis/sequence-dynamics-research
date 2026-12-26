@@ -41,6 +41,8 @@ C = L/2π, where L is the limit of (number of grains)/(greatest distance reached
 
 The error settles near −0.16% rather than 0, as expected, since the pile is neither a disc nor uniform.
 
+**[Theorem, draft proof] The exact form.** t = (N/4π)(ln N + B) + o(N) for a constant B, measured as about 0.222. The [proof](MASS_LAW.md) uses the first five steps of the limit proof.
+
 **[Theorem and Finite] The flat sides are orderly.** Behind the middle of each flat side, the topple counts follow an exact formula that does not depend on n; see [the flat sides](#the-flat-sides).
 
 [data/b328506.txt](data/b328506.txt) lists a(1) to a(800). The first 52 agree with the OEIS entry.
@@ -154,6 +156,8 @@ The identity splits each ring's time exactly among the regions of the pile, and 
 
 On the axis there is a **gateway**, where two curved wings pinch together and waves pass into the solid patch behind the flat side. It sits at the outer end of a line of 2s. Over rings 120 to 700 it moved 0.7224 squares per ring, in steps of one square with regular pauses. Rings during which it pauses take 1.5% longer than the smooth curve, and the others 0.6% less. A forecast from its earlier moves alone, fitted on rings 120–399, has a correlation of 0.33 with rings 400–694.
 
+A later run to ring 2,000 tested predictions made beforehand: the gateway stayed within 0.76 of a square of a straight line, both beats came back, and the second one is strongest along the edges of two funnels beside the axis. See [ring 2,000](RING_2000.md).
+
 [Heuristic] The picture this suggests: a landmark of the pattern wants to sit at a fixed fraction α of the radius, but has to sit on a whole square, so it moves with a pattern of pauses that repeats with frequency α. Each landmark leaves its own small beat in the times. ([data/rhythm.txt](data/rhythm.txt))
 
 ## One picture, a clock, and rounding
@@ -194,7 +198,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 
 - What is the exact value of C, and how fast does a(n)/(n² ln n) approach it? The proof gives no rate.
 - After the source stops, how long does the whole pile take to settle? The proof does not need to know.
-- Which landmark makes the beat at 0.7279, and what makes the unexplained half of the irregularity?
+- The beat at 0.7279 is strongest along [two funnels beside the axis](RING_2000.md). What sets this number, and what makes the unexplained half of the irregularity?
 - Is the solid patch behind each flat side always there from some n on? With the theorem above, that would prove the edge formula.
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
 - What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?
@@ -214,6 +218,7 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `python3 research/sandpile-source/code/check_identity.py` | Checks the identity exactly, in rational arithmetic, along with the height limit and the three lemmas, over 1,500 steps | 1 s |
 | `g++ -O3 -march=native -std=c++17 -o sandpile code/sandpile.cpp && ./sandpile 800` | The terms, and grain counts every 50 rings | 4 min |
 | `g++ -O3 -march=native -std=c++17 -o edge code/edge.cpp && ./edge 800` | The edge formula for every ring, the depths and the outline | 5 min |
+| `g++ -O3 -march=native -std=c++20 -pthread -o rings code/rings.cpp && ./rings 2000 8 big` | [Ring 2,000](RING_2000.md): times, grains, gateway, depths and regions for every ring | 3 min |
 | `python3 research/sandpile-source/code/check_structure.py` | Tests the count rule, the two parts of the disturbance theorem and the stopped-source theorem | 2 s |
 | `g++ -O3 -march=native -std=c++17 -o lemmas code/limit_lemmas.cpp && ./lemmas 300 50 100 200 300` | Tries to break each lemma of the [limit proof](LIMIT_PROOF.md) on real piles | 5 min |
 | [code/local_settling.cpp](code/local_settling.cpp), [code/check_walk_estimates.py](code/check_walk_estimates.py) | The settling-time bound and the random-walk estimates used in the limit proof | seconds |
@@ -224,6 +229,6 @@ Much is known about the related pile that starts with a fixed number of grains a
 | `g++ -O3 -march=native -std=c++17 -o reach code/classic_reach.cpp && ./reach 21` | How far classic piles reach, up to 2,097,152 grains | 10 min |
 | [code/scramble.cpp](code/scramble.cpp), [code/regions.cpp](code/regions.cpp) and [code/gateway.cpp](code/gateway.cpp) with [code/rhythm.py](code/rhythm.py), [code/classic.cpp](code/classic.cpp) and [code/scaling.cpp](code/scaling.cpp) with [code/scales.py](code/scales.py) | The experiments of the last two sections; usage in each file | minutes each |
 
-In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100), `sandpile-one-dimension`, `sandpile-line-exact` and `sandpile-three-dimensions` (distances up to 20), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
+In CI these are `sandpile-identity`, `sandpile-terms` (the first 200 terms), `sandpile-edge` and `sandpile-rings` (rings up to 200), `sandpile-structure` and `sandpile-limit-lemmas` (rings 50 and 100), `sandpile-local-settling`, `sandpile-walk-estimates`, `sandpile-remaining-topples` (rings up to 100), `sandpile-one-dimension`, `sandpile-line-exact` and `sandpile-three-dimensions` (distances up to 20), on every push. The proofs above are written by hand; the program checks their statements in small cases and is not part of the proofs.
 
 [Back to the research index](../README.md)
