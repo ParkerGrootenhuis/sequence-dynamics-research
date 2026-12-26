@@ -56,7 +56,7 @@ int main(int argc, char** a) { ifstream f(a[1]); bool rt = string(a[2]) == "righ
         printf("round %d: %zu leaves, %zu can be, deepest %d, lowest h %d after %d steps%s | %.0f s\n", round, Q, A, D, low, t, done ? ", settled" : "", sec()); fflush(stdout);
         if (done) { FILE* o = fopen(a[5], "w"); fprintf(o, "%d %s %d %d\n", S, rt ? "right" : "left", p, q); for (size_t n = 0; n < N; n++) if (!kid[n]) { for (int x : core[lw[n]]) fputc('0' + x, o); fputc(' ', o); string s; U z = code[n]; for (int i = 0; i < dep[n]; i++) s += char('0' + z % 6), z /= 6; reverse(s.begin(), s.end()); fprintf(o, "%s %d\n", s.c_str(), d[n] < 0 ? 1 : B[n]); } fclose(o);
             if (rt) printf("S=%d: in T steps the right end loses at least (%d T - %d)/%d runs\n", S, p, -low, q); else printf("S=%d: in T steps the left end gains at most %d T + %d runs\n", S, S, -low); return 0; }
-        printf("   slowest: %.3f runs per step over %d steps\n", (p + double(low) / t) / q, t); if (rt && low > -p * t * 0.6 && T < 160) { T *= 2; printf("   longer count: %d steps\n", T); round--; continue; } if (Q > 1.1e8 || sec() > 560) { puts("stopped"); return 2; }
+        printf("   slowest: %.3f runs per step over %d steps\n", (p + double(low) / t) / q, t); if (rt && low > -p * t * 0.6 && T < 160) { T *= 2; printf("   longer count: %d steps\n", T); round--; continue; } if (Q > 1.1e8 || sec() > 3600) { puts("stopped"); return 2; }
         for (int t = 0; t < T; t++) { fill(X.begin(), X.end(), INF);
             #pragma omp parallel for schedule(static)
             for (size_t i = 0; i < A; i++) { w32 n = live[i]; int v = F[n] + cost(n); for (u64 e = st[i]; e < st[i + 1]; e++) amin(X[to[e]], v); }
