@@ -1,13 +1,18 @@
 rings 2000 ; the first 800 terms agree with b328506.txt: True
-1. distance from the frozen line, rings 801-2000: -0.56..0.75 ; by blocks of 200: -0.56/+0.04/0.64 -0.56/+0.05/0.65 -0.53/+0.10/0.64 -0.42/+0.14/0.75 -0.46/+0.14/0.74 -0.47/+0.19/0.74 ; no gateway: 0
+1. distance from the frozen line, rings 801-2000: -0.56..0.75 ; by blocks of 200: -0.56/+0.04/0.64 -0.56/+0.05/0.65 -0.53/+0.10/0.64 -0.42/+0.14/0.75 -0.46/+0.14/0.74 -0.47/+0.19/0.74 ; no gateway: 0 ; farthest 0.75426 at ring 1594
 2. slope on new rings 0.72186 , on 120-2000 0.72183 offset -2.22 ; mean position: slope 0.72208
-3. narrowest strip from 120: 1.366 at 0.72178
-3. narrowest strip from 800: 1.268 at 0.72183
+3. narrowest strip, rings 120-700: 105/79 = 1.3291, slope 57/79 = 0.72152
+3. narrowest strip, rings 120-2000: 859/629 = 1.3657, slope 454/629 = 0.72178
+3. narrowest strip, rings 801-2000: 90/71 = 1.2676, slope 205/284 = 0.72183
 4. moves: {0: 333, 1: 867}
    between stays: {2: 143, 3: 180, 4: 9}
 5. irregularity: 3.29% before, 3.11% new
    strongest beats, new rings: 0.7219 0.7280 0.6121 0.5370 0.6064 0.7407 0.5164 0.6549 ; first two explain 33%, eight 52%
-   six old beats 0.7217 0.7279 0.6122 0.5161 0.5372 0.7408 : correlation with all new gaps 0.49 ; by blocks: 0.58 0.67 0.57 0.42 0.34 0.30
+   six old beats 0.7217 0.7279 0.6122 0.5161 0.5372 0.7408 : correlation with the relative fluctuations of all new gaps 0.49 ; by blocks: 0.58 0.67 0.57 0.42 0.34 0.30
+   the same with a smooth curve fitted on the old rings only: 0.49; with the raw gaps: 0.05
 6. mass law B: 400:0.22062 800:0.22114 1000:0.22102 1200:0.22120 1400:0.22142 1600:0.22148 1800:0.22158 2000:0.22164 ; N/n^2 at 2000: 7.6931 , over 2 pi: 1.2244
 7. edge formula false from 124: 0 ; least depth: 201-400: 10 (median 18, most 98) 401-800: 10 (median 20, most 135) 801-1600: 10 (median 24, most 210) 1001-2000: 10 (median 24, most 302)
 identity: largest relative error from ring 100 2.0e-06
+least depth in blocks of 200 rings from 201: 10 10 12 10 10 10 12 11 12
+after the predictions (ChatGPT): moves in 18 rings, both ends in 801-2000: 12: 51 13: 1086 14: 45 ; others: 0
+   exceptions 18 rings apart: 44 , with opposite signs: 44

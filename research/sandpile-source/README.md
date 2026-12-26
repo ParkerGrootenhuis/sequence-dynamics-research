@@ -154,7 +154,7 @@ The identity splits each ring's time exactly among the regions of the pile, and 
 
 On the axis there is a **gateway**, where two curved wings pinch together and waves pass into the solid patch behind the flat side. It sits at the outer end of a line of 2s. Over rings 120 to 700 it moved 0.7224 squares per ring, in steps of one square with regular pauses. Rings during which it pauses take 1.5% longer than the smooth curve, and the others 0.6% less. A forecast from its earlier moves alone, fitted on rings 120–399, has a correlation of 0.33 with rings 400–694.
 
-A later run to ring 2,000 tested predictions made beforehand: the gateway stayed within 0.75 of a square of a straight line, both beats came back, and the second one comes from two funnels beside the axis. See [ring 2,000](RING_2000.md).
+A later run to ring 2,000 tested predictions made beforehand: the gateway stayed within 0.76 of a square of a straight line, both beats came back, and the second one is strongest along the edges of two funnels beside the axis. See [ring 2,000](RING_2000.md).
 
 [Heuristic] The picture this suggests: a landmark of the pattern wants to sit at a fixed fraction α of the radius, but has to sit on a whole square, so it moves with a pattern of pauses that repeats with frequency α. Each landmark leaves its own small beat in the times. ([data/rhythm.txt](data/rhythm.txt))
 
@@ -196,7 +196,7 @@ Steps 3 and 4 rest on the equation for the classic limit: [Pegden and Smart](htt
 
 - What is the exact value of C, and how fast does a(n)/(n² ln n) approach it? The proof gives no rate.
 - After the source stops, how long does the whole pile take to settle? The proof does not need to know.
-- The beat at 0.7279 is made in [two funnels beside the axis](RING_2000.md). Why does it have this number, and what makes the unexplained half of the irregularity?
+- The beat at 0.7279 is strongest along [two funnels beside the axis](RING_2000.md). What sets this number, and what makes the unexplained half of the irregularity?
 - Is the solid patch behind each flat side always there from some n on? With the theorem above, that would prove the edge formula.
 - Is there a pattern in the arrival of the waves? That would give the terms a(n) without simulating the whole pile. No shortcut is known here.
 - What is the limiting outline (the same question as for the classic pile), and why is the gateway near 0.72?

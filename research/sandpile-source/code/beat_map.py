@@ -1,6 +1,6 @@
-"""Where in the pile the two beats are made.  [Empirical]
+"""How much each part of the pile contributes to the two beats (signed shares; this does not show a cause).  [Empirical]
 
-./rings 2000 8 big;  ./rings 1200 8 fine/x fine;  python3 beat_map.py big fine/x PICTURE.png > ../data/beat_map.txt      (needs numpy, matplotlib)"""
+./rings 2000 8 big;  mkdir -p fine;  ./rings 1200 8 fine/x fine;  python3 beat_map.py big fine/x PICTURE.png > ../data/beat_map.txt      (needs numpy, matplotlib)"""
 import sys, numpy as np
 from math import pi
 big,fine,pic=sys.argv[1:]; A=np.genfromtxt(big+'.rings.tsv',skip_header=1)
@@ -19,6 +19,6 @@ def both(q): return np.concatenate([q[:0:-1],q])
 fig,ax=plt.subplots(2,1,figsize=(11,7.9),layout='constrained'); ext=(-wd/r,wd/r,lo/r,hi/r)
 ax[0].imshow(both(a[0:wd+1,lo:hi]).T[::-1],cmap=C,vmin=0,vmax=7,interpolation='nearest',extent=ext); ax[0].set_title('The pile at ring 1,200, just below the flat side',loc='left')
 for x,y,s,tx,ty in ((0,.7205,'gateway',.0,.744),(.13,.690,'funnel',.13,.655),(-.13,.690,'funnel',-.13,.655)): ax[0].annotate(s,(x,y),(tx,ty),ha='center',fontsize=13,color='#111',bbox=dict(fc='white',ec='#111',boxstyle='round,pad=.3'),arrowprops=dict(arrowstyle='->',color='white',lw=2))
-B=o[.7280].reshape(110,110)[:,:27].copy()/2; B[:,0]*=2; im=ax[1].imshow(both(B.T).T[62:75][::-1]*100,cmap='RdBu_r',vmin=-17,vmax=17,interpolation='nearest',extent=(-.265,.265,.615,.745)); ax[1].set_xlim(ext[0],ext[1]); ax[1].set_ylim(ext[2],ext[3]); ax[1].set_title('Where the 0.7280 beat is made, rings 150 to 1,200',loc='left'); fig.colorbar(im,ax=ax[1],orientation='horizontal',shrink=.6,label='share of the beat in % (blue: works against it)')
+B=o[.7280].reshape(110,110)[:,:27].copy()/2; B[:,0]*=2; im=ax[1].imshow(both(B.T).T[62:75][::-1]*100,cmap='RdBu_r',vmin=-17,vmax=17,interpolation='nearest',extent=(-.265,.265,.615,.745)); ax[1].set_xlim(ext[0],ext[1]); ax[1].set_ylim(ext[2],ext[3]); ax[1].set_title('Share of each place in the 0.7280 beat, rings 150 to 1,200',loc='left'); fig.colorbar(im,ax=ax[1],orientation='horizontal',shrink=.6,label='share of the beat in % (blue: works against it)')
 for x in ax: x.set_xlabel('distance from the axis / n'); x.set_ylabel('distance outwards / n')
 plt.savefig(pic,dpi=90)
