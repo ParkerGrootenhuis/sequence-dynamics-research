@@ -1,6 +1,6 @@
 # For slips 1 to 32, every circle follows a recurrence
 
-**Status: draft proof, computer-assisted.** Written by Claude, asked by Parker, 26 December 2026. ChatGPT read it and found no gap; it did not repeat the long searches, from S = 18 on. No person has read it yet. It puts together [FROZEN_PIECES.md](FROZEN_PIECES.md), [MELTING.md](MELTING.md) and [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md), parts of which are ChatGPT's, and closes the last gap for these slips.
+**Status: draft proof, computer-assisted.** Written by Claude, asked by Parker, 26 December 2026. ChatGPT read it and found no gap. Another Claude session then read everything as a third reader. It found that "frozen piece" was used in two meanings, and the [proof of the theorem](#proof-of-the-theorem) has been written out again since; nobody else has read that new text yet. For S = 18 and S = 20 to 32 the search was done [with one program only](#the-checks). No person has read it yet. It puts together [FROZEN_PIECES.md](FROZEN_PIECES.md), [MELTING.md](MELTING.md) and [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md), parts of which are ChatGPT's, and closes the last gap for these slips.
 
 > **Theorem.** Let S be one of the slips 1 to 32. Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Its lengths satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some generation on. One recurrence serves all circles of the same slip, and there are only finitely many growth rates.
 
@@ -53,15 +53,37 @@ So for these slips there is no endless wait, and for each of them a number W suc
 
 ## Proof of the theorem
 
-It follows [FROZEN_PIECES.md](FROZEN_PIECES.md#slips-2-to-5), slips 2 to 5, with these changes.
+It follows the plan of [FROZEN_PIECES.md](FROZEN_PIECES.md#slips-2-to-5), slips 2 to 5.
 
-- **Facts 1 and 2** hold for every slip by [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md), with five steps as there. By taking limits, they give bounds for finite stretches.
-- **The ends.** The certificates are replaced by MELTING.md. In T steps the left end gains at most ST + 1 runs. The right end waits for at most W steps and gains at most 1 run in that time, which the first loss makes up for. After the first loss it loses at least S runs in each step, and at least S + 1 in one of every n + 1 steps, where n is the bound for neutral steps. So T − W − 1 steps after it lose at least S(T − W − 1) + ⌊(T − W − 1)/(n + 1)⌋ runs. For T = W + 1 + (n + 1)(S(W + 1) + 2) this is ST + 2, one more than the left end can gain.
-- **Step 3** then works with this T. All pieces it speaks of have to be long enough for the statements in MELTING.md to apply all the way through T steps. If H runs are enough for that and for the parent in step 2, take H + ST + 2 as the bound for the piece at the end: going back, an ancestor is shorter by at most ST + 1 runs from the left end and 1 from the right. ∎
+**Words.** *Frozen* always has the meaning of [MELTING.md](MELTING.md#words) here: a run is frozen if this one step leaves it as it is and inserts nothing behind it. A *stretch* is a row of neighbouring frozen runs that cannot be made longer, and its size is the number of its runs. FROZEN_PIECES.md uses a [stricter meaning](MELTING.md#two-meanings-of-frozen-piece). So steps 1 to 5 are written out again here, and no bound is taken from there. An earlier version of this page mixed the two; the third reader found this. The circle is not frozen, so all its stretches are finite.
+
+**Facts 1 and 2 for finite stretches.** By [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md) they hold for endless rows. So for each S there is a number A with these two properties:
+
+- *Fact 1.* If a row of neighbouring runs makes no new run in five steps, then all of them but at most A at each end are frozen at the start.
+- *Fact 2.* Take a stretch after a step, and leave out A runs at each end. Every other run in it comes from a run that was frozen before the step.
+
+Suppose there is no such A for one of them. Then there are examples in which the run that breaks the fact is as far from both ends as we like. Put these runs at the same place and take a limit. That is an endless row with a run that is not frozen at that place. But it makes no new run in five steps, or all its runs are frozen after the step (no run disappears, so the known part grows without end on both sides there too). An endless row in which every run is frozen is a frozen row. So this contradicts the fact for endless rows.
+
+**The parent.** Let J be a stretch after a step, of at least 2A + S + 2 runs. *Then there is a stretch P = a to b before the step, such that the runs a to b − S − 1 are still there and J is the stretch around them.*
+
+- Leave out A runs at each end of J. The others, at least S + 2, come from frozen runs, by fact 2. A frozen run becomes just itself. So these runs were there before the step, next to each other and frozen. Let P = a to b be the stretch around them.
+- In the step the runs a to b stay, and a to b − S − 1 are still frozen after it. Of the S + 2 runs or more that we started with, the first one is at most at b − S − 1. So it lies in J and among the runs a to b − S − 1.
+- Two rows of neighbouring frozen runs that share a run are together one such row. J cannot be made longer, so it contains all the runs a to b − S − 1. ∎
+
+So the ends of J come from the ends of P exactly as MELTING.md follows them.
+
+**The ends.** Let n be the bound for neutral steps in a row. In T steps the left end gains at most ST + 1 runs. The right end waits for at most W steps and gains at most 1 run in that time, which the first loss makes up for. After the first loss it loses at least S runs in each step, and at least S + 1 in one of every n + 1 steps. So T − W − 1 steps after it lose at least S(T − W − 1) + ⌊(T − W − 1)/(n + 1)⌋ runs. For T = W + 1 + (n + 1)(S(W + 1) + 2) this is ST + 2, one more than the left end can gain.
+
+**Long stretches get shorter.** Let m(t) be the size of the longest stretch at time t, and T as above. Let H be a size that is enough for the parent and for all statements of MELTING.md that are used. *If m(t + T) ≥ H + ST + 2, then m(t) > m(t + T).* Go back from a longest stretch at time t + T from parent to parent. Going back, a stretch is shorter by at most ST + 1 runs from the left end and 1 from the right. So all its ancestors have at least H runs, and all T parents exist. Over the T steps more is lost than gained, so the ancestor at time t was longer.
+
+**The end.** Follow m(t), m(t + T), m(t + 2T), … . While a value is at least H + ST + 2, the one before it was larger, so there are finitely many such values, and after a smaller one there is none. So from some time on all stretches are smaller than a fixed number. By fact 1 there is then an M such that every M neighbouring runs make a new run within five steps. From here on frozen runs play no part any more, and steps 5 and 6 and the corollary of [FROZEN_PIECES.md](FROZEN_PIECES.md#slips-2-to-5) apply word for word. ∎
+
+**[Empirical]** The parent was tried on random circles with a frozen part put in, for S = 1 to 5, with every step written out as text. All of the nearly 600,000 stretches of at least 4S + 8 runs had one. The longest without one had 5, 7, 9, 10 and 11 runs. (A quick test; its program is not kept here.)
 
 ## The checks
 
 - [endless.cpp](code/melting/endless.cpp) makes the table. [endless_second.py](code/melting/endless_second.py) does the same search for small slips in a simpler way: it writes both texts out again for every case. For S = 3 to 12 it also finds that every case ends, at the same i. It drops some cases later, so it counts a few more. At a crossing it also tests each text alone.
+- **One program only from S = 18 on, but for S = 19.** The third reader wrote a third program (not kept here). For S = 7 to 17 and S = 19 it found the same numbers of cases as endless.cpp. S = 18 and S = 20 to 32 rest on endless.cpp alone. The third reader read it and found no error.
 - The method agrees with the exact search over all waits for S = 3 to 6, where both say that a wait ends. For S = 1 and 2 this method does not decide, and the exact search does.
 
 CI runs both for small slips, as `slipped-digits-no-endless-wait` and `slipped-digits-no-endless-wait-second`. The slow check `slipped-digits-no-endless-wait-24` does S = 7 to 24. S = 25 to 32 took one night, about 9 hours with 28 threads on a 16-core PC, more than half of it for S = 32. The program has been run once for them; to repeat it there is the manual check `slipped-digits-no-endless-wait-32`. The output is in [data/no_endless_wait.txt](data/no_endless_wait.txt).

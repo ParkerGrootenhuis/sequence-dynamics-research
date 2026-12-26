@@ -1,6 +1,6 @@
 # For every slip, a circle is frozen or grows for ever
 
-**Status: draft proof, computer-assisted.** Asked by Parker, 26 December 2026. The proof of fact 1 is ChatGPT's. Claude checked it by hand against the rule and wrote a second program for its graph. Fact 2 and an [earlier proof](#an-earlier-proof-with-nine-steps) of fact 1 with nine steps are Claude's. ChatGPT read both and found no gap. No person has read it yet. How it came about is under [History](#history).
+**Status: draft proof, computer-assisted.** Asked by Parker, 26 December 2026. The proof of fact 1 is ChatGPT's. Claude checked it by hand against the rule and wrote a second program for its graph. Fact 2 and an [earlier proof](#an-earlier-proof-with-nine-steps) of fact 1 with nine steps are Claude's. ChatGPT read both and found no gap. Another Claude session then read everything as a third reader. It found no gap either, and got the same graph with a program of its own. No person has read it yet. How it came about is under [History](#history).
 
 > **Theorem.** Take any slip S ≥ 1 and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 

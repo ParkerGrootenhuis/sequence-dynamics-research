@@ -1,6 +1,6 @@
 # Why frozen pieces melt: an argument for every slip
 
-**Status: draft proof in parts, unfinished.** Written by Claude, asked by Parker, 26 December 2026. ChatGPT reviewed the first version, corrected it, and added the proof that chains of neutral steps end. Claude checked that proof. Nobody else has reviewed it yet.
+**Status: draft proof in parts, unfinished.** Written by Claude, asked by Parker, 26 December 2026. ChatGPT reviewed the first version, corrected it, and added the proof that chains of neutral steps end. Claude checked that proof. Another Claude session then read everything as a third reader. It found the arguments here sound, and one wrong sentence about [what a frozen piece is](#two-meanings-of-frozen-piece), now corrected. No person has read it yet.
 
 [FROZEN_PIECES.md](FROZEN_PIECES.md) shows for slips 1 to 5 that long frozen pieces melt: the right end loses more runs than the left end gains. Each slip needed its own certificate, with 62 million lines for the right end at slip 5. Here is an argument by hand that covers all slips S ≥ 1 at once, as far as it goes.
 
@@ -24,7 +24,23 @@ Run i is *frozen* if it becomes itself and nothing is inserted behind it. That m
 - (F1) k_i = 1 + [k_{i+S} = v_i] + [k_{i+S+1} = v_i], and
 - (F2) k_{i+S+1} is v_i or v_{i+1}.
 
-A *frozen stretch* is a row of neighbouring frozen runs. A frozen stretch from run a to run b keeps its runs in the next step. The runs a to b − S − 1 are still frozen then, as they see nothing that has changed. A frozen piece in the sense of FROZEN_PIECES.md is a frozen stretch with S + 1 more runs at its right end. So its right end moves as b does.
+A *frozen stretch* is a row of neighbouring frozen runs. A frozen stretch from run a to run b keeps its runs in the next step. The runs a to b − S − 1 are still frozen then, as they see nothing that has changed.
+
+On this page and in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md) a *frozen piece* is a frozen stretch a to b that cannot be made longer, together with the runs b + 1 to b + S + 1 that it sees. So its ends move as a and b do. Lengths of pieces are counted in frozen runs, b − a + 1.
+
+### Two meanings of "frozen piece"
+
+[FROZEN_PIECES.md](FROZEN_PIECES.md) means something stricter: every window of S + 2 runs must occur in an *endless* frozen row. Here a run only has to stay as it is in *this one step*. An earlier version of this page said that the two are the same. That was wrong, as the third reader found. For S = 1 the first run of `11 22 12` (digit, then length) stays as it is, but no endless frozen row contains these three runs.
+
+| S | Windows whose first run is frozen in one step | Of these, in endless frozen rows | The others: only among the last … frozen runs of a stretch |
+|---|---|---|---|
+| 1 | 72 | 15 | 5 |
+| 2 | 432 | 37 | 8 |
+| 3 | 2,592 | 97 | 10 |
+| 4 | 15,552 | 244 | 12 |
+| 5 | 93,312 | 631 | 14 |
+
+(Found by the third reader, and again by Claude with another program.) So the left ends agree, but the right ends can differ by several runs. Bounds from the two pages must not be mixed. The certificates for S = 1 to 5 use the strict meaning throughout, so they are not affected.
 
 ## The left end
 
@@ -138,7 +154,7 @@ As long as q ≥ b + S + 2, a step loses nothing. Call a row of such steps a *wa
 |---|---|---|---|---|---|---|
 | Steps | 6 | 5 | 5 | 7 | 8 | 8 |
 
-So for S = 1 to 6 the right end always begins to lose runs within 9 steps, and frozen stretches melt, without the large certificates. For S = 6 this is new: FROZEN_PIECES.md stops at slip 5. In 457 steps the left end gains at most 6 · 457 + 1 = 2743 runs. The right end can wait 8 steps, with a gain of at most 1 that the first loss makes up for, and then loses at least 6 · 448 + 448/8 = 2744. The theorem on circles is not claimed for slip 6 yet, as the rest of its proof has to be gone through again.
+So for S = 1 to 6 the right end always begins to lose runs within 9 steps, and frozen stretches melt, without the large certificates. For S = 6 this is new: FROZEN_PIECES.md stops at slip 5. In 457 steps the left end gains at most 6 · 457 + 1 = 2743 runs. The right end can wait 8 steps, with a gain of at most 1 that the first loss makes up for, and then loses at least 6 · 448 + 448/8 = 2744. The rest of the proof for slip 6 is in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md#proof-of-the-theorem).
 
 > **Partial result, for every S ≥ 3.** If nothing is inserted behind the places 1 to S + 1, there are at most S + 4 steps in a row that insert a run behind place 0 and leave the lengths at the places 0 to S as they are.
 
