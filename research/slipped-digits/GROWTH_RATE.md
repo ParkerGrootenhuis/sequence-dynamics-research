@@ -1,8 +1,8 @@
-# For slip 1, all growing circles grow at the same rate
+# For slips 1 and 2, all growing circles grow at the same rate
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). Another Claude session then tried to break the proof without that section, found no gap, and also repeated all finite checks except the two spare runs with its own program. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). Another Claude session then tried to break the proof without that section, found no gap, and also repeated all finite checks except the two spare runs with its own program. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT. All this is about slip 1, which comes first here. [Slip 2](#slip-2) was added later by Claude and has not been reviewed yet.
 
-> **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ ≈ 1.2124522620 is the same for all these circles. So is the share of every stretch of runs, of any length, in the limit.
+> **Theorem (slip 1).** *([Slip 2](#slip-2) is the same with its own λ.)* Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ ≈ 1.2124522620 is the same for all these circles. So is the share of every stretch of runs, of any length, in the limit.
 
 λ is the growth factor of the start 132, of [degree 1,757](README.md#the-proofs-for-s--1-2-and-3). By FROZEN_PIECES.md the other circles are those that a step does not change. So the start decides only whether a circle grows at all, and the constant c.
 
@@ -107,8 +107,49 @@ As j is fixed, R_t·λ^(−t) goes to 0, and the share of w converges to λ^(−
 
 The limit is 0 for a stretch that never comes from the main list. Such stretches may stay for ever. So this does not say that all growing circles have the same stretches in the end, only the same shares.
 
-## The checks
+## Slip 2
 
+> **Theorem (slip 2).** The theorem holds for S = 2 as well, with λ ≈ 1.26476704.
+
+This is the growth factor of the start 132 for S = 2, of [degree 13,697](README.md#the-proofs-for-s--1-2-and-3). That a circle which a step changes grows at least exponentially is again a [draft proof](FROZEN_PIECES.md#slips-2-to-5). The proof is the one above, with other numbers and one new point.
+
+**What changes with S.** The block of run j depends on the runs j to j + S + 1. So an odd stretch has its parent among S + 2 places, here j to j + 3, and we take the first odd one again. It has at most 2(S + 2) = 8 children. A state needs at least S + 1 = 3 known runs on each side.
+
+**Step 1.** **[Finite]** Of the stretches of 20 runs, 1,084,316 are left. With the odd stretch of 14 runs at place 3 there are 517,857 states. V₂₀₀ ≤ 3,475, and there is b with whole values up to 19, Φb ≤ b and V₂₂₀ ≤ V₂₀₀ + 20b. So D₁₄(t) ≤ C(1 + t).
+
+**Step 2.** **[Finite]** With 4 known runs on the left and 3 on the right:
+
+| m → n | Normal stretches of n runs | States | τ |
+|---|---|---|---|
+| 14 → 16 | 238,560 | 631,772 | 47 |
+| 16 → 18 | 301,058 | 233,413 | 22 |
+| 18 → 22 | 435,409 | 503,900 | 12 |
+| 22 → 27 | 608,813 | 356,819 | 8 |
+| 27 → 35 | 889,318 | 534,199 | 6 |
+| 35 → 45 | 1,242,832 | 434,947 | 4 |
+| 45 → 55 | 1,598,382 | 255,063 | 3 |
+| 55 → 70 | 2,133,271 | 420,264 | 3 |
+| 70 → 90 | 2,848,039 | 512,773 | 3 |
+
+So D₉₀(t) ≤ C(1 + t), for some C that depends on the circle.
+
+**The new point: the main list is not one piece.** It has 2,848,039 stretches. **[Finite]** Of these, 2,847,954 form the *core* K: each is reached from every other one, and the lengths of the closed ways have no common divisor. The other 85 come from the core and never lead back to it, and each has at most one descendant among the 85 after any number of steps. 28 of them form a loop, in which each gives exactly the next. For slip 1 there is nothing outside the core.
+
+Let x_t count the stretches in K, y_t the 85 others, and let M be the matrix of K alone, with the largest eigenvalue λ.
+
+*Step 3: a stretch of the core occurs.* Suppose that none ever does. New stretches outside K then come from the 85, at most one descendant for each, or from odd ones, at most 2·D₉₀(t) in a step. So |y_t| ≤ |y₀| + the sum over s < t of 2C(1 + s), which grows at most like t². The number of runs is |y_t| + D₉₀(t), and that contradicts its exponential growth.
+
+*Step 4.* Nothing outside K gives a stretch of K, except the odd ones. So x_t₊₁ = M·x_t + e_t with |e_t| ≤ 2C(1 + t), and as before λ^(−t)·x_t converges to a positive multiple of the right eigenvector of M. For the others y_t₊₁ = P·y_t + B·x_t + e′_t. Here B says what the core gives them, and |e′_t| ≤ 2C(1 + t). The powers of P are bounded and λ > 1, so λ^(−t)·y_t converges too, to the same multiple of a fixed vector, the sum over j ≥ 0 of λ^(−j−1)·P^j·B applied to the eigenvector of M. As D₉₀(t)·λ^(−t) goes to 0, the number of runs is c·λ^t·(1 + o(1)) with c > 0, and all shares have the same limits in all these circles. ∎
+
+*Every length.* **[Finite]** For S = 2 the blocks of the first 87 runs of a stretch in E give at least 94 known runs from the last run of the first block on. So the lemma holds with 90 + 4j in place of 90 + 2j, by the same proof, and the rest does not change. Here v is the limit of the shares on all of E.
+
+**The checks.** [odd_slips.cpp](code/growth/odd_slips.cpp) is odd.cpp for any slip. [odd_slips_second.cpp](code/growth/odd_slips_second.cpp) is ChatGPT's odd_third.cpp, which Claude changed so that it works for any slip. So the two share no code, but the changes in both are Claude's. The second compares stretches in full, and proves 1.26476704446 < λ < 1.26476704538 with whole numbers. All counts of stretches and states and all τ agree. For S = 1 both give the numbers above again.
+
+**[Empirical]** 200 random growing circles for S = 2, followed to a million runs: 108 had no odd stretch of 90 runs, and the others had at most 867.
+
+[slip_2.sh](code/growth/slip_2.sh) runs all finite checks with one of the programs, four at a time, in 3 to 5 minutes and up to 9 GB. The slow checks are `slipped-digits-one-rate-2-first`, `-2-second` and `-2-test`, and the outputs are in [data/growth/results_slip_2.txt](data/growth/results_slip_2.txt).
+
+## The checks for slip 1
 - [odd.cpp](code/growth/odd.cpp) does all finite checks. It compares stretches by fingerprints of 61 bits.
 - [odd_second.cpp](code/growth/odd_second.cpp) does them again, except for the common divisor, the two spare runs and the value of λ. It compares stretches in full, and makes a step by writing out lengths and digits as text.
 - [odd_third.cpp](code/growth/odd_third.cpp) is ChatGPT's and does all of them. It compares stretches in full and finds what can last in another way, by removing what nothing can produce any more. It proves 1.21245226195833 ≤ λ ≤ 1.21245226195983 with whole numbers.
@@ -122,6 +163,7 @@ The limit is 0 for a stretch that never comes from the main list. Such stretches
 
 ## Open
 
-- The same for slips 2 to 5. The main lists are much larger there: 2,848,039 stretches of 90 runs for S = 2.
+- The same for slips 3 to 5. The same method may work, but the main lists are much larger: about 134 million stretches of 90 runs for S = 3. Shorter windows, or a proof for all slips at once, would be needed.
+- What is the loop of 28 stretches for S = 2, and do larger slips have such loops?
 - Circles with digits of 4 or more.
 - What decides the constant c?
