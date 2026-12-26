@@ -4,7 +4,7 @@
 
 > **Theorem.** Take any slip S ≥ 1 and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 
-So there are no longer cycles, and no circle settles down later. Until now this was known for S = 1 to 6, one slip at a time. Four steps are not enough for S = 1 to 8.
+So there are no longer cycles, and no circle settles down later. Until now this was known for S = 1 to 6, one slip at a time. Five is the best possible number: [four steps are not enough](#four-steps-are-never-enough), for any slip.
 
 It rests on two facts about rows that are endless both ways. They are facts 1 and 2 of [FROZEN_PIECES.md](FROZEN_PIECES.md), now for every slip:
 
@@ -93,7 +93,26 @@ This is not true for the changes between times 0 and 1 or 1 and 2. Those can com
 
 So the lengths at times 2 and 3 are the same everywhere. The row at time 2 makes no new run, so it is frozen. ∎
 
-**Five steps.** For S = 1 to 20 the solver shows the same with five steps, one slip at a time. That agrees with the proof above. Four are not enough for S = 1 to 8.
+**Five steps.** For S = 1 to 20 the solver shows the same with five steps, one slip at a time. That agrees with the proof above.
+
+## Four steps are never enough
+
+*By Claude, 26 December 2026; not read by anybody else yet.* The five in the theorem is the best possible number, for every slip:
+
+> **For every S ≥ 1 there is a circle that makes no new run in four steps and makes one in the fifth.**
+
+*Proof.* As long as a circle of N runs makes no new run, it still has N runs, with the same digits. The rule asks run i for the lengths of the runs i + S and i + S + 1, counted round the circle. So only the remainder of S by N matters. With N = 4, four circles are enough for all slips:
+
+| S mod 4 | Digits | Lengths at the start and after 1, 2, 3 and 4 steps |
+|---|---|---|
+| 0 | 1 2 3 2 | 2133 → 2132 → 2123 → 2222 → 1313 |
+| 1 | 2 1 2 3 | 2221 → 3221 → 3212 → 2222 → 3131 |
+| 2 | 3 2 1 2 | 1222 → 1223 → 2123 → 2222 → 1313 |
+| 3 | 3 2 1 2 | 3123 → 3122 → 2123 → 2222 → 1313 |
+
+Each step can be checked by hand: run i gets the length 1, and 1 more for each of the two lengths it asks for that equals its digit. No run is made as long as the second of these lengths is the digit of run i or of run i + 1. In the fifth step this fails somewhere in each line. ∎
+
+A solver found the circles. It tried every circle size from 2 to 24 with every remainder; 4 is the smallest size that has an example for each remainder. The fast check `slipped-digits-four-steps` runs [four_steps.py](code/frozen/four_steps.py): it goes through the table, and as a test it also writes the digits out and groups them again for S = 1 to 400.
 
 ## What follows for the recurrence
 
@@ -113,7 +132,7 @@ This is done for S = 1 to 34 in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
 
 - **[Empirical]** 104,038 random circles of 2 to 30 runs, for slips 1 to 40, up to 40 steps each, with the digits written out. The 7 that did not change were frozen from the start. No other circle went more than 4 steps without a new run. (A quick test; its program is not kept here.)
 
-The outputs are in [data/every_slip_facts.txt](data/every_slip_facts.txt).
+The outputs are in [data/every_slip_facts.txt](data/every_slip_facts.txt) and [data/four_steps.txt](data/four_steps.txt).
 
 ## History
 
