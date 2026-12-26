@@ -1,6 +1,6 @@
 # Fast endless waits do no harm
 
-**Status: draft proof, by hand.** Asked by Parker, 26 December 2026. Written by Claude. ChatGPT read a draft, without computing anything. It found no fatal gap and asked for three passages to be made clearer: in Lemma 5, before the last lemma and in Theorem B. That has been done, and Lemma 8 is new as a separate step. Nobody has read these changes, and no person has read any of it. It builds on [MELTING.md](MELTING.md), [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md) and [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md). A first version contained an error, described [at the end](#history).
+**Status: draft proof, by hand.** Asked by Parker, 26 December 2026. Written by Claude. ChatGPT read a draft, without computing anything. It found no fatal gap and asked for three passages to be made clearer: in Lemma 5, before the last lemma and in Theorem B. That has been done, with Lemma 8 as a separate step. ChatGPT then tried to break Lemmas 8 and 9 and found no counterexample. Its two last clarifications, on new walls in Lemma 9 and on which stop comes first, are in. It did not read the pages this rests on again. No person has read any of it. It builds on [MELTING.md](MELTING.md), [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md) and [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md). A first version contained an error, described [at the end](#history).
 
 ## What is claimed
 
@@ -113,6 +113,8 @@ Let r be a number to be chosen. The *label* of run i is the list of the runs i, 
 - **W2.** S + 2 neighbouring marked runs of a stretch have been reached.
 - **W3.** The list has r runs.
 
+If W1 or W2 happens at the r-th run, it counts and not W3. (W1 and W2 cannot happen at the same run, as an anchor is not frozen.)
+
 Labels have at most r + S entries, so for each S there are finitely many.
 
 > **Lemma 8 (nothing gets past a wall).** Let the label of a run i stop at a wall, by W1 or W2. Then the label alone decides, one step later, the whole row from the first run that comes from run i up to the same wall: digits, lengths, ages and marks, and for W1 the S lengths behind the anchor. In particular it decides whether there is a new wall before the old one, and all that a label stopping there needs.
@@ -134,7 +136,7 @@ Labels have at most r + S entries, so for each S there are finitely many.
 
 *They make many new runs.* Let A be the number in fact 1 for finite stretches (NO_ENDLESS_WAIT.md): if a row of neighbouring runs makes no new run in five steps, all but at most A at each end are frozen at the start. Let M = B′ + 2A. If M neighbouring runs without marks made no new run in five steps, then B′ of them would lie in one stretch. It has a run without a mark, so it is not marked, against Lemma 7. So M such runs make a new run in five steps.
 
-*Enough is known.* Let k = 5h, and take h ≥ S + 1. In each step we lose sight of what comes from the last h known runs at most, so after five steps everything that comes from all but the last k runs is known. If a new wall appears among the runs that are still known, together with the S lengths behind it, then by Lemma 8 all before it stays known. Let N = (k + S + 3)M and r = N + k + 1. Then N ≤ r − S − 2, so the runs i + 1 to i + N have no marks, and what comes from them is known. They fall into k + S + 3 separate blocks of M, and each makes a new run. With the last run that comes from run i itself, at least
+*Enough is known.* Let k = 5h, and take h ≥ S + 1. In each step we lose sight of what comes from the last h known runs at most, so after five steps everything that comes from all but the last k runs is known. A new wall that appears on the way can be ignored here, also one near the end of what is known: what we count is the runs that are known with their ages and marks, and the reach h holds for them with or without a wall. Only after the five steps we look where the new labels stop. Let N = (k + S + 3)M and r = N + k + 1. Then N ≤ r − S − 2, so the runs i + 1 to i + N have no marks, and what comes from them is known. They fall into k + S + 3 separate blocks of M, and each makes a new run. With the last run that comes from run i itself, at least
 
 > 1 + N + k + S + 3 = r + S + 3
 
@@ -183,7 +185,7 @@ These are the steps the author would check first.
 | Lemma 8: new digits and runs behind the S lengths of a wait step change nothing before it | 18,256 | 110 |
 | Lemma 6: a long stretch that makes a wait step made one in the step before | 339 | 0 |
 
-So for larger slips the last two rest on the proof. In Lemma 8 this tests one step, for runs, wait steps and what is frozen, and not the ages and marks themselves. An earlier program had about 2 million cases of Lemma 4, 500,000 of Lemma 2 and 2,512 of Lemma 6, also without an exception. CI runs a shorter version as `slipped-digits-fast-waits`; its output is in [data/fast_waits.txt](data/fast_waits.txt).
+So for larger slips the last two rest on the proof. In Lemma 8 this tests one step, for runs, wait steps and what is frozen, and not the ages and marks themselves. ChatGPT tested one step with simplified ages and marks in a program of its own (not kept here): 5,184 comparisons for S = 1 to 3, 456 of them with a new wall, and no difference. An earlier program had about 2 million cases of Lemma 4, 500,000 of Lemma 2 and 2,512 of Lemma 6, also without an exception. CI runs a shorter version as `slipped-digits-fast-waits`; its output is in [data/fast_waits.txt](data/fast_waits.txt).
 
 Two more points:
 - **[Finite]** An earlier kind of label, without ages and with only W2 as a wall, on the line from 1 for S = 1 and 2, where a permanent frozen part does grow at the right end. With r = 90 there are 538,532 and 3,241,399 labels. The words made from them are right symbol by symbol up to about 2 million symbols. (The program is not kept here.)
