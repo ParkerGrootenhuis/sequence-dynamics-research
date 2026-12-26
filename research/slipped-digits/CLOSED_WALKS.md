@@ -111,6 +111,8 @@ Call a stretch *slow* if it makes at most S + 1 extra runs in one step. If the l
 
 So no slip is seen to break, and none from 5 on is settled. **Open: is the length of slow stretches bounded for every S and every start that grows?** On [loops](README.md#loops), circles that never grow, every stretch is slow, so a proof has to use that the word grows.
 
+**For S = 1 a weaker statement is enough and is proved**, as a draft: in late words every stretch of 166 runs makes a new run within *five* steps. So [every circle of slip 1 follows a recurrence](FROZEN_PIECES.md).
+
 ## The gap
 
 The original idea took all stretches of all words. That fails: a short early word w_t, read round and round, gives long stretches that occur nowhere else, so for large n each early word is a separate ring of Gₙ. So the number of rings can grow without limit with n. (It need not: the rule a → aa has a single ring for every n.) Taking only stretches that occur in infinitely many words removes them.
@@ -159,4 +161,4 @@ The ingredients are known. The graphs Gₙ are called Rauzy graphs, and their cl
 
 [code/walks/slow.cpp](code/walks/slow.cpp) finds the slow stretches; its output is in [data/walks/slow.txt](data/walks/slow.txt). A trillion runs take about 80 s on 24 threads. A plain program that makes the whole word gave the same lengths for S = 1 to 3 at 20 million runs as this one at 100 million: 61, 58 and 83. CI repeats S = 1 and 2 at 100 million runs, as `slipped-digits-slow-stretches`.
 
-[Slipped look-and-say](README.md) · [Listing the different stretches](DISTINCT_STRETCHES.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Research index](../README.md)
+[Slipped look-and-say](README.md) · [Listing the different stretches](DISTINCT_STRETCHES.md) · [Every circle of slip 1](FROZEN_PIECES.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Research index](../README.md)

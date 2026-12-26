@@ -1,0 +1,27 @@
+run form equals the rule on 3638 random circles
+1. frozen windows of 3 runs: 15 | blocks: 11331222 1122133222 112212233222 112232233222
+2. no new run in 5 steps (at most 33696 beginnings): frozen but for at most 7 runs on the left and 9 on the right
+2. no new run in 4 steps (at most 19440 beginnings): need not be frozen
+3. frozen after one step: frozen before, but for at most 2 runs on the left and 4 on the right
+4. looking at 3 runs, the left end gains at most 2 in 1 steps, 3 in 2 steps, 11 in 10 steps, 71 in 70 steps
+4. looking at 4 runs, the left end gains at most 2 in 1 steps, 3 in 2 steps, 11 in 10 steps, 71 in 70 steps
+S=0: frozen rows: machine with 0 states and 0 moves
+S=0: rows without a new run for 5 steps are frozen: True (there are none)
+S=1: frozen rows: machine with 7 states and 10 moves
+S=1: rows without a new run for 5 steps are frozen: True
+S=1: rows that are frozen after one step were frozen before: True
+S=2: frozen rows: machine with 13 states and 18 moves
+S=2: rows without a new run for 5 steps are frozen: True
+S=2: rows that are frozen after one step were frozen before: True
+S=3: frozen rows: machine with 26 states and 36 moves
+S=3: rows without a new run for 5 steps are frozen: True
+S=3: rows that are frozen after one step were frozen before: True
+S=4: frozen rows: machine with 52 states and 72 moves
+S=4: rows without a new run for 5 steps are frozen: True
+S=4: rows that are frozen after one step were frozen before: True
+melt: W=7: 25 left ends, 6998400 states; melting in one step: 0:388800 1:1197504 2:3825792 | undecided 0, longer 0
+melt:  least melting after T steps: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 20:0 30:0 40:0 50:0 60:0 70:0
+melt: W=8: 25 left ends, 41990400 states; melting in one step: 0:2332800 1:7185024 2:22954752 | undecided 0, longer 0
+melt:  least melting after T steps: 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:1 10:3 11:4 12:6 20:19 30:36 40:53 50:68 60:83 70:98
+words: 9 runs, frozen after one step: 924, not frozen at runs 3 to 5: 0
+words: 19 runs, no new run in 5 steps: 240480, not frozen at runs 8 to 10: 0
