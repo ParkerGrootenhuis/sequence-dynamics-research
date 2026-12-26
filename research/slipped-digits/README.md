@@ -74,10 +74,10 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
 | Degree 618,365 for S = 3 | **Finite**: computed twice, [not proved](#the-proofs-for-s--1-2-and-3) |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
-| S = 1 to 5: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
-| S = 1 to 5: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
+| S = 1 to 34: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](NO_ENDLESS_WAIT.md), draft proof |
+| S = 1 to 34: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](NO_ENDLESS_WAIT.md), draft proof |
 | S = 0 to 3, from 132 and 1232 on a circle: the number of different stretches of n runs grows in proportion to n | **Theorem**, [computer-assisted](LINEAR_STRETCHES.md), draft proof |
-| S = 1 to 6: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
+| Every S ≥ 1: every such circle is frozen from the start or makes a new run at least once in every five steps, and four are not enough | **Theorem**, [computer-assisted](EVERY_SLIP_FACTS.md), draft proof |
 | S = 1 and 2: every circle of 1s, 2s and 3s without longer runs is a loop from the start or grows at the usual rate | **Theorem**, [computer-assisted](GROWTH_RATE.md), draft proof |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** beyond that |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
@@ -157,6 +157,14 @@ Now no digit is left over at the end: the late digits of the last runs land besi
 Every word that grows does so with the constant ρ in the first table, and the ratio of consecutive lengths tends to ρ. All the others repeat for ever. On a line the only one is `22`.
 
 *Proof.* The rule in the interior of a word is the same in both versions. A certified cut depends only on the symbols near it, so it holds in both. A circle that contains one can be opened there, and then evolves like an ordinary piece of a line. [code/slip_verify.cpp](code/slip_verify.cpp) puts all starts of one slip, on lines and on circles, into **one** finite grammar. The two ends of a line are pieces with special behaviour: the left one writes the first S counts in front, and the right one leaves out counts that do not exist. The program checks that exactly one component of the grammar grows exponentially, that its period is 1, and that every start that is not a loop leads to it. All other components are single cycles or single states. By the Perron–Frobenius theorem each such length is asymptotic to a positive constant times ρᵗ, with ρ the growth constant of that component. The lengths are also compared with a separate direct implementation. ∎
+
+**The rule as a substitution.** The grammar gives the words themselves, not only their lengths. Let σ(p) be the list of pieces, in order, that the piece p becomes in one step, and π(p) the word of p. Then for S = 0 to 3 the word after t steps from 1 is
+
+> wₜ = π(σᵗ(p₀)),
+
+where p₀ is the first piece, the whole line 1. Each piece is always replaced by the same list, whatever stands beside it. In the usual words this is a *D0L system*, a Lindenmayer system without context, followed by a fixed translation into digits. *Proof:* this is what the certified cuts say, step by step. The program also compares the words symbol by symbol, as far as it compares lengths. The question is ChatGPT's, from [issue 134](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/134).
+
+Other cuts give another σ for the same words, with [another number of pieces](#the-number-of-states-is-not-a-measure-of-the-rule). The words, the growth constant and its polynomial do not depend on that choice. Whether there is such a finite σ from 1 for every slip is open.
 
 The outputs are in [data/slips/slip_results.txt](data/slips/slip_results.txt). For S = 3 a grammar for all the lines was not found with the present cuts. ChatGPT made a parallel version from the same verifier in [issue 62](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/62), which added the check of the period. The overhang version was proposed in [issue 53](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/53).
 
@@ -316,7 +324,7 @@ Two ideas in that paper are close to ones used here:
 
 **Growing strings in general.** In a *Lindenmayer system* all letters of a string are rewritten at the same time. In the kind *with context* the result may depend on a fixed number of neighbours. On a circle with digits and run lengths up to 3, each slip S ≥ 0 is a rule of this kind: the letters are the runs, and a run looks at the S + 1 runs after it and becomes one run or two.
 
-Vitányi showed that no algorithm can tell for every system with context how fast its strings grow, not even if no letter ever disappears ([*Growth of strings in context dependent Lindenmayer systems*](https://ir.cwi.nl/pub/9482/9482D.pdf), 1974). His strings have ends and are not circles. The theorem says nothing against a proof for one family such as the slips. But it suggests that such a proof has to use what is special about look-and-say. The proofs here do.
+Vitányi showed that no algorithm can tell for every system with context how fast its strings grow, not even if no letter ever disappears ([*Growth of strings in context dependent Lindenmayer systems*](https://ir.cwi.nl/pub/9482/9482D.pdf), 1974). His strings have ends and are not circles. The theorem says nothing against a proof for one family such as the slips. But it suggests that such a proof has to use what is special about look-and-say. The proofs here do. For S = 0 to 3 the context can even be [removed](#on-a-circle), by taking larger pieces as letters.
 
 In *expanding cellular automata* new cells appear between old ones, as new runs do here. Modanese ([arXiv:1902.05487](https://arxiv.org/abs/1902.05487), 2019) asks what they can compute quickly, not how given rows grow.
 
