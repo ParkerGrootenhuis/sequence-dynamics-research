@@ -51,7 +51,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
-| [For slip 1, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
+| [For slips 1 to 4, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
@@ -67,9 +67,9 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Slip −1 − S is slip S in a mirror; slip −1 is the [reflection of look-and-say](#the-reflection-of-look-and-say) | **Theorem** |
 | Degree 618,365 for S = 3 | **Finite**: computed twice, [not proved](#the-proofs-for-s--1-2-and-3) |
 | S = 0: every circle except `22` splits into Conway's elements and grows at his rate | **Theorem**, [draft proof](CIRCLE_THEOREM.md) |
-| S = 1: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
-| S = 1: one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
-| S = 1 to 4: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
+| S = 1 to 4: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](FROZEN_PIECES.md), draft proof |
+| S = 1 to 4: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](FROZEN_PIECES.md#one-recurrence-for-all), draft proof |
+| S = 1 to 6: every such circle is a loop from the start or grows for ever | **Theorem**, [computer-assisted](FROZEN_PIECES.md#other-slips), draft proof |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
 | Very large slips share one growth constant, about 1.26541030380713 | **Conjecture**, [the limit rule](SLIP_LIMIT.md) |
@@ -173,7 +173,7 @@ So line and circle do not always agree: `11331222` is a loop on a circle for S =
 | 2 | `1133221222` | 2 to 2.4 |
 | 3 | `1133113312221222` | 2.4 to 8 |
 
-All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 there is now a [draft proof](FROZEN_PIECES.md); for S = 2 and 3 none is known. It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
+All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 4 there is now a [draft proof](FROZEN_PIECES.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
 
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
 
@@ -327,6 +327,6 @@ Two ideas in that paper are close to ones used here:
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-digits-rule`, `slipped-digits-grammars` (S = 0, 1, 2, all starts), `slipped-digits-small`, `slipped-digits-reject`, `slipped-digits-circle-elements`, `slipped-digits-word-recurrence`, `slipped-digits-thaw`, `slipped-digits-bases`, `slipped-digits-stutter`, `slipped-digits-neighbourhoods`, `slipped-digits-predictions`, `slipped-digits-predicted-degrees`, `slipped-digits-frozen-pieces` and `slipped-digits-frozen-melt`. `slipped-digits-slip-3` is run by hand.
+On every push, CI runs `slipped-digits-rule`, `slipped-digits-grammars` (S = 0, 1, 2, all starts), `slipped-digits-small`, `slipped-digits-reject`, `slipped-digits-circle-elements`, `slipped-digits-word-recurrence`, `slipped-digits-thaw`, `slipped-digits-bases`, `slipped-digits-stutter`, `slipped-digits-neighbourhoods`, `slipped-digits-predictions`, `slipped-digits-predicted-degrees`, `slipped-digits-frozen-pieces`, `slipped-digits-frozen-ends` and `slipped-digits-frozen-melt`. `slipped-digits-slip-3` is run by hand.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)
