@@ -1,0 +1,17 @@
+// MELTING.md, the right end: random tests that try to break statements 1 to 3. Slip S, T steps.  [Empirical]
+//     g++ -O3 -fopenmp -std=c++20 -o right_test right_test.cpp && ./right_test S T TRIES
+// Row = frozen part (built from right to left, with random choices where there are two) + random runs to its right.
+#include <bits/stdc++.h>
+#include <omp.h>
+using namespace std; typedef vector<uint8_t> B; static int S;   // run = digit*4 + length
+static bool frozen(const B& w, int i) { int V = w[i] >> 2, C = w[i + S] & 3, D = w[i + S + 1] & 3; return (w[i] & 3) == 1 + (C == V) + (D == V) && (D == V || D == w[i + 1] >> 2); }
+static void step(const B& w, B& o) { o.clear(); for (int i = 0; i + S + 1 < (int)w.size(); i++) { int V = w[i] >> 2, C = w[i + S] & 3, D = w[i + S + 1] & 3; o.push_back(V << 2 | (1 + (C == V) + (D == V))); if (D != V && D != w[i + 1] >> 2) o.push_back(D << 2 | 1); } }
+struct Seed { vector<uint8_t> dig, len, bit; };     // outside digits (choice of 2) and lengths; choices in the frozen part
+static int T, OUT, LEN;
+static void build(const Seed& s, B& w) { w.clear(); int last = 1; for (int i = 0; i < OUT; i++) { int d = i ? 1 + (last - 1 + 1 + s.dig[i]) % 3 : 1 + (s.dig[0] + 2 * s.dig[1]) % 3; w.push_back(d << 2 | s.len[i]); last = d; } for (int i = 0; i < LEN; i++) { int n = w.size(), C = w[n - S] & 3, D = w[n - S - 1] & 3, nx = w[n - 1] >> 2, d = D == nx ? 1 + (nx - 1 + 1 + s.bit[i]) % 3 : D; w.push_back(d << 2 | (1 + (C == d) + (D == d))); } reverse(w.begin(), w.end()); }
+struct Out { int loss = 0; bool bad = false; vector<int> path; };
+static int run(const Seed& s, B& w, B& y, Out* o = nullptr) { build(s, w); auto end = [&](const B& r, int from) { int b = from; while (b + S + 1 < (int)r.size() && frozen(r, b)) b++; return b - 1; }; int b = end(w, 0), b0 = b; if (b < LEN - 1) return 1 << 20; for (int t = 0; t < T; t++) { step(w, y); int nb = end(y, max(0, b - S - 3)); if (o) { int loss = b - nb; bool A = (y[b + 1] & 3) != (w[b + 1] & 3); int m = 2; while (b + m < (int)min(w.size(), y.size()) && (y[b + m] & 3) == (w[b + m] & 3)) m++; if (A ? loss != S + 1 : (m <= S + 2 && loss != S + 2 - m)) o->bad = true; if (!A && m > S + 2 && loss < -1 ) o->bad = true; o->path.push_back(A ? 1 : loss - S); } if (o && t && o->path.size() > 1 && o->path[o->path.size() - 2] > -S && o->path.back() < 0) o->bad = true; b = nb; w.swap(y); if (b + S + 2 >= (int)w.size()) return 1 << 20; } return b0 - b; }
+int main(int c, char** a) { S = atoi(a[1]); T = atoi(a[2]); int tries = atoi(a[3]); OUT = T + 4 * S + 12; LEN = (S + 1) * (T + 2) + S + 4; long viol = 0, tested = 0, good = 0, neutral = 0; int stall = 0, row = 0;
+#pragma omp parallel for schedule(dynamic, 100) reduction(+ : viol, tested, good, neutral) reduction(max : stall, row)
+    for (int q = 0; q < tries; q++) { mt19937 g(q * 100 + S); B w, y; Seed s; s.dig.resize(OUT); s.len.resize(OUT); s.bit.resize(LEN); for (auto& x : s.dig) x = g() & 1; for (auto& x : s.len) x = 1 + g() % 3; for (auto& x : s.bit) x = g() & 1; Out o; if (run(s, w, y, &o) == 1 << 20) continue; tested++; viol += o.bad; int st = 0, r = 0; bool lost = false; for (int p : o.path) { good += p == 1; neutral += p == 0; if (p > -S) lost = true; if (!lost) stall = max(stall, ++st); r = p ? 0 : r + 1; row = max(row, r); } }
+    printf("S=%d: %ld rows, %d steps each, statements broken %ld; good steps %ld, neutral %ld, most neutral in a row %d, longest stall %d\n", S, tested, T, viol, good, neutral, row, stall); return viol != 0; }
