@@ -90,6 +90,27 @@ For S = 0 to 2 the start 1232 gives the same numbers. As a test, the program com
 
 **What could stop it.** A stretch of r runs determines enough if its first r − k runs make at least k + 1 = S + 2 runs more than they are. So for a given start there is a certificate, and a recurrence, as soon as for some r every stretch of r − k runs in the late words gains that many runs in one step. Only stretches that hardly grow, of every length, could prevent it.
 
+### How long are the slow stretches? [Empirical]
+
+Call a stretch *slow* if it makes at most S + 1 extra runs in one step. If the longest slow stretch in the late words has L runs, stretches of r = L + S + 2 runs are enough for a certificate. The longest ones found, from the start 1232:
+
+| S | 10 billion runs | 100 billion | 300 billion | 1 trillion | How often the longest occurred |
+|---|---|---|---|---|---|
+| 0 | 24 | 24 | | | 53,046,245 |
+| 1 | 61 | 61 | | | 583,562 |
+| 2 | 62 | 62 | | | 197 |
+| 3 | 84 | 84 | | | 244 |
+| 4 | 103 | 103 | 103 | 103 | 1,084 |
+| 5 | 115 | 120 | 120 | 120 | 13 |
+| 6 | 129 | 130 | 135 | 135 | 8 |
+| 7 | 123 | 133 | 136 | 142 | 1 |
+
+- For S = 0 to 4 the length has stopped rising. For S = 2, 3 and 4 it asks for r = 66, 89 and 109, and the complete lists had no unclear case at 70, 90 and [110](DISTINCT_STRETCHES.md#the-complete-list-for-slip-4).
+- For S = 5 it did not rise between 100 billion and 1 trillion runs. That suggests a recurrence, with r = 127, but the longest ones are rare and a longer one may still come.
+- For S = 6 and 7 the words are too short to tell.
+
+So no slip is seen to break, and none from 5 on is settled. **Open: is the length of slow stretches bounded for every S and every start that grows?** On [loops](README.md#loops), circles that never grow, every stretch is slow, so a proof has to use that the word grows.
+
 ## The gap
 
 The original idea took all stretches of all words. That fails: a short early word w_t, read round and round, gives long stretches that occur nowhere else, so for large n each early word is a separate ring of Gₙ. So the number of rings can grow without limit with n. (It need not: the rule a → aa has a single ring for every n.) Taking only stretches that occur in infinitely many words removes them.
@@ -136,4 +157,6 @@ The ingredients are known. The graphs Gₙ are called Rauzy graphs, and their cl
 
 [code/walks/exact.cpp](code/walks/exact.cpp) finds the certificates; its output is in [data/walks/certificates.txt](data/walks/certificates.txt). For example `./exact 2 90 1e5 132 23`. S = 0 to 2 take seconds and are repeated by CI, as `slipped-digits-certificates`. S = 3 (`./exact 3 90 1e5 132 28`) takes about a minute and 8 GB and is not run by CI.
 
-[Slipped look-and-say](README.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Research index](../README.md)
+[code/walks/slow.cpp](code/walks/slow.cpp) finds the slow stretches; its output is in [data/walks/slow.txt](data/walks/slow.txt). A trillion runs take about 80 s on 24 threads. A plain program that makes the whole word gave the same lengths for S = 1 to 3 at 20 million runs as this one at 100 million: 61, 58 and 83. CI repeats S = 1 and 2 at 100 million runs, as `slipped-digits-slow-stretches`.
+
+[Slipped look-and-say](README.md) · [Listing the different stretches](DISTINCT_STRETCHES.md) · [Different neighbourhoods](NEIGHBOURHOODS.md) · [Research index](../README.md)

@@ -49,6 +49,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
 | [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
+| [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
+| [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
