@@ -75,7 +75,7 @@ This is ChatGPT's addition.
 
 For the rates, let v be the vector of counts of one circle. The entries of Mʲv add up to a number whose j-th root tends to the largest spectral radius ρ among the strongly connected parts of M that can be reached from v. It cannot be more, and by going to that part along a fixed path and using its positive left eigenvector it is not less, for every j, also if the part is periodic. The number of runs never falls, which takes care of the four generations in between, and the length is between one and three times the number of runs. So the lengths grow at the rate ρ^(1/5), and M has finitely many strongly connected parts. ∎
 
-For slip 1 there is only one rate, by a later [draft proof](GROWTH_RATE.md). For the other slips it is not known whether there is more than one; all circles that were computed have the same one.
+For slips 1 and 2 there is only one rate, by a later [draft proof](GROWTH_RATE.md). For the other slips it is not known whether there is more than one; all circles that were computed have the same one.
 
 ## Slips 2 to 5
 
@@ -126,7 +126,7 @@ In each case four steps are not enough. So **for S = 1 to 6 a circle as in the t
 - S = 6 and beyond. Does the right end always lose more than S runs per step in the long run, and does the left end always gain at most ST + 1?
 - Why five steps, for each of these slips? Is it five for every slip?
 - In frozen_rows.cpp the graph of the frozen rows has 17 · 2^(S − 2) states and 22 · 2^(S − 2) arrows for S = 2 to 6. Why does it double?
-- Do all growing circles of one slip grow at the same rate?
+- Do all growing circles of one slip grow at the same rate? For slips 1 and 2 they do, by a [draft proof](GROWTH_RATE.md).
 
 ## Checks
 
