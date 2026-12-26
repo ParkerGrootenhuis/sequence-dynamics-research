@@ -1,6 +1,6 @@
 # For slip 1, all growing circles grow at the same rate
 
-**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT.
+**Status: draft proof, computer-assisted.** Written by Claude and not yet read by a person. ChatGPT reviewed it, found no gap, did the finite checks again with a program of its own, and added [the last section of the proof](#every-length). Another Claude session then tried to break the proof without that section, found no gap, and also repeated all finite checks except the two spare runs with its own program. It uses the theorem of [FROZEN_PIECES.md](FROZEN_PIECES.md) for slip 1, which is a draft proof too. The finite checks were done with three programs that share no code, two by Claude and one by ChatGPT.
 
 > **Theorem (slip 1).** Take any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, that one step changes. Then its number of runs is c·λ^t·(1 + o(1)) with some c > 0, and λ ≈ 1.2124522620 is the same for all these circles. So is the share of every stretch of runs, of any length, in the limit.
 
@@ -32,7 +32,7 @@ With V₀ = 1 and V_t₊₁ = ΦV_t, an odd stretch with surroundings s has at m
 
 ## Step 1: D₁₂ grows at most like a straight line
 
-After many steps not every stretch of 18 runs is possible any more, whatever the start. Begin with all stretches of 4 runs, keep those that occur in images of rows made of what is left, until nothing changes, then pass to 5 runs, and so on. **[Finite]** Of the stretches of 18 runs, 157,967 are left. This takes a fixed number of steps, so from some T on every circle contains only these.
+After many steps not every stretch of 18 runs is possible any more, whatever the start. Begin with all stretches of 4 runs, keep those that occur in images of rows made of what is left, until nothing changes, then pass to 5 runs, and so on. **[Finite]** Of the stretches of 18 runs, 157,967 are left. This takes at most 250 steps, whatever the circle. So from some T on every circle contains only these.
 
 Take as states those of them that have an odd stretch of 12 runs at place L = 4. There are 84,500.
 
@@ -112,7 +112,8 @@ The limit is 0 for a stretch that never comes from the main list. Such stretches
 - [odd.cpp](code/growth/odd.cpp) does all finite checks. It compares stretches by fingerprints of 61 bits.
 - [odd_second.cpp](code/growth/odd_second.cpp) does them again, except for the common divisor, the two spare runs and the value of λ. It compares stretches in full, and makes a step by writing out lengths and digits as text.
 - [odd_third.cpp](code/growth/odd_third.cpp) is ChatGPT's and does all of them. It compares stretches in full and finds what can last in another way, by removing what nothing can produce any more. It proves 1.21245226195833 ≤ λ ≤ 1.21245226195983 with whole numbers.
-- All counts of stretches and states and all τ agree.
+- All counts of stretches and states and all τ agree. They also agree with a fourth program, by the other Claude session, which is in its review of pull request 124.
+- **[Empirical]** That session compared the number of descendants in real circles with the bound V_t 189,516 times, for up to 30 steps. It was never larger, and equal in 7,108 cases with a value above 1.
 - **The choice of the parent matters in step 1.** With the *last* odd stretch as the parent, the test of step 1 failed in every setting tried. The bound is then cruder, as less is known of the right surroundings. The proof needs only one choice that works. In step 2 both choices work, and the second program uses the last one there.
 - The first two programs refuse claims that are too strong: V₂₀₁ ≤ V₂₀₀ + cb in step 1 (both), and the pair 9 → 10 in step 2 (odd.cpp), where odd stretches need not die out.
 - **[Empirical]** 200 random growing circles of 2 to 61 runs, followed to a million runs: 151 had no odd stretch of 90 runs at all, and the others had at most 491.
