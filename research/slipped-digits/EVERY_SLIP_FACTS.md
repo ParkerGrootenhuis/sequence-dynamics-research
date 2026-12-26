@@ -68,7 +68,7 @@ FROZEN_PIECES.md proves for S = 1 to 5 that every circle follows a recurrence. T
 
 > **So the theorem on the recurrence is left with one gap for all slips: the wait.** For any single slip a finite search can close it.
 
-This is done for S = 1 to 24 in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
+This is done for S = 1 to 32 in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
 
 ## The checks
 

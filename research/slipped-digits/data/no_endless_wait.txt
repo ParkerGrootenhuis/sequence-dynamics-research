@@ -17,6 +17,14 @@ S=21: an endless wait is IMPOSSIBLE; read up to place 70, 606899686 nodes, 0 at 
 S=22: an endless wait is IMPOSSIBLE; read up to place 72, 1466231618 nodes, 0 at the crossing, 0 of them open, least distance from it 3
 S=23: an endless wait is IMPOSSIBLE; read up to place 73, 3541439598 nodes, 0 at the crossing, 0 of them open, least distance from it 2
 S=24: an endless wait is IMPOSSIBLE; read up to place 75, 8554276394 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=25: an endless wait is IMPOSSIBLE; read up to place 78, 20658578909 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=26: an endless wait is IMPOSSIBLE; read up to place 84, 49891005737 nodes, 0 at the crossing, 0 of them open, least distance from it 4
+S=27: an endless wait is IMPOSSIBLE; read up to place 86, 120474796987 nodes, 0 at the crossing, 0 of them open, least distance from it 1
+S=28: an endless wait is IMPOSSIBLE; read up to place 90, 290923792577 nodes, 0 at the crossing, 0 of them open, least distance from it 5
+S=29: an endless wait is IMPOSSIBLE; read up to place 92, 702463212626 nodes, 0 at the crossing, 0 of them open, least distance from it 6
+S=30: an endless wait is IMPOSSIBLE; read up to place 104, 1696166920401 nodes, 0 at the crossing, 0 of them open, least distance from it 5
+S=31: an endless wait is IMPOSSIBLE; read up to place 100, 4095357233900 nodes, 0 at the crossing, 0 of them open, least distance from it 7
+S=32: an endless wait is IMPOSSIBLE; read up to place 102, 9888220161042 nodes, 0 at the crossing, 0 of them open, least distance from it 6
 # endless_second.py
 S=3: no endless wait; read up to place 8, 65 nodes, 2 at the crossing
 S=4: no endless wait; read up to place 11, 178 nodes, 1 at the crossing
