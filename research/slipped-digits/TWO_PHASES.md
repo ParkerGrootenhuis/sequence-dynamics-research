@@ -94,7 +94,7 @@ Take a wait as in Theorem M, with a finite active part followed by an endless fr
 
 > Show that for no S there are two rows A and B with these properties: each makes the other; both have the same digit, 1 or 3, at place 0 and the same lengths at the places 0 to S; both insert a run right behind place 0; and both end in an endless frozen tail.
 
-By Theorem D at least one of them has a run beyond place S that is not frozen. Without the condition on the lengths such pairs do exist, for S = 5, 9, 13, … (section 4 of REPEATING_WAITS.md).
+By Theorem D at least one of them has a run beyond place S that is not frozen. Such a pair also needs [more than 12 insertions in two steps](FEW_INSERTIONS.md) for the digit 1, and more than 8 for the digit 3, whatever S is (a later draft). Without the condition on the lengths such pairs do exist, for S = 5, 9, 13, … (section 4 of REPEATING_WAITS.md).
 
 ## 7. The checks
 

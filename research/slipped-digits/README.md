@@ -52,7 +52,9 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
 | [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
 | [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
-| [How many neighbourhoods?](NEIGHBOURHOODS.md) | A measurement on the words that predicts the degree within a small factor |
+| [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
+| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
+| [How many neighbourhoods?](NEIGHBOURHOODS.md) | The earlier version: a measurement on the words that predicts the degree within a small factor |
 | [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
@@ -68,9 +70,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
 | [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) | Slow endless waits may be harmless even if they exist: it is enough that such chains are bounded, which is open. Draft proofs |
 | [Only a circle that grows linearly can be in the way](LINEAR_CIRCLE.md) | If a slip has no circle whose number of runs grows linearly, all its circles follow a recurrence. Whether there is one is open. Draft proofs |
+| [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
 | [A repeating wait flips between two rows](TWO_PHASES.md) | ChatGPT's proof that such a wait repeats every two steps, for every slip. So a circle grows faster than linearly, or in the end by the same number of runs every two steps. Draft proofs |
-| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
-| [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
 
 ## Where things stand
@@ -96,10 +97,12 @@ In the picture the digits are moved S places to the right, and the columns are r
 | They do if a [single step](ONE_STEP.md) of a large slip cannot tell its counts and digits from independent ones | **Theorem**, using the draft proof that the limit rule has one steady state |
 | The growth approaches the constant in a damped wave: below it near S = 30, above it near S = 56 | **Empirical** |
 | Every S ≥ 1 has a [loop](ONE_STEP.md#3-which-steady-state) | **Theorem** |
+| The [loops that survive](SURVIVING_LOOPS.md) bound the degree of the growth constant | **Theorem**, draft proof |
+| In 14 of 15 rules tested, the degree is exactly the number of surviving loops without those that only repeat | **Finite**, for S = 1 and 2 in base 10 modulo one prime |
 | The number of [different neighbourhoods](NEIGHBOURHOODS.md) predicts the degree within a small factor | **Empirical** |
 | For S = 4 the lengths from 132 on a circle follow a linear recurrence ([complete list](DISTINCT_STRETCHES.md#the-complete-list-for-slip-4), small chance of a mix-up) | **Empirical** |
 | Slip 4 has degree about 8 million ([predicted before as 7.5](DISTINCT_STRETCHES.md)) | **Conjecture** |
-| Why the degree grows so fast; S = 4 and beyond | **Open** |
+| Why the degree grows so fast; S = 4 and beyond | **Open**, with [part of an answer](SURVIVING_LOOPS.md) |
 
 ## Simple facts
 
@@ -237,7 +240,11 @@ So Φ₅ comes from where the word is cut, and it cancels when nothing is left o
 
 ## Why does the degree grow so fast?
 
-Open. Here is what the measurements say. The best guide found so far is [how many different neighbourhoods](NEIGHBOURHOODS.md) of the size of the reach occur in the words: fitted on 27 slipped rules, it gave the degrees of 13 others within a factor of 2.6. The much smaller degrees in [bases 2 and 3](BASES.md) and in [slipped stuttering](STUTTER.md) may be a good place to look for the reason.
+Open, but there is [part of an answer](SURVIVING_LOOPS.md). Write down all stretches of a fixed number of neighbouring runs. New stretches make loops, and the rule wipes many of them out. Those that survive bound the degree (draft proof). In 14 of 15 rules tested, the degree was exactly the number of loops left, without those that only repeat. Why the rule leaves as many as it does is not known.
+
+This needs the complete list of stretches, so it is no shortcut. To *predict* a degree, the simple formula in [PREDICTIONS_2.md](PREDICTIONS_2.md) is still the one to use: the number of new stretches per extra run, divided by 2.19. For all twelve rules it was tried on, it came within a factor of 1.5 of the length of the shortest recurrence. (For negabinary that length is 23, but the degree is 20.)
+
+The earlier version counted [how many different neighbourhoods](NEIGHBOURHOODS.md) of the size of the reach occur in the words. Fitted on 27 slipped rules, it gave the degrees of 13 others within a factor of 2.6, and then [six more, predicted first](PREDICTIONS.md), within a factor of 1.9. The much smaller degrees in [bases 2 and 3](BASES.md) and in [slipped stuttering](STUTTER.md) may be a good place to look for the reason.
 
 **Reach [Empirical].** Join a typical stretch of the word to two different neighbours, let both evolve, and count how many runs back from the join ever have different descendants. This *reach* uses no grammar and no cuts.
 
