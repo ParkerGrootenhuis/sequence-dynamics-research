@@ -71,3 +71,6 @@ S=16 v0=1 cuts 470832 wrong 0; new run or contradiction at latest at place S+16;
 S=16 v0=3 cuts 470832 wrong 0; new run or contradiction at latest at place S+16; neither 0
 S=17 v0=1 cuts 1136689 wrong 0; new run or contradiction at latest at place S+16; neither 0
 S=17 v0=3 cuts 1136689 wrong 0; new run or contradiction at latest at place S+18; neither 0
+# new_runs_bound.py
+outside the big component: at most 7 single states and 2 other components on a path
+longest stay for S = 1 to 200: 2S + 9

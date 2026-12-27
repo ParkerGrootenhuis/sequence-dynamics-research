@@ -1,6 +1,6 @@
 # Slow endless waits: what is left of them
 
-**Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. Theorem C is Claude's. ChatGPT read it line by line and found no fatal gap; its corrections are in. Theorem D was found by Claude and ChatGPT at the same time, from two sides, and both proofs are here. Claude checked ChatGPT's half. Nobody has checked Claude's half of it, and no person has read any of this. The page continues [FAST_WAITS.md](FAST_WAITS.md) and uses its words: *endless wait*, *slow*, *anchor*, and the compact set K of all endless waits. It also uses fact 1 of [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md), the left end in [MELTING.md](MELTING.md) and the mirror in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
+**Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. Theorem C is Claude's. ChatGPT read it line by line and found no fatal gap; its corrections are in. Theorem D was found by Claude and ChatGPT at the same time, from two sides, and both proofs are here. Each has checked the other's half and found no gap. Theorem E is ChatGPT's; Claude checked every margin in it and counted the paths again with a program of its own. No person has read any of this. The page continues [FAST_WAITS.md](FAST_WAITS.md) and uses its words: *endless wait*, *slow*, *anchor*, and the compact set K of all endless waits. It also uses fact 1 of [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md), the left end in [MELTING.md](MELTING.md) and the mirror in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
 ## What is claimed
 
 > **Theorem C.** Let S ≥ 1. If S has a slow endless wait, it has one with these properties:
@@ -12,7 +12,9 @@
 
 > **Theorem D.** For no slip S ≥ 1 is there an endless wait in which every inserted run, at all times, lands at one of the places 1 to S. Nor is there one in which every run beyond place S is frozen at all times. (The two conditions mean the same.)
 
-Theorem D is about all endless waits, slow or not. It takes the place of Theorem B in FAST_WAITS.md.
+> **Theorem E (ChatGPT).** Every endless wait makes a new run at one of the places S + 1 to S + X at some time, with X = 18S + 24.
+
+Theorems D and E are about all endless waits, slow or not. Theorem D takes the place of Theorem B in FAST_WAITS.md.
 
 By the corollary, the number S + 1 in the definition of "slow" does not matter. Any other fixed number that is at least S gives the same slips.
 
@@ -28,7 +30,9 @@ A row with finitely many insertions in five steps is frozen from some place on, 
 
 > **Lemma 11.** If a_t does not tend to infinity, the wait gives one with the properties in Theorem C.
 
-*Proof.* Then some state of Lemma 10 comes back, at the times t and t + p. From t on the states repeat every p steps. In each period the tail gains the same block g, of G runs, at its left end. So at time t + jp the row is the active part, then g repeated j times, then the tail of time t. For j → ∞ this tends to R = active part, g, g, g, … . K is closed, so R belongs to an endless wait. After p steps R is the active part, one more g, and the old g, g, …: the same row. (Of the first wait we only know that its *states* repeat. Its own old tail need not. It is R that repeats as a whole.) The number of insertions in p steps is G, as the active part has the same size again. By MELTING.md the left end of a frozen stretch gains at most ST + 1 runs in T steps. For T = jp this says jG ≤ jpS + 1 for all j, so G ≤ pS. ∎
+*Proof.* Then some state of Lemma 10 comes back, at the times t and t + p. From t on the states repeat every p steps. In each period the tail gains the same block g, of G runs, at its left end. So at time t + jp the row is the active part, then g repeated j times, then the tail of time t. For j → ∞ this tends to R = active part, g, g, g, … . K is closed, so R belongs to an endless wait. After p steps R is the active part, one more g, and the old g, g, …: the same row. (Of the first wait we only know that its *states* repeat. Its own old tail need not. It is R that repeats as a whole.) The number of insertions in p steps is G, as the active part has the same size again. By MELTING.md the left end of a frozen stretch gains at most ST + 1 runs in T steps. For T = jp this says jG ≤ jpS + 1 for all j, so G ≤ pS.
+
+*It is slow, if time 0 is chosen well (ChatGPT).* Let d_j be the number of insertions in step j. Start right after a step at which the sum of the numbers d_j − S so far is as large as it gets in one period. The sum over a whole period is G − pS ≤ 0. So from there on it never gets above that value again, and N_n(R) ≤ nS for all n. ∎
 
 ## 2. The active part cannot run away
 
@@ -42,7 +46,7 @@ Let N_n(x) be the number of insertions of x in the first n steps, and m_n its mi
 
 *Proof.* Suppose it does. Put X_n = N_n(x) − nr ≤ 0. Choose times t_i → ∞ such that X_n ≤ X_{t_i} + 1/i for all n ≥ t_i. (There are such times, as X is bounded above.) So from t_i on, x makes at most nr + 1/i insertions in n steps, for every n. Let y in K be a limit of the histories of x, started at the times t_i of a suitable subsequence. Then N_n(y) ≤ nr, so y has finitely many insertions in n steps.
 
-Fix n. All insertions of y in these n steps come before some place L. For large i the row of x at time t_i makes the same ones there. *It also makes others further out:* at each time its last run that is not frozen lies at a_t, as far out as we like. Take a row of neighbouring runs that begins right behind L and goes at least A runs past that one. If it made no new run in five steps, all but A of its runs at each end would be frozen, by fact 1 for finite rows. For large i the run at a_t is not among the A at either end, and it is not frozen. So there is at least one insertion beyond L in every five steps. Together
+Fix n. All insertions of y in these n steps come before some place L. For large i the row of x at time t_i makes the same ones there. *It also makes others further out:* at each time its last run that is not frozen lies at place a_t − 1, as far out as we like. Take a row of neighbouring runs that begins right behind L and goes at least A runs past that one. If it made no new run in five steps, all but A of its runs at each end would be frozen, by fact 1 for finite rows. For large i the run at a_t − 1 is not among the A at either end, and it is not frozen. So there is at least one insertion beyond L in every five steps. Together
 
 > nr + 1/i ≥ N_n(y) + ⌊n/5⌋ ≥ m_n + ⌊n/5⌋.
 
@@ -77,9 +81,18 @@ So a change at a place needs a change one step earlier, at least one place furth
 3. *So there is no 3.* A group of length 3 is c_i v_i c_{i+1} with three equal symbols.
 4. *So there is at most one 1,* and from some place on the tail is 2 2 2 …, which is impossible. ∎
 
-**[Theorem, draft proof]** *How far out?* For each S there is an X such that every endless wait makes a new run at one of the places S + 1 to S + X at some time. Otherwise there would be endless waits without one for every X, and a limit of them would be against Theorem D.
+### How far out? (Theorem E, by ChatGPT)
 
-**[Finite]** The proof gives no X. All ways to cut the groups 1 to S were tried for v₀ = 1 and 3 and S = 2 to 17, and followed until a run is inserted beyond S or a contradiction comes up. That happened at place 2S + 1 or before, every time.
+**A number for fact 1.** *In fact 1 for finite rows one can take A = 6S + 12.* The proof in EVERY_SLIP_FACTS.md walks along a graph, one state for each place. In its big component C the lengths at places j + S do not change and nothing is inserted. A walk that leaves C never comes back. **[Finite]** On a path of components outside C there are at most 7 single states and 2 of the twelve other components, and a walk stays in one of those for at most S + 2 places. So before C and after it there are at most 7 + 2(S + 2) = 2S + 11 places each. The first state needs the 3S + 1 places before it, and C speaks of the lengths S places further on. So from the left end at most (3S + 1) + (2S + 11) + S = 6S + 12 runs are not known to be frozen. At the right end there are fewer.
+
+*Proof of Theorem E.* We may take v₀ = 1 or 3 and S ≥ 8. Suppose that no run is ever inserted at the places S + 1 to S + X, where X = 2A + 6S = 18S + 24. New runs further out are allowed. As in Lemma 15, 1 ≤ D ≤ S − 1, and all runs that stay at places up to S + X move on by D places in a step.
+
+1. *A frozen piece at all times.* In five steps the runs at the places S + 1 to S + X − 5S move by less than 5S, so no run is inserted between them. By fact 1 those at the places S + A + 1 to S + X − 5S − A = S + A + S are frozen. These are S neighbouring places.
+2. *Back to place S + 1.* Suppose a run at a place from S + 1 to S + A changes its length. As in Lemma 15 this needs a change one step earlier, at least 1 and at most S places further on. Going back, one cannot jump over the S frozen places, and has to land in them. That is a contradiction. So all runs at the places S + 1 to S + A + S are frozen, at all times.
+3. *The mirror.* As in the proof of Theorem D, the lengths there are mirrored in each step, and no two neighbours are equal. The groups S + 1, S + 2 and S + 3 are made of symbols c_i and v_i with i far below A + S. So they do not have the length 3. This holds at all times. So c₁, c₂ and c₃ are never 3.
+4. *Three places are enough.* If v₀ = 1, the mirror exchanges 2 and 3. So they are never 2 either, and there is 1 1 1. If v₀ = 3, it exchanges 1 and 2. So at one of two neighbouring times at least two of the three are 1, with no 3 between them. Both are impossible for frozen runs. ∎
+
+**[Finite]** The true X seems to be much smaller. All ways to cut the groups 1 to S were tried for v₀ = 1 and 3 and S = 2 to 17, and followed until a run is inserted beyond S or a contradiction comes up. That happened at place 2S + 1 or before, every time.
 ## 4. Such rows do exist without the waiting
 
 **[Finite]** Drop the condition that the lengths at the places 0 to S stay the same. Then there are rows that come back. For S = 5:
@@ -111,7 +124,7 @@ By Theorems C and D: if S has a slow endless wait, there is a row "active part, 
 - is the same again after p steps, where p is even, as c₁ changes in every step and has two values;
 - makes G ≤ pS new runs in these p steps;
 - keeps the lengths at the places 0 to S in every step, and makes a new run behind place 0;
-- in at least one of the p steps makes a new run beyond place S.
+- in at least one of the p steps makes a new run beyond place S, and by Theorem E at S + 18S + 24 or before.
 
 > Show that there is no such row.
 
@@ -123,11 +136,13 @@ If no run ever moves by S places or more in one step, everything repeats after t
 - [near_waits.cpp](code/melting/near_waits.cpp): the table in section 4.
 - [beyond_s.cpp](code/melting/beyond_s.cpp): the cuts in section 3, about 3.9 million. It also tests on all of them that D ≤ S − 1 and that the digits and counts are mirrored, beyond S for the digits up to the first new run there.
 
-CI runs all three as `slipped-digits-repeating-waits`. The output is in [data/repeating_waits.txt](data/repeating_waits.txt). Theorem C and Lemma 15 as a whole cannot be tried on an example, as no endless wait is known.
+- [new_runs_bound.py](code/melting/new_runs_bound.py): the paths outside C for Theorem E. The longest stay is even a little shorter, 2S + 9 places for S = 1 to 200.
+
+CI runs all four as `slipped-digits-repeating-waits`. The output is in [data/repeating_waits.txt](data/repeating_waits.txt). Theorem C and Lemma 15 as a whole cannot be tried on an example, as no endless wait is known.
 
 ## 7. Where to look for a mistake
 
-1. Lemma 15: do the two runs that r asks for really stay the same? And does fact 1 give one bound for all times?
+1. Theorem E: the margins in step 1, and the count 6S + 12. (Lemma 15, on whether r asks the same two runs, was checked by ChatGPT.)
 2. Lemma 13: are the insertions beyond L really additional to those of y?
 3. Lemma 11: the bound ST + 1 of MELTING.md is used for an endless stretch. ChatGPT found that its proof only looks at the left end.
 
