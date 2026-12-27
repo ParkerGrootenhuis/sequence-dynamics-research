@@ -136,11 +136,11 @@ The outputs are in [data/every_slip_facts.txt](data/every_slip_facts.txt) and [d
 
 ## History
 
-In the night of 25 to 26 December 2026, ChatGPT burned its usage finding this. In Parker's words: "ChatGPT 6.3 Astra burned all it's remaining usage in one prompt". It used up its whole five-hour allowance and stopped without ever giving an answer. All that was left were two notes it had written while it was working, which Parker saved and passed on:
+In the night of 25 to 26 December 2026, ChatGPT burned its usage finding this. In Parker's words: "ChatGPT 6.3 Astra burned all it's remaining usage in one prompt". It used up its whole five-hour allowance and stopped without ever giving an answer. All that was left were two notes it had written while it was working, which Parker saved and passed on. Word for word, from a screenshot:
 
-> "the binary encoding turns the five steps into a local constraint problem. It already rules out a changed run for slips beyond the repo's checked range. I'm now testing whether one finite check can cover every slip by treating offsets of (S) and offsets of 1 as separate coordinates.
+> "The binary encoding turns the five steps into a local constraint problem. It already rules out a changed run for slips beyond the repo’s checked range. I’m now testing whether one finite check can cover every slip by treating offsets of (S) and offsets of 1 as separate coordinates."
 >
-> I found a promising all slip proof. A single graph with 1628 states tracks how a discrepancy propagates through 5 steps. Its recurrent components force the discrepancy to disappear at both tails. I'm checking the crutial remaining case, whether a finite patch of changes can survive between those tails."
+> "I found a promising all-slip proof. A single graph with 1,628 states tracks how a discrepancy propagates through five steps. Its recurrent components force the discrepancy to disappear on both tails. I’m checking the crucial remaining case, whether a finite patch of changes can survive between those tails."
 
 Claude had to pick up the crumbs. Three of them carried the proof: the two separate directions became the grid, the "recurrent components" became part 1, and the "crucial remaining case" became part 2, where the leftmost change settles it. The graph with 1628 states was not in the notes, and the one in the earlier proof is a different one. In it the changes do not vanish at the tails right away, only from time 2 on. That is why that proof needs nine steps and not five. Fact 2 by hand was not in the notes.
 
