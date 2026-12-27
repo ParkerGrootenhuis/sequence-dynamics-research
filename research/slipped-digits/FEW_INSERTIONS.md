@@ -10,7 +10,7 @@ By Theorem M, a slow endless wait that repeats is a pair of rows A and B that ma
 
 For the digit 2 there is no endless wait at all, and for S ≤ 34 there is none for any digit ([NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md)). So let the digit be 1 or 3 and S ≥ 35.
 
-**Not claimed:** that there is no such pair. For a large slip g may be as large as 2S, so most of the range is still open. For any fixed number in place of 12 and 8 the same method gives a finite check. It says nothing about a g that grows with S.
+**Not claimed:** that there is no such pair. For a large slip g may be as large as 2S, so most of the range is still open. For any fixed number in place of 12 and 8 the same method gives a finite check. It says nothing about a g that grows with S. (ChatGPT has [a cutting argument](SIX_WINDOWS.md#5-also-in-the-issue) that is better for large numbers.)
 
 **The idea.** With few insertions, a long slip has a long stretch where nothing is inserted. There everything repeats with a known period. Cut out one period, and what is left is a candidate for a smaller slip. Go on until the slip is small enough for the computer.
 

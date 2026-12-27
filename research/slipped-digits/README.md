@@ -70,6 +70,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
 | [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) | Slow endless waits may be harmless even if they exist: it is enough that such chains are bounded, which is open. Draft proofs |
 | [Only a circle that grows linearly can be in the way](LINEAR_CIRCLE.md) | If a slip has no circle whose number of runs grows linearly, all its circles follow a recurrence. Whether there is one is open. Draft proofs |
+| [Six quiet windows make a run frozen](SIX_WINDOWS.md) | ChatGPT's bound for the part of a repeating wait that is not frozen: at most (21S² + 35S − 44)/2 runs. A draft proof, computer-assisted |
 | [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
 | [A repeating wait flips between two rows](TWO_PHASES.md) | ChatGPT's proof that such a wait repeats every two steps, for every slip. So a circle grows faster than linearly, or in the end by the same number of runs every two steps. Draft proofs |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |

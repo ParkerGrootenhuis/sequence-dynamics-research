@@ -1,0 +1,29 @@
+# six_windows.cpp
+2 windows: never decided, with up to 14 places on each side
+3 windows: never decided, with up to 14 places on each side
+4 windows: never decided, with up to 14 places on each side
+5 windows: never decided, with up to 14 places on each side
+6 windows: the length is decided from 4 places on the left and 8 on the right on; no smaller number on the right is enough, with up to 14 on the left
+# six_windows_certificate.py
+clauses 2715 vars 870
+RUP verified True
+# six_windows_rows.py
+1. Rows that make each other: S, runs whose twelve windows are all quiet (all of them are frozen), runs that are not frozen
+   5 671 5
+   9 903 5
+   13 1135 5
+   17 1367 5
+   21 1599 5
+   25 1831 5
+   29 2063 5
+   33 2295 5
+   37 2527 5
+   41 2759 5
+   45 2991 5
+   49 3223 5
+   53 3455 5
+   57 3687 5
+   61 3919 5
+2. Cutting through three rounds: S, furthest place minus 3S, period, places where it was cut out (the rest is always the same)
+   72 -7 18 25
+   96 -7 18 49
