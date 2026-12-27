@@ -30,6 +30,12 @@ So there are five families and four single pairs. None is a wait. The rows are i
 
 > A: 1¹ 2¹ 3¹ (1¹ 2³ 1² 3²) and B: 2¹ 1¹ 2² 1¹ (3² 1¹ 2³ 1²)
 
+**The single pair for S = 7 as a picture:**
+
+![Five rows of coloured boxes, in turn A, B, A, B, A. A bit of frozen ice stands on the left of the first row. In each step two or three new runs appear in the changing part and push the frozen tail to the right. Below, the sizes of the first eight boxes in A and B are compared: six match and two do not.](media/pair_flips.svg)
+
+*The first run is the one at place 0. The row goes on like this for ever. It is not a wait, as two sizes differ. So frozen runs in front of it (the ice) begin to melt: see [the picture of that](MELTING.md#what-starts-the-melting). ([Program](code/melting/pair_pictures.py))*
+
 In all of them the lengths differ for the first time at place 2, 3 or 4. That may only be so because there are so few.
 
 ## 3. Why the families repeat, and why they are never waits
