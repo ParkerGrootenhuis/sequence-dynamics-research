@@ -57,16 +57,18 @@ Let g be the number of new runs in the two steps together. If there is such a pa
 | more than 12 new runs for the digit 1, more than 8 for the digit 3 | [computer-assisted](FEW_INSERTIONS.md) |
 | at most (21S² + 35S − 44)/2 runs that are not in the tail | [computer-assisted](SIX_WINDOWS.md) |
 
-So for each single slip a finite search would decide it, but one far too large to run.
+So for each single slip a finite search decides it. [A new one](PAIRS.md) is fast enough for a few slips beyond 34, but not for every slip.
 
 **Why it is hard.**
 
 - *Without new runs the rows are easy to follow.* In long stretches without them they repeat, or they are frozen. Each new run shifts all that comes after it, and with many of them, no order is known.
 - *The two ends of the range do not meet.* The number of new runs is excluded up to 12, and allowed up to 2S. We have no lower bound that grows with S.
 - *One cannot look at a few places only.* A frozen tail is allowed, and it looks the same as a stretch that would have to be excluded.
-- *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same.
+- *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same. [All such pairs up to S = 27](PAIRS.md) are known: five families and four single ones.
 
-**What would help.** Either a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in. Or a slip with such a pair. Nobody has proved that there is none.
+**A guess.** For S > 17 such rows only repeat their frozen tail from place S on, or earlier. [If that is true](PAIRS.md#4-the-guess), the open step is closed.
+
+**What would help.** A proof of that guess. Or a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in, or a slip with such a pair. Nobody has proved that there is none.
 
 ## 4. How it came about
 

@@ -1,0 +1,216 @@
+S=1 all tails: 0 tails, 0 starts, 0 steps, 0 pairs, 0 of them waits
+S=2 all tails: 1 tails, 2 starts, 121 steps, 0 pairs, 0 of them waits
+S=3 all tails: 1 tails, 2 starts, 97 steps, 0 pairs, 0 of them waits
+S=4 all tails: 4 tails, 14 starts, 1406 steps, 0 pairs, 0 of them waits
+S=5 all tails: 3 tails, 14 starts, 623 steps, 1 pairs, 0 of them waits
+S=6 all tails: 8 tails, 51 starts, 6535 steps, 0 pairs, 0 of them waits
+S=7 all tails: 14 tails, 90 starts, 8142 steps, 2 pairs, 0 of them waits
+S=8 all tails: 17 tails, 132 starts, 26468 steps, 0 pairs, 0 of them waits
+S=9 all tails: 23 tails, 172 starts, 19018 steps, 1 pairs, 0 of them waits
+S=10 all tails: 59 tails, 559 starts, 122862 steps, 0 pairs, 0 of them waits
+S=11 all tails: 45 tails, 451 starts, 66693 steps, 0 pairs, 0 of them waits
+S=12 all tails: 132 tails, 1529 starts, 488805 steps, 1 pairs, 0 of them waits
+S=13 all tails: 123 tails, 1425 starts, 324133 steps, 1 pairs, 0 of them waits
+S=14 all tails: 321 tails, 4224 starts, 1501676 steps, 0 pairs, 0 of them waits
+S=15 all tails: 237 tails, 3019 starts, 748764 steps, 0 pairs, 0 of them waits
+S=16 all tails: 996 tails, 14655 starts, 5975625 steps, 0 pairs, 0 of them waits
+S=17 all tails: 652 tails, 9943 starts, 3347073 steps, 6 pairs, 0 of them waits
+S=18 all tails: 2274 tails, 38301 starts, 18260998 steps, 0 pairs, 0 of them waits
+S=19 tails up to 16: 43 tails, 1014 starts, 242142 steps, 0 pairs, 0 of them waits
+S=20 tails up to 16: 17 tails, 580 starts, 110096 steps, 0 pairs, 0 of them waits
+S=21 tails up to 16: 6 tails, 386 starts, 119944 steps, 1 pairs, 0 of them waits
+S=22 tails up to 16: 86 tails, 2856 starts, 1218965 steps, 4 pairs, 0 of them waits
+S=23 tails up to 16: 17 tails, 666 starts, 206257 steps, 0 pairs, 0 of them waits
+S=24 tails up to 16: 29 tails, 1334 starts, 274044 steps, 0 pairs, 0 of them waits
+S=25 tails up to 16: 13 tails, 842 starts, 204082 steps, 1 pairs, 0 of them waits
+S=26 tails up to 16: 5 tails, 443 starts, 24862 steps, 0 pairs, 0 of them waits
+S=27 tails up to 16: 22 tails, 1578 starts, 818747 steps, 2 pairs, 0 of them waits
+S=28 tails up to 16: 16 tails, 1311 starts, 736165 steps, 0 pairs, 0 of them waits
+S=29 tails up to 16: 16 tails, 1230 starts, 223930 steps, 1 pairs, 0 of them waits
+S=30 tails up to 16: 17 tails, 1354 starts, 440562 steps, 0 pairs, 0 of them waits
+S=31 tails up to 16: 36 tails, 3166 starts, 1775918 steps, 2 pairs, 0 of them waits
+S=32 tails up to 16: 40 tails, 3314 starts, 1932497 steps, 2 pairs, 0 of them waits
+S=33 tails up to 16: 18 tails, 1888 starts, 441635 steps, 1 pairs, 0 of them waits
+S=34 tails up to 16: 11 tails, 1440 starts, 2424694 steps, 0 pairs, 0 of them waits
+S=35 tails up to 16: 15 tails, 1388 starts, 200498 steps, 0 pairs, 0 of them waits
+S=36 tails up to 16: 10 tails, 1311 starts, 188900 steps, 0 pairs, 0 of them waits
+S=37 tails up to 16: 68 tails, 6652 starts, 3480029 steps, 3 pairs, 0 of them waits
+S=38 tails up to 16: 24 tails, 3238 starts, 1029688 steps, 0 pairs, 0 of them waits
+S=39 tails up to 16: 22 tails, 2206 starts, 1100519 steps, 0 pairs, 0 of them waits
+S=40 tails up to 16: 31 tails, 4366 starts, 4766119 steps, 2 pairs, 0 of them waits
+S=1 forward: 1 choices, 0 go on or stay open
+S=2 forward: 8 choices, 1 go on or stay open
+S=3 forward: 28 choices, 0 go on or stay open
+S=4 forward: 128 choices, 0 go on or stay open
+S=5 forward: 576 choices, 1 go on or stay open
+S=6 forward: 2492 choices, 0 go on or stay open
+S=7 forward: 11034 choices, 2 go on or stay open
+S=8 forward: 48194 choices, 0 go on or stay open
+S=9 forward: 210930 choices, 1 go on or stay open
+S=10 forward: 917305 choices, 0 go on or stay open
+S=11 forward: 3988170 choices, 8 go on or stay open
+S=12 forward: 17278887 choices, 1 go on or stay open
+Slips 1 to 40; all tails for S up to 18. Every pair checked on the written text.
+digit 3, tail 4, new 2+2, changing part 4: S = 5, 9, ... (every 4, all 9 up to 40); longer than the slip: no; lengths that differ: 2, 6, 10, 14, ...; first at place 3
+    A 1^1 2^1 3^1 ( 1^1 2^3 1^2 3^2 )
+    B 2^1 1^1 2^2 1^1 ( 3^2 1^1 2^3 1^2 )
+digit 3, tail 5, new 2+3, changing part 7: S = 7, 12, ... (every 5, all 7 up to 40); longer than the slip: no; lengths that differ: 3, 7, 11, 15, ...; first at place 3
+    A 1^1 2^1 3^1 1^1 2^3 3^1 2^1 ( 1^2 3^2 2^2 3^1 2^3 )
+    B 2^1 1^1 2^3 3^1 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 2+3, changing part 8: S = 7; longer than the slip: yes; lengths that differ: 2; first at place 4
+    A 2^1 1^2 2^1 3^1 1^1 2^3 3^1 2^1 ( 1^2 3^2 2^2 3^1 2^3 )
+    B 1^1 2^2 1^1 2^3 3^1 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 2, tail 5, new 4+6, changing part 16: S = 17, 22, ... (every 5, all 5 up to 40); longer than the slip: no; lengths that differ: 8, 11, 14, 17, ...; first at place 2
+    A 3^1 1^1 2^1 3^1 2^1 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 3^2 1^1 2^3 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 21: S = 17; longer than the slip: yes; lengths that differ: 8; first at place 2
+    A 2^1 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 24: S = 17; longer than the slip: yes; lengths that differ: 10; first at place 2
+    A 1^1 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 2^1 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 25: S = 17; longer than the slip: yes; lengths that differ: 9; first at place 3
+    A 2^1 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 2^2 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 1, tail 9, new 4+5, changing part 15: S = 22, 31, ... (every 9, all 3 up to 40); longer than the slip: no; lengths that differ: 13, 21, 29; first at place 2
+    A 2^1 3^1 1^1 2^1 3^2 1^1 2^1 3^1 1^1 2^3 3^1 2^3 1^1 2^2 1^1 ( 3^2 1^2 3^2 2^2 3^1 2^3 1^1 2^3 1^2 )
+    B 3^1 2^2 3^1 2^1 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^2 3^1 ( 2^2 3^1 2^3 1^1 2^3 1^2 3^2 1^2 3^2 )
+digit 3, tail 9, new 4+5, changing part 18: S = 22, 31, ... (every 9, all 3 up to 40); longer than the slip: no; lengths that differ: 12, 20, 28; first at place 3
+    A 2^1 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^1 2^1 3^1 1^1 2^3 3^1 2^3 1^1 2^2 1^1 ( 3^2 1^2 3^2 2^2 3^1 2^3 1^1 2^3 1^2 )
+    B 1^1 2^1 3^1 1^2 2^1 3^2 2^3 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^2 3^1 ( 2^2 3^1 2^3 1^1 2^3 1^2 3^2 1^2 3^2 )
+waits among them: 0
+forward search, S = 1 to 12: the same pairs; left open: 1 at S = 2, 8 at S = 11
+# the whole range
+S=1 all tails: 0 tails, 0 starts, 0 steps, 0 pairs, 0 of them waits
+S=2 all tails: 1 tails, 2 starts, 121 steps, 0 pairs, 0 of them waits
+S=3 all tails: 1 tails, 2 starts, 97 steps, 0 pairs, 0 of them waits
+S=4 all tails: 4 tails, 14 starts, 1406 steps, 0 pairs, 0 of them waits
+S=5 all tails: 3 tails, 14 starts, 623 steps, 1 pairs, 0 of them waits
+S=6 all tails: 8 tails, 51 starts, 6535 steps, 0 pairs, 0 of them waits
+S=7 all tails: 14 tails, 90 starts, 8142 steps, 2 pairs, 0 of them waits
+S=8 all tails: 17 tails, 132 starts, 26468 steps, 0 pairs, 0 of them waits
+S=9 all tails: 23 tails, 172 starts, 19018 steps, 1 pairs, 0 of them waits
+S=10 all tails: 59 tails, 559 starts, 122862 steps, 0 pairs, 0 of them waits
+S=11 all tails: 45 tails, 451 starts, 66693 steps, 0 pairs, 0 of them waits
+S=12 all tails: 132 tails, 1529 starts, 488805 steps, 1 pairs, 0 of them waits
+S=13 all tails: 123 tails, 1425 starts, 324133 steps, 1 pairs, 0 of them waits
+S=14 all tails: 321 tails, 4224 starts, 1501676 steps, 0 pairs, 0 of them waits
+S=15 all tails: 237 tails, 3019 starts, 748764 steps, 0 pairs, 0 of them waits
+S=16 all tails: 996 tails, 14655 starts, 5975625 steps, 0 pairs, 0 of them waits
+S=17 all tails: 652 tails, 9943 starts, 3347073 steps, 6 pairs, 0 of them waits
+S=18 all tails: 2274 tails, 38301 starts, 18260998 steps, 0 pairs, 0 of them waits
+S=19 all tails: 2176 tails, 35012 starts, 14720870 steps, 0 pairs, 0 of them waits
+S=20 all tails: 5712 tails, 108214 starts, 55004946 steps, 0 pairs, 0 of them waits
+S=21 all tails: 5154 tails, 95415 starts, 42330958 steps, 1 pairs, 0 of them waits
+S=22 all tails: 17455 tails, 358379 starts, 213423856 steps, 4 pairs, 0 of them waits
+S=23 all tails: 11111 tails, 229003 starts, 116427791 steps, 0 pairs, 0 of them waits
+S=24 all tails: 40453 tails, 925427 starts, 596151111 steps, 0 pairs, 0 of them waits
+S=25 all tails: 36314 tails, 803782 starts, 466360195 steps, 1 pairs, 0 of them waits
+S=26 all tails: 116187 tails, 2888072 starts, 2020696222 steps, 0 pairs, 0 of them waits
+S=27 all tails: 85505 tails, 2090406 starts, 1292611282 steps, 2 pairs, 0 of them waits
+S=28 tails up to 16: 16 tails, 1311 starts, 736165 steps, 0 pairs, 0 of them waits
+S=29 tails up to 16: 16 tails, 1230 starts, 223930 steps, 1 pairs, 0 of them waits
+S=30 tails up to 16: 17 tails, 1354 starts, 440562 steps, 0 pairs, 0 of them waits
+S=31 tails up to 16: 36 tails, 3166 starts, 1775918 steps, 2 pairs, 0 of them waits
+S=32 tails up to 16: 40 tails, 3314 starts, 1932497 steps, 2 pairs, 0 of them waits
+S=33 tails up to 16: 18 tails, 1888 starts, 441635 steps, 1 pairs, 0 of them waits
+S=34 tails up to 16: 11 tails, 1440 starts, 2424694 steps, 0 pairs, 0 of them waits
+S=35 tails up to 16: 15 tails, 1388 starts, 200498 steps, 0 pairs, 0 of them waits
+S=36 tails up to 16: 10 tails, 1311 starts, 188900 steps, 0 pairs, 0 of them waits
+S=37 tails up to 16: 68 tails, 6652 starts, 3480029 steps, 3 pairs, 0 of them waits
+S=38 tails up to 16: 24 tails, 3238 starts, 1029688 steps, 0 pairs, 0 of them waits
+S=39 tails up to 16: 22 tails, 2206 starts, 1100519 steps, 0 pairs, 0 of them waits
+S=40 tails up to 16: 31 tails, 4366 starts, 4766119 steps, 2 pairs, 0 of them waits
+S=41 tails up to 16: 12 tails, 2290 starts, 318540 steps, 1 pairs, 0 of them waits
+S=42 tails up to 16: 25 tails, 4796 starts, 2943425 steps, 2 pairs, 0 of them waits
+S=43 tails up to 16: 15 tails, 2821 starts, 783356 steps, 0 pairs, 0 of them waits
+S=44 tails up to 16: 11 tails, 1776 starts, 1851705 steps, 0 pairs, 0 of them waits
+S=45 tails up to 16: 41 tails, 6148 starts, 3632828 steps, 1 pairs, 0 of them waits
+S=46 tails up to 16: 20 tails, 4172 starts, 9587746 steps, 0 pairs, 0 of them waits
+S=47 tails up to 16: 16 tails, 3844 starts, 3465659 steps, 2 pairs, 0 of them waits
+S=48 tails up to 16: 11 tails, 2490 starts, 954810 steps, 0 pairs, 0 of them waits
+S=49 tails up to 16: 34 tails, 7642 starts, 4730697 steps, 3 pairs, 0 of them waits
+S=50 tails up to 16: 14 tails, 3138 starts, 503473 steps, 0 pairs, 0 of them waits
+S=51 tails up to 16: 8 tails, 2450 starts, 441705 steps, 0 pairs, 0 of them waits
+S=52 tails up to 16: 79 tails, 15650 starts, 40337543 steps, 2 pairs, 0 of them waits
+S=53 tails up to 16: 13 tails, 3644 starts, 1452717 steps, 1 pairs, 0 of them waits
+S=54 tails up to 16: 16 tails, 4136 starts, 522981 steps, 0 pairs, 0 of them waits
+S=55 tails up to 16: 24 tails, 5548 starts, 2097705 steps, 0 pairs, 0 of them waits
+S=56 tails up to 16: 15 tails, 4163 starts, 603769 steps, 0 pairs, 0 of them waits
+S=57 tails up to 16: 20 tails, 7192 starts, 10694377 steps, 3 pairs, 0 of them waits
+S=58 tails up to 16: 53 tails, 15440 starts, 62700167 steps, 2 pairs, 0 of them waits
+S=59 tails up to 16: 19 tails, 5556 starts, 1198523 steps, 0 pairs, 0 of them waits
+S=60 tails up to 16: 13 tails, 4396 starts, 2718256 steps, 0 pairs, 0 of them waits
+S=61 tails up to 16: 22 tails, 8270 starts, 2257395 steps, 1 pairs, 0 of them waits
+S=62 tails up to 16: 19 tails, 7744 starts, 9424916 steps, 2 pairs, 0 of them waits
+S=63 tails up to 16: 2 tails, 1096 starts, 307262 steps, 0 pairs, 0 of them waits
+S=64 tails up to 16: 14 tails, 5237 starts, 159723309 steps, 0 pairs, 0 of them waits
+S=65 tails up to 16: 19 tails, 6650 starts, 1581611 steps, 1 pairs, 0 of them waits
+S=66 tails up to 16: 19 tails, 8020 starts, 2507005 steps, 0 pairs, 0 of them waits
+S=67 tails up to 16: 86 tails, 30204 starts, 29077977 steps, 4 pairs, 0 of them waits
+S=68 tails up to 16: 17 tails, 7507 starts, 1586917 steps, 0 pairs, 0 of them waits
+S=69 tails up to 16: 9 tails, 4272 starts, 814882 steps, 1 pairs, 0 of them waits
+S=70 tails up to 16: 13 tails, 6608 starts, 302645472 steps, 0 pairs, 0 of them waits
+S=71 tails up to 16: 52 tails, 19441 starts, 21172006 steps, 0 pairs, 0 of them waits
+S=72 tails up to 16: 28 tails, 13266 starts, 15361664 steps, 2 pairs, 0 of them waits
+S=73 tails up to 16: 20 tails, 10478 starts, 4050568 steps, 1 pairs, 0 of them waits
+S=74 tails up to 16: 9 tails, 5178 starts, 434267 steps, 0 pairs, 0 of them waits
+S=75 tails up to 16: 13 tails, 6330 starts, 3494281 steps, 0 pairs, 0 of them waits
+S=76 tails up to 16: 22 tails, 13599 starts, 598173728 steps, 2 pairs, 0 of them waits
+S=77 tails up to 16: 17 tails, 12182 starts, 19051558 steps, 3 pairs, 0 of them waits
+S=78 tails up to 16: 22 tails, 12700 starts, 3165451 steps, 0 pairs, 0 of them waits
+S=79 tails up to 16: 9 tails, 5480 starts, 3440452 steps, 0 pairs, 0 of them waits
+S=80 tails up to 16: 18 tails, 8088 starts, 2016528 steps, 0 pairs, 0 of them waits
+S=81 tails up to 16: 20 tails, 11824 starts, 4392246 steps, 1 pairs, 0 of them waits
+S=82 tails up to 16: 78 tails, 40847 starts, 1795028187 steps, 2 pairs, 0 of them waits
+S=83 tails up to 16: 10 tails, 7060 starts, 8248246 steps, 0 pairs, 0 of them waits
+S=84 tails up to 16: 39 tails, 20882 starts, 30601408 steps, 0 pairs, 0 of them waits
+S=85 tails up to 16: 25 tails, 18480 starts, 20088161 steps, 3 pairs, 0 of them waits
+S=86 tails up to 16: 10 tails, 8567 starts, 1898164 steps, 0 pairs, 0 of them waits
+S=87 tails up to 16: 38 tails, 24502 starts, 32218624 steps, 2 pairs, 0 of them waits
+S=88 tails up to 16: 23 tails, 15610 starts, 1794051610 steps, 0 pairs, 0 of them waits
+S=89 tails up to 16: 12 tails, 8760 starts, 1748552 steps, 1 pairs, 0 of them waits
+S=90 tails up to 16: 5 tails, 4950 starts, 420638 steps, 0 pairs, 0 of them waits
+S=1 forward: 1 choices, 0 go on or stay open
+S=2 forward: 8 choices, 1 go on or stay open
+S=3 forward: 28 choices, 0 go on or stay open
+S=4 forward: 128 choices, 0 go on or stay open
+S=5 forward: 576 choices, 1 go on or stay open
+S=6 forward: 2492 choices, 0 go on or stay open
+S=7 forward: 11034 choices, 2 go on or stay open
+S=8 forward: 48194 choices, 0 go on or stay open
+S=9 forward: 210930 choices, 1 go on or stay open
+S=10 forward: 917305 choices, 0 go on or stay open
+S=11 forward: 3988170 choices, 8 go on or stay open
+S=12 forward: 17278887 choices, 1 go on or stay open
+S=13 forward: 74857650 choices, 2 go on or stay open
+Slips 1 to 90; all tails for S up to 27. Every pair checked on the written text.
+digit 3, tail 4, new 2+2, changing part 4: S = 5, 9, ... (every 4, all 22 up to 90); longer than the slip: no; lengths that differ: 2, 6, 10, 14, ...; first at place 3
+    A 1^1 2^1 3^1 ( 1^1 2^3 1^2 3^2 )
+    B 2^1 1^1 2^2 1^1 ( 3^2 1^1 2^3 1^2 )
+digit 3, tail 5, new 2+3, changing part 7: S = 7, 12, ... (every 5, all 17 up to 90); longer than the slip: no; lengths that differ: 3, 7, 11, 15, ...; first at place 3
+    A 1^1 2^1 3^1 1^1 2^3 3^1 2^1 ( 1^2 3^2 2^2 3^1 2^3 )
+    B 2^1 1^1 2^3 3^1 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 2+3, changing part 8: S = 7; longer than the slip: yes; lengths that differ: 2; first at place 4
+    A 2^1 1^2 2^1 3^1 1^1 2^3 3^1 2^1 ( 1^2 3^2 2^2 3^1 2^3 )
+    B 1^1 2^2 1^1 2^3 3^1 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 2, tail 5, new 4+6, changing part 16: S = 17, 22, ... (every 5, all 15 up to 90); longer than the slip: no; lengths that differ: 8, 11, 14, 17, ...; first at place 2
+    A 3^1 1^1 2^1 3^1 2^1 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 3^2 1^1 2^3 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 21: S = 17; longer than the slip: yes; lengths that differ: 8; first at place 2
+    A 2^1 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 24: S = 17; longer than the slip: yes; lengths that differ: 10; first at place 2
+    A 1^1 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 2^1 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 3, tail 5, new 4+6, changing part 25: S = 17; longer than the slip: yes; lengths that differ: 9; first at place 3
+    A 2^1 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+    B 1^1 2^2 1^2 2^1 1^3 2^2 1^1 2^2 1^2 2^2 1^2 3^2 2^3 1^1 2^2 1^1 3^2 2^2 1^1 2^1 3^1 2^2 1^2 3^1 ( 2^2 3^1 2^3 1^2 3^2 )
+digit 1, tail 9, new 4+5, changing part 15: S = 22, 31, ... (every 9, all 8 up to 90); longer than the slip: no; lengths that differ: 13, 21, 29, 37, ...; first at place 2
+    A 2^1 3^1 1^1 2^1 3^2 1^1 2^1 3^1 1^1 2^3 3^1 2^3 1^1 2^2 1^1 ( 3^2 1^2 3^2 2^2 3^1 2^3 1^1 2^3 1^2 )
+    B 3^1 2^2 3^1 2^1 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^2 3^1 ( 2^2 3^1 2^3 1^1 2^3 1^2 3^2 1^2 3^2 )
+digit 3, tail 9, new 4+5, changing part 18: S = 22, 31, ... (every 9, all 8 up to 90); longer than the slip: no; lengths that differ: 12, 20, 28, 36, ...; first at place 3
+    A 2^1 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^1 2^1 3^1 1^1 2^3 3^1 2^3 1^1 2^2 1^1 ( 3^2 1^2 3^2 2^2 3^1 2^3 1^1 2^3 1^2 )
+    B 1^1 2^1 3^1 1^2 2^1 3^2 2^3 1^1 2^3 3^1 2^1 1^2 2^1 3^2 1^2 3^1 ( 2^2 3^1 2^3 1^1 2^3 1^2 3^2 1^2 3^2 )
+waits among them: 0
+forward search, S = 1 to 13: the same pairs; left open: 1 at S = 2, 8 at S = 11, 1 at S = 13
