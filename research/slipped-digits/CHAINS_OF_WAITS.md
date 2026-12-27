@@ -1,5 +1,7 @@
 # Long temporary stretches need long chains of waits
 
+**Not needed for the main proof any more.** [The proof in one piece](PROOF.md) goes a shorter way. This page is part of [another way in](EVERY_SLIP.md#another-way-in-a-circle-that-grows-linearly).
+
 **Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. By Claude and ChatGPT: the finite-prefix argument in section 2, Lemma 17 and the first form of Lemma 18 are ChatGPT's. ChatGPT then read a draft of sections 1 to 3 line by line and found them sound, with two small corrections, which are in. Another Claude session then read the final text of sections 1 to 4 and found no gap. No person has read any of it. [Section 5](#5-can-regions-be-used-again) is exploration and not proved. The page continues [FAST_WAITS.md](FAST_WAITS.md) and [REPEATING_WAITS.md](REPEATING_WAITS.md) and uses their words. It asks whether slow endless waits, if there are any, do harm.
 ## What is claimed
 

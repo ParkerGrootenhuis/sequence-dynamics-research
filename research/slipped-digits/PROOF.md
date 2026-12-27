@@ -1,6 +1,6 @@
 # The proof for every slip, in one piece
 
-**Status: draft proof, by hand but for one small graph.** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 6 are ChatGPT's. **Nobody else has read this text yet, neither an AI nor a person.** The pages it comes from have been read by both AIs and a third reader. What is new here is listed [at the end](#9-what-is-new-here).
+**Status: draft proof, by hand but for one small graph.** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 6 are ChatGPT's. Parker has read it and found nothing wrong. **No mathematician and no other AI has read this text yet.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
 
 It proves everything but one step, and that step is stated exactly. Nothing from other pages is needed to follow it.
 
@@ -287,9 +287,9 @@ All numbers used, A, n, C, B, h, M and r, depend on S only. So the labels and th
 
 ## 9. What is new here
 
-The [chain of eight steps](EVERY_SLIP.md#2-the-chain) went a longer way. This proof uses its steps 1 to 4, and then only the parts of step 7 that find the two rows.
+Until this text was written, [the chain](EVERY_SLIP.md#2-the-chain) went a longer way.
 
-- **Its steps 5 and 6 are not used:** chains of waits, averages over long times, and the circle that grows linearly. They had been called the weakest links. A slip without two rows A and B has only fast endless waits, if it has any, and for those the recurrence was already known. This also gives one recurrence for all circles of a slip, which the way through the chains does not.
+- **Three results are not used:** chains of waits, averages over long times, and the [circle that grows linearly](EVERY_SLIP.md#another-way-in-a-circle-that-grows-linearly). A slip without two rows A and B has only fast endless waits, if it has any, and for those the recurrence was already known. This also gives one recurrence for all circles of a slip, which the way through the chains does not.
 - **Endless waits are looked at forwards in time only.** So "a run that has waited for C steps goes on for ever" becomes "a run that *is going to* make C wait steps is an anchor now". That can be seen nearby, and the ages and marks of [FAST_WAITS.md](FAST_WAITS.md#5-ages-and-marks) are not needed.
 - **Neutral steps:** only that their number is bounded, with a limit. That makes the proof shorter. The [exact bounds](MELTING.md#neutral-steps-in-a-row) are on the old page.
 
