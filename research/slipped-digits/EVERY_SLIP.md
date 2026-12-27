@@ -1,0 +1,96 @@
+# One theory for every slip
+
+*Where the proof stands, how it came about, and what blocks it. 27 December 2026.*
+
+**Status: a map of draft proofs.** Nothing is proved on this page. Every step links to the page with its proof. The proofs were written by two AI systems, Claude and ChatGPT, asked by Parker, and checked by them. **No person has checked any of them.**
+
+## 1. The aim
+
+> **Conjecture.** For every whole number S, the lengths of every circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, follow a linear recurrence.
+
+For S = 0 this is [Conway's theorem on a circle](CIRCLE_THEOREM.md). For S = 1 to 34 there is a [draft proof](NO_ENDLESS_WAIT.md). Slip −1 − S is slip S [in a mirror](README.md#what-matters-is-the-distance), so negative slips need no work of their own. From here on S ≥ 1.
+
+What would make it *one* theory is that the same argument serves all slips. **It does, except for one step.**
+
+## 2. The chain
+
+Call a run *frozen* if a step leaves it as it is and puts nothing behind it. The right end of a frozen stretch *waits* if the first run behind the stretch gets a new run behind it in every step, while its own length and the next S lengths stay the same.
+
+| | Step | For | How | Read by |
+|---|---|---|---|---|
+| 1 | A circle never changes, or it makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader |
+| 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Proof](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 3 | So if no wait is longer than some fixed number of steps, every circle follows a recurrence. [Proof](NO_ENDLESS_WAIT.md#proof-of-the-theorem) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 4 | Waits that last for ever do no harm. Only waits that end, but can be as long as one likes, are in the way. [Proof](FAST_WAITS.md), [and here](CHAINS_OF_WAITS.md#3-bounded-chains-are-enough) | all S ≥ 1 | by hand | both AIs |
+| 5 | A very long wait has another long frozen stretch close behind it, which has waited for long too, and so on. In a long enough chain two waiting runs look alike. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, but for the final text |
+| 6 | Cut there and close the piece to a circle. So if some circle has no recurrence, there is a circle that grows only *linearly*. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, but for the final text |
+| 7 | Such a circle repeats every *two* steps, apart from its growing frozen stretches. So there are two rows A and B that make each other. [Proof](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| **8** | **There are no such rows A and B.** | **S = 1 to 34 only** | [computer search](NO_ENDLESS_WAIT.md) | **open for S ≥ 35** |
+
+The third reader is another Claude session. In step 8, slip 34 rests on one program only.
+
+If step 8 holds for a slip, that slip has the recurrence. If it fails, nothing is decided: a circle that grows linearly follows a recurrence itself. So step 8 is enough, but perhaps more than is needed.
+
+For S = 1 to 34 the steps 4 to 7 are not used. There the search shows that no wait lasts for ever, so waits are bounded, and step 3 is enough.
+
+**The weakest links** are the steps 4 to 6. They are long and abstract, no example is known on which they could be tried, and nobody but their two authors has read them.
+
+## 3. What blocks it
+
+> **Open.** Is there a slip S ≥ 35 with two rows A and B like this? Each makes the other. Both have the same digit at place 0 and the same lengths at the places 0 to S. Both put a new run right behind place 0. And both end in an endless frozen tail.
+
+Let g be the number of new runs in the two steps together. If there is such a pair, then:
+
+| It must have | Proof |
+|---|---|
+| the digit 1 or 3 at place 0, not 2 | [by ChatGPT](NO_ENDLESS_WAIT.md#the-digit-2-a-proof-for-every-slip) |
+| in A or B a run beyond place S that is not frozen | [Theorem D](REPEATING_WAITS.md) |
+| at most 2S new runs: g ≤ 2S | [Theorem M](TWO_PHASES.md) |
+| more than 12 new runs for the digit 1, more than 8 for the digit 3 | [computer-assisted](FEW_INSERTIONS.md) |
+| at most (21S² + 35S − 44)/2 runs that are not in the tail | [computer-assisted](SIX_WINDOWS.md) |
+
+So for each single slip a finite search would decide it, but one far too large to run.
+
+**Why it is hard.**
+
+- *Without new runs the rows are easy to follow.* In long stretches without them they repeat, or they are frozen. Each new run shifts all that comes after it, and with many of them, no order is known.
+- *The two ends of the range do not meet.* The number of new runs is excluded up to 12, and allowed up to 2S. We have no lower bound that grows with S.
+- *One cannot look at a few places only.* A frozen tail is allowed, and it looks the same as a stretch that would have to be excluded.
+- *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same.
+
+**What would help.** Either a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in. Or a slip with such a pair. Nobody has proved that there is none.
+
+## 4. How it came about
+
+All of this happened in three days, 25 to 27 December 2026.
+
+1. **One slip at a time (25 December).** First [slip 1](FROZEN_PIECES.md): long frozen pieces lose more at one end than they gain at the other. Then slips 2 to 5, each with its own computer certificate. The one for the right end at slip 5 had 62 million lines. It was clear that this would not go on.
+2. **All slips at once (26 December).** ChatGPT [used up its usage](EVERY_SLIP_FACTS.md#history) on a proof of step 1 and left two short notes. Claude made a proof from the crumbs, with nine steps in place of five. Later ChatGPT rebuilt its own. The same day step 2 was proved by hand for every slip, and one gap was left: the wait. With the mirror lemma and a search the recurrence went from slip 5 to slip 34.
+3. **Fewer waits to exclude (26 December).** Looking at one slip after the other had stopped being useful. ChatGPT excluded the digit 2 for all slips. Then the question itself was made smaller: fast waits do no harm, slow ones [can be taken to repeat](REPEATING_WAITS.md), and only a circle that grows linearly can be in the way.
+4. **Two rows (27 December).** ChatGPT proved that everything repeats after two steps. Since then we have squeezed the two rows from both sides: they need [more than a few new runs](FEW_INSERTIONS.md), and [six quiet windows](SIX_WINDOWS.md) limit their size.
+
+**Mistakes on the way.** The first version of FAST_WAITS.md claimed something about endless waits that [had no proof](FAST_WAITS.md#history). "Frozen piece" was used [in two meanings](MELTING.md#two-meanings-of-frozen-piece), and the proof for slips up to 34 had to be written again. Both programs of FEW_INSERTIONS.md [had the same mistake](FEW_INSERTIONS.md#7-the-checks). Each was found by another reader. So there may be more.
+
+## 5. What this theory does not give
+
+- **The growth rate or the degree of a slip.** A recurrence would exist, but its size and its growth would still have to be computed for each slip. There is no formula for them. See [SURVIVING_LOOPS.md](SURVIVING_LOOPS.md) for what is known on the degree.
+- **That all circles of a slip grow at the same rate.** This has a [draft proof](GROWTH_RATE.md) for S = 1 and 2.
+- **Very large slips.** What they tend to is [another question](LARGE_SLIPS.md), with other methods.
+
+## 6. Plan: the proof in one piece
+
+The steps are spread over nine pages, with history and side results between them. The next task is to write the steps 1 to 7 as one text, from the rule to the two rows, with the same words throughout. This is also a test: a gap is easier to see in a text without detours.
+
+| Part | Content | From |
+|---|---|---|
+| 1 | The rule, frozen runs, waits: all words, once | [MELTING.md](MELTING.md#words), [FAST_WAITS.md](FAST_WAITS.md#1-words) |
+| 2 | Step 1: five steps | [EVERY_SLIP_FACTS.md](EVERY_SLIP_FACTS.md) |
+| 3 | Step 2: melting | [MELTING.md](MELTING.md) |
+| 4 | Step 3: bounded waits give a recurrence. Slips 1 to 34 | [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md), [FROZEN_PIECES.md](FROZEN_PIECES.md) |
+| 5 | Step 4: endless waits are walls | [FAST_WAITS.md](FAST_WAITS.md), [CHAINS_OF_WAITS.md](CHAINS_OF_WAITS.md) |
+| 6 | Steps 5 and 6: chains, and the circle that grows linearly | [CHAINS_OF_WAITS.md](CHAINS_OF_WAITS.md), [LINEAR_CIRCLE.md](LINEAR_CIRCLE.md) |
+| 7 | Step 7: two rows | [REPEATING_WAITS.md](REPEATING_WAITS.md), [TWO_PHASES.md](TWO_PHASES.md) |
+
+It will get a page of its own, linked from here, so that this one stays short. **Not written yet.**
+
+[A two-page summary for a mathematician](SUMMARY.md) · [Slipped look-and-say](README.md)

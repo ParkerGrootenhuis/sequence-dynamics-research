@@ -35,6 +35,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | Other pages | |
 |---|---|
 | [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
+| [One theory for every slip](EVERY_SLIP.md) | The proof so far, step by step: what holds for all slips at once, how it came about, and the one step that is missing |
 | [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
 | [Slips between whole numbers](HALF_SLIPS.md) | Mixing two slips: taking turns between −1 and 0 gives growth √2 (draft proof), and the growth as a curve |
 | [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
