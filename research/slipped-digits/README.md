@@ -61,6 +61,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [What an endless wait must look like](WAIT_STRUCTURE.md) | Partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
 | [Fast endless waits do no harm](FAST_WAITS.md) | A way round most of that question: only endless waits that make few new runs still have to be excluded. A draft proof |
 | [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
+| [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) | Slow endless waits may be harmless even if they exist: it is enough that such chains are bounded, which is open. Draft proofs |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |

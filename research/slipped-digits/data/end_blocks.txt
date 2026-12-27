@@ -1,0 +1,5 @@
+S=1: 14 cases, 5 different blocks; can be followed by 1 more frozen run: 5, by 2 more: 3
+S=2: 44 cases, 11 different blocks; can be followed by 1 more frozen run: 11, by 2 more: 0
+S=3: 176 cases, 44 different blocks; can be followed by 1 more frozen run: 44, by 2 more: 0
+S=4: 704 cases, 176 different blocks; can be followed by 1 more frozen run: 176, by 2 more: 0
+S=5: 2816 cases, 704 different blocks; can be followed by 1 more frozen run: 704, by 2 more: 0
