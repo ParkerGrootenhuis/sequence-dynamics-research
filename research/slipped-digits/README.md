@@ -153,13 +153,19 @@ The outputs are in [data/slips/slip_results.txt](data/slips/slip_results.txt). F
 
 ### Loops
 
-Some circles map to themselves. Besides 22, the ones found are these blocks, repeated any number of times. For S = 1 the blocks can also follow each other in any order, and [there are no others](FROZEN_PIECES.md) with digits 1 to 3:
+Some circles map to themselves. Besides 22, these are the building blocks with digits 1 to 3. Each is a loop, and so is each repeated any number of times:
 
-| S | Blocks |
+| S | Building blocks |
 |---|---|
 | 1 | `11331222`, `1122133222`, `112212233222`, `112232233222` |
-| 2 | `11222133`, `1133221222` |
-| 3 | `1133113312221222` |
+| 2 | `11222133`, `1122212233`, `1122232233`, `1133221222`, `1133223222` |
+| 3 | 33 blocks. The shortest are `1122233122`, `1133113312221222`, `1133113312223222`, `112233112332221222`, `112233112332223222` ([all 33](data/loops.txt)) |
+
+**[Finite]** The lists are complete: any other loop can be cut into two shorter loops, again and again, until only these are left. For S = 1 the blocks can follow each other in any order ([proof](FROZEN_PIECES.md)). For S = 2 and 3 only some can be joined. The search follows all rows that one step leaves in place ([code/loops.py](code/loops.py)). A loop that turns round instead is excluded by the draft proof that a circle [is frozen or makes a new run](EVERY_SLIP_FACTS.md). With a digit 4 there are more, such as `11334222` for S = 1. (An earlier version of this table had only two blocks for S = 2 and one for S = 3.)
+
+*An example to check by hand,* S = 3: the runs of `1122233122` are 11, 222, 33, 1, 22, with counts 2, 3, 2, 1, 2. Each digit gets the count from three runs ahead, which gives 11, 22, 23, 31, 22: the same circle.
+
+**Does a larger slip have more loops?** Not in general. On a circle of n runs, slip S does the same as slip S + n, so the number of loops with n runs repeats for ever as S grows. With 5 runs it is 1, 4, 1, 0, 0 for S = 1 to 5, and then the same again. For each extra run, the number of rows that stay as they are is multiplied by about 1.309, 1.267, 1.305, 1.293, 1.304 for S = 1 to 5, and it seems to settle near 1.30 **[Numerical]**.
 
 So line and circle do not always agree: `11331222` is a loop on a circle for S = 1, but grows on a line.
 
@@ -171,9 +177,14 @@ So line and circle do not always agree: `11331222` is a loop on a circle for S =
 | 1 | `1122133222` | 1.3 or 3.3 |
 | 2 | `11222133` | about 5.3 |
 | 2 | `1133221222` | 2 to 2.4 |
+| 2 | `1122212233`, `1122232233`, `1133223222` | 5 |
 | 3 | `1133113312221222` | 2.4 to 8 |
+| 3 | `1122233122` | about 7.5 |
+| 3 | `1133113312223222` | 8 |
+| 3 | `112233112332221222` | 3.2 to 7.7 |
+| 3 | `112233112332223222` | 7.2 |
 
-All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 34 there is now a [draft proof](NO_ENDLESS_WAIT.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
+All 1,200 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of these twelve blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 34 there is now a [draft proof](NO_ENDLESS_WAIT.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
 
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
 
@@ -417,7 +428,8 @@ The main one is the [missing step](EVERY_SLIP.md#3-what-blocks-it) for every sli
 | [code/slip_verify.cpp](code/slip_verify.cpp), with starts from [code/slip_starts.py](code/slip_starts.py) | Proves the lists of cuts in [data/slips/](data/slips/), rebuilds the grammars and checks line and circle | seconds; 2 min for slip 3 |
 | [code/slip_reject.py](code/slip_reject.py) | Bad certificates are refused, and so is the older encoding | 1 min |
 | [code/circle_elements.cpp](code/circle_elements.cpp) | S = 0: circles split into Conway's elements | 3 min |
-| [code/thaw.py](code/thaw.py) | Frozen stretches in growing circles melt | 10 s; 2 min with 100 words per block |
+| [code/loops.py](code/loops.py) | All loops for S = 1 to 3, and how many there are for other slips ([output](data/loops.txt)) | a few seconds |
+| [code/thaw.py](code/thaw.py) | Frozen stretches in growing circles melt; `thaw.py 100 more` tests the other seven blocks | 10 s; 1 min with 100 words per block |
 | [code/word_recurrence.cpp](code/word_recurrence.cpp) | The shortest recurrence of the word lengths on lines and circles, and the lone 3 | seconds |
 | [code/pack_graph.py](code/pack_graph.py), [code/circle_recurrence_gpu.py](code/circle_recurrence_gpu.py) | The same for slip 3, on a graphics card | minutes |
 | [code/reach.cpp](code/reach.cpp), [code/reach_table.py](code/reach_table.py) | The reach of a rule ([data/reach.txt](data/reach.txt)), and its comparison with degrees | 5 min; 1 s |
