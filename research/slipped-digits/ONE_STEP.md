@@ -15,7 +15,7 @@ The open problem is item 4 of [the limit rule](SLIP_LIMIT.md#5-what-is-missing):
 | So does [any fixed number of steps](FIXED_STEPS.md), if no two ancestors meet; for the fourth step from uniform rows this is checked | **Theorem**, new; read by two other Claude sessions, not by a person |
 | The defect in W falls from 10⁻² at S = 4 to the noise, about 3·10⁻⁵, at S ≈ 48 | **Empirical** |
 | The growth approaches λ* in a damped wave: 6·10⁻⁵ below it at S = 28–32, 1·10⁻⁵ above it at S = 48–64, no difference seen at S = 128 (error 0.03·10⁻⁵), 256 and 1024 (error 0.14·10⁻⁵) | **Empirical** |
-| A small excess is left at S = 80 and 96, +0.35 and +0.20 (0.03 each) in units of 10⁻⁵, where one generation makes none. The calculation of later generations passes a [test planned in advance](LARGE_SLIPS_TEST_2026-12-25.md), narrowly | **Empirical** |
+| A small excess is left at S = 80 and 96, +0.35 and +0.20 (0.03 each) in units of 10⁻⁵, where one generation makes none. The calculation of later generations passes a [test planned in advance](LARGE_SLIPS_TEST_2026-12-25.md), narrowly. A [second test](LARGE_SLIPS_TEST_2.md) at S = 72, 88 and 112 finds an improved calculation too small by a factor of about 1.21 (0.06) | **Empirical** |
 | Up to S ≈ 40, one generation makes most of the dependence, and this part can be calculated from the limit state alone | **Numerical**, nothing fitted; within 5% or 2·10⁻⁵ of simulations |
 | W itself, and with it the original problem | **Conjecture** |
 
@@ -121,6 +121,7 @@ The noise of E₁ is about 1.3·10⁻⁵ × √(32/seeds), that of E₃ about 4.
 | runs | 4 | 100 | 4 | 96 | 96 | 96 | 96 |
 | **measured** | −0.1 (0.7) | +0.33 (0.14) | +0.9 (0.7) | +0.15 (0.14) | +0.02 (0.14) | +0.02 (0.14) | +0.07 (0.14) |
 | **[later test](LARGE_SLIPS_TEST_2026-12-25.md), 2,000 new runs each** |  | +0.353 (0.031) | +0.203 (0.030) | +0.055 (0.030) |  |  | +0.025 (0.031) |
+| **[second test](LARGE_SLIPS_TEST_2.md), 3,000 new runs each** | +0.398 (0.025) |  |  |  |  |  | +0.021 (0.025) |
 | one generation, calculated | 0.0 | 0.0 | 0.0 | 0.0 |  |  |  |
 | later generations, calculated crudely | +0.3 | +0.3 | +0.2 | +0.1 |  |  |  |
 
@@ -202,9 +203,11 @@ The timing and the sign are right: nothing after one step, a clear effect from t
 | memory 2 | +0.455 | +0.341 | +0.280 | +0.235 | +0.200 | +0.151 | +0.120 |
 | memory 3 | +0.440 | +0.360 | +0.281 | +0.222 | +0.180 | +0.123 | +0.089 |
 | memory 4 | +0.449 | +0.336 | +0.286 | +0.221 | +0.172 | +0.112 | +0.076 |
-| **measured** |  |  | +0.353 (0.031) |  | +0.203 (0.030) |  | +0.055 (0.030) |
+| **measured** |  | +0.398 (0.025) | +0.353 (0.031) | +0.298 (0.026) | +0.203 (0.030) | +0.110 (0.025) | +0.055 (0.030) |
 
-The result has nearly settled, and it falls faster with S than before. With memory 4 the test data at S = 80, 96 and 128 have a chance of 11% instead of 1.8%. These data were known already, so this is not a test. The best common factor is 1.19 ± 0.09, a hint that the calculation is about 20% too small. At S = 60 a longer memory is not enough: the direct effect after seven steps is +0.53, against +1.3 (0.1) measured. Something else is missing there, perhaps because the theory is linear [Guess]. A [second test](LARGE_SLIPS_TEST_2.md) at S = 72, 88 and 112 is planned, with these predictions; it has not been run.
+The result has nearly settled, and it falls faster with S than before. With memory 4 the data of the first test, at S = 80, 96 and 128, have a chance of 11% instead of 1.8%. These data were known already, so this is not a test. The best common factor is 1.19 ± 0.09, a hint that the calculation is about 20% too small. At S = 60 a longer memory is not enough: the direct effect after seven steps is +0.53, against +1.3 (0.1) measured. Something else is missing there, perhaps because the theory is linear [Guess].
+
+**A test of the size, fixed in advance, at S = 72, 88 and 112 [Empirical].** With 3,000 new runs for each slip and for the control, the memory 4 values do not fit as they are (chance 0.19%). Multiplied by 1.213 ± 0.061 they do (chance 28%). So the falling off with S looks right and the size is about 20% too small ([plan and results](LARGE_SLIPS_TEST_2.md)). The reason is not known.
 
 With memory 2 the program gives the numbers of all_generations.py again, at all slips compared. With memory 3 its direct effect after one step equals that of one_generation.py to all printed digits at S = 16, 24, 30 and 40. The later steps with memory 3 and 4 have no second program behind them.
 
@@ -257,6 +260,7 @@ The programs are in [code/one-step/](code/one-step/), and the numbers behind all
 | `python3 all_generations.py 48 56 64` | Later generations, linear theory | 1 min |
 | `python longer_memory.py 4 7 80 88` | The same with memory 4 (first number). Needs PyTorch and about 13 GB on a graphics card | 8 min for these two, RTX 4090 |
 | `python3 large_slips.py run ./slip_fast FOLDER 6`, then `python3 large_slips.py report FOLDER` | The test at S = 80, 96 and 128 ([results](data/large_slips_report.txt), [every run](data/large_slips_runs.txt)) | 1 h 50 min, six runs at a time |
+| The same two commands with `PLAN=2` in front | The test at S = 72, 88 and 112 ([results](data/large_slips_2_report.txt), [every run](data/large_slips_2_runs.txt)) | 2 h 40 min, six runs at a time |
 | `g++ -O3 -march=native -DSYM8 -o slip_sim_c slip_sim.cpp` | The first simulator, for circles (lines: without `-DSYM8`, as `slip_sim`) | |
 | `./slip_sim_c circle S SEED 2.5e8 DIR/c_S{S}_s{SEED}`, then `python3 summarize.py 'DIR/c_S*_s*.joint0'` | The measured defects of part 4 | 35 s per run |
 | `OFFSETS=D ./slip_sim_c circle S SEED 1e8 OUT`, then `python3 offsets.py OUT S` | The bumps of part 5 | 1–2 min |
