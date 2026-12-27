@@ -29,7 +29,7 @@ An *endless wait* is one that never ends. It is *slow* if it makes at most S + 1
 
 So if step 6 holds for a slip, that slip has no slow endless wait, by the steps 3 and 4, and then it has the recurrence, by step 5. If step 6 fails, nothing is decided. So step 6 is enough, but perhaps more than is needed.
 
-The third reader is another Claude session. The column is about the separate pages. The proof in one piece has a simpler form of step 5, which no other AI has read yet. In step 6, slip 34 rests on one program only. For S = 1 to 34 the search shows more: no wait lasts for ever at all.
+The third reader is another Claude session. The column is about the separate pages. The proof in one piece has a simpler form of step 5. It was written by Claude and [read by ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), which found no gap. In step 6, slip 34 rests on one program only. For S = 1 to 34 the search shows more: no wait lasts for ever at all.
 
 **A person should look first** at sections 4 and 8 of [PROOF.md](PROOF.md). No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
 
