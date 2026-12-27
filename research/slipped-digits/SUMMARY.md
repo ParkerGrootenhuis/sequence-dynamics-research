@@ -34,7 +34,7 @@ What seems to be true (draft proofs):
 | 2 | The lengths of every circle follow a linear recurrence. One recurrence serves all circles of the same slip. [Proof](NO_ENDLESS_WAIT.md) | S = 1 to 34 |
 | 3 | If some circle does *not* follow a recurrence, then for the same slip there is a circle that grows linearly: N<sub>t+P</sub> = N<sub>t</sub> + G for all t, with P, G ≥ 1. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 |
 
-Here N<sub>t</sub> is the number of runs after t steps. The next word always has the length 2N_t. So for S > 34 one question is left:
+Here N<sub>t</sub> is the number of runs after t steps. The next word always has the length 2N<sub>t</sub>. So for S > 34 one question is left:
 
 > **Open question. Is there a slip S and a circle whose number of runs grows linearly in this way?**
 
