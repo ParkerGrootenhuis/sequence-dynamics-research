@@ -30,7 +30,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 
 ![Tree rings: a disc of 37 rings in cream, orange and teal. Near the centre there are a few wide blocks. Further out they split into finer and finer slivers.](media/tree_rings.png)
 
-*Slip 1 as tree rings, from 132 [on a circle](#on-a-circle). Each ring is one step, and each arc is one run: cream for 1, orange for 2, teal for 3, and lighter if the run is longer. No run ever disappears, so each has a slice of its own, and everything outside an arc comes from it. The width of a slice is its share of all runs at step 62. The first 3 fills 65% of the circle, the first 2 only 2.4%. The rings go from 3 runs to 3,707. ([Program](code/tree_rings.py))*
+*Slip 1 as tree rings, from 132 [on a circle](#on-a-circle). Each ring is one step, and each arc is one run: cream for 1, orange for 2, teal for 3, and lighter if the run is longer. No run ever disappears, so each has a slice of its own, and everything outside an arc comes from it. The width of a slice is its share of all runs at step 62. So the three slices in the centre are unequal, although each is a single run: the first 3 has far more descendants than the first 2, and fills 65% of the circle against 2.4%. The rings go from 3 runs to 3,707. ([Program](code/tree_rings.py))*
 
 | Other pages | |
 |---|---|
