@@ -31,7 +31,7 @@ Older projects keep their original file names; their README maps the names to co
 1. Create `research/<project-name>/` with a README following the template.
 2. Add a row to the table in [README.md](README.md) and in [research/README.md](research/README.md).
 3. Work on a branch and merge it with a pull request; delete the branch after merging.
-4. Add each runnable check to [scripts/checks.tsv](scripts/checks.tsv) so it runs in CI. Use `fast` only for checks that need no compiler and finish in minutes.
+4. Add each runnable check to [scripts/checks.tsv](scripts/checks.tsv) so it runs in CI. Use `fast` only for checks that finish in a minute or two. They may use g++ and the pinned Python packages.
 5. Do not commit generated files that can be rebuilt (binaries, long dumps, large block tables). Say in the README how to regenerate them.
 
 ## Large files

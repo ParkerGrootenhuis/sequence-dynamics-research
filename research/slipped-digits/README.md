@@ -32,49 +32,13 @@ In the picture the digits are moved S places to the right, and the columns are r
 
 *Slip 1 as tree rings, from 1 [on a circle](#on-a-circle). Each ring is one step, and each arc is one run: cream for 1, orange for 2, teal for 3, and lighter if the run is longer. No run ever disappears, and new runs only appear between two neighbours. An arc is as wide as its run plus everything that appears between it and the next run clockwise, by step 66. The thin orange line at the top is the first 2: hardly anything ever appears just after it. The last ring has 3,081 runs. ([Program](code/tree_rings.py))*
 
-| Other pages | |
-|---|---|
-| [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
-| [One theory for every slip](EVERY_SLIP.md) | The proof so far, step by step: what holds for all slips at once, how it came about, and the one step that is missing |
-| [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
-| [Slips between whole numbers](HALF_SLIPS.md) | Mixing two slips: taking turns between −1 and 0 gives growth √2 (draft proof), and the growth as a curve |
-| [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
-| [Any fixed number of steps](FIXED_STEPS.md) | A proof that the first steps of a large slip follow the limit rule, from random rows and if no two ancestors meet. Checked for the fourth step from uniform rows |
-| [The growth at slips 80, 96 and 128](LARGE_SLIPS_TEST_2026-12-25.md) | A test planned in advance: a small excess is left there, and a calculation of it passes narrowly |
-| [Is the calculated echo too small?](LARGE_SLIPS_TEST_2.md) | A second test, at slips 72, 88 and 112: predictions and plan, not run yet |
-| [The limit rule](SLIP_LIMIT.md) | The constant that very large slips seem to share |
-| [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
-| [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
-| [The ladder](LADDER.md) | No second steady state is close to the computed one |
-| [Exactly one steady state](ONE_STATE.md) | The limit rule has exactly one steady state, so its growth constant is one well-defined number |
-| [Review of that proof](ONE_STATE_REVIEW.md) | What an independent check by another Claude session found, and what was repaired |
-| [The first digits, proved](PROVEN_DIGITS.md) | A true steady state lies there, and its growth is 1.26541 to five decimals |
-| [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
-| [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
-| [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
-| [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
-| [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
-| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
-| [How many neighbourhoods?](NEIGHBOURHOODS.md) | The earlier version: a measurement on the words that predicts the degree within a small factor |
-| [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
-| [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
-| [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
-| [For slips 1 and 2, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
-| [What is left of the start: pulses](PULSES.md) | In 2.8 million random circles, slips 1 to 4, all that does not fit disappears or becomes one of very few small cycles that never multiply |
-| [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
-| [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
-| [Why frozen pieces melt: an argument for every slip](MELTING.md) | Unfinished. Draft proofs by hand for every slip, but for how long the right end can wait before it melts |
-| [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A draft proof for all slips at once, with a small graph found by ChatGPT |
-| [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
-| [What an endless wait must look like](WAIT_STRUCTURE.md) | Partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
-| [Fast endless waits do no harm](FAST_WAITS.md) | A way round most of that question: only endless waits that make few new runs still have to be excluded. A draft proof |
-| [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
-| [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) | Slow endless waits may be harmless even if they exist: it is enough that such chains are bounded, which is open. Draft proofs |
-| [Only a circle that grows linearly can be in the way](LINEAR_CIRCLE.md) | If a slip has no circle whose number of runs grows linearly, all its circles follow a recurrence. Whether there is one is open. Draft proofs |
-| [Six quiet windows make a run frozen](SIX_WINDOWS.md) | ChatGPT's bound for the part of a repeating wait that is not frozen: at most (21S² + 35S − 44)/2 runs. A draft proof, computer-assisted |
-| [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
-| [A repeating wait flips between two rows](TWO_PHASES.md) | ChatGPT's proof that such a wait repeats every two steps, for every slip. So a circle grows faster than linearly, or in the end by the same number of runs every two steps. Draft proofs |
-| [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
+**Where to start**
+
+- [Where things stand](#where-things-stand): the main results in one table, proved or not.
+- [A two-page summary for a mathematician](SUMMARY.md): the main open question. Does every circle follow a recurrence, for every slip?
+- [One theory for every slip](EVERY_SLIP.md): the proof so far, step by step, and the one step that is missing.
+- [Very large slips](LARGE_SLIPS.md): what happens as S grows.
+- [All pages, by topic](#all-pages).
 
 ## Where things stand
 
@@ -92,6 +56,8 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S = 1 to 34: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](NO_ENDLESS_WAIT.md), draft proof |
 | S = 0 to 3, from 132 and 1232 on a circle: the number of different stretches of n runs grows in proportion to n | **Theorem**, [computer-assisted](LINEAR_STRETCHES.md), draft proof |
 | Every S ≥ 1: every such circle is frozen from the start or makes a new run at least once in every five steps, and four are not enough | **Theorem**, [computer-assisted](EVERY_SLIP_FACTS.md), draft proof |
+| Every S ≥ 1: if some such circle follows no recurrence, then for the same S there is one whose number of runs grows linearly | **Theorem**, [draft proof](LINEAR_CIRCLE.md) |
+| No such circle grows linearly, for S ≥ 35. With the line above, this would give the recurrence for every slip | **Open**, [what blocks it](EVERY_SLIP.md#3-what-blocks-it) |
 | S = 1 and 2: every circle of 1s, 2s and 3s without longer runs is a loop from the start or grows at the usual rate | **Theorem**, [computer-assisted](GROWTH_RATE.md), draft proof |
 | S ≥ 1: every circle either grows at the usual rate or becomes a loop | **Conjecture** beyond that |
 | Infinite slip: every start except `22` ends up growing by exactly 6 per step | **Theorem**, [very large slips](LARGE_SLIPS.md) |
@@ -206,7 +172,7 @@ So line and circle do not always agree: `11331222` is a loop on a circle for S =
 | 2 | `1133221222` | 2 to 2.4 |
 | 3 | `1133113312221222` | 2.4 to 8 |
 
-All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 5 there is now a [draft proof](FROZEN_PIECES.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
+All 500 stretches tested, 60 blocks long, melted down to 5 blocks: 100 random words beside each of the five blocks ([code/thaw.py](code/thaw.py), [data/slips/thaw.txt](data/slips/thaw.txt)). For S = 1 to 34 there is now a [draft proof](NO_ENDLESS_WAIT.md). It agrees with the [clean recurrences on a circle](#the-circle-shows-the-degree-without-extras): a stretch that lasted would leave a trace in the length. Conway's 22 is different. It is a piece that never changes and that keeps being made.
 
 This is where the circle explains something the line hides. On a line, growing words contain ever longer *frozen regions* that map to themselves, and the frozen regions met in the proofs are these loops, unrolled. They are why ordinary cuts were not enough, and why [self-consistent cuts](../nc-closure/README.md#self-consistent-cuts) were needed.
 
@@ -324,6 +290,74 @@ The search finds cuts the earlier one could not, for two reasons. Each step writ
 
 The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1¹ 3² from the padded start 010 and 3² 1¹ 2³ 1² from 0100201. With all the other starts, a frozen cut must recognise three repeats of its block for S = 1 and 2; two are not always enough, and the check then refuses them.
 
+## All pages
+
+**Every circle and every slip.** Does every circle follow a recurrence? The first two pages are the overview. The others are in the order of the argument.
+
+| Page | What it shows |
+|---|---|
+| [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
+| [One theory for every slip](EVERY_SLIP.md) | The proof so far, step by step: what holds for all slips at once, how it came about, and the one step that is missing |
+| [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A draft proof for all slips at once, with a small graph found by ChatGPT |
+| [Why frozen pieces melt: an argument for every slip](MELTING.md) | Draft proofs by hand for every slip. How long the right end can wait before it melts is left open there |
+| [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
+| [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
+| [What an endless wait must look like](WAIT_STRUCTURE.md) | Partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
+| [Fast endless waits do no harm](FAST_WAITS.md) | A way round most of that question: only endless waits that make few new runs still have to be excluded. A draft proof |
+| [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) | Slow endless waits may be harmless even if they exist: it is enough that such chains are bounded, which is open. Draft proofs |
+| [Only a circle that grows linearly can be in the way](LINEAR_CIRCLE.md) | If a slip has no circle whose number of runs grows linearly, all its circles follow a recurrence. Whether there is one is open. Draft proofs |
+| [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
+| [A repeating wait flips between two rows](TWO_PHASES.md) | ChatGPT's proof that such a wait repeats every two steps, for every slip. So a circle grows faster than linearly, or in the end by the same number of runs every two steps. Draft proofs |
+| [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
+| [Six quiet windows make a run frozen](SIX_WINDOWS.md) | ChatGPT's bound for the part of a repeating wait that is not frozen: at most (21S² + 35S − 44)/2 runs. A draft proof, computer-assisted |
+
+**Growth and stretches on a circle.**
+
+| Page | What it shows |
+|---|---|
+| [Conway's theorem on a circle](CIRCLE_THEOREM.md) | S = 0 when the ends are joined |
+| [Few stretches force a recurrence](CLOSED_WALKS.md) | A short draft proof, and what could stop it for larger slips |
+| [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
+| [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
+| [For slips 1 and 2, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
+| [What is left of the start: pulses](PULSES.md) | In 2.8 million random circles, slips 1 to 4, all that does not fit disappears or becomes one of very few small cycles that never multiply |
+
+**Why the degrees are so large.**
+
+| Page | What it shows |
+|---|---|
+| [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
+| [How many neighbourhoods?](NEIGHBOURHOODS.md) | The earlier version: a measurement on the words that predicts the degree within a small factor |
+| [Six degrees, predicted](PREDICTIONS.md) | Written down before the degrees were computed, to test that measurement. All were within a factor of 1.9 |
+| [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
+
+**Very large slips and the limit rule.**
+
+| Page | What it shows |
+|---|---|
+| [Very large slips](LARGE_SLIPS.md) | What happens as S grows |
+| [The limit rule](SLIP_LIMIT.md) | The constant that very large slips seem to share |
+| [Exactly one steady state](ONE_STATE.md) | The limit rule has exactly one steady state, so its growth constant is one well-defined number |
+| [Review of that proof](ONE_STATE_REVIEW.md) | What an independent check by another Claude session found, and what was repaired |
+| [The first digits, proved](PROVEN_DIGITS.md) | A true steady state lies there, and its growth is 1.26541 to five decimals |
+| [Trapped range](TRAPPED.md) | Every steady state of the limit rule grows by a factor between 1.2644 and 1.2662 |
+| [The ladder](LADDER.md) | No second steady state is close to the computed one |
+| [No finite description](INFINITE_RANK.md) | No finite machine produces the limit rule's digit patterns |
+| [What kind of number is it?](WHAT_KIND_OF_NUMBER.md) | Whether that constant is algebraic: open, with what is known |
+| [One step would be enough](ONE_STEP.md) | What is missing to prove that large slips approach the constant, and the damped wave in which they do |
+| [Any fixed number of steps](FIXED_STEPS.md) | A proof that the first steps of a large slip follow the limit rule, from random rows and if no two ancestors meet. Checked for the fourth step from uniform rows |
+| [The growth at slips 80, 96 and 128](LARGE_SLIPS_TEST_2026-12-25.md) | A test planned in advance: a small excess is left there, and a calculation of it passes narrowly |
+| [Is the calculated echo too small?](LARGE_SLIPS_TEST_2.md) | A second test, at slips 72, 88 and 112: predictions and plan, not run yet |
+
+**Related rules, and the method.**
+
+| Page | What it shows |
+|---|---|
+| [Slips between whole numbers](HALF_SLIPS.md) | Mixing two slips: taking turns between −1 and 0 gives growth √2 (draft proof), and the growth as a curve |
+| [Other bases](BASES.md) | Counts written in base 2 or 3: much smaller degrees, and a hint why they grow |
+| [Slipped stuttering](STUTTER.md) | Each count said that many times, and the digit late. Base 3 with S = 1 needs only 18 pieces |
+| [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |
+
 ## Older files
 
 Until December 2026 this project added 1 to every count, so that no digit was 0. That only renames the digits: adding 1 to every symbol of a word, applying the old padded rule and subtracting 1 again gives the padded rule used here (*proof:* the run lengths are the same, and both the counts and the digits go up by 1). The old start 1211312 is 0100201 here, and 121 is 010.
@@ -367,6 +401,8 @@ In *expanding cellular automata* new cells appear between old ones, as new runs 
 
 ## Next steps
 
+The main one is the [missing step](EVERY_SLIP.md#3-what-blocks-it) for every slip. Others:
+
 1. Predict the degree of an unsolved rule of another kind. For [six stuttering rules](PREDICTIONS.md) and [twelve rules with other numerals](PREDICTIONS_2.md) this has worked. Explain why the words usually gain about two new stretches per run for each degree, though not always. [Part of the answer](SURVIVING_LOOPS.md): the rule wipes out about half of the loops that they make. Why half is open.
 2. Explain why the number of neighbourhoods follows the degree so closely.
 3. Prove a counterpart of Conway's "Cosmological Theorem" for S = 1 on a line. The argument that [carries Conway's theorem to the circle](CIRCLE_THEOREM.md) for S = 0 might then settle the conjecture about circles.
@@ -390,6 +426,6 @@ In *expanding cellular automata* new cells appear between old ones, as new runs 
 | [code/self_consistent_cuts.py](code/self_consistent_cuts.py), [code/build_component.py](code/build_component.py) | The first proof for S = 1, and its growing part for the exact proof (older encoding) | 6–7 min each |
 | [code/dominant_component.py](code/dominant_component.py), [merge_states.cpp](code/merge_states.cpp), [sequence_mod.cpp](code/sequence_mod.cpp), [berlekamp_massey_31.cpp](code/berlekamp_massey_31.cpp), [strip_cyclotomic_31.py](code/strip_cyclotomic_31.py) | In this order: the modular recurrence degree from a graph written by `slip_verify` | seconds; 2 h for slip 3 |
 
-On every push, CI runs `slipped-digits-rule`, `slipped-digits-grammars` (S = 0, 1, 2, all starts), `slipped-digits-small`, `slipped-digits-reject`, `slipped-digits-circle-elements`, `slipped-digits-word-recurrence`, `slipped-digits-thaw`, `slipped-digits-bases`, `slipped-digits-stutter`, `slipped-digits-neighbourhoods`, `slipped-digits-predictions`, `slipped-digits-predicted-degrees`, `slipped-digits-frozen-pieces`, `slipped-digits-frozen-ends`, `slipped-digits-linear-stretches` and `slipped-digits-frozen-melt`. `slipped-digits-slip-3` is run by hand.
+On every push, CI runs the fast checks. Those of this project have names that begin with `slipped-digits`; `bash scripts/check_all.sh --list` shows them all, with the slower ones that are run by hand, such as `slipped-digits-slip-3`.
 
 [Solving rules by cutting](../nc-closure/README.md) · [Research index](../README.md)

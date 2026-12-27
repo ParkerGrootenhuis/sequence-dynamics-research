@@ -6,7 +6,7 @@
 
 So the growth rate of every such circle is an algebraic integer ([step 8 there](CLOSED_WALKS.md#theorem); that the rate exists as a limit is shown [below](#one-recurrence-for-all)). Until now this was known [start by start](CLOSED_WALKS.md#a-finite-certificate). In short: only long *frozen pieces* could prevent a recurrence. Long ones cannot appear from nothing (short ones can), and those that are there melt faster than they grow.
 
-**What it does not say.** It does not say that all circles grow at the same rate, gives no useful bound for the order of the recurrence, and does not cover other digits, longer runs, lines, or slips from 6 on.
+**What it does not say.** It does not say that all circles grow at the same rate, gives no useful bound for the order of the recurrence, and does not cover other digits, longer runs, lines, or slips from 6 on. (Slips 6 to 34 [came later](NO_ENDLESS_WAIT.md).)
 
 ## Setting
 

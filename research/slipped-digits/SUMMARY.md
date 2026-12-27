@@ -2,7 +2,7 @@
 
 *A two-page summary for a mathematician. Parker Grootenhuis, with Claude and ChatGPT, December 2026.*
 
-**Please read this first.** The proofs below are drafts. They were written by two AI systems, which also checked each other's work. Some parts rest on computer searches. No person has checked them. A reader who finds a mistake would help us as much as one who finds a proof.
+**Please read this first.** The proofs below are drafts. They were written by two AI systems, which also checked each other's work. Another session of one of them then read the steps that hold for all slips, and found no gap in them. Some parts rest on computer searches. No person has checked them. A reader who finds a mistake would help us as much as one who finds a proof.
 
 ## The rule
 
