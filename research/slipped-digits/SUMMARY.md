@@ -69,4 +69,4 @@ If the answer is no, every circle follows a recurrence, for every slip. If it is
 
 The [overview page](README.md) has the other results, among them the growth constants for small slips. For S = 1 and 2 these are algebraic numbers of degree 1,757 and 13,697. We found no earlier study of the slips S ≥ 1, but no expert has been asked.
 
-[Back to slipped look-and-say](README.md)
+[The proof step by step, with its history](EVERY_SLIP.md) · [Back to slipped look-and-say](README.md)
