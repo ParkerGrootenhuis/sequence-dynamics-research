@@ -42,6 +42,7 @@ Three pictures of [slipped look-and-say](../slipped-digits/README.md). Each dot 
 The counts are exact, and all dots are proved to be there, in the same way as [below](#how-it-is-proved) but with ball arithmetic ([code/roots_pictures.py](code/roots_pictures.py), [output](data/roots_pictures.txt)).
 
 ## What it means
+
 **Galois group S_n.** The Galois group records which rearrangements of the roots respect every algebraic relation between them. S_n means all rearrangements do, so the roots have no hidden structure. Consequences for each constant ρ:
 
 - It cannot be written with whole numbers, arithmetic and roots of any order (n ≥ 5).
