@@ -82,12 +82,39 @@ For i > a the count c_i is v_{i−1} or v_i. One of these is always 3.
 
 | Lone counts among the groups 1 to S | Cuts | Share | |
 |---|---|---|---|
-| 1 | 8,388,608 | 65% | Open |
+| 1 | 8,388,608 | 65% | Open for S > 62, see [below](#exactly-one-insertion-digit-3-a-complete-search-up-to-slip-62) |
 | 2, the group S + 1 starts at a digit | 1,048,576 | 8% | No endless wait, by this proof |
 | 2, the group S + 1 starts at a count | 442,730 | 3% | Open |
 | 3 or more | 3,063,339 | 24% | Open |
 
 (The numbers were counted by two programs, which are not kept here.) The case of one lone count is the largest and looks like the hard one. There the digits only alternate, and c_2, c_3, … may be *any* string of 1s and 2s. All of them fail in the slips that were tried, but later and later as S grows.
+
+## Exactly one insertion, digit 3: a complete search up to slip 62
+
+This is the largest open case in the table above, and its candidates last longest. *Asked by Parker, 26 December 2026, as a hunt for an endless wait.* Programs and search by Claude; nobody else has checked them.
+
+> **[Finite]** For S = 12 to 62 there is no endless wait with v_0 = 3 in which exactly one run is inserted among the groups 1 to S.
+
+For S ≤ 34 this was known from [the cuts](NO_ENDLESS_WAIT.md#everything-follows-from-the-first-cuts). For S = 35 to 62 it rests on one program.
+
+**One tree for all slips.** The one new run is c_1. The digits at the places 1 to S alternate, 2 1 2 1 … in phase A. The counts c_2, …, c_{S−1} are free: 1 or 2 in phase A, and mirrored in phase B. For c_S there are two cases, so there are 2^{S−1} candidates. The group S + i has the length c_i of the other phase. What stands in it depends on c_2, …, c_i and on whether S is even, but not on S itself. So the candidates of all slips can be tried together, one count after the other.
+
+**Dropping early.** What stands in the groups S + 1, S + 2, … gives the counts c_{S+1}, c_{S+2}, …, and these are the lengths of the groups 2S + 1, 2S + 2, …. By (∗) a group of length 3 begins at a count. Whether the group 2S + 1 begins at a count is known only at the end, so both are kept until one of the texts allows neither. Nothing else is dropped. So no endless wait can be lost.
+
+**How long do they last?** Every candidate meets a contradiction with (∗). No length was ever needed before it was known. The number still alive at a place:
+
+| S | Candidates | 3S | 3.25S | 3.5S | 3.75S | Last place | Longest stretch beyond 2S without a new run |
+|---|---|---|---|---|---|---|---|
+| 31 | 2^30 | 3,873 | 275 | 14 | 0 | 114 | 29 |
+| 40 | 2^39 | 44,701 | 1,012 | 24 | 0 | 146 | 37 |
+| 50 | 2^49 | 666,285 | 6,640 | 49 | 0 | 184 | 46 |
+| 62 | 2^61 | 17,014,725 | 55,393 | 95 | 0 | 230 | 59 |
+
+- **[Empirical]** The further out, the more slowly the number of survivors grows with S. For S = 31 to 62 none got further than 3.86S.
+- **[Empirical]** A slow endless wait needs an endless stretch without new runs at the end. Here the longest one had at most S places.
+- No common reason was found why they fail. Beyond 3S about a third of those alive fail at each further place.
+
+This makes an endless wait of this kind unlikely for larger S too, but it proves nothing about them. It says nothing about the other cases in the table.
 
 ## Any number of insertions: the gap rules
 
@@ -131,6 +158,8 @@ So the x_i are a piece of a chain of the blocks 312 and 321. Neighbours are diff
 
 - [wait_gaps.py](code/melting/wait_gaps.py), by Claude, tests both gap rules on every gap of every way to cut, for S = 4 to 20 (digit 1) and S = 4 to 16 (digit 3), and also the facts (a) and (b).
 
-CI runs them as `slipped-digits-two-insertions`, `slipped-digits-two-insertions-second` and `slipped-digits-wait-gaps`. The output is in [data/wait_structure.txt](data/wait_structure.txt).
+- [one_new_run.cpp](code/melting/one_new_run.cpp), by Claude, makes the search above. For S = 12 to 24 all its numbers from 3S on agree with [one_new_run_plain.cpp](code/melting/one_new_run_plain.cpp), which tries every candidate and drops none early. CI repeats S = 12 to 40, and the plain program up to 21, as `slipped-digits-one-new-run`. S = 31 to 62 took 15 minutes with 26 threads; to repeat it there is the manual check `slipped-digits-one-new-run-62`. The output is in [data/one_new_run.txt](data/one_new_run.txt), with the candidates that lasted longest.
+
+CI runs the others as `slipped-digits-two-insertions`, `slipped-digits-two-insertions-second` and `slipped-digits-wait-gaps`. The output is in [data/wait_structure.txt](data/wait_structure.txt).
 
 [Back to slipped look-and-say](README.md)
