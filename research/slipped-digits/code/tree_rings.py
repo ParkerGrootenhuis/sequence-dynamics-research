@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
-"""Slipped look-and-say on a circle, S = 1, from 132, drawn as tree rings: media/tree_rings.png.
+"""Slipped look-and-say on a circle, S = 1, from 1, drawn as tree rings: media/tree_rings.png.
 
-python3 tree_rings.py                  prints the runs in each ring and the slices of the first three runs
+python3 tree_rings.py                  prints the runs in each ring, after checking them against the rule on the word itself
 python3 tree_rings.py FILE.png [PX]    draws it, PX pixels wide (also needs Pillow)
 
 Each ring is one step.  Each arc is one run, coloured by its digit, lighter if it is longer.  Its slice is its share of all runs
 at step LAST, so everything outside an arc comes from it.  (An inserted run comes from the run before it.)
 """
 import sys
+from itertools import groupby
 
 import numpy as np
 
-S, RINGS, LAST = 1, 36, 62
+S, RINGS, LAST = 1, 40, 66
 BACKGROUND = (13, 15, 24)
 COLOUR = {1: (244, 232, 205), 2: (232, 84, 48), 3: (28, 118, 143)}      # cream, orange, teal
 
 
 def history():
     """Digits and lengths of each ring, and where each run's slice begins (0 to 1)."""
-    v, k = np.array([1, 3, 2]), np.array([1, 1, 1])
-    rings, moves = [], []
-    for _ in range(LAST):
+    # 1 becomes 11 and then 21.  A circle with a single run is its own neighbour, so these two steps are written out:
+    # the run of 1s stays, and the 2 is inserted behind it.
+    one = np.array([1])
+    rings, moves = [(one, one), (one, np.array([2]))], [np.array([0]), np.array([0])]
+    v, k = np.array([1, 2]), np.array([1, 1])
+    for _ in range(LAST - 2):
         rings.append((v, k))
         n, a, b = len(v), np.roll(k, -S), np.roll(k, -S - 1)
         inserts = (b != v) & (b != np.roll(v, -1))
@@ -77,7 +81,13 @@ if __name__ == '__main__':
         draw(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4000)
     else:
         rings, starts, last = history()
+        word = "1"
+        for v, k in rings[:RINGS + 1]:
+            while len(set(word)) > 1 and word[0] == word[-1]:
+                word = word[1:] + word[0]
+            runs = [(int(c), len(list(g))) for c, g in groupby(word)]
+            ours = list(zip(v.tolist(), k.tolist()))
+            assert len(runs) == len(ours) and any(ours[i:] + ours[:i] == runs for i in range(len(ours)))
+            word = "".join(str(runs[(i + S) % len(runs)][1]) + str(runs[i][0]) for i in range(len(runs)))
         print("runs in each ring:", *[len(v) for v, _ in rings[:RINGS + 1]])
-        ends = list(starts[0][1:]) + [1.0]
-        for (v, a, b) in zip(rings[0][0], starts[0], ends):
-            print(f"the first {v} has {round((b - a) * last)} of the {last} runs at step {LAST}: {100 * (b - a):.1f}% of the circle")
+        print("runs at step", LAST, "in all:", last)
