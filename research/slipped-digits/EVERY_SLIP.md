@@ -21,9 +21,9 @@ Call a run *frozen* if a step leaves it as it is and puts nothing behind it. The
 | 1 | A circle never changes, or it makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader |
 | 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Proof](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
 | 3 | So if no wait is longer than some fixed number of steps, every circle follows a recurrence. [Proof](NO_ENDLESS_WAIT.md#proof-of-the-theorem) | all S ≥ 1 | by hand | both AIs, and a third reader |
-| 4 | Waits that last for ever do no harm. Only waits that end, but can be as long as one likes, are in the way. [Proof](FAST_WAITS.md), [and here](CHAINS_OF_WAITS.md#3-bounded-chains-are-enough) | all S ≥ 1 | by hand | both AIs |
-| 5 | A very long wait has another long frozen stretch close behind it, which has waited for long too, and so on. In a long enough chain two waiting runs look alike. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, but for the final text |
-| 6 | Cut there and close the piece to a circle. So if some circle has no recurrence, there is a circle that grows only *linearly*. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, but for the final text |
+| 4 | Waits that last for ever do no harm. Only waits that end, but can be as long as one likes, are in the way. [Proof](FAST_WAITS.md), [and here](CHAINS_OF_WAITS.md#3-bounded-chains-are-enough) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 5 | A very long wait has another long frozen stretch close behind it, which has waited for long too, and so on. In a long enough chain two waiting runs look alike. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 6 | Cut there and close the piece to a circle. So if some circle has no recurrence, there is a circle that grows only *linearly*. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
 | 7 | Such a circle repeats every *two* steps, apart from its growing frozen stretches. So there are two rows A and B that make each other. [Proof](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
 | **8** | **There are no such rows A and B.** | **S = 1 to 34 only** | [computer search](NO_ENDLESS_WAIT.md) | **open for S ≥ 35** |
 
@@ -33,7 +33,7 @@ If step 8 holds for a slip, that slip has the recurrence. If it fails, nothing i
 
 For S = 1 to 34 the steps 4 to 7 are not used. There the search shows that no wait lasts for ever, so waits are bounded, and step 3 is enough.
 
-**The weakest links** are the steps 4 to 6. They are long and abstract, no example is known on which they could be tried, and nobody but their two authors has read them.
+**The weakest links** are the steps 4 to 6. They are long and abstract, and no example is known on which they could be tried as a whole. The third reader found no gap in them, only places that needed more words. A person should look first at Theorem I and Lemma 22 of [LINEAR_CIRCLE.md](LINEAR_CIRCLE.md).
 
 ## 3. What blocks it
 
