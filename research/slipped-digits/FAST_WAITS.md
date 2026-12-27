@@ -148,7 +148,7 @@ runs in a row are known, starting at any run that comes from run i. That covers 
 
 **What one looks like.** In its first five steps it inserts at most 5(S + 1) runs. So from some place on nothing is inserted in five steps. By fact 1 the row is frozen from some place on. So a slow endless wait has a finite active part and then an endless frozen tail.
 
-It cannot simply be allowed in the proof. There Lemma 5 fails: a stretch could wait for as long as a second long stretch behind it lasts, and that one could depend on a third. We have no bound for this. (Later: [bounded chains of this kind would be enough](CHAINS_OF_WAITS.md).)
+It cannot simply be allowed in the proof. There Lemma 5 fails: a stretch could wait for as long as a second long stretch behind it lasts, and that one could depend on a third. We have no bound for this. (Later: [bounded chains of this kind would be enough](CHAINS_OF_WAITS.md), and [without a circle that grows linearly](LINEAR_CIRCLE.md) such waits are bounded.)
 
 **Theorem B, precisely.** Suppose that in an endless wait, at all times, every insertion lands at one of the places 1 to S, and that there is a place f ≤ S − 1 from which on nothing is inserted and no run changes its length. This is impossible.
 
