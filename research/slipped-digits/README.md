@@ -60,6 +60,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
 | [What an endless wait must look like](WAIT_STRUCTURE.md) | Partial answers to that question, for every slip: draft proofs by ChatGPT and Claude |
 | [Fast endless waits do no harm](FAST_WAITS.md) | A way round most of that question: only endless waits that make few new runs still have to be excluded. A draft proof |
+| [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
 | [Twelve degrees, predicted first](PREDICTIONS_2.md) | A harder test with other ways of writing the counts. A new, simpler formula came within a factor of 1.5 every time |
 | [Why the degree is smaller than the number of new stretches](SURVIVING_LOOPS.md) | Each new stretch makes a loop, and the rule wipes out many of them. Those that survive bound the degree: a draft proof |
 | [Solving rules by cutting](../nc-closure/README.md) | The method, with S = 1 as the worked example |

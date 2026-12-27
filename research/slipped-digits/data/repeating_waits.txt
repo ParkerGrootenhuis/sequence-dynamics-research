@@ -1,0 +1,73 @@
+# repeating_waits.py 3000
+1. frozen pieces 12240, runs of length 3 in them 1750, wrong 0
+2. S=1: new runs 26015, frozen at once 5811, longest frozen piece from there 3, wrong 0
+2. S=2: new runs 32867, frozen at once 7399, longest frozen piece from there 4, wrong 0
+2. S=3: new runs 39954, frozen at once 8901, longest frozen piece from there 4, wrong 0
+2. S=4: new runs 47199, frozen at once 10305, longest frozen piece from there 4, wrong 0
+2. S=5: new runs 53941, frozen at once 11791, longest frozen piece from there 4, wrong 0
+2. S=8: new runs 75142, frozen at once 16476, longest frozen piece from there 6, wrong 0
+3. comes back after two steps for S = 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61
+# near_waits S 99
+S=1 v0=1 choices 1, last contradiction at place 2; go on:; undecided:
+S=1 v0=2 choices 1, last contradiction at place 2; go on:; undecided:
+S=1 v0=3 choices 1, last contradiction at place 4; go on:; undecided:
+S=2 v0=1 choices 4, last contradiction at place 5; go on:; undecided:
+S=2 v0=2 choices 4, last contradiction at place 7; go on:; undecided: [1] 1
+S=2 v0=3 choices 4, last contradiction at place 6; go on:; undecided:
+S=3 v0=1 choices 25, last contradiction at place 9; go on:; undecided:
+S=3 v0=2 choices 25, last contradiction at place 8; go on:; undecided:
+S=3 v0=3 choices 25, last contradiction at place 11; go on:; undecided:
+S=4 v0=1 choices 144, last contradiction at place 12; go on:; undecided:
+S=4 v0=2 choices 144, last contradiction at place 17; go on:; undecided:
+S=4 v0=3 choices 144, last contradiction at place 19; go on:; undecided:
+S=5 v0=1 choices 841, last contradiction at place 19; go on:; undecided:
+S=5 v0=2 choices 841, last contradiction at place 23; go on:; undecided:
+S=5 v0=3 choices 841, last contradiction at place 24; go on: [2 differ] 1; undecided:
+   v0=3 A 2^1 1^1 2^2 1^1 3^2 / 1^1 2^3 1^2 3^2 1^1 2^3  | B 1^1 2^1 3^1 1^1 2^3 / 1^2 3^2 1^1 2^3 1^2 3^2 
+S=6 v0=1 choices 4900, last contradiction at place 27; go on:; undecided:
+S=6 v0=2 choices 4900, last contradiction at place 27; go on:; undecided:
+S=6 v0=3 choices 4900, last contradiction at place 32; go on:; undecided:
+S=7 v0=1 choices 28561, last contradiction at place 31; go on:; undecided:
+S=7 v0=2 choices 28561, last contradiction at place 31; go on:; undecided:
+S=7 v0=3 choices 28561, last contradiction at place 32; go on: [2 differ] 1 [3 differ] 1; undecided:
+   v0=3 A 2^1 1^2 2^1 3^1 1^1 2^3 3^1 / 2^1 1^2 3^2 2^2 3^1 2^3  | B 1^1 2^2 1^1 2^3 3^1 1^2 3^1 / 2^2 3^1 2^3 1^2 3^2 2^2 
+S=8 v0=1 choices 166464, last contradiction at place 34; go on:; undecided:
+S=8 v0=2 choices 166464, last contradiction at place 37; go on:; undecided:
+S=8 v0=3 choices 166464, last contradiction at place 41; go on:; undecided:
+S=9 v0=1 choices 970225, last contradiction at place 44; go on:; undecided:
+S=9 v0=2 choices 970225, last contradiction at place 43; go on:; undecided:
+S=9 v0=3 choices 970225, last contradiction at place 47; go on: [6 differ] 1; undecided:
+   v0=3 A 2^1 1^1 2^2 1^1 3^2 1^1 2^3 1^2 3^2 / 1^1 2^3 1^2 3^2 1^1 2^3  | B 1^1 2^1 3^1 1^1 2^3 1^2 3^2 1^1 2^3 / 1^2 3^2 1^1 2^3 1^2 3^2 
+# beyond_s
+S=2 v0=1 cuts 2 wrong 0; new run or contradiction at latest at place S+2; neither 0
+S=2 v0=3 cuts 2 wrong 0; new run or contradiction at latest at place S+3; neither 0
+S=3 v0=1 cuts 5 wrong 0; new run or contradiction at latest at place S+3; neither 0
+S=3 v0=3 cuts 5 wrong 0; new run or contradiction at latest at place S+3; neither 0
+S=4 v0=1 cuts 12 wrong 0; new run or contradiction at latest at place S+3; neither 0
+S=4 v0=3 cuts 12 wrong 0; new run or contradiction at latest at place S+4; neither 0
+S=5 v0=1 cuts 29 wrong 0; new run or contradiction at latest at place S+4; neither 0
+S=5 v0=3 cuts 29 wrong 0; new run or contradiction at latest at place S+5; neither 0
+S=6 v0=1 cuts 70 wrong 0; new run or contradiction at latest at place S+7; neither 0
+S=6 v0=3 cuts 70 wrong 0; new run or contradiction at latest at place S+7; neither 0
+S=7 v0=1 cuts 169 wrong 0; new run or contradiction at latest at place S+7; neither 0
+S=7 v0=3 cuts 169 wrong 0; new run or contradiction at latest at place S+6; neither 0
+S=8 v0=1 cuts 408 wrong 0; new run or contradiction at latest at place S+8; neither 0
+S=8 v0=3 cuts 408 wrong 0; new run or contradiction at latest at place S+7; neither 0
+S=9 v0=1 cuts 985 wrong 0; new run or contradiction at latest at place S+8; neither 0
+S=9 v0=3 cuts 985 wrong 0; new run or contradiction at latest at place S+8; neither 0
+S=10 v0=1 cuts 2378 wrong 0; new run or contradiction at latest at place S+8; neither 0
+S=10 v0=3 cuts 2378 wrong 0; new run or contradiction at latest at place S+10; neither 0
+S=11 v0=1 cuts 5741 wrong 0; new run or contradiction at latest at place S+9; neither 0
+S=11 v0=3 cuts 5741 wrong 0; new run or contradiction at latest at place S+12; neither 0
+S=12 v0=1 cuts 13860 wrong 0; new run or contradiction at latest at place S+12; neither 0
+S=12 v0=3 cuts 13860 wrong 0; new run or contradiction at latest at place S+12; neither 0
+S=13 v0=1 cuts 33461 wrong 0; new run or contradiction at latest at place S+11; neither 0
+S=13 v0=3 cuts 33461 wrong 0; new run or contradiction at latest at place S+13; neither 0
+S=14 v0=1 cuts 80782 wrong 0; new run or contradiction at latest at place S+12; neither 0
+S=14 v0=3 cuts 80782 wrong 0; new run or contradiction at latest at place S+15; neither 0
+S=15 v0=1 cuts 195025 wrong 0; new run or contradiction at latest at place S+15; neither 0
+S=15 v0=3 cuts 195025 wrong 0; new run or contradiction at latest at place S+15; neither 0
+S=16 v0=1 cuts 470832 wrong 0; new run or contradiction at latest at place S+16; neither 0
+S=16 v0=3 cuts 470832 wrong 0; new run or contradiction at latest at place S+16; neither 0
+S=17 v0=1 cuts 1136689 wrong 0; new run or contradiction at latest at place S+16; neither 0
+S=17 v0=3 cuts 1136689 wrong 0; new run or contradiction at latest at place S+18; neither 0
