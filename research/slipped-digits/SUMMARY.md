@@ -46,6 +46,10 @@ If the answer is no, every circle follows a recurrence, for every slip. If it is
 
 **They melt.** What if a frozen stretch gets long? In T steps it gains at most ST + 1 runs at its left end. Once its right end has begun to lose runs, it loses at least ST + ⌊T/(n + 1)⌋ of them in T steps, with n depending on S only. So it melts.
 
+![Rows of coloured cells, one row for each step. A long blue block of frozen runs grows at its left end. Its right end stays in place for six steps and then moves left about twice as fast, so the block gets shorter, from 38 runs to 5. Around it are mostly orange, active runs.](media/melting.png)
+
+*A real circle for S = 1, picked because its right end waits for 6 steps, the longest wait for this slip. ([Program](code/melting/melting_picture.py))*
+
 **The wait.** The one gap is the time before the right end begins to lose runs. During such a *wait*, the first run p behind the stretch makes a new run in each step, and the lengths at p and at the S places behind it do not change. If waits are bounded, all is well. For S ≤ 34 a finite search shows that no wait lasts for ever, and so waits are bounded. For every S this is proved if p has the digit 2. For the digits 1 and 3 it is open.
 
 **Endless waits are mostly harmless.** If p waits for ever and many runs are inserted close behind it, then a finite neighbourhood of p decides this. So such waits do not spoil the recurrence. Only waits that end, but last as long as one likes, can do that. By an argument with averages (an invariant measure and Birkhoff's theorem), each very long wait has another long frozen stretch at a bounded distance behind it. That one has waited for long too, and so on. A long enough chain of them contains two waiting runs that look alike. Cut there, and close the piece to a circle. It consists of bounded active parts that repeat, with frozen stretches between them that grow. That is the circle in statement 3.
