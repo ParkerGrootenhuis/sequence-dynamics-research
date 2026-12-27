@@ -198,6 +198,8 @@ manual	nc4-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project 
 manual	nc-variants-exact-rederive	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rederive
 manual	nc-variants-exact-rebuild	.	python3 scripts/checks/exact_recurrence.py --project nc-variants rebuild
 manual	algebraic-profile-roots-large	.	python3 research/algebraic-profile/code/roots_table.py large
+fast	algebraic-profile-roots-pictures	.	python3 research/algebraic-profile/code/roots_pictures.py 0 1 | cmp - <(grep -v "^slip 2" research/algebraic-profile/data/roots_pictures.txt)
+manual	algebraic-profile-roots-pictures-2	.	python3 research/algebraic-profile/code/roots_pictures.py 2 | cmp - <(grep "^slip 2" research/algebraic-profile/data/roots_pictures.txt)
 slow	archive-originals	.	d=$(mktemp -d) && python3 archive/originals.py all $d | scripts/expect.sh "^verified .*Total_Sequence_Research_Handoff_RG44_NC2_Compact.zip" && test $(ls $d | wc -l) = 10
 slow	sporadic-history	research/sporadic-look-and-say	bash code/reproduce.sh history | ../../scripts/expect.sh "^independent cyclic coordinates complete"
 manual	slipped-digits-one-state-independent	.	python3 -m pip install numba==0.68.1 && bash research/slipped-digits/code/one-state-independent/run_chain.sh $(mktemp -d) | scripts/expect.sh "^CLOSED: any two steady states are equal"

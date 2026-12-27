@@ -1,0 +1,3 @@
+slip 0: 71 roots, 47 outside the unit circle, 24 inside, 3 real; largest 1.303577269034, next 1.161124200978, smallest 0.868981
+slip 1: 1757 roots, 1105 outside the unit circle, 652 inside, 19 real; largest 1.212452261959, next 1.110900165584, smallest 0.210997
+slip 2: 13697 roots, 8695 outside the unit circle, 5002 inside, 43 real; largest 1.264767044754, next 1.140544244419, smallest 0.087870
