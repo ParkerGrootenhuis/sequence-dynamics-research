@@ -115,6 +115,8 @@ So the following are **false**, and no proof can rest on them:
 | 9 | 1 | 6 |
 | 1 to 4, 6, 8 | 0 | |
 
+**Later:** [PAIRS.md](PAIRS.md) has all such pairs up to S = 28, and says why some come back every few slips.
+
 (At S = 2 one choice, with 1 place that differs, was left undecided. All of these pairs have the digit 3 at place 0.) The length at place 0 is not counted here. It follows from the one at place S, and for S = 5 it differs too. So such a pair can miss a wait by as little as two of the places 1 to S. A proof has to use nearly all of these lengths.
 
 ## 5. What is left

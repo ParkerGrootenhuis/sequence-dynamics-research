@@ -11,6 +11,16 @@
 | It cannot lose exactly S too many times in a row | **[Theorem, draft proof]** for every S, by ChatGPT |
 | The right end does start to lose runs | **[Finite]** for S = 1 to 6, within 9 steps, and [for S = 7 to 34](NO_ENDLESS_WAIT.md). **For every S** if the first run that is not frozen has the digit 2, by ChatGPT. **Partial** by hand for S ≥ 3. **Open** for every S |
 
+## What starts the melting
+
+Each run depends on two sizes further to the right, S and S + 1 places away. If one of them changes, the run may no longer stay as it is. Here 24 frozen runs (the ice) stand in front of [a row that flips between two states for ever](PAIRS.md#2-what-was-found), for S = 7. One size in that row changes, and the ice begins to melt.
+
+![Two groups of four rows with the same runs. In the first, the block of ice stays in place and gets shorter from the right: 24, 20, 13 and 5 runs. In the second, the ice slides 7 places to the right in each step, and its right end stays almost in the same place.](media/pair_melts_ice.svg)
+
+*Both parts show the same four rows. Whether the digits or the counts are held still is only a matter of view. What depends on what is the same. ([Program](code/melting/pair_pictures.py))*
+
+The open question is whether a row can go on changing for ever without the ice being affected.
+
 ## Words
 
 Run i has the digit v_i and the length k_i. In one step it becomes a run with the digit v_i and the length

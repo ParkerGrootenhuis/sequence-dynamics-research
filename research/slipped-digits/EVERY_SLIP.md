@@ -53,20 +53,22 @@ Let g be the number of new runs in the two steps together. If there is such a pa
 |---|---|
 | the digit 1 or 3 at place 0, not 2 | [by ChatGPT](NO_ENDLESS_WAIT.md#the-digit-2-a-proof-for-every-slip) |
 | in A or B a run beyond place S that is not frozen | [Theorem D](REPEATING_WAITS.md) |
-| at most 2S new runs: g ≤ 2S | [Theorem M](TWO_PHASES.md) |
+| at most 2S new runs: g ≤ 2S | [Theorem M](TWO_PHASES.md). Even [fewer than 2S](PAIRS_PROOFS.md#3-fewer-than-2s-new-runs) |
 | more than 12 new runs for the digit 1, more than 8 for the digit 3 | [computer-assisted](FEW_INSERTIONS.md) |
 | at most (21S² + 35S − 44)/2 runs that are not in the tail | [computer-assisted](SIX_WINDOWS.md) |
 
-So for each single slip a finite search would decide it, but one far too large to run.
+So for each single slip a finite search decides it. [A new one](PAIRS.md) is fast enough for a few slips beyond 34, but not for every slip.
 
 **Why it is hard.**
 
 - *Without new runs the rows are easy to follow.* In long stretches without them they repeat, or they are frozen. Each new run shifts all that comes after it, and with many of them, no order is known.
 - *The two ends of the range do not meet.* The number of new runs is excluded up to 12, and allowed up to 2S. We have no lower bound that grows with S.
 - *One cannot look at a few places only.* A frozen tail is allowed, and it looks the same as a stretch that would have to be excluded.
-- *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same.
+- *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same. [All such pairs up to S = 28](PAIRS.md) are known: five families and four single ones.
 
-**What would help.** Either a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in. Or a slip with such a pair. Nobody has proved that there is none.
+**A guess.** For S > 17 such rows only repeat their frozen tail from place S on, or earlier. [If that is true](PAIRS.md#4-the-guess), the open step is closed. For large slips even less would do: ChatGPT proved that two rows as in the open question [change over nearly 3S/2 places or more](PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part).
+
+**What would help.** A proof of that guess. Or a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in, or a slip with such a pair. Nobody has proved that there is none.
 
 ## 4. How it came about
 

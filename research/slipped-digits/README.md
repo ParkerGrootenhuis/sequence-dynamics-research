@@ -322,6 +322,8 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 | [Slow endless waits: what is left of them](REPEATING_WAITS.md) | If there is one, there is one that repeats exactly, and some of its new runs land beyond place S. Draft proofs |
 | [A repeating wait flips between two rows](TWO_PHASES.md) | ChatGPT's proof that such a wait repeats every two steps, for every slip. So a circle grows faster than linearly, or in the end by the same number of runs every two steps. Draft proofs |
 | [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
+| [Rows that make each other: nine pairs, and a guess](PAIRS.md) | All pairs of rows that come close to a repeating wait, up to slip 28. What they have in common would close the open step, if it holds for every slip. A search and a conjecture |
+| [Three facts about pairs, with proofs](PAIRS_PROOFS.md) | ChatGPT's proofs: at which slips such a pair occurs, how far a repeating wait would have to change, and why there are fewer than 2S new runs. Draft proofs |
 | [Six quiet windows make a run frozen](SIX_WINDOWS.md) | ChatGPT's bound for the part of a repeating wait that is not frozen: at most (21S² + 35S − 44)/2 runs. A draft proof, computer-assisted |
 
 **Growth and stretches on a circle.**

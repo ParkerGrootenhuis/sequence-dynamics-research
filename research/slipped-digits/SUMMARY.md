@@ -62,8 +62,8 @@ These are draft proofs too, some with a computer. Let g be the number of new run
 
 - The first run p has the digit 1 or 3, not 2.
 - At most 2S new runs: g ≤ 2S. [More than 12](FEW_INSERTIONS.md) if p has the digit 1, and more than 8 for the digit 3.
-- At most (21S² + 35S − 44)/2 runs stand [before the frozen part](SIX_WINDOWS.md). So for each slip a finite search would decide it, but one far too large to run.
-- Without the condition that the lengths stay the same, such rows exist, for S = 5, 9, 13, … So a proof has to use that condition.
+- At most (21S² + 35S − 44)/2 runs stand [before the frozen part](SIX_WINDOWS.md). So for each slip a finite search decides it, though not for all slips at once.
+- Without the condition that the lengths stay the same, such rows exist, for S = 5, 9, 13, … So a proof has to use that condition. Up to S = 28 [all of them are known](PAIRS.md): five families and four single pairs. What they have in common leads to a guess that would close the gap.
 
 If a circle does not follow a recurrence, there is even a [whole circle](LINEAR_CIRCLE.md) that grows linearly, made of such rows. So it would also be enough to exclude that.
 
