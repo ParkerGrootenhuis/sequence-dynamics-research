@@ -1,5 +1,7 @@
 # Only a circle that grows linearly can be in the way
 
+**Not needed for the main proof any more.** [The proof in one piece](PROOF.md) goes a shorter way. This page is part of [another way in](EVERY_SLIP.md#another-way-in-a-circle-that-grows-linearly).
+
 **Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. By ChatGPT and Claude, in turns. ChatGPT found Lemma 19, Theorem I, the circle that grows linearly and how to glue it. Claude checked these, wrote them out, closed two gaps in the outline of Theorem K, and found Lemmas 20 to 23. ChatGPT read the drafts of sections 2 to 7 and found no gap; its clarifications are in. It has not read Lemma 23. Another Claude session then read the final text, sections 1 to 8 without the tables. It found no gap, and asked for more words at three places, which are in. The definition of X in step 2 of Theorem I was changed after that. It read the new one too, found no gap, and tried it on 24,000 random rows (its program is not kept here). No person has read any of it. The page continues [CHAINS_OF_WAITS.md](CHAINS_OF_WAITS.md) and uses the words of [FAST_WAITS.md](FAST_WAITS.md) and [MELTING.md](MELTING.md). (Theorems G, H and J were in drafts and were dropped.)
 
 ## 1. The claim
