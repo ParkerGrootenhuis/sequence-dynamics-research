@@ -28,7 +28,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | 2 | the run after next | 1, 11, 21, 1121, 211121, 13121121, … | 1.2647670448 | **13,697** |
 | 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | 618,365 (computed, not proved) |
 
-![Tree rings: a disc of 41 rings in cream, orange and teal. The rings in the centre are all cream. Further out, wide blocks of colour split into finer and finer slivers.](media/tree_rings.png)
+![Tree rings: a disc of 41 rings in cream, orange and teal. The rings in the centre are all cream. Further out, wide blocks of colour split into finer and finer slivers.](media/tree_rings.svg)
 
 *Slip 1 as tree rings, from 1 [on a circle](#on-a-circle). Each ring is one step, and each arc is one run: cream for 1, orange for 2, teal for 3, and lighter if the run is longer. No run ever disappears, so everything outside an arc comes from it, and everything here comes from the single 1 in the centre. An arc is as wide as its share of all runs at step 66. The thin orange line at the top is the first 2, which ends up with only 0.2% of all the runs. The last ring has 3,081 runs. ([Program](code/tree_rings.py))*
 

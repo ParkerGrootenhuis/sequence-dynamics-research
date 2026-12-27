@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Slipped look-and-say on a circle, S = 1, from 1, drawn as tree rings: media/tree_rings.png.
+"""Slipped look-and-say on a circle, S = 1, from 1, drawn as tree rings: media/tree_rings.svg.
 
 python3 tree_rings.py                  prints the runs in each ring, after checking them against the rule on the word itself
-python3 tree_rings.py FILE.png [PX]    draws it, PX pixels wide (also needs Pillow)
+python3 tree_rings.py FILE.svg         draws it
 
 Each ring is one step.  Each arc is one run, coloured by its digit, lighter if it is longer.  Its slice is its share of all runs
 at step LAST, so everything outside an arc comes from it.  (An inserted run comes from the run before it.)
@@ -13,6 +13,7 @@ from itertools import groupby
 import numpy as np
 
 S, RINGS, LAST = 1, 40, 66
+SHADE = {1: .80, 2: .92, 3: 1.06}
 BACKGROUND = (13, 15, 24)
 COLOUR = {1: (244, 232, 205), 2: (232, 84, 48), 3: (28, 118, 143)}      # cream, orange, teal
 
@@ -41,44 +42,39 @@ def history():
     return rings, starts[::-1], len(v)
 
 
-def draw(path, px):
-    from PIL import Image
+def draw(path, size=4000):
+    """One path for each digit and length.  Wide arcs get a thin gap at both sides, narrow ones overlap a little instead."""
     rings, starts, _ = history()
-    fine = 2                                                             # each pixel is the mean of 2 x 2 points
-    n = px * fine
-    outer = n * .475
+    outer = size * .475
     inner = outer * .055
     width = (outer - inner) / (RINGS + 1)
-    colour = np.array([(0, 0, 0)] + [COLOUR[d] for d in (1, 2, 3)], float)
-    shade = np.array([0, .80, .92, 1.06])
-    out = np.zeros((px, px, 3), np.float32)
-    xs = np.arange(n) + .5 - n / 2
-    for y in range(0, n, 200):
-        X, Y = np.meshgrid(xs, np.arange(y, min(n, y + 200)) + .5 - n / 2)
-        radius, turn = np.hypot(X, Y), (np.arctan2(X, -Y) / (2 * np.pi)) % 1
-        depth = (radius - inner) / width
-        ring = np.floor(depth).astype(int)
-        image = np.tile(np.array(BACKGROUND, float), X.shape + (1,))
-        for t in range(RINGS + 1):
-            m = ring == t
-            if not m.any():
-                continue
-            i = np.searchsorted(starts[t], turn[m], side='right') - 1
-            end = np.append(starts[t][1:], 1.0)[i]
-            c = colour[rings[t][0][i]] * shade[rings[t][1][i]][:, None]
-            around = 2 * np.pi * radius[m]
-            edge = np.minimum(turn[m] - starts[t][i], end - turn[m]) * around
-            gap = (depth[m] - t > .93) | ((edge < width * .035) & ((end - starts[t][i]) * around > width * .5))
-            c[gap] = BACKGROUND
-            image[m] = np.minimum(c, 255)
-        rows = X.shape[0] // fine
-        out[y // fine:y // fine + rows] = image.reshape(rows, fine, px, fine, 3).mean(axis=(1, 3))
-    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(path, optimize=True)
-
+    paths = {(d, k): [] for d in COLOUR for k in SHADE}
+    for t in range(RINGS + 1):
+        r0 = inner + t * width
+        r1 = r0 + .93 * width
+        for v, k, a, b in zip(*rings[t], starts[t], np.append(starts[t][1:], 1.0)):
+            around = 2 * np.pi * (r0 + r1) / 2
+            inset = .035 * width / around if (b - a) * around > .5 * width else -.2 / around
+            a, b = max(a + inset, 0), min(b - inset, 1)
+            turns = np.linspace(a, b, int((b - a) / .2) + 2)      # long arcs in short pieces, or rounding would shift them
+            s, c = np.sin(2 * np.pi * turns), np.cos(2 * np.pi * turns)
+            there = [f"{r1 * p:.1f} {-r1 * q:.1f}" for p, q in zip(s, c)]
+            back = [f"{r0 * p:.1f} {-r0 * q:.1f}" for p, q in zip(s[::-1], c[::-1])]
+            paths[int(v), int(k)].append(
+                f"M{there[0]}" + "".join(f"A{r1:.1f} {r1:.1f} 0 0 1 {q}" for q in there[1:]) +
+                f"L{back[0]}" + "".join(f"A{r0:.1f} {r0:.1f} 0 0 0 {q}" for q in back[1:]) + "Z")
+    with open(path, "w", newline="\n") as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-size // 2} {-size // 2} {size} {size}">\n'
+                f"<title>Slipped look-and-say, slip {S}, from 1 on a circle, as tree rings</title>\n"
+                f'<rect x="{-size // 2}" y="{-size // 2}" width="{size}" height="{size}" fill="rgb{BACKGROUND}"/>\n')
+        for (d, k), arcs in paths.items():
+            fill = tuple(min(255, round(c * SHADE[k])) for c in COLOUR[d])
+            f.write(f'<path fill="rgb{fill}" d="{"".join(arcs)}"/>\n')
+        f.write("</svg>\n")
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        draw(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4000)
+        draw(sys.argv[1])
     else:
         rings, starts, last = history()
         word = "1"
