@@ -1,0 +1,36 @@
+# two_drops.py
+after 2 trims: 300 edges, 108 bad
+after 4 trims: 1324 edges, 168 bad
+after 4 trims: 5640 edges, 128 bad
+after 3 trims: 27432 edges, 0 bad
+after 2 trims: 64 edges, 0 bad
+after 4 trims: 152 edges, 8 bad
+after 4 trims: 490 edges, 0 bad
+# three_drops.py
+-6 13131313 13131313 0
+-5 22222222 22222222 0
+-4 13131313 13131313 0
+-3 22222222 22222222 0
+-2 13131313 13131313 0
+-1 22222222 22222222 1
+0 21232123 23212321 1
+1 23122312 22132213 1
+2 12223222 12223222 0
+3 22132213 22132213 0
+4 21322132 21322132 0
+5 12223222 12223222 0
+6 22132213 22132213 0
+7 21322132 21322132 0
+8 12223222 12223222 0
+absolute group checks passed
+# two_drops_sat.py
+Up to two drops, stages -8 to 6: 105 patterns
+   strips exist for 105
+   6 places on each side: the lengths can differ for 7
+   7 places on each side: the lengths can differ for 2
+   8 places on each side: the lengths can differ for 0
+   20 places on each side: the lengths can differ for 0
+Three drops, stages -8 to 6: 455 patterns
+   20 places on each side: the lengths can differ for 11: (-7, -3, 1) (-6, -3, 1) (-6, -2, 2) (-5, -3, 1) (-5, -1, 1) (-5, -1, 3) (-2, -1, 0) (-1, -1, 0) (-1, -1, 1) (-1, -1, 3) (-1, 0, 1)
+   60 places on each side: the lengths can differ for 11: (-7, -3, 1) (-6, -3, 1) (-6, -2, 2) (-5, -3, 1) (-5, -1, 1) (-5, -1, 3) (-2, -1, 0) (-1, -1, 0) (-1, -1, 1) (-1, -1, 3) (-1, 0, 1)
+   of these, with stages -14 to 12 and no more drops: (-2, -1, 0) (-1, -1, 0) (-1, 0, 1)

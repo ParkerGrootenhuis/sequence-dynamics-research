@@ -70,9 +70,30 @@ places, as a and b cannot both be more than S. So a gap of l places gives at lea
 
 The margin A = 6S + 12 of Theorem E is no longer needed here, nor is the count over five steps. Lemma 25 still is.
 
-**Where the square comes from.** There can be about 2S gaps, and each may be about 5S places long or more before the windows fit. An insertion can shift the two chains against each other for about S places. If one could follow a run across an insertion, the bound might grow like S only. That is the missing step on this way.
+**Where the square comes from.** There can be about 2S gaps, and each may be about 5S places long or more before the windows fit. An insertion can shift the two chains against each other for about S places. If one could follow a run across an insertion, the bound might grow like S only. That is the missing step on this way. [Section 5](#5-when-the-chains-get-out-of-step) does the first part of it.
 
-## 5. Also in the issue
+## 5. When the chains get out of step
+
+ChatGPT went on with this, and Claude checked it (27 December 2026). It does not make the bound smaller. It says how far this method goes.
+
+If an insertion stands between the windows of the two chains, they no longer see the same symbols. Number the pairs of windows by *stages*. Stage 0 is the first one in section 3, and the chains can also be followed back, to the stages −1, −2, …, as long as the places are beyond S. At stage t let the second chain see at its place i what the first one sees at i + d_t. So d_0 = 0. If the windows are at x and y at one stage, then at the next the second one is at x + S + d, in the same text as x was, and
+
+> d_{t+1} = d_t − (the number of lone counts in the groups x + 1 to x + S + d_t).
+
+So d never grows from one stage to the next. Call this loss a *drop*.
+
+> **Lemma 29.** Let the 8 places on each side of the centres be quiet in both chains at all stages from −8 to 6, and let d_{−8} − d_5 ≤ 2. Then the run is frozen.
+
+*Proof, by computer.* There are 105 ways to put at most two drops between these stages. For each, a solver finds that the rules 1 and 2 of section 2 do not allow two different lengths at stage 0. The group behind the second one is in its window, so it is not a lone count. ∎
+
+*ChatGPT's own proof* needs 48 places on each side and no solver. If there is no drop from stage 0 to 4, Lemma 28 is enough. If there is none from −4 to 0, the symbols at the stages −4 to 0 decide the lengths, as long as stage 1 is quiet too (A). Otherwise there is one drop before stage 0 and one after it. Then the lengths agree at the first stage with d = 0 (B). From there the agreement goes on to stage 0, by hand (C). The finite parts of A and B are two small graphs.
+
+**With three drops it is false.** ChatGPT found a pattern with a period of 8 places, with one drop at each of the steps from stage −1 to 2, and as many quiet stages before and after as one likes. At stage 0 the lengths are 21232123 and 23212321. It is not a row, only a pattern that fulfils the rules inside the windows. So more quiet windows alone cannot settle this. A proof has to use what happens at the insertions.
+
+**[Finite]** Three drops can be put between the stages −8 and 5 in 455 ways. For 11 of them the lengths can differ. If all stages from −14 to 12 are quiet, with no more drops, 3 are left, all with the drops close to stage 0: at the steps that begin at −2, −1, 0, at −1, −1, 0, and at −1, 0, 1.
+
+**Why the bound stays.** One lone count can cause a drop for up to S runs at each stage. So the number of runs with three or more drops is again only bounded by a multiple of S².
+## 6. Also in the issue
 
 These are ChatGPT's too. The proofs are in the issue. Claude read them and found no gap.
 
@@ -80,21 +101,27 @@ These are ChatGPT's too. The proofs are in the issue. Claude read them and found
 - **Cheap or regular, for the first three rounds together.** Round k is the places (k − 1)S + 1 to kS. If a candidate reaches 3S, then one of the first three rounds has at least S/60 insertions, or at least S/2 − 7 places of round 2 are made of groups of three with a simple description. This is not a statement about each single round.
 - **What cannot work.** There are endless patterns without insertions that fulfil the rules of one or two rounds, and still have periods as long as one likes or no order at all. They do not fulfil the conditions at place 0. So a proof has to use more rounds or place 0.
 
-## 6. The checks
+## 7. The checks
 
-CI runs all of this as `slipped-digits-six-windows`. The output is in [data/six_windows.txt](data/six_windows.txt).
+CI runs the first three as `slipped-digits-six-windows`. The output is in [data/six_windows.txt](data/six_windows.txt).
 
 - [six_windows.cpp](code/melting/six_windows.cpp), by Claude: Lemma 28 as in the proof above, and that nothing smaller will do.
 - [six_windows_certificate.py](code/melting/six_windows_certificate.py), by ChatGPT: the lemma again, as a list of clauses with a proof that they contradict each other, and a small program that checks this proof. It needs no solver.
 - [six_windows_rows.py](code/melting/six_windows_rows.py), by Claude. **[Empirical]** Section 3 on real rows that make each other, for S = 5, 9, …, 61 ([section 4 of REPEATING_WAITS.md](REPEATING_WAITS.md)). They lack only the equal lengths at the places 1 to S, which are not used here. Whenever all twelve windows are quiet, the run is frozen. This tests section 3 and not the size of the bound, as these rows have only 5 active runs each. It also cuts a period out of all three rounds of two candidates, for S = 72 and 96, at 74 places. The rest stays the same each time.
 
+For section 5, with the output in [data/two_drops.txt](data/two_drops.txt):
+
+- [two_drops.py](code/melting/two_drops.py) and [three_drops.py](code/melting/three_drops.py), by ChatGPT: the graphs for A and B, and the pattern with three drops. CI runs them as `slipped-digits-two-drops`.
+- [two_drops_sat.py](code/melting/two_drops_sat.py), by Claude: Lemma 29 as a whole, and the count for three drops. It also shows that 7 places on each side are not enough and that all 105 kinds of strip exist. It needs the package python-sat, so it is the manual check `slipped-digits-two-drops-sat`.
+
 Claude also ran the other scripts of the issue and got the numbers given there.
 
-## 7. Where to look for a mistake
+## 8. Where to look for a mistake
 
 1. Rule 2 in section 2: is it the count c_{i−q}, and does it stand at place S + i − q?
 2. Section 3: do both chains see the same symbols also when a or b is more than S?
 3. Section 4: are the frozen runs really in the active part of the row whose text has the next lone count?
 4. Lemma 25 in [TWO_PHASES.md](TWO_PHASES.md), on which the bound rests.
+5. Section 5: is d_{t+1} right also when a window moves to the left?
 
 [A repeating wait flips between two rows](TWO_PHASES.md) · [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) · [Slipped look-and-say](README.md)
