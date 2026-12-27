@@ -58,6 +58,8 @@ On this page and in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md) a *frozen piece* is
 
 So a step gains at most S + 1 runs. After a step that gains S + 1, the length k′ that the next run on the left sees at distance S + 1 is neither its own digit nor the next one. So a new run is inserted behind it, and by the first case the next step gains 0. Put each step that gains S + 1 together with the step after it: the two gain S + 1 ≤ 2S. Only the last step can be left over. So the sum over T steps is at most ST + 1. ∎
 
+The proof uses the S + 2 frozen runs only to know that run a and the lengths at the places a to a + S stay as they are. So it also holds for a shorter stretch, or an empty one, if these are known to stay for another reason (Lemma 2 of [FAST_WAITS.md](FAST_WAITS.md)).
+
 This is the bound that the certificates gave for S = 1 to 5. It cannot be improved: gains of ST + 1 do occur in the tests.
 
 ## The right end

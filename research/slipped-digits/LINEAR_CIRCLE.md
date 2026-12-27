@@ -1,6 +1,6 @@
 # Only a circle that grows linearly can be in the way
 
-**Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. By ChatGPT and Claude, in turns. ChatGPT found Lemma 19, Theorem I, the circle that grows linearly and how to glue it. Claude checked these, wrote them out, closed two gaps in the outline of Theorem K, and found Lemmas 20 to 23. ChatGPT read the drafts of sections 2 to 7 and found no gap; its clarifications are in. It has not read Lemma 23, and nobody has read the final text. No person has read any of it. The page continues [CHAINS_OF_WAITS.md](CHAINS_OF_WAITS.md) and uses the words of [FAST_WAITS.md](FAST_WAITS.md) and [MELTING.md](MELTING.md). (Theorems G, H and J were in drafts and were dropped.)
+**Status: draft proofs, by hand.** Asked by Parker, 26 December 2026. By ChatGPT and Claude, in turns. ChatGPT found Lemma 19, Theorem I, the circle that grows linearly and how to glue it. Claude checked these, wrote them out, closed two gaps in the outline of Theorem K, and found Lemmas 20 to 23. ChatGPT read the drafts of sections 2 to 7 and found no gap; its clarifications are in. It has not read Lemma 23. Another Claude session then read the final text, sections 1 to 8 without the tables. It found no gap, and asked for more words at three places, which are in. The definition of X in step 2 of Theorem I was changed after that. It read the new one too, found no gap, and tried it on 24,000 random rows (its program is not kept here). No person has read any of it. The page continues [CHAINS_OF_WAITS.md](CHAINS_OF_WAITS.md) and uses the words of [FAST_WAITS.md](FAST_WAITS.md) and [MELTING.md](MELTING.md). (Theorems G, H and J were in drafts and were dropped.)
 
 ## 1. The claim
 
@@ -35,9 +35,9 @@ There may be any number of other long stretches before J, which grow and melt.
 *Proof.* Suppose not. Then for each m > d there is an example in which a line of parents and children starts more than 2m places before J and ends, not frozen, at most d places before J.
 
 1. *Few insertions.* Let g be the distance of this line. Take the time from the last moment with g ≥ 2m to the first one after it with g ≤ m. Let it have T steps. J takes in at most ST + 1 runs in T steps, so T ≥ (m − 1)/S. The insertions between the line and J number at most ST + 1, as g has become smaller. If the line goes on in an inserted run, that run was not between the line and J, so nothing is counted wrongly.
-2. *A limit.* Let X be the set of all rows that are endless to the left and end with S + 2 runs of a wall, seen from its left end, and that are limits of such rows from real histories. It is compact, and one step is a continuous map of X, as the left end gains at most S + 1 runs in a step. Take the average over the T moments, and a limit for m → ∞. This gives a probability on X that one step does not change. The mean number of insertions within R places of the wall is at most S for every R, so also on the whole row. So with probability 1 only finitely many runs are inserted in the next five steps.
+2. *A limit.* Let X be the set of all rows that are endless to the left and end with S + 2 runs, the *wall*, of which the first is frozen and the run before it is not. (The first one asks only for lengths among these S + 2.) In a step on X the lengths in the wall are kept as they are, and all runs before it follow the rule. They ask only for lengths up to the (S + 1)-st run of the wall, so these are known. Then the first run of the wall is still frozen. By MELTING.md at most S + 1 runs before it are gained, and which ones depends only on runs nearby. Look at the new row from its new left end, up to S + 2 runs on. It is in X again. So X is compact, and one step is a continuous map of X into itself. The rows of the examples are in X and follow this map, as J is long during all this time. Take the average over the T moments, and a limit for m → ∞. This gives a probability on X that one step does not change. The mean number of insertions within R places of the wall is at most S for every R, so also on the whole row. So with probability 1 only finitely many runs are inserted in the next five steps.
 3. *Frozen on the left.* So by fact 1 for finite rows, the row is frozen from some place on to the left. With probability 1 it looks like this: an endless frozen stretch P, then the first run p behind P that is not frozen, then finitely many runs, then the wall.
-4. *P does not melt.* If P ever loses a run at its right end, it loses at least ST + ⌊T/(n + 1)⌋ in the next T steps. The wall gains at most ST + 1. So the gap between them would tend to infinity. That has probability 0, as the gap is finite and its distribution does not change in time. If a wait of p ended, the next step would be a loss. So p waits for ever, with probability 1.
+4. *P does not melt.* What MELTING.md says of the right end also holds for a stretch without a left end, as its proof only looks at runs near the right end. If P ever loses a run at its right end, it loses at least ST + ⌊T/(n + 1)⌋ in the next T steps. The wall gains at most ST + 1. So the gap between them would tend to infinity. That has probability 0, as the gap is finite and its distribution does not change in time. If a wait of p ended, the next step would be a loss. So p waits for ever, with probability 1.
 5. *Back to the examples.* So for some b there is a row z of at most b runs and a wall, beginning with a run p that waits for ever, that has positive probability. Whether p waits depends only on z. So z occurs in the examples for all large m, at a moment when g ≥ m > b.
 6. *The end.* From then on p waits as long as J is long, and our line is before p. Until the line comes within d places of J at least (m − d − 1)/S steps go by. By Lemma 19 the stretch before p then has at least (m − d − 1)/(2S) − 1 runs, and a run before p that is not frozen is before all of these. For large m that is more than d, a contradiction. ∎
 
@@ -81,7 +81,7 @@ For the right end p_i of a stretch J_i let the wait go from σ_i to φ_i, its la
 - *It is large.* At the start of the circle, and at its birth, it was bounded. It gains at most S(steps) + 1 runs. So p_{l+1} waited for a large number W of steps.
 - *τ_{l+1}.* If p_{l+1} still waits at time u_{l+1}, put τ_{l+1} = u_{l+1}. If J_{l+1} melts already, put τ_{l+1} = φ_{l+1}.
 
-In the first case τ_{l+1} − σ_i ≥ D/2 for i ≤ l, and τ_{l+1} − σ_{l+1} is large. In the second case τ_{l+1} − σ_{l+1} = W. By Lemma 21, σ_l is at most T after the birth of J_{l+1}. By Lemma 19 this birth is at most 2H + 2 steps after σ_{l+1}. So σ_l ≤ σ_{l+1} + bounded. The same holds for each earlier link, so σ_i ≤ σ_{l+1} + bounded for all i ≤ l. So τ_{l+1} − σ_i ≥ W − bounded, which is large. ∎
+In the first case τ_{l+1} − σ_i ≥ D/2 for i ≤ l, and τ_{l+1} − σ_{l+1} is large. In the second case τ_{l+1} − σ_{l+1} = W. By Lemma 21, σ_l is at most T after the birth of J_{l+1}. By Lemma 19 this birth is at most 2H + 2 steps after σ_{l+1}. (If the birth is the start of the circle, it is not after σ_{l+1} at all.) So σ_l ≤ σ_{l+1} + bounded. The same holds for each earlier link, so σ_i ≤ σ_{l+1} + bounded for all i ≤ l. So τ_{l+1} − σ_i ≥ W − bounded, which is large. ∎
 
 *The gaps are bounded.* Let I be the time from 2H + 2 steps after the last of the σ_i up to τ_s. It is large. During I all J_1, …, J_s are long, and p_0, …, p_{s−1} wait. As τ_s ≤ u_{i+1}, Theorem I says: during I, p_i was always one of the first L(S, b_i) runs before J_{i+1}. This closes gap 2.
 
@@ -138,14 +138,14 @@ So G is at least 4, and not 7.
 - It makes the two tables of section 8.
 - **[Empirical]** It puts random rows, half of them made of frozen pieces, in front of a wall, for ten slips from 1 to 30. The left end always gained at least one run in two steps (Lemma 19), and never more than ST + 1 in T steps. Runs that were not frozen and stood near the wall never came from far away (Theorem I).
 
-This cannot test the hard case, as no endless wait exists for S ≤ 34. Lemmas 20 to 22 and Theorem K have no computer check.
+This cannot test the hard case, as no endless wait exists for S ≤ 34. Lemmas 20 to 22 and Theorem K have no computer check. The other Claude session tried the cut of section 7 on waits that end: 514 times, in 1,063 steps, nearly all for S = 1 to 4. The glued row always went on as before, as long as the waits lasted. (Its program is not kept here.)
 
 ## 10. Where to look for a mistake
 
-1. Theorem I, step 2: is one step really continuous on X, seen from the moving end?
+1. Theorem I, step 2: does one step really take X into itself, and is it continuous, seen from the moving end?
 2. Lemma 20: z has positive probability, but walls in the examples are finite. Is "for each B" used correctly?
 3. Lemma 21: is the state z at time u − kP really in front of the same J, and is it decided by Z?
-4. Lemma 22: each new link of the chain passes to a subsequence.
+4. Lemma 22: each new link of the chain passes to a subsequence. The other Claude session trusts this step least, though it found nothing wrong.
 5. Section 7: the glued circle when i and l are neighbours, so that it has only one active part.
 
 [Long temporary stretches need long chains of waits](CHAINS_OF_WAITS.md) · [Slow endless waits](REPEATING_WAITS.md) · [Slipped look-and-say](README.md)
