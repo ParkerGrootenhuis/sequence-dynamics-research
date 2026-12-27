@@ -4,8 +4,8 @@
 python3 tree_rings.py                  prints the runs in each ring, after checking them against the rule on the word itself
 python3 tree_rings.py FILE.svg         draws it
 
-Each ring is one step.  Each arc is one run, coloured by its digit, lighter if it is longer.  Its slice is its share of all runs
-at step LAST, so everything outside an arc comes from it.  (An inserted run comes from the run before it.)
+Each ring is one step.  Each arc is one run, coloured by its digit, lighter if it is longer.  Its slice is the
+share, at step LAST, of the run itself and everything inserted between it and the next run clockwise.
 """
 import sys
 from itertools import groupby
