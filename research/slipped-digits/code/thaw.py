@@ -6,13 +6,18 @@ circle. The stretch is then followed until fewer than 5 blocks are left. The gro
 it is not needed: a new symbol depends only on runs from its own place to S places ahead, so the symbols near the two edges of
 the stretch determine the same symbols one step later. The program keeps 400 symbols on either side and drops the rest. As a
 check, it first compares the length of the stretch with the whole circle for as long as that has at most 60,000 symbols.
-Standard library only; about ten seconds. An argument sets the number of words per block (12).
+Standard library only; about ten seconds. An argument sets the number of words per block (12). With the word "more" after it
+the program tests other loops from loops.py: the rest of those for S = 2, and all others with up to 12 runs for S = 3.
 """
 import random
 import sys
 from collections import Counter
 
 BLOCKS = {1: ["11331222", "1122133222"], 2: ["11222133", "1133221222"], 3: ["1133113312221222"]}
+MORE = {2: ["1122212233", "1122232233", "1133223222"],
+        3: ["1122233122", "1133113312223222", "112233112332221222", "112233112332223222"]}
+if sys.argv[2:] == ["more"]:
+    BLOCKS = MORE
 COPIES, SIDE = 60, 400
 TRIALS = int(sys.argv[1]) if len(sys.argv) > 1 else 12
 
