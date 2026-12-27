@@ -1,14 +1,17 @@
 # few_insertions.cpp
-digit 1, cap 8, S = 11: furthest place 29, 0 get to 3S
+digit 1, cap 8, S = 11: furthest place 28, 0 get to 3S
 digit 1, cap 10, S = 12: furthest place 28, 0 get to 3S
-digit 1, cap 8, S = 13: furthest place 30, 0 get to 3S
+digit 1, cap 8, S = 13: furthest place 29, 0 get to 3S
 digit 3, cap 8, S = 11: furthest place 33, 2 get to 3S
 digit 3, cap 10, S = 12: furthest place 36, 4 get to 3S
 digit 3, cap 8, S = 13: furthest place 39, 1 get to 3S
 digit 1, cap 12, S = 35 to 100: 279790 candidates, 0 get to 3S, 0 crossings
-   furthest place, minus 2S, for S mod 6 = 0: 11, 1: 5, 2: 6, 3: 9, 4: 16, 5: 8
+   furthest place, minus 2S, for S mod 6 = 0: 11, 1: 5, 2: 6, 3: 9, 4: 15, 5: 8
 digit 3, cap 8, S = 35 to 100: 16126 candidates, 0 get to 3S, 0 crossings
-   furthest place, minus 2S, for S mod 6 = 0: 6, 1: 4, 2: 7, 3: 4, 4: 4, 5: 7
+   furthest place, minus 2S, for S mod 6 = 0: 5, 1: 4, 2: 7, 3: 4, 4: 4, 5: 7
+# few_insertions_third.cpp
+digit 1, cap 12, 66 slips to 100: 279790 candidates, 0 get to 3S
+digit 3, cap 8, 66 slips to 100: 16126 candidates, 0 get to 3S
 # few_insertions_second.py
 1. Lengths of neighbouring groups with no lone count in either text (3 to 10 groups)
    digit 1: 162 strings, 0 against Lemma 26
@@ -20,18 +23,24 @@ digit 3, cap 8, S = 35 to 100: 16126 candidates, 0 get to 3S, 0 crossings
    cap 12: S0 = 1947
    cap 14: S0 = 3424
 3. The search again, small slips
-digit 1, cap 8, S = 11: furthest place 29, 0 get to 3S
+digit 1, cap 8, S = 11: furthest place 28, 0 get to 3S
 digit 1, cap 10, S = 12: furthest place 28, 0 get to 3S
-digit 1, cap 8, S = 13: furthest place 30, 0 get to 3S
+digit 1, cap 8, S = 13: furthest place 29, 0 get to 3S
 digit 3, cap 8, S = 11: furthest place 33, 2 get to 3S
 digit 3, cap 10, S = 12: furthest place 36, 4 get to 3S
 digit 3, cap 8, S = 13: furthest place 39, 1 get to 3S
 4. Cutting out a period
    digit 1, cap 8, S = 90: 2 candidates get past 2S; a period was cut out of 2, all end in the same way
-   digit 3, cap 8, S = 90: 13 candidates get past 2S; a period was cut out of 13, all end in the same way
-   digit 3, cap 10, S = 72: 38 candidates get past 2S; a period was cut out of 32, all end in the same way
-# few_insertions.cpp, the whole range
+   digit 3, cap 8, S = 90: 11 candidates get past 2S; a period was cut out of 11, all end in the same way
+   digit 3, cap 10, S = 72: 37 candidates get past 2S; a period was cut out of 31, all end in the same way
+# few_insertions.cpp and few_insertions_third.cpp, the whole range
 digit 1, cap 12, S = 35 to 1946: 119482336 candidates, 0 get to 3S, 0 crossings
-   furthest place, minus 2S, for S mod 6 = 0: 11, 1: 5, 2: 6, 3: 9, 4: 16, 5: 8
+   furthest place, minus 2S, for S mod 6 = 0: 11, 1: 5, 2: 6, 3: 9, 4: 15, 5: 8
 digit 3, cap 8, S = 35 to 786: 870544 candidates, 0 get to 3S, 0 crossings
-   furthest place, minus 2S, for S mod 6 = 0: 6, 1: 4, 2: 7, 3: 4, 4: 4, 5: 7
+   furthest place, minus 2S, for S mod 6 = 0: 5, 1: 4, 2: 7, 3: 4, 4: 4, 5: 7
+digit 3, cap 10, S = 35 to 100: 1348556 candidates, 0 get to 3S, 0 crossings
+   furthest place, minus 2S, for S mod 6 = 0: 29 35 41 47 53 59 65 71 77 83 89, 1: 6, 2: 8, 3: 7, 4: 6, 5: 11
+digit 3, cap 12, S = 35 to 100: 65345784 candidates, 0 get to 3S, 0 crossings
+   furthest place, minus 2S, for S mod 6 = 0: 29 35 41 47 53 59 65 71 77 83 89, 1: 29 35 41 47 53 59 65 71 77 83 89, 2: 11, 3: 12, 4: 14, 5: 11
+digit 1, cap 12, 1912 slips to 1946: 119482336 candidates, 0 get to 3S
+digit 3, cap 8, 752 slips to 786: 870544 candidates, 0 get to 3S

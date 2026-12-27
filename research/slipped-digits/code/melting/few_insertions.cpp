@@ -50,10 +50,10 @@ struct Search {
     candidates++;
     int s0 = slot[0], s1 = slot[1], l0 = lone;
     for (;;) {
+      if (lone > G) break;  // before the place is counted (found by ChatGPT)
       int done = std::min(next[0], next[1]) - 1;
       furthest = std::max(furthest, done);
       if (done >= 3 * S) { reach++; break; }
-      if (lone > G) break;
       int x = next[0] <= next[1] ? 0 : 1;
       bool moved = false, broken = false;
       for (int z = 0; z < 2 && !moved; z++) {

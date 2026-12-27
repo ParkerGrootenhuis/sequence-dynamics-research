@@ -59,13 +59,15 @@ def forced(v0, first, cap, top):
     count = [{}, {}]
     slot, group, lone = [0, 0], [1, 1], [0, 0]
     delay, kind = [[0], [0]], [[0], [0]]
+    valid = 0                                            # the last place that both texts reach within the cap
     while True:
         done = min(group) - 1
         rows = length, digit, kind, delay
+        if sum(lone) > cap:
+            return valid, "cap", rows
+        valid = done
         if done >= top:
             return done, "top", rows
-        if sum(lone) > cap:
-            return done, "cap", rows
         for x in (0, 1) if group[0] <= group[1] else (1, 0):
             p = group[x]
             L = None if p > top else first[p - 1] if p <= S else count[1 - x].get(p - S)
