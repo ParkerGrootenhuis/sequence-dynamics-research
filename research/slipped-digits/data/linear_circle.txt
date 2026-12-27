@@ -1,0 +1,31 @@
+frozen runs before a frozen stretch
+S=1: 2 waiting ends; part of 9 (closed), reached from 2
+S=2: 6 waiting ends; part of 6, reached from 4; part of 6 (closed), reached from 6
+S=3: 18 waiting ends; part of 34 (closed), reached from 18
+S=4: 54 waiting ends; part of 31, reached from 49; part of 11 (closed), reached from 54
+S=5: 162 waiting ends; part of 136 (closed), reached from 162
+S=6: 486 waiting ends; part of 171, reached from 462; part of 16 (closed), reached from 486
+S=7: 1458 waiting ends; part of 533, reached from 1442; part of 6 (closed), reached from 1458
+S=8: 4374 waiting ends; part of 820, reached from 4259; part of 21 (closed), reached from 4374
+frozen circles with G runs
+G=2: S mod G = none
+G=3: S mod G = none
+G=4: S mod G = 1 2
+G=5: S mod G = 1 2 3
+G=6: S mod G = 1 4
+G=7: S mod G = none
+G=8: S mod G = 1 2 3 4 5 6
+G=9: S mod G = 1 2 3 4 5 6 7
+G=10: S mod G = 1 2 3 6 7 8
+G=11: S mod G = 1 5 9
+random rows in front of a wall
+S=1: least gain in two steps 1; largest gain in T steps minus ST 1; runs not frozen within 10 places of the wall came from at most 10 places away
+S=2: least gain in two steps 1; largest gain in T steps minus ST 0; runs not frozen within 10 places of the wall came from at most 9 places away
+S=3: least gain in two steps 1; largest gain in T steps minus ST 1; runs not frozen within 10 places of the wall came from at most 12 places away
+S=4: least gain in two steps 1; largest gain in T steps minus ST -1; runs not frozen within 10 places of the wall came from at most 13 places away
+S=5: least gain in two steps 1; largest gain in T steps minus ST 0; runs not frozen within 10 places of the wall came from at most 16 places away
+S=6: least gain in two steps 1; largest gain in T steps minus ST 0; runs not frozen within 10 places of the wall came from at most 21 places away
+S=8: least gain in two steps 1; largest gain in T steps minus ST -3; runs not frozen within 10 places of the wall came from at most 17 places away
+S=12: least gain in two steps 1; largest gain in T steps minus ST -6; runs not frozen within 10 places of the wall came from at most 19 places away
+S=20: least gain in two steps 1; largest gain in T steps minus ST -14; runs not frozen within 10 places of the wall came from at most 16 places away
+S=30: least gain in two steps 1; largest gain in T steps minus ST -27; runs not frozen within 10 places of the wall came from at most 22 places away

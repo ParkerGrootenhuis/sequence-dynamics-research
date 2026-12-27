@@ -69,6 +69,8 @@ ChatGPT first proved this for an endless frozen row and a long wait. **[Finite]*
 So a waiting end can be recognised by what stands before it, and it cannot be cut out of the inside of a frozen stretch. This does not exclude chains by itself. For S = 2 ChatGPT found a periodic frozen piece, followed by three more frozen runs and then a run that waits for two steps.
 ## 5. Can regions be used again?
 
+**Later the same day** [LINEAR_CIRCLE.md](LINEAR_CIRCLE.md) went further, without the staircase below: if waits that end can be as long as one likes, there is a circle that grows linearly.
+
 ChatGPT asked whether two regions A and B could take turns: A waits while B melts, then B waits while A melts, each time with longer stretches.
 
 - *Next to each other, no.* If A waits on B, then B is further right. A run depends only on what is to its right, and the order never changes. So B can never wait on A.
