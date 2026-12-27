@@ -1,0 +1,20 @@
+1. Texts with the same digits and the same first count, in pairs
+   2 counts: 48 pairs, 0 break the claim, bound reached 0 times
+   3 counts: 1584 pairs, 0 break the claim, bound reached 288 times
+   4 counts: 32832 pairs, 0 break the claim, bound reached 5184 times
+   5 counts: 616896 pairs, 0 break the claim, bound reached 72576 times
+2. The gap behind a frozen stretch, once the stretch has lost runs
+   S = 1: 198 stretches, 2522 steps, growth of the gap minus (T - 1) is at least 0
+   S = 2: 201 stretches, 1918 steps, growth of the gap minus (T - 1) is at least 0
+   S = 3: 192 stretches, 1513 steps, growth of the gap minus (T - 1) is at least 1
+   S = 4: 207 stretches, 1497 steps, growth of the gap minus (T - 1) is at least 1
+   S = 5: 211 stretches, 1321 steps, growth of the gap minus (T - 1) is at least 2
+   S = 6: 194 stretches, 1142 steps, growth of the gap minus (T - 1) is at least 2
+   S = 7: 201 stretches, 1090 steps, growth of the gap minus (T - 1) is at least 4
+   S = 8: 186 stretches, 1070 steps, growth of the gap minus (T - 1) is at least 1
+3. Frozen runs that can be put before a stretch
+   S = 1: 162 choices, 0 differ from the text
+   S = 2: 486 choices, 0 differ from the text
+   S = 3: 1458 choices, 0 differ from the text
+   S = 4: 4374 choices, 0 differ from the text
+   S = 5: 13122 choices, 0 differ from the text

@@ -128,6 +128,8 @@ By Theorems C and D: if S has a slow endless wait, there is a row "active part, 
 
 > Show that there is no such row.
 
+**Later (27 December 2026):** [such a row always comes back after two steps](TWO_PHASES.md), by a draft proof of ChatGPT, also if runs move by S places or more. So p = 2 is the only case.
+
 If no run ever moves by S places or more in one step, everything repeats after two steps (the lemma "two steps" in NO_ENDLESS_WAIT.md). So p = 2 is the first case. Theorem D does not go further as it stands: when runs are inserted beyond S, the groups there are cut in different ways at different times, and different parts of the row move by different amounts.
 
 ## 6. The checks
