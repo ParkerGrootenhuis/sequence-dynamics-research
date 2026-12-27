@@ -120,6 +120,7 @@ fast	slipped-digits-cuts-second	.	g=research/slipped-digits && cmp <(python3 $g/
 fast	slipped-digits-digit-two	.	g=research/slipped-digits && cmp <(python3 $g/code/melting/digit_two.py) <(sed "1,/^# digit_two/d" $g/data/no_endless_wait.txt)
 fast	slipped-digits-end-blocks	.	python3 research/slipped-digits/code/melting/end_blocks.py 5 | cmp - research/slipped-digits/data/end_blocks.txt
 fast	slipped-digits-linear-circle	.	python3 research/slipped-digits/code/melting/linear_circle.py 8 8 | cmp - research/slipped-digits/data/linear_circle.txt
+fast	slipped-digits-melting-picture	.	python3 research/slipped-digits/code/melting/melting_picture.py | cmp - research/slipped-digits/data/melting_picture.txt
 fast	slipped-digits-two-insertions	.	g=research/slipped-digits && cmp <(python3 $g/code/melting/two_insertions.py) <(sed "1d;/^# two_insertions_second/,\$d" $g/data/wait_structure.txt)
 fast	slipped-digits-two-insertions-second	.	g=research/slipped-digits && cmp <(python3 $g/code/melting/two_insertions_second.py) <(sed "1,/^# two_insertions_second/d;/^# wait_gaps/,\$d" $g/data/wait_structure.txt)
 fast	slipped-digits-wait-gaps	.	g=research/slipped-digits && cmp <(python3 $g/code/melting/wait_gaps.py) <(sed "1,/^# wait_gaps/d" $g/data/wait_structure.txt)
