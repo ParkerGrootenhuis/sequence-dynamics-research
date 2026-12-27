@@ -162,6 +162,8 @@ It cannot simply be allowed in the proof. There Lemma 5 fails: a stretch could w
 4. *Two neighbours.* As f ≤ S − 1, point 2 covers i = D − 1 and i = D. If D = 1, then c₁ = v₀, but c₁ is never v₀. If D ≥ 2, then the places S + D − 1 and S + D both have the length v₀, so both have 1 or both have 3.
 5. *That is impossible.* Both places are f or later, so both runs are frozen. In a frozen row k_i = 2 + e_i − e_{i+1} with e_i = [k_{i+S} = v_i]. Length 3 at i needs e_{i+1} = 0, and at i + 1 it needs e_{i+1} = 1. Length 1 needs the opposite. ∎
 
+**Later the same day** [REPEATING_WAITS.md](REPEATING_WAITS.md) replaced Theorem B by a stronger one: in no endless wait do all new runs land at the places 1 to S. And if there is a slow endless wait, there is one that repeats exactly.
+
 **Open.** Slow endless waits whose active part reaches the place S or further. ChatGPT suggests to go on here: use the frozen tail, the mirror lemma and the counts that the wait itself makes, for any f. For S ≤ 34 there are none, as there are no endless waits at all.
 
 ## 8. Where to look for a mistake
