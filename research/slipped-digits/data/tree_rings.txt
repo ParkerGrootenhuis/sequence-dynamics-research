@@ -1,0 +1,4 @@
+runs in each ring: 3 4 5 6 7 9 11 11 13 16 20 27 33 38 50 61 80 90 108 133 165 204 246 301 362 447 539 642 782 948 1160 1407 1713 2088 2529 3072 3707
+the first 1 has 182595 of the 560148 runs at step 62: 32.6% of the circle
+the first 3 has 363940 of the 560148 runs at step 62: 65.0% of the circle
+the first 2 has 13613 of the 560148 runs at step 62: 2.4% of the circle

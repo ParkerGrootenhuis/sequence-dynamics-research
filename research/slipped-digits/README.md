@@ -28,6 +28,10 @@ In the picture the digits are moved S places to the right, and the columns are r
 | 2 | the run after next | 1, 11, 21, 1121, 211121, 13121121, … | 1.2647670448 | **13,697** |
 | 3 | the run three ahead | 1, 11, 21, 1121, 211121, 13112121, … | 1.2507171397 | 618,365 (computed, not proved) |
 
+![Tree rings: a disc of 37 rings in cream, orange and teal. Near the centre there are a few wide blocks. Further out they split into finer and finer slivers.](media/tree_rings.png)
+
+*Slip 1 as tree rings, from 132 [on a circle](#on-a-circle). Each ring is one step, and each arc is one run: cream for 1, orange for 2, teal for 3, and lighter if the run is longer. No run ever disappears, so each has a slice of its own, and everything outside an arc comes from it. The width of a slice is its share of all runs at step 62. The first 3 fills 65% of the circle, the first 2 only 2.4%. The rings go from 3 runs to 3,707. ([Program](code/tree_rings.py))*
+
 | Other pages | |
 |---|---|
 | [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
