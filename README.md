@@ -6,6 +6,15 @@ Take a string of digits, read off its runs, write down what you see, and repeat.
 
 This repository makes small changes to rules like that one and works out, as exactly as possible, what happens to the growth.
 
+**New here?**
+
+- *For the ideas,* read on: three experiments, no background needed.
+- *For the main project,* see [slipped look-and-say](research/slipped-digits/README.md).
+- *For mathematicians,* there is a [two-page summary of one open question](research/slipped-digits/SUMMARY.md).
+- *For everything else,* see the [table of projects](#projects). To run the checks, see [reproducing results](#reproducing-results).
+
+The proofs have [not been peer reviewed](#how-this-research-was-produced). Each result says how far it has been checked.
+
 ## Emergent complexity
 
 Nothing in these rules mentions the numbers that come out of them. Three experiments show how much can come out of a small rule.
@@ -61,7 +70,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 
 | Project | Question | Status | Start here |
 |---|---|---|---|
-| Slipped look-and-say | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states, and 618,365 is computed but not proved; the same growth on a line and on a circle, from thousands of starts. **Draft proof** (computer-assisted): one to five runs late, the lengths of every circle of 1s, 2s and 3s without longer runs follow a recurrence, and for one and for two runs late all that grow do so at [the same rate](research/slipped-digits/GROWTH_RATE.md). **Open**: a proof for three late, and why degrees grow so fast | [Results](research/slipped-digits/README.md) · [Very large slips](research/slipped-digits/LARGE_SLIPS.md) |
+| Slipped look-and-say | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states, and 618,365 is computed but not proved; the same growth on a line and on a circle, from thousands of starts. **Draft proof** (computer-assisted): 1 to 34 runs late, the lengths of every circle of 1s, 2s and 3s without longer runs [follow a recurrence](research/slipped-digits/NO_ENDLESS_WAIT.md), and for one and for two runs late all that grow do so at [the same rate](research/slipped-digits/GROWTH_RATE.md). **Open**: [the last step](research/slipped-digits/EVERY_SLIP.md) of a proof for every slip, the degree for three late, and why degrees grow so fast | [Results](research/slipped-digits/README.md) · [Two-page summary](research/slipped-digits/SUMMARY.md) · [Very large slips](research/slipped-digits/LARGE_SLIPS.md) |
 | Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
 | Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped digits. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
@@ -91,7 +100,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | Increment-and-annihilate | Is the length bounded? | **Open**; reduced to a wrap-counting statement | [Summary](research/increment-annihilate/README.md) · [Across bases](research/increment-annihilate/ACROSS_BASES.md) · [Report](research/increment-annihilate/REPORT.md) |
 | One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
-| Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.887, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
+| Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.89, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
 | Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
 | Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
 
@@ -103,8 +112,12 @@ Every project folder has a README listing its files. See the [research index](re
 README.md            this guide
 CONVENTIONS.md       status labels, folder template, how to add a project
 HANDOFF.md           how we work, where things stand, what to try next
+AGENTS.md            instructions for AI assistants
+CONTRIBUTIONS.md     record of nine earlier contributions made with Codex
+research/README.md   index of all projects, and what can be checked from a clone
 research/<project>/  one folder per project: README, reports, code, data
 research/POLYNOMIALS.md   growth-polynomial CSV conventions (shared)
+scripts/             the checks, and tools for links and references
 archive/             how to get the original working archives from the git history, and what is in them
 ```
 
@@ -118,7 +131,7 @@ To run every in-tree check at once:
 python3 -m pip install -r scripts/requirements-checks.txt   # pinned numpy, scipy, sympy
 scripts/check_all.sh          # fast tier: needs g++ for some checks, a few minutes on four processors
 scripts/check_all.sh slow NAME   # one slow check by name; needs g++ and libgmp-dev
-scripts/check_all.sh slow     # every slow check; expect well over an hour
+scripts/check_all.sh slow     # every slow check; expect an hour or more
 scripts/check_all.sh --list   # every check and its tier
 ```
 

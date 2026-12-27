@@ -1,6 +1,6 @@
 # Why frozen pieces melt: an argument for every slip
 
-**Status: draft proof in parts, unfinished.** Written by Claude, asked by Parker, 26 December 2026. ChatGPT reviewed the first version, corrected it, and added the proof that chains of neutral steps end. Claude checked that proof. Another Claude session then read everything as a third reader. It found the arguments here sound, and one wrong sentence about [what a frozen piece is](#two-meanings-of-frozen-piece), now corrected. No person has read it yet.
+**Status: draft proof, with one part open:** the last row of the table. [One theory for every slip](EVERY_SLIP.md) shows how the work went on from here. Written by Claude, asked by Parker, 26 December 2026. ChatGPT reviewed the first version, corrected it, and added the proof that chains of neutral steps end. Claude checked that proof. Another Claude session then read everything as a third reader. It found the arguments here sound, and one wrong sentence about [what a frozen piece is](#two-meanings-of-frozen-piece), now corrected. No person has read it yet.
 
 [FROZEN_PIECES.md](FROZEN_PIECES.md) shows for slips 1 to 5 that long frozen pieces melt: the right end loses more runs than the left end gains. Each slip needed its own certificate, with 62 million lines for the right end at slip 5. Here is an argument by hand that covers all slips S ≥ 1 at once, as far as it goes.
 
