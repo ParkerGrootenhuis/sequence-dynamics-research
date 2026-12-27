@@ -296,7 +296,7 @@ The values are read from [data/slip_growth.txt](data/slip_growth.txt), made with
 - Factorisations of H modulo 7, 11, 13, 17 and 19 ([data/factorisations/](data/factorisations/)) leave no degree for a proper factor. They come from [code/ddf_small.cpp](code/ddf_small.cpp), a version of `research/nc4/code/ddf.c` for small primes. It agreed with sympy on 23 smaller cases.
 - As a control, the same program run for S = 1 gives the growth constant 1.2124522620 again and, from a different set of cuts, the same modular recurrence degree 1,761.
 
-This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md).
+This is the highest proved degree in the repository, from one of its simplest rules. The Galois group of H is the full symmetric group S₁₃₆₉₇: the saved factorisations also pass the test used in the [algebraic profile](../algebraic-profile/README.md). That page also has [pictures of the roots](../algebraic-profile/README.md#the-roots-of-slips-0-1-and-2) for slips 0, 1 and 2.
 
 **S = 3, three runs ahead** (same start):
 

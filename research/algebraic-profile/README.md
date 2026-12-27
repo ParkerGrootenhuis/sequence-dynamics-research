@@ -28,8 +28,20 @@ For the stuttering polynomial, Matiychenko's [preprint of December 2026](https:/
 
 The root counts are exact. The decimals are rounded. Machine-readable table: [data/roots.tsv](data/roots.tsv).
 
-## What it means
+## The roots of slips 0, 1 and 2
 
+Three pictures of [slipped look-and-say](../slipped-digits/README.md). Each dot is a root of the growth constant's minimal polynomial. Slip 0 is Conway's look-and-say. Slips 0 and 2 are not among the thirteen above.
+
+| Slip 0: 71 roots | Slip 1: 1,757 roots | Slip 2: 13,697 roots |
+|---|---|---|
+| ![71 dots scattered near a circle, and one orange dot outside it on the right.](media/roots_slip_0.svg) | ![1,757 dots in a ring around the circle, thinning out towards the centre, and one orange dot outside it on the right.](media/roots_slip_1.svg) | ![13,697 dots in a dense ring around the circle, thinning out towards the centre, and one orange dot outside it on the right.](media/roots_slip_2.svg) |
+| 47 outside the circle (66%) | 1,105 outside (63%) | 8,695 outside (63%) |
+
+*The orange dot is the growth constant. The thin circle is the unit circle. Each root adds a part to the length of the word, and at every step the size of that part is multiplied by the root's distance from the centre. So parts inside the circle die out, parts outside it grow, and the orange dot, the furthest out, wins in the end.*
+
+The counts are exact, and all dots are proved to be there, in the same way as [below](#how-it-is-proved) but with ball arithmetic ([code/roots_pictures.py](code/roots_pictures.py), [output](data/roots_pictures.txt)).
+
+## What it means
 **Galois group S_n.** The Galois group records which rearrangements of the roots respect every algebraic relation between them. S_n means all rearrangements do, so the roots have no hidden structure. Consequences for each constant ρ:
 
 - It cannot be written with whole numbers, arithmetic and roots of any order (n ≥ 5).
@@ -64,7 +76,9 @@ The irreducible factor H is what each project established; this project does not
 | `python3 research/algebraic-profile/code/galois.py` | standard library | 1 s |
 | `python3 research/algebraic-profile/code/roots_table.py small` | g++, libgmp-dev | 1–2 min |
 | `python3 research/algebraic-profile/code/roots_table.py large` | g++, libgmp-dev | 25 min on two cores |
+| `python3 research/algebraic-profile/code/roots_pictures.py 0 1` | numpy, python-flint | 1 s on 24 threads |
+| `python3 research/algebraic-profile/code/roots_pictures.py 2` | numpy, python-flint | 1.5 min on 24 threads |
 
-[code/polynomials.py](code/polynomials.py) loads the thirteen polynomials from the projects that establish them. In CI these are `algebraic-profile-galois` (every push), `algebraic-profile-roots` and `algebraic-profile-roots-large` (manual).
+[code/polynomials.py](code/polynomials.py) loads the thirteen polynomials from the projects that establish them. In CI these are `algebraic-profile-galois` (every push), `algebraic-profile-roots` and `algebraic-profile-roots-large` (manual). The pictures are checked by `algebraic-profile-roots-pictures` (every push) and, for slip 2, `algebraic-profile-roots-pictures-2` (manual).
 
 [Back to the research index](../README.md)
