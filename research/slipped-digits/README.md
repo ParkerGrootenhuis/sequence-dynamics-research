@@ -165,7 +165,7 @@ Some circles map to themselves. Besides 22, these are the building blocks with d
 
 *An example to check by hand,* S = 3: the runs of `1122233122` are 11, 222, 33, 1, 22, with counts 2, 3, 2, 1, 2. Each digit gets the count from three runs ahead, which gives 11, 22, 23, 31, 22: the same circle.
 
-**Does a larger slip have more loops?** Not in general. On a circle of n runs, slip S does the same as slip S + n, so the number of loops with n runs repeats for ever as S grows. With 5 runs it is 1, 4, 1, 0, 0 for S = 1 to 5, and then the same again. For each extra run, the number of rows that stay as they are is multiplied by about 1.309, 1.267, 1.305, 1.293, 1.304 for S = 1 to 5, and it seems to settle near 1.30 **[Numerical]**.
+**Does a larger slip have more loops?** Not in general. On a circle of n runs, slip S does the same as slip S + n, so the number of loops with n runs repeats for ever as S grows. With 5 runs it is 1, 4, 1, 0, 0 for S = 1 to 5, and then the same again. For each extra run, the number of rows that stay as they are is multiplied by about 1.309, 1.267, 1.305, 1.293, 1.304 for S = 1 to 5, and it seems to settle near 1.30 **[Numerical]**. The number of *building blocks* does grow, and very fast: 4, 5, 33, 26, 4,529, 288,176 and 568,943,081,113 for S = 1 to 7 ([draft proof, computer-assisted](LOOP_BLOCKS.md)). With a larger slip a loop must agree over a longer stretch before it can be cut.
 
 So line and circle do not always agree: `11331222` is a loop on a circle for S = 1, but grows on a line.
 
@@ -333,6 +333,7 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 | [The number of different stretches grows linearly](LINEAR_STRETCHES.md) | ChatGPT's draft proof for S = 0 to 3 and two starts, computer-assisted |
 | [Listing the different stretches](DISTINCT_STRETCHES.md) | Complete lists for slips 0 to 4, and a degree of about 8 million suggested for slip 4 |
 | [For slips 1 and 2, all growing circles grow at the same rate](GROWTH_RATE.md) | Places that do not fit the usual words multiply too slowly to matter: a draft proof, computer-assisted |
+| [How many building blocks do the loops have?](LOOP_BLOCKS.md) | Circles that never change, cut into parts: the number of parts for slips 1 to 7, a draft proof, computer-assisted |
 | [What is left of the start: pulses](PULSES.md) | In 2.8 million random circles, slips 1 to 4, all that does not fit disappears or becomes one of very few small cycles that never multiply |
 
 **Why the degrees are so large.**
