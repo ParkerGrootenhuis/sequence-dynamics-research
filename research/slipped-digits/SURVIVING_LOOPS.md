@@ -139,7 +139,7 @@ For base 10 with S = 2 the graph has 2,848,039 arrows. Most lie on chains withou
 For S = 1 and 2 the two agree. For S = 0 some roots of unity repeat, and the exact count of the other program is 90. The output is in [data/walks/surviving_loops_big.txt](data/walks/surviving_loops_big.txt).
 
 An earlier version of this page said that the rank can only come out too small. That was wrong, as ChatGPT found.
-CI runs `slipped-digits-surviving-loops` and `slipped-digits-surviving-loops-big`, which leaves out the rank for S = 2. The manual check `slipped-digits-surviving-loops-2` includes it. It takes about 3 minutes on 24 threads.
+CI runs `slipped-digits-surviving-loops` and `slipped-digits-surviving-loops-big`, for S = 0 and 1. The slow check `slipped-digits-surviving-loops-big-2` does S = 2 without the rank. The manual check `slipped-digits-surviving-loops-2` includes the rank. It takes about 3 minutes on 24 threads.
 ## Where to look for a mistake
 
 1. Step 3, "g has bounded sums": is every late stretch really in the image of a late stretch?
