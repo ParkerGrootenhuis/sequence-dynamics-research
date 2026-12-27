@@ -65,7 +65,7 @@ There are 4³ · 3³ = 1728 possible states. S is in the places, but not in the 
 
 For r = 2 the second entry is a length at time 4. That is where the fifth step is needed. Every row without a new run in five steps is an endless walk along these arrows, for every S. (Some places may be the same. That can only make it harder.)
 
-**[Finite]** *The graph.* 1,628 states have an arrow, and there are 5,424 arrows, none from a state to itself. Call two states *connected* if one can go from each to the other. This splits the states into 1,406 single ones, twelve groups of 4, 5 or 12 states, and one group C of 138.
+**[Finite]** *The graph.* 1,628 states are touched by an arrow, and there are 5,424 arrows, none from a state to itself. Call two states *connected* if one can go from each to the other. This splits the states into 1,406 single ones, twelve groups of 4, 5 or 12 states, and one group C of 138.
 
 - In C both entries of every pair p_r are equal.
 - Each of the twelve other groups has an r for which p_r is (0, 1) in all its states, or (1, 0) in all its states.

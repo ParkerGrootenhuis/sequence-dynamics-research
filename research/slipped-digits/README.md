@@ -310,7 +310,7 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 |---|---|
 | [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
 | [One theory for every slip](EVERY_SLIP.md) | The proof so far, step by step: what holds for all slips at once, how it came about, and the one step that is missing |
-| [The proof for every slip, in one piece](PROOF.md) | Everything but the last step, as one text that needs no other page. A new draft |
+| [The proof for every slip, in one piece](PROOF.md) | Everything but the last step, as one text that needs no other page. A draft proof, read by both AIs |
 | [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A draft proof for all slips at once, with a small graph found by ChatGPT |
 | [Why frozen pieces melt: an argument for every slip](MELTING.md) | Draft proofs by hand for every slip. How long the right end can wait before it melts is left open there |
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
