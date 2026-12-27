@@ -50,7 +50,7 @@ The slip can also be taken to infinity, and the order seems to matter. With an i
 
     1, 3, 6, 10, 15, 22, 29, 38, 48, 59, …
 
-On each side of site 0, two walkers moving along the line decide which sites fire. The wait for the next site is almost always odd. According to a draft proof, the exceptions, at sites 2, 4, 9, 21, 50, …, come from Pell's equation p² − 2k² = ±1. On a square grid, where a site needs four grains, the time to reach distance n is proved to be of order n² ln n. [Watch the walkers](https://parkergrootenhuis.github.io/sequence-dynamics-research/research/sandpile-source/media/two-walkers.html) · [Draft proof](research/sandpile-source/LINE_EXACT.md) · [All sandpile results](research/sandpile-source/README.md)
+On each side of site 0, two walkers moving along the line decide which sites fire. The wait for the next site is almost always odd. According to a draft proof, the exceptions, at sites 2, 4, 9, 21, 50, …, come from Pell's equation p² − 2k² = ±1. On a square grid, where a site needs four grains, the time to reach distance n is proved to be of order n² ln n. [Watch the walkers](https://parkergrootenhuis.github.io/sandpiles/research/sandpile-source/media/two-walkers.html) · [Draft proof](https://github.com/ParkerGrootenhuis/sandpiles/blob/main/research/sandpile-source/LINE_EXACT.md) · [The sandpile repository](https://github.com/ParkerGrootenhuis/sandpiles)
 
 **What "degree" measures.** The growth factor is the number the length is multiplied by at each step, in the long run. Its degree is the degree of the simplest polynomial with whole-number coefficients that has it as a root. Degree 1 is an ordinary fraction and degree 2 involves a square root. A degree in the thousands means that no shorter exact description of that kind exists. It is one measure of complexity, not the only one.
 
@@ -71,7 +71,6 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | Project | Question | Status | Start here |
 |---|---|---|---|
 | Slipped look-and-say | What if look-and-say says its digits late? | **Proved** (computer-assisted): degrees 1,757 and 13,697 for one and two runs late; three late has a finite grammar of 1.6 million states, and 618,365 is computed but not proved; the same growth on a line and on a circle, from thousands of starts. **Draft proof** (computer-assisted): 1 to 34 runs late, the lengths of every circle of 1s, 2s and 3s without longer runs [follow a recurrence](research/slipped-digits/NO_ENDLESS_WAIT.md), and for one and for two runs late all that grow do so at [the same rate](research/slipped-digits/GROWTH_RATE.md). **Open**: [the last step](research/slipped-digits/EVERY_SLIP.md) of a proof for every slip, the degree for three late, and why degrees grow so fast | [Results](research/slipped-digits/README.md) · [Two-page summary](research/slipped-digits/SUMMARY.md) · [Very large slips](research/slipped-digits/LARGE_SLIPS.md) |
-| Sandpile with an endless source | How fast does the pile spread? ([OEIS A328506](https://oeis.org/A328506)) | **Proved**: order n² ln n steps to reach distance n, with an exact identity for the step count. Small disturbances never grow. **Draft proofs, not yet reviewed**: the limiting shape is that of the classic sandpile, and a(n) ~ C n² ln n; on a line, an exact formula for every arrival time. **Open**: the exact constant, about 1.22 to 1.24 | [Results](research/sandpile-source/README.md) · [Limit proof](research/sandpile-source/LIMIT_PROOF.md) · [On a line](research/sandpile-source/LINE_EXACT.md) |
 | Solving rules by cutting | Which rules can be solved by splitting the word into independent pieces, and why do the answers differ so much in size? | **Exploratory**. How far a count is written from the run it describes matters; *self-consistent cuts* solve rules with frozen regions, such as slipped digits. **Open**: several rules that look two runs away | [Findings](research/nc-closure/README.md) |
 | Algebraic profile | What kind of numbers are the growth factors? | **Proved** (computer-assisted) for thirteen of them: Galois group S_n, and none is a Pisot or Salem number | [Results](research/algebraic-profile/README.md) |
 
@@ -103,6 +102,8 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.89, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
 | Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
 | Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
+
+The sandpile with an endless source now has [its own repository](https://github.com/ParkerGrootenhuis/sandpiles).
 
 Every project folder has a README listing its files. See the [research index](research/README.md).
 

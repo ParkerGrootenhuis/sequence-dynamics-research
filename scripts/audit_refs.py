@@ -94,6 +94,8 @@ def scan(root, include_historical=False):
             # A link to a file that exists is not a missing mention, even in another project
             # (scripts/audit_links.py checks the links themselves).
             text = LINK.sub(lambda m: "" if os.path.exists(os.path.join(dirpath, m[1])) else m[0], text)
+            # A web address may name a file of another repository.
+            text = re.sub(r'https?://[^\s)>]+', '', text)
             for match in MENTION.finditer(text):
                 mention = match.group(1)
                 base = os.path.basename(mention)
