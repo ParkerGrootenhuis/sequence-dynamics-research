@@ -14,7 +14,7 @@ By Theorem C, if S has a slow endless wait, it has one like this. So it is enoug
 
 *Proof.* Theorem K gives a circle that grows linearly. Theorem N applies to it. Start it late enough. ∎
 
-> **Bound.** In a wait as in Theorem M with a finite active part and an endless frozen tail, the active part always has fewer than 6S(14S + 27) runs. The tail repeats every g runs, where g ≤ 2S is the number of insertions in two steps.
+> **Bound.** In a wait as in Theorem M with a finite active part and an endless frozen tail, the active part always has fewer than 6S(14S + 27) runs. The tail repeats every g runs, where g ≤ 2S is the number of insertions in two steps. **Later:** [at most (21S² + 35S − 44)/2](SIX_WINDOWS.md), also a draft.
 
 So for each single slip a finite search would decide whether a circle grows linearly (section 5). It is far too large to be run as it stands.
 
