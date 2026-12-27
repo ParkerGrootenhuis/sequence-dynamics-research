@@ -32,7 +32,7 @@ What seems to be true (draft proofs):
 |---|---|---|
 | 1 | A circle either never changes, like `11331222` for S = 1, or makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md) | all S ≥ 1 |
 | 2 | The lengths of every circle follow a linear recurrence. One recurrence serves all circles of the same slip. [Proof](NO_ENDLESS_WAIT.md) | S = 1 to 34 |
-| 3 | If some circle does *not* follow a recurrence, then for the same slip there is a circle that grows linearly: N<sub>t+P</sub> = N<sub>t</sub> + G for all t, with P, G ≥ 1. [Proof](LINEAR_CIRCLE.md) | all S ≥ 1 |
+| 3 | If some circle does *not* follow a recurrence, then for the same slip there is a circle that grows linearly: N<sub>t+P</sub> = N<sub>t</sub> + G for all t, with P, G ≥ 1. [Proof](LINEAR_CIRCLE.md). One can even take P = 2. [Proof](TWO_PHASES.md) | all S ≥ 1 |
 
 Here N<sub>t</sub> is the number of runs after t steps. The next word always has the length 2N<sub>t</sub>. So for S > 34 one question is left:
 
@@ -56,7 +56,7 @@ If the answer is no, every circle follows a recurrence, for every slip. If it is
 
 ## What a linear circle would look like
 
-- The circle that the proof makes has one or more active parts. Each comes back exactly after P steps. Behind each stands a frozen stretch, which has grown by some number g of runs in that time.
+- The circle that the proof makes has one or more active parts. Each comes back exactly after P steps, and in fact [after two](TWO_PHASES.md). Behind each stands a frozen stretch, which has grown by some number g of runs in that time.
 - These g runs, closed to a circle, are themselves a circle that never changes, for the slip S mod g. By a small search this needs g ≥ 4 and g ≠ 7.
 - One active part is probably enough. For S ≤ 11 nearly every possible right end of a frozen stretch can be joined to every kind of left end.
 - Counting runs and lengths has given no contradiction so far.
@@ -65,7 +65,7 @@ If the answer is no, every circle follows a recurrence, for every slip. If it is
 
 1. **A reason why a circle that changes must grow faster than linearly**, or an example of one that does not.
 2. **Known results.** Is there a theorem about growth in Lindenmayer systems with one-sided context, or in expanding cellular automata, that applies here? Vitányi showed in 1974 that no algorithm can tell the growth of every system with context. So a proof probably has to use what is special about this rule.
-3. **A check of the proof**, above all of statement 3. It is the newest part, written on 26 December 2026.
+3. **A check of the proof**, above all of statement 3. It is the newest part, written on 26 and 27 December 2026.
 
 The [overview page](README.md) has the other results, among them the growth constants for small slips. For S = 1 and 2 these are algebraic numbers of degree 1,757 and 13,697. We found no earlier study of the slips S ≥ 1, but no expert has been asked.
 

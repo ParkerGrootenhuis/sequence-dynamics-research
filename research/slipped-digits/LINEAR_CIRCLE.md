@@ -14,6 +14,8 @@ Circles are made of 1s, 2s and 3s and have no run longer than 3. N_t is the numb
 
 So one simple question is left: **is there a circle whose number of runs grows linearly?** For S ≤ 34 there is none, as it would contain endless waits.
 
+**Later (27 December 2026):** [one can take P = 2](TWO_PHASES.md), by a draft proof of ChatGPT.
+
 Such a circle would itself follow a recurrence. It is not the counterexample. But if there is none, there is no counterexample either.
 
 ## 2. Words
@@ -58,7 +60,7 @@ The proof gives no value for L.
 
 > **Lemma 21.** Let z and b be as in Lemma 20. There is a T such that the following holds. Let J be long from time s to time u, and let z stand at p, with J as its wall, at time u. Then p began to wait before s + T.
 
-*Proof.* Let Z_t be the L(S, b) runs before J and the first S + 2 runs of J. By Theorem I, Z_t decides for all later times what is not frozen within b places of J, and all behind it. There are finitely many such Z, say N. So there are times s ≤ a < a + P ≤ s + N with the same Z, and what we see within b places of J repeats with the period P from time a on. So at the times u − P, u − 2P, … ≥ a also z stands before J. Let p₁, p₂, … be its first runs. Where p_{j+1} stands after P steps depends only on z. So p_j is always the same run as p_{j+1}, or always further left, or always further right. So they are all the same run, or all different.
+*Proof.* Let Z_t be the L(S, b) runs before J and the first S + 2 runs of J. By Theorem I, Z_t decides for all later times what is not frozen within b places of J, and all behind it. There are finitely many such Z, say N. If u < s + N, any T ≥ N will do. If not, there are times s ≤ a < a + P ≤ s + N with the same Z, and what we see within b places of J repeats with the period P from time a on. So at the times u − P, u − 2P, … ≥ a also z stands before J. Let p₁, p₂, … be its first runs. Where p_{j+1} stands after P steps depends only on z. So p_j is always the same run as p_{j+1}, or always further left, or always further right. So they are all the same run, or all different.
 
 - *The same:* then p has waited since before a + P.
 - *All different:* each waits from its own time on, and is never more than b places before J. So at time u all of them stand within b places of J. So there are at most b of them, and u ≤ a + (b + 1)P. ∎
