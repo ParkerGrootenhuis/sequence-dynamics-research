@@ -111,7 +111,7 @@ CI runs `slipped-digits-five-run-tails`: the four programs, and two checks by Cl
 1. Section 2: does every walk of the search fit into this order, also when one row has run far ahead?
 2. Section 3: are the given digits of B treated widely enough? Do two values of h really stand for all others beyond them?
 3. Section 4: the three ways to shorten a walk.
-4. **Other tails.** Does the set of states come back for tails that repeat every 6 runs too? There walks of 2S + 8 places have been seen, so the last step of section 1 would not exclude a wait.
+4. **Other tails.** [Later](SHORT_TAILS.md) the method was extended to all tails that repeat within 20 runs. It works for all but one kind, with 6 runs: there walks of 2S + 8 places exist.
 5. **All tails at once** would need more: one limit for every tail, or a way to shorten long tails.
 
-[Rows that make each other](PAIRS.md) · [Three facts about pairs](PAIRS_PROOFS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](PAIRS.md) · [Three facts about pairs](PAIRS_PROOFS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
