@@ -1,6 +1,6 @@
 # Slipped look-and-say in Lean: the five-step theorem, and parts of the proof for every slip
 
-**Status: the five-step theorem and sections 2 to 5 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
+**Status: the five-step theorem and sections 2 to 7 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
 
 > **Theorem.** Take any whole number as a slip, and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 >
@@ -28,7 +28,11 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 
 **Section 5, for S ≥ 1.** Proposition 9: let every step of a row R be a wait step, let R be the same again after P steps, and let these insert at most PS runs. Then R is the same again after two steps, and not after one. Nothing is assumed about frozen runs far out. No such row is known.
 
-**Not done:** sections 6 to 8, which get the recurrence from the second case. So the theorem of PROOF.md is still a draft proof.
+**Section 6, for S ≥ 1.** Lemma 10: if there are no two rows A and B, there is a number C such that C wait steps in a row are always the beginning of an endless wait. So whether a run waits for ever depends only on it and the (C + 1)(S + 1) runs behind it. This takes limits, so C is not a number one can read off.
+
+**Section 7, for S ≥ 1.** Lemma 11, for circles: there is a number B, depending on S and C only, such that in every circle that is not frozen, from some time on, B frozen runs in a row always lie in a permanent stretch. B and that time are given by formulas in C. Going back from parent to parent is done with a simple bound here: a step back takes away at most S + 2 runs. In place of the longest temporary stretch at each time, a stretch that was longer and longer in the past would at last have been longer than the circle. From that time on one can see nearby whether a run is permanent.
+
+**Not done:** section 8, the labels and the recurrence. So the theorem of PROOF.md is still a draft proof.
 
 ## The statements
 
@@ -45,6 +49,9 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 | `parent` | Lemma 7 |
 | `slow_or_fast` | Proposition 8 |
 | `two_rows` | Proposition 9 |
+| `long_wait`, `anchor_local` | Lemma 10, and that an anchor can be seen nearby |
+| `short`, `permanent_local` | Lemma 11, and that a permanent run can be seen nearby |
+| `without_two_rows` | sections 2 to 7 together |
 | `TwoRows`, `two_rows_or_fast` | the two rows A and B, and Propositions 8 and 9 together |
 | `next_circle` | the rule on rows, played on a circle read round and round, is the rule on circles |
 | `mirror` | slip −1 − S writes the mirror image of what slip S writes on the mirrored circle |
@@ -54,7 +61,7 @@ A step never removes a run, so "makes a new run" is written as "has more runs af
 
 ## What is trusted
 
-Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and that `sayZ`, `Good` and, for rows, `next`, `Wait`, `Endless`, `TwoRows` and `inserted` say what is meant. The table in `GraphData.lean` comes from `gen_graph.py`, but need not be trusted: Lean checks every arrow of the graph.
+Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and that `sayZ`, `Good` and, for rows, `next`, `Wait`, `Endless`, `TwoRows`, `Settled` and `inserted` say what is meant. The table in `GraphData.lean` comes from `gen_graph.py`, but need not be trusted: Lean checks every arrow of the graph.
 
 ## Files
 
@@ -67,6 +74,8 @@ Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.s
 | [FiniteRows.lean](FiniteRows.lean) | Section 2 of PROOF.md |
 | [Ends.lean](Ends.lean) | Section 3 of PROOF.md |
 | [Endless.lean](Endless.lean) | Section 4 of PROOF.md |
+| [Anchors.lean](Anchors.lean) | Section 6 of PROOF.md |
+| [Melting.lean](Melting.lean) | Section 7 of PROOF.md |
 | [TwoRows.lean](TwoRows.lean) | The rule on rows, and section 5 of PROOF.md |
 | [RowCircle.lean](RowCircle.lean) | Rows and circles follow the same rule |
 | [Check.lean](Check.lean) | Prints the statements and the axioms |

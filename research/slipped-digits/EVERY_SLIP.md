@@ -31,7 +31,7 @@ So if step 6 holds for a slip, that slip has no slow endless wait, by the steps 
 
 The third reader is another Claude session. The column is about the separate pages. The proof in one piece has a simpler form of step 5. It was written by Claude and [read by ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), which found no gap. In step 6, slip 34 rests on one program only. For S = 1 to 34 the search shows more: no wait lasts for ever at all.
 
-**A person should look first** at sections 6 to 8 of [PROOF.md](PROOF.md). Sections 2 to 5 are checked in Lean. No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
+**A person should look first** at section 8 of [PROOF.md](PROOF.md). Sections 2 to 7 are checked in Lean. No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
 
 ### Another way in: a circle that grows linearly
 

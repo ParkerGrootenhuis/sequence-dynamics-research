@@ -14,5 +14,7 @@ build FiveSteps RowCircle
 build AllSlips FiniteRows
 build Ends
 build Endless
+build Anchors
+build Melting
 "$L" Check.lean
 "$PY" -B compare_rule.py "$L" "$(cygpath -m "$code" 2>/dev/null || echo "$code")"

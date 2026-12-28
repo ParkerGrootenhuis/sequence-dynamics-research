@@ -1,6 +1,6 @@
 import AllSlips
 import RowCircle
-import Endless
+import Melting
 open Slipped
 #check @five_steps_all
 #check @four_not_enough_all
@@ -19,6 +19,11 @@ open Slipped
 #check @two_rows
 #check @slow_or_fast
 #check @two_rows_or_fast
+#check @long_wait
+#check @anchor_local
+#check @short
+#check @permanent_local
+#check @without_two_rows
 #print TwoRows
 #print axioms five_steps_all
 #print axioms four_not_enough_all
@@ -38,3 +43,8 @@ open Slipped
 #print axioms two_rows
 #print axioms slow_or_fast
 #print axioms two_rows_or_fast
+#print axioms long_wait
+#print axioms anchor_local
+#print axioms short
+#print axioms permanent_local
+#print axioms without_two_rows
