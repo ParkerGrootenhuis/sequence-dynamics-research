@@ -1,7 +1,8 @@
 // FREE_DIGITS.md, by Claude: all walks and pairs for a slip S from tails whose LENGTHS repeat every d runs, for all digits at once.
 //   g++ -O3 -std=c++20 ;  ./free_digits_exact S d [SECONDS]
 // As pairs_from_tail.cpp, but the digits of the tail are g = a + b variables: the real period of the tail divides g.  A variable gets a value only
-// when a rule asks for it, and then each value is tried.  Fewer than 2S new runs (Theorem T).  No simplification, so this is a check of free_digits.py.
+// when a rule asks for it, and then each value is tried.  Fewer than 2S new runs (Theorem T).
+// It counts hits: if a = b, a pair may be counted twice, with the rows exchanged.  No simplification, so this is a check of free_digits.py.
 #include <bits/stdc++.h>
 using namespace std; typedef signed char sc; static int S,d; static const int Z=6000;
 struct State{int i[2],d[2];bool ins[2];int end,ev;};
