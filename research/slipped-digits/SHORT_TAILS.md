@@ -1,10 +1,12 @@
 # Tails that repeat within 20 runs: no wait at any slip, with one exception
 
-**Status: a draft proof with a large computer part, not reviewed yet.** By Claude, asked by Parker, 27 December 2026. The method is ChatGPT's, from [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md). Here it is made to work for a tail of any repeat length. The page uses the words of [PAIRS.md](PAIRS.md) and of that page: *pair*, *wait*, *walk*, *event*.
+**Status: a draft proof with a large computer part.** By Claude, asked by Parker, 27 December 2026. ChatGPT [read the proof](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/167), found no gap in it, corrected the wording of the theorem and made the program stricter. No person has read it. The method is ChatGPT's, from [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md). Here it is made to work for a tail of any repeat length. The page uses the words of [PAIRS.md](PAIRS.md) and of that page: *pair*, *wait*, *walk*, *event*.
 
 ## 1. The result
 
-> **Theorem V.** Take a frozen tail that repeats every n ≤ 20 runs, and a slip S ≥ 80 that it is frozen for. Let the two steps make fewer than 2S new runs. Then no walk from this tail has more than S + 20 places, **except perhaps for n = 6 and S = 4 mod 6.**
+> **Theorem V.** Take a frozen tail whose shortest period is n ≤ 20 runs, for digits and lengths together, and a slip S ≥ 80 that it is frozen for. Let the two steps make fewer than 2S new runs. Then no walk from this tail has more than S + 20 places, **except perhaps for n = 6 and S = 4 mod 6.**
+
+The *shortest* period matters only for the exception: a tail of 6 runs also repeats every 12.
 
 A tail with n runs is frozen for S if and only if it is for S + n. So the cases fall into classes: n, and S mod n. For n ≤ 20 there are 113 classes with a tail in them, and 1,048 tails up to rotation. The program settles 112 classes, each for infinitely many slips.
 
@@ -40,7 +42,7 @@ The method needs one more thing. As long as a row reads only the tail, the numbe
 
 Let the row have the digits V of the tail, and let it have r insertions so far. Then the count at run p is the length K of the tail at place p + S + 1 + r. So each insertion moves the reading by one place. As the tail repeats, there are finitely many states: p mod n, r mod n, and whether the last run was inserted. The question is whether they allow a closed walk with an insertion in it.
 
-**[Finite]** They do not, for any tail of up to 39 runs at any slip: 1.7 million tails. (Up to 20 runs with the program below, the rest with a quick one that is not kept here.) The largest number of insertions was 33, for a tail of 39 runs.
+**[Finite]** They do not, for any tail of up to 39 runs at any slip: 1.7 million tails. (Up to 20 runs with the program below, the rest with a quick one that is not kept here.) The largest number of insertions was 33, for a tail of 39 runs. CI and the manual check cover only the tails of up to 16 and 20 runs.
 
 > **Conjecture.** A row that reads only frozen runs can never insert for ever, whatever the tail.
 
@@ -61,16 +63,17 @@ The two tails here have the digits 121232 with the lengths 122322, and the digit
 - All walks of more than S + 20 places have g ≥ S + 2.
 - No walk at all, long or short, uses up its new runs. The most that was used is 54.
 
-For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 from S = 52 on. So for a fixed h the number seems to stop growing, while g grows with S. If that is so for all h, this class has no pair either. A proof would need the program to remember a second round of reading. That is not done.
+For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 from S = 52 on. So for a fixed h the number seems to stop growing, while g grows with S. That alone would not be enough: h may grow with S as well, so one limit for all h is needed. A proof would need the program to remember a second round of reading. That is not done.
 
 ## 5. The checks
 
 [short_tails.py](code/melting/short_tails.py) does all of sections 2 and 3.
 
-- CI runs `slipped-digits-short-tails`: the tails of up to 10 runs, the control, and the count of section 3 up to 16 runs. Of the exception it only checks that it fails. All tails up to 20 runs are the manual check `slipped-digits-short-tails-all`, about five minutes on 16 cores.
+- CI runs `slipped-digits-short-tails`: the tails of up to 10 runs, the control, and the count of section 3 up to 16 runs. Of the exception it only checks that a walk is left for h = 8. All tails up to 20 runs are the manual check `slipped-digits-short-tails-all`, about five minutes on 16 cores.
 - **The control.** For six classes the longest walk is known from the search. Asked to exclude walks of that length, the program has to fail, and does.
 - **A search without the proof** ([pairs_from_tail.cpp](code/melting/pairs_from_tail.cpp)) for tails of up to 12 runs and S = 80 to 140 agrees: no walk of more than S + 20 places, but for the exception. (For the exception it went to 100.)
-- The list of tails was made in two ways, with the same numbers for each n.
+- The list of tails was made in two ways. ChatGPT compared the two lists tail by tail: they are the same.
+- ChatGPT also ran the program again for the tails of up to 12 runs. The run for 13 to 20 runs was only done by Claude.
 
 ## 6. Where to look for a mistake, and what to try
 

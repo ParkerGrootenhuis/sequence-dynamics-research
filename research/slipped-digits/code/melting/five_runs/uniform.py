@@ -58,7 +58,7 @@ def solve(V,K,H,limit=9):
     if l<0:return k(t-2-r)
     assert l<P
     return L[l] if l<len(L) else '?'
-   assert digit<P
+   assert digit<P and length<P
    if digit>=len(E) or length>=len(L):
     assert not extra
     return

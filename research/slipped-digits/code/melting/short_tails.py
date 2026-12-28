@@ -1,12 +1,13 @@
-"""SHORT_TAILS.md: for a frozen tail that repeats every n runs, at the slips S = s mod n with S >= 80, no walk from it
+"""SHORT_TAILS.md: for a frozen tail with the shortest period n (digits and lengths together), at the slips S = s mod n with S >= 80, no walk from it
 has S + 21 places.  The method is that of uniform.py and seed.py in five_runs/ (by ChatGPT), for every n (by Claude).
 
   python3 short_tails.py FROM TO [CORES]     all tails with n = FROM..TO runs.  The class n = 6, s = 4 has to fail (minutes for 20 runs)
   python3 short_tails.py --control           walks that exist must not be excluded
   python3 short_tails.py --insertions TO     section 3 only: rows that read only frozen runs, for tails of up to TO runs
 
-An assertion that fails means: not proved with this setting (C, HO).  Then the next setting is tried."""
+Do not run it with python -O: the assertions are the test.  One that fails means: not proved with this setting (C, HO).  Then the next setting is tried."""
 import sys
+if not __debug__:sys.exit('run without -O')
 from itertools import product
 from multiprocessing import Pool
 import numpy as np
@@ -74,7 +75,7 @@ def solve(V,K,H):
     if l<0:return k(t-s-r)
     assert l<P,'P'
     return L[l] if l<len(L) else '?'
-   assert digit<P,'P'
+   assert digit<P and length<P,'P'
    if digit>=len(E) or length>=len(L):
     assert not extra,'extra'
     return
@@ -184,7 +185,9 @@ def main(a,b,cores):
    # the big ones first, and nothing more for a class that has failed
    J.sort(key=lambda z:(z[5] is not None,-z[0]))
    for z,e in pool.imap_unordered(job,J,chunksize=1):
-    if e:bad.setdefault(z[:2],e)
+    if e:
+     assert z[:2]!=EXCEPTION or e.startswith('ESCAPE'),e
+     bad.setdefault(z[:2],e)
    print('setting C = %d, |h| up to %d: %d classes proved, %d left'%(C,HO,len(todo)-len(bad),len(bad)),flush=True)
    todo=sorted(z for z in bad if z!=EXCEPTION);failed=[z for z in bad if z==EXCEPTION] if not q else failed
   todo=sorted(todo+failed)
