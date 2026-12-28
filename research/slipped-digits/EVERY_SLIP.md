@@ -2,13 +2,13 @@
 
 *Where the proof stands, how it came about, and what blocks it. 27 December 2026.*
 
-**Status: a map of draft proofs.** Nothing is proved on this page. [PROOF.md](PROOF.md) has the proof in one piece, and every step below links to the page where it was found. The proofs were written by two AI systems, Claude and ChatGPT, asked by Parker, and checked by them. Parker has read the proof in one piece. **No mathematician has checked any of it.**
+**Status: a map. Steps 1 to 5 are [checked in Lean](lean/README.md), in the form of PROOF.md. Step 6 is open.** Nothing is proved on this page. [PROOF.md](PROOF.md) has the proof in one piece, and every step below links to the page where it was found. The proofs were written by two AI systems, Claude and ChatGPT, asked by Parker, and checked by them. Parker has read the proof in one piece. **No mathematician has checked any of it.**
 
 ## 1. The aim
 
 > **Conjecture.** For every whole number S, the lengths of every circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, follow a linear recurrence.
 
-For S = 0 this is [Conway's theorem on a circle](CIRCLE_THEOREM.md). For S = 1 to 34 there is a [draft proof](NO_ENDLESS_WAIT.md). Slip −1 − S is slip S [in a mirror](README.md#what-matters-is-the-distance), so negative slips need no work of their own. From here on S ≥ 1.
+For S = 0 this is proved and [checked in Lean](lean/README.md), and follows from [Conway's theorem on a circle](CIRCLE_THEOREM.md) too. For S = 1 to 34 there is a [draft proof](NO_ENDLESS_WAIT.md). Slip −1 − S is slip S [in a mirror](README.md#what-matters-is-the-distance), so negative slips need no work of their own. From here on S ≥ 1.
 
 What would make it *one* theory is that the same argument serves all slips. **It does, except for one step.**
 
@@ -20,18 +20,18 @@ An *endless wait* is one that never ends. It is *slow* if it makes at most S + 1
 
 | | Step | For | How | Read by |
 |---|---|---|---|---|
-| 1 | A circle never changes, or it makes a new run at least once in every five steps. [Page](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader; for circles also [Lean](lean/README.md) |
-| 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Page](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
-| 3 | If a slip has a slow endless wait, it has one that comes back to itself exactly and ends in a frozen tail. [Page](REPEATING_WAITS.md) | all S ≥ 1 | by hand | both AIs |
-| 4 | Such a wait comes back after *two* steps. So there are two rows A and B that make each other. [Page](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
-| 5 | If a slip has no slow endless wait, one recurrence serves all its circles. [Page](FAST_WAITS.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 1 | A circle never changes, or it makes a new run at least once in every five steps. [Page](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader; [checked in Lean](lean/README.md) |
+| 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Page](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#proofmd-section-by-section) |
+| 3 | If a slip has a slow endless wait, it has one that comes back to itself exactly and ends in a frozen tail. [Page](REPEATING_WAITS.md) | all S ≥ 1 | by hand | both AIs; the form in PROOF.md is [checked in Lean](lean/README.md#proofmd-section-by-section) |
+| 4 | Such a wait comes back after *two* steps. So there are two rows A and B that make each other. [Page](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#proofmd-section-by-section) |
+| 5 | If a slip has no slow endless wait, one recurrence serves all its circles. [Page](FAST_WAITS.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#proofmd-section-by-section) |
 | **6** | **There are no such rows A and B.** | **S = 1 to 34 only** | [computer search](NO_ENDLESS_WAIT.md) | **open for S ≥ 35** |
 
 So if step 6 holds for a slip, that slip has no slow endless wait, by the steps 3 and 4, and then it has the recurrence, by step 5. If step 6 fails, nothing is decided. So step 6 is enough, but perhaps more than is needed.
 
 The third reader is another Claude session. The column is about the separate pages. The proof in one piece has a simpler form of step 5. It was written by Claude and [read by ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), which found no gap. In step 6, slip 34 rests on one program only. For S = 1 to 34 the search shows more: no wait lasts for ever at all.
 
-**A person should look first** at sections 4 and 8 of [PROOF.md](PROOF.md). No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
+**A person should look first** at the [statements in Lean](lean/README.md#the-statements): do they say what is meant? The proof of steps 1 to 5 is checked. No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
 
 ### Another way in: a circle that grows linearly
 

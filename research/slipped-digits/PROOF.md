@@ -1,6 +1,6 @@
 # The proof for every slip, in one piece
 
-**Status: draft proof, by hand but for one small graph.** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. **No mathematician has read it, and no person has checked it independently.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
+**Status: Theorem, [checked in Lean](lean/README.md) on 28 December 2026.** Lean has all of the Theorem below, for every whole number as a slip. Some steps became simpler on the way, and the text now has the simpler form: [what changed](#9-what-is-new-here). Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. Both read it before the changes of 28 December. **No mathematician has read it, and no person has checked the statements in Lean.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
 
 It proves everything but one step, and that step is stated exactly. Nothing from other pages is needed to follow it.
 
@@ -8,7 +8,7 @@ It proves everything but one step, and that step is stated exactly. Nothing from
 
 **Rows.** A *run* is a block of equal digits. It has a digit v and a length k, both 1, 2 or 3. A *row* is a sequence of runs in which neighbours have different digits. A row goes on for ever to the right. To the left it goes on for ever too, or it begins at some run. A circle of at least two runs is read as a row that repeats for ever both ways.
 
-**The step.** Fix a slip S ≥ 1. Number the runs, and write the *text*
+**The step.** Fix a slip S ≥ 0. Negative slips are mirror images, and come [at the end](#every-whole-number). Number the runs, and write the *text*
 
 > … k_{i+S} v_i k_{i+S+1} v_{i+1} k_{i+S+2} v_{i+2} …
 
@@ -27,16 +27,18 @@ So no run ever disappears, and the order never changes. All lengths and digits s
 
 **Wait step.** Call a run *place 0* and number the runs behind it 1, 2, 3, …, again after each step. The step is a *wait step* for this run if a run is inserted behind it, and the lengths at the places 0 to S are the same after the step as before.
 
-> **Theorem.** Let S ≥ 1. Suppose there are **no** two rows A and B that begin at place 0 and have these properties:
+> **Theorem.** Let s be any whole number, positive, negative or 0. Put S = s if s ≥ 0, and S = −1 − s if s < 0. Suppose that for slip S there are **no** two rows A and B that begin at place 0 and have these properties:
 > - A becomes B in one step and B becomes A;
 > - both steps are wait steps for place 0;
 > - from some place on, no step ever changes a run of A or B or inserts anything there.
 >
-> Then the word lengths of every circle of at least two runs, with digits and lengths 1, 2 and 3, satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some step on. One recurrence serves all circles of this slip.
+> Then, for slip s, the word lengths of every circle of at least two runs, with digits and lengths 1, 2 and 3, satisfy a linear recurrence with integer coefficients and leading coefficient 1 from some step on. One recurrence serves all circles of this slip.
+>
+> For s = 0 and s = −1, look-and-say on a circle and its mirror image, there are no such rows, and the recurrence always holds.
 
-**What is open** is whether there are two such rows for some S. For S = 1 to 34 a [computer search](NO_ENDLESS_WAIT.md) finds that no run can make wait steps for ever, so there are none. (S = 34 rests on one program.) So for these slips the recurrence follows.
+**What is open** is whether there are two such rows for some S. For S = 1 to 34 a [computer search](NO_ENDLESS_WAIT.md) finds that no run can make wait steps for ever, so there are none. (S = 34 rests on one program.) So for these slips, and for their mirror images −2 to −35, the recurrence follows.
 
-**Taking limits.** There are nine kinds of runs. So from any sequence of rows one can pick a subsequence that settles at each place, and its limit is a row. One step is continuous: a stretch of the new row depends on a finite stretch of the old one. We use this often and call it *taking a limit*.
+**Taking limits.** There are nine kinds of runs. So from any sequence of rows one can pick a subsequence that settles at each place, and its limit is a row. One step is continuous: a stretch of the new row depends on a finite stretch of the old one. We call this *taking a limit*. It is needed in the sections 4 and 6 only.
 
 **Frozen.** A run is *frozen* if this one step leaves it as it is and inserts nothing behind it. Put e_i = [k_{i+S} = v_i]. If nothing is inserted behind run i, then k_{i+S+1} is v_i or v_{i+1}. So
 
@@ -79,16 +81,20 @@ This does not contain S. So for every S our row is an endless walk in one fixed 
 
 *So the whole walk is in C.* A walk that has left a group never comes back. So far to the left it stays in one group, and far to the right too. By what was just shown, and as no state has an arrow to itself, both are C. A walk that begins in C and ends in C has never left it. So e_i(0) = e_i(1) for all i. By the second formula no length changes in the first step, and nothing is inserted. ∎
 
-**The same for finite pieces.** There is a number A, depending on S only, such that:
+**The same for finite pieces.** Put A = 2048(S + 4) + 4S + 4. This is far larger than needed.
 
 > **Lemma 3.** (a) If neighbouring runs a to b insert nothing in five steps, neither they nor what comes from them, then all of them but at most A at each end are frozen at the start.
-> (b) Take neighbouring runs that are frozen after a step, and leave out A at each end. Each of the others is an old run, and was frozen before the step.
+> (b) Take neighbouring runs that are frozen after a step, and leave out A at each end. Each of the others is an old run, and was frozen before the step. (Here 2S + 10 in place of A is enough.)
 
-*Proof.* If not, there are examples in which the bad run is as far as we like from both ends. Put it (in (b): the run it comes from) at one fixed place and take a limit. The limit is a row, endless both ways, in which nothing is inserted in five steps, or in which all runs are frozen after a step. It has a run at the fixed place that is not frozen, or behind which something was inserted. That contradicts Lemma 2 or 1. ∎
+*Proof of (a).* Follow the walk from the proof of Lemma 2. It has a state for each place of the piece, but for fewer than 4S + 4 places near the ends. Number the groups of the graph, single states included, so that no arrow goes to a group with a larger number. There are fewer than 2048 groups. In S + 4 steps the walk goes to a group with a smaller number, or it is in C, as it stays nowhere else for so long. So it is in C at some place among the first 2048(S + 4), and also at some place among the last 2048(S + 4). A walk that has left a group never comes back. So it is in C at all places between. There e_i(0) = e_i(1), and as in Lemma 2 no length changes in the first step.
+
+*Proof of (b).* The proof of Lemma 1 never looks far. If the run at place p was inserted, then the runs at p + 1, p + 2, … have the length 2 and e = 1, one after the other. After S + 2 of them two neighbours have the digit 2. So inside the piece, but for the last S + 3 places, no run was inserted. So the digits are the same before and after the step, and e_i − e′_i is the same number along the piece. If it is not 0, all lengths there are 2, and again two neighbours have the digit 2. So it is 0, and by (2) the lengths are the same too, from S + 1 places after the beginning on. ∎
 
 A circle that is not frozen never becomes frozen, by Lemma 1. So **by Lemma 2 it makes a new run at least once in every five steps.**
 
 ## 3. The two ends of a stretch
+
+In the sections 3 to 7 let S ≥ 1. Slip 0 does not need them, as [section 8](#slip-0) shows.
 
 **The left end.** Let a be the first run of a stretch with at least S + 1 runs, and count how many runs are added at its left end in a step.
 
@@ -122,7 +128,7 @@ The proof only uses that run a and the lengths at the places a to a + S stay as 
 
 So after a loss every step loses S or S + 1. Call a step after a loss that loses S *neutral*.
 
-> **Lemma 6.** There is a number n, depending on S only, such that at most n neutral steps come in a row, as long as the stretch keeps at least S + 2 runs.
+> **Lemma 6.** Put n = 2S + 11. At most n neutral steps come in a row, as long as the stretch keeps at least S + 2 runs.
 
 *Proof.* Look at two neutral steps in a row. The first inserts a run of length 1 at place q. By the proof of Lemma 5 the next one says: 1 is neither v_{q−S−1} nor v_{q−S}, and the old length at q was v_{q−S}. Call the place m = q − S a *mark*. So
 
@@ -130,11 +136,13 @@ So after a loss every step loses S or S + 1. Call a step after a loss that loses
 
 The second step has its first changed length at the place m. So the next mark is m − S. All places before q are as they were before the first step. So all marks can be read in the row before the first neutral step.
 
-Suppose there are chains of any length. Put a mark in the middle at a fixed place and take a limit. This is a row, endless both ways, with all runs frozen and marks at all places m_t = m_0 − tS, for all whole numbers t. Write E_t(d) = e_{m_t−d} for d = 0, …, S. As e is 1 at each mark, *E_t(0) = E_t(S) = 1 for all t.* Compare x = E_{t−1} with y = E_t. Let u_d = v_{m_t−d}, and let L_d be the length at the place m_{t−1} − d. For 1 ≤ d ≤ S, by (2) and (3)
+Suppose there are n + 1 = 2S + 12 neutral steps in a row. Then this row has marks m_0, m_1, …, m_{2S+6} with m_t = m_0 − tS, all inside the stretch, so that all runs near them are frozen. Write E_t(d) = e_{m_t−d} for d = 0, …, S. As e is 1 at each mark, *E_t(0) = E_t(S) = 1 for all t,* but for the last t in the case of S. Compare x = E_{t−1} with y = E_t. Let u_d = v_{m_t−d}, and let L_d be the length at the place m_{t−1} − d. For 1 ≤ d ≤ S, by (2) and (3)
 
 > L_d = 2 + x_d − x_{d−1}; y_d = 1 if L_d = u_d; and for d < S, if y_d = 0, then L_d = u_{d+1}.
 
-- *Column 1 is 0.* Suppose y_1 = 1. Then u_1 = L_1 = 1 + x_1, and u_1 is 2 or 3. So x_1 = 1 and u_1 = 2, and u_0 = 3. As x_1 = 1, the same holds for t − 1, and so for all earlier marks. So v at m_t and at m_{t−1} is 3, and the length at m_{t−1} is 3 as well. By (1) both lengths that this run sees are 3. They stand next to each other, which is impossible for frozen runs.
+What follows about a row t uses a few rows before it: two for column 1, and at most four more for every two columns further. So it holds from some row on, and with 2S + 7 rows we reach the last column before the rows run out.
+
+- *Column 1 is 0.* Suppose y_1 = 1. Then u_1 = L_1 = 1 + x_1, and u_1 is 2 or 3. So x_1 = 1 and u_1 = 2, and u_0 = 3. As x_1 = 1, the same holds for t − 1. So v at m_t and at m_{t−1} is 3, and the length at m_{t−1} is 3 as well. By (1) both lengths that this run sees are 3. They stand next to each other, which is impossible for frozen runs.
 - For S = 1 this contradicts E_t(S) = 1. Let S ≥ 2.
 - *Column 2 is 0.* Now L_1 = 1, so u_2 = 1. But L_2 = 2 + x_2. For S = 2 this is a contradiction. Let S ≥ 3.
 - *Column 3 alternates between 0 and 1 from row to row.* Now L_2 = 2, so u_3 = 2, and L_3 = 2 + x_3. So y_3 = 1 − x_3. For S = 3 this is a contradiction.
@@ -145,7 +153,7 @@ Suppose there are chains of any length. Put a mark in the middle at a fixed plac
 
 Going on with d = 3, 5, 7, … we reach a contradiction for every S. ∎
 
-So in T steps after a first loss, the right end loses at least ST + ⌊T/(n + 1)⌋ runs, as long as the stretch keeps at least S + 2 runs. That is more than the left end can gain, if T is large.
+So in T steps after a first loss, the right end loses at least ST + ⌊T/(2S + 12)⌋ runs, as long as the stretch keeps at least S + 2 runs. That is more than the left end can gain, if T is large.
 
 **Where long stretches come from.** Put H = 2A + S + 2.
 
@@ -165,15 +173,29 @@ For x in K let N_n(x) be the number of runs inserted in the first n steps, anywh
 > - there is a T ≥ 1 such that N_T(x) ≥ T(S + 1) for all x in K;
 > - there is a row R in K that is the same again after P steps, for some P ≥ 1, with N_P(R) ≤ PS, and in which all runs from some place on are frozen.
 
-*Proof.* Let m_n be the smallest value of N_n on K. (It is taken: if N_n(x) is at least c, one sees this at finitely many places.) After n steps the row is in K again. So m_{n+k} ≥ m_n + m_k. So m_n/n tends to its supremum r, and m_n ≤ nr. If r > S + 1, the first case holds. Let r ≤ S + 1.
+*Proof.* Suppose the first case fails. So for each T ≥ 1 some x in K has N_T(x) < T(S + 1).
 
-**An x that never has too many.** *There is an x in K with N_n(x) ≤ nr for all n.* The rows with N_n(x) ≤ nr for all n ≤ M form a closed set, which shrinks as M grows. So if none of these sets is empty, a limit gives x. Suppose the set for M is empty. Then each row in K has an n ≤ M with N_n > nr. As N_n is a whole number, N_n ≥ nr + δ, where δ > 0 is the smallest of ⌊nr⌋ + 1 − nr for n ≤ M. Do this again and again. In T steps it happens at least T/M − 1 times, and fewer than M steps are left over. So m_T ≥ (T − M)r + δ(T/M − 1). Then m_T/T would tend to at least r + δ/M, a contradiction.
+**An x that never has too many.** *There is an x in K with N_n(x) ≤ (S + 1)n for all n.* The rows in K with N_n(x) ≤ (S + 1)n for all n ≤ M form a closed set, which shrinks as M grows. So if none of these sets is empty, a limit gives x. Suppose the set for M is empty. Then each row in K has an n ≤ M with N_n ≥ (S + 1)n + 1. After these n steps the row is in K again. So this happens again and again, at least ⌊T/M⌋ times in T steps, if we also count one that is not finished at the end. So for all x in K
 
-**Its frozen tail.** x inserts finitely many runs in any five steps. So by Lemma 3(a) all runs from some place on are frozen, at each time. Such an endless tail stays, as its runs see only each other. Let a_t be the number of runs before it at time t, the *active part*. The last of them is not frozen. a_t ≥ 1, as place 0 is not frozen.
+> N_T(x) ≥ (S + 1)T + ⌊T/M⌋ − (S + 1)M.
 
-**The active part does not run away.** *a_t does not tend to infinity.* Suppose it does. Put X_n = N_n(x) − nr ≤ 0. As X is bounded above, there are times t_i → ∞ with X_n ≤ X_{t_i} + 1/i for all n ≥ t_i. So the row x_i = F^{t_i}(x) inserts at most nr + 1/i runs in its first n steps, for all n. Let y be a limit of these rows. It is in K, and N_n(y) ≤ nr.
+For T = (S + 1)M² this is at least T(S + 1), and we are in the first case.
 
-Fix n. All insertions of y in n steps come from the runs up to some place L, which may depend on n. For large i the row x_i makes the same ones there. *It also makes others:* a run inserts at most one run in a step. So at each time during these n steps, the runs that come from the first L + 1 places take up at most 2ⁿ(L + 1) places, and the last run that is not frozen is as far out as we like. So for large i more than A runs lie between them. If the runs behind the first L + 1 and what comes from them inserted nothing in five steps, that run would be frozen, by Lemma 3(a). So they insert at least one run in every five steps. So nr + 1/i ≥ N_n(y) + ⌊n/5⌋ ≥ m_n + ⌊n/5⌋ for all large i. Let i grow first, with n fixed: nr ≥ m_n + ⌊n/5⌋. This holds for every n. Now divide by n and let n grow: r ≥ r + 1/5, a contradiction.
+**Going down.** We show for r = 0, 1, 2, …:
+
+> *If some x in K has 5N_n(x) ≤ rn + 4 for all n, then there is a row R as in the second case.*
+
+The x just found has this for r = 5(S + 1), so this is enough. For r = 0 there is no such x, as N_1(x) ≥ 1. Let r ≥ 1, and let the claim hold for r − 1.
+
+**The frozen tail of x.** x inserts finitely many runs in any five steps. So by Lemma 3(a) all runs from some place on are frozen, at each time. Such an endless tail stays, as its runs see only each other. Let a_t be the number of runs before it at time t, the *active part*. The last of them is not frozen. a_t ≥ 1, as place 0 is not frozen.
+
+**If the active part runs away, r goes down by 1.** Suppose a_t tends to infinity. Put X_n = 5N_n(x) − rn. These are whole numbers, and at most 4. So for each i there is a t_i ≥ i with X_n ≤ X_{t_i} for all n ≥ t_i: take the largest X_n with n ≥ i. So the row x_i = F^{t_i}(x) has 5N_n(x_i) ≤ rn for all n. Let y be a limit of these rows. It is in K.
+
+Fix n, and count the insertions of y in n steps that come from the runs up to some place L. For large i the row x_i makes the same ones. *It also makes others:* a run inserts at most one run in a step. So at each time during these n steps, the runs that come from the first L + 1 places take up at most 2ⁿ(L + 1) places, and the last run that is not frozen is as far out as we like. So for large i more than A runs lie between them. If the runs behind the first L + 1 and what comes from them inserted nothing in five steps, that run would be frozen, by Lemma 3(a). So they insert at least one run in every five steps, ⌊n/5⌋ in all. This holds for every L. So
+
+> 5N_n(y) ≤ 5N_n(x_i) − 5⌊n/5⌋ ≤ rn − (n − 4) = (r − 1)n + 4,
+
+and the claim for r − 1 gives R. From here on let a_t *not* tend to infinity.
 
 **It comes back.** So some value of a_t occurs again and again. The active part and the first S + 1 runs of the tail decide what comes from the active part, as its last run sees no further. They also decide where the new tail begins, and its first S + 1 runs. So this *state* decides the next state. There are finitely many states with this a_t. So one of them comes back, at times t and t + P. Let α be the active part then, and θ the tail. After P steps the row is α g θ, where the block g of G runs depends on the state only. So after jP steps it is α g … g θ, with j blocks. Let j grow. The limit R = α g g g … is in K, and has the same state. After P steps it is α g g g … again. The tail of R is frozen, as a limit of frozen tails.
 
@@ -207,6 +229,8 @@ Put Δ = m_B − m_A ≥ 0. So each step from A inserts at least S + Δ runs, an
 - *If Δ < S,* put j′ = m_B − S < m_A. Then c_{j′} is not the same at all times B, and j′ ≥ 2. The digits up to v_{j′} are fixed. The first m_A − 1 blocks of the text at a time B are the runs before place m_A at a time A, so they have fixed lengths. As in points 1 and 2, they end before c_{j′}, and at least m_A − j′ = S − Δ of them are lone counts. So in P steps there are more than (P/2)(S + Δ) + (P/2)(S − Δ) = PS insertions.
 
 Both contradict N_P(R) ≤ PS. ∎
+
+**A little more is true.** The proof never uses that the runs of R are frozen from some place on. So the Proposition holds for every row in K that is the same again after P steps, with at most PS insertions in these steps. This form is [checked in Lean](lean/README.md#proofmd-section-by-section). That A and B are frozen far out, as the Theorem says, comes from Proposition 8.
 
 ## 6. Without such rows, long waits last for ever
 
@@ -248,44 +272,71 @@ Let t₁ be a time from which on this holds, for the given circle. B depends on 
 
 ## 8. The recurrence
 
+**Walls.** Call a run a *wall* if it is an anchor or permanent. Let w be a wall. Then *its digit and the lengths at the places w to w + S never change.* For an anchor this is the definition. A permanent run is frozen for ever, and so are all runs from it up to its anchor p, with nothing inserted between them. The lengths at p to p + S do not change either.
+
+So a wall lets nothing through. A run before w asks for digits up to w at most, and for lengths up to w + S. *So what comes from the runs before w is decided for all time by the digits up to w and the lengths up to w + S.* And from t₁ on, whether a run is a wall can be seen from the runs up to h places behind it.
+
 > **Lemma 12.** Let M = B + 2A. From t₁ on, any M neighbouring runs that are not permanent insert at least one run in five steps, themselves or what comes from them.
 
 *Proof.* If not, at least M − 2A = B of them, next to each other, would be frozen, by Lemma 3(a). They lie in a stretch of at least B runs, which is permanent. ∎
 
-**Labels.** Let r be a number to be chosen. From t₁ on give each run i a *label*: the list of the runs i, i + 1, i + 2, … with digits and lengths, up to the first of these three stops.
+**Labels.** Put
 
-- *Stop 1.* An anchor p > i has been reached. Then the lengths at the places p + 1 to p + S are added, without the digits.
-- *Stop 2.* The last S + 2 runs of the list are all permanent.
-- *Stop 3.* The list has r runs.
+> Q = 5(S + 1) + h, and r = QM + 5(S + 1).
 
-The label also says which stop it was. (Stops 1 and 2 cannot come at the same run, as an anchor is not frozen. If stop 3 comes together with one of them, that one counts.) A list has at most r runs, so there are finitely many labels. From here on *the labels* are only those that really occur: in some circle of this slip that is not frozen, at a time from its own t₁ on.
+From t₁ on the list of a run i ends at the first wall behind it, or at run i + r if none of the runs i + 1 to i + r is a wall. Let run j be the end of the list. The *label* of run i consists of the digits of the runs i to j, the lengths of the runs i to j + S, and whether run j is a wall. There are finitely many labels. From here on *the labels* are only those that really occur: in some circle of this slip that is not frozen, at a time from its own t₁ on.
 
-> **Lemma 13.** For a suitable r, depending on S only, the label of a run decides the labels of all runs that come from it five steps later.
+> **Lemma 13.** The label of a run decides the labels of all runs that come from it five steps later.
 
-*Proof for stop 1.* Look at the runs from i up to p.
+*Proof if the list ends at a wall w.*
 
-- *All that comes from the runs i to p − 1 is decided, for all time.* A run before p asks for digits up to p at most, and for lengths up to p + S. Those of p and behind it never change. The digits behind p are not known, and are never asked for.
-- *So the anchors among these runs are known.* For a run q before p, the places 0 to S counted from q never lie beyond p + S. So one knows for each later step whether it is a wait step for q.
-- *So the permanent runs before p are known.* Such a run is frozen, and so are all runs from it up to an anchor, which is p or lies before p. Whether a run before p is frozen depends on what is known.
-- *So the new labels are known.* A run that comes from i lies before p. Its list stops at p, or earlier. If it stops at an anchor q before p, the S lengths behind q are known as well.
+- *All that comes from the runs i to w − 1 is decided, for all time,* as we just saw. So are the digit of w and the lengths at w to w + S, which stay.
+- *So the anchors among these runs are known.* For a run q before w, whether a step is a wait step depends on the lengths at q to q + S + 1, and q + S + 1 is not beyond w + S.
+- *So the permanent runs among them are known.* A run before w is permanent if it is frozen and so are all runs from it up to an anchor before w, or up to w.
+- *So the new labels are known.* A run that comes from i lies before w. Its list ends at w, or earlier. So the label asks for nothing behind w but the lengths up to w + S.
 
-*Proof for stop 2.* Let the last S + 2 runs of the list be w to w + S + 1. They stay for ever, with nothing between them. A run before w asks for digits up to w and for lengths up to w + S. So the same points hold, with two changes. A run before w is permanent if it is frozen and so are all runs from it up to w, or up to an anchor before w. And if i = w, then run i just stays, nothing else comes from it, and its list is the same as before.
+*Proof if the list ends at run i + r, and this is not a wall.* In five steps, what comes from a run depends on the runs up to 5(S + 1) places behind it. So all that comes from the runs i to i + QM is known. The runs i + 1 to i + QM are not permanent. They form Q blocks of M runs, and each block inserts a run, by Lemma 12. So five steps later, from any run that comes from i, at least
 
-*Proof for stop 3.* None of the runs i + 1 to i + r − 1 is an anchor. Behind a permanent run there are only permanent runs up to its anchor. So if one of the runs i to i + r − 1 is permanent, so are all that follow it in the list, and these are at most S + 1, as stop 2 did not come. So the runs i + 1 to i + r − S − 2 are not permanent.
+> 1 + QM + Q = r + 1 + h
 
-In five steps, what comes from a run depends on the runs up to 5(S + 1) places behind it. So all that comes from the runs i to i + r − 1 − 5(S + 1) is known. Put
+runs in a row are known, that run included. For each of the first r + 1 of them one can see whether it is a wall, as h further places are enough. So one can see where the list ends. The S lengths behind the end are known too, as h ≥ S. ∎
 
-> Q = 5(S + 1) + h, and r = QM + 6(S + 1) + 1.
+**A fact about whole numbers.**
 
-Then the runs i + 1 to i + QM are not permanent, and what comes from them is known. They form Q blocks of M runs, and each block inserts a run, by Lemma 12. So five steps later, from any run that comes from i, at least
+> **Lemma 14.** Let v₀, v₁, v₂, … be lists of m whole numbers each. Then there is a K such that v_K is a sum of whole multiples of v₀ to v_{K−1}.
 
-> 1 + (r − 1 − 5(S + 1)) + Q = r + h
+*Proof.* We show a little more: there is a K such that this holds for all v_k with k ≥ K. Use induction on m. For m = 0 there is nothing to show. If all last entries are 0, leave them out. If not, look at all sums of whole multiples of the lists, and let w be one of those with the smallest positive last entry d. Then d divides the last entry of every v_k, as otherwise the remainder would be smaller. Take away from each v_k the multiple of w that makes its last entry 0. For the new lists there is a K by induction. It also serves the old ones, if it is so large that w is a sum of multiples of v₀ to v_{K−1}. ∎
 
-runs in a row are known, that run included. For each of the first r of them one can see whether it is an anchor or permanent, as h further places are enough. So one can see where the list stops. The S lengths behind an anchor are known too, as h ≥ S. ∎
+*Proof of the Theorem for S.* For a label λ let ℓ_k(λ) be the length of all that comes from a run with this label in 5k steps. By Lemma 13, used k times, this depends on λ only. For each k write down the numbers ℓ_k(λ) for all labels λ, and one more entry, always 1. By Lemma 14 there are a K and whole numbers a₀ to a_{K−1} with
 
-*Proof of the Theorem.* Take a circle that is not frozen, from its t₁ on. Give each of its runs its label. By Lemma 13 each label is replaced, every five steps, by a fixed list of labels, which occur too. So the numbers of runs with each label form a vector that is multiplied by one fixed matrix of whole numbers every five steps. The first run in a label is the run itself, so the length of the word is the sum of these numbers, each times a fixed length. Let P(x) be the characteristic polynomial of the matrix. By the theorem of Cayley and Hamilton the lengths satisfy the recurrence with the polynomial P(x⁵), from t₁ on. Its coefficients are integers and the first is 1.
+> ℓ_K(λ) = a₀ℓ₀(λ) + a₁ℓ₁(λ) + … + a_{K−1}ℓ_{K−1}(λ) for all λ, and 1 = a₀ + a₁ + … + a_{K−1}.
 
-All numbers used, A, n, C, B, h, M and r, depend on S only. So the labels and the matrix are the same for all circles. A frozen circle has a constant length. So the recurrence with the polynomial (x − 1)P(x⁵) serves all circles of this slip. ∎
+Take a circle that is not frozen, and a time t ≥ t₁. Let L(t) be the length of its word. Add up the first equation over all runs of the circle at time t:
+
+> L(t + 5K) = a₀L(t) + a₁L(t + 5) + … + a_{K−1}L(t + 5(K − 1)).
+
+This is a recurrence with integer coefficients and leading coefficient 1. A frozen circle has a constant length, and satisfies it by the second equation. All numbers used, A, n, C, B, h, M, r and K, depend on S only. So one recurrence serves all circles of this slip. ∎
+
+The proof gives no size for K, as C comes from a limit.
+
+### Slip 0
+
+Slip 0 is look-and-say on a circle. Here the rows A and B do not exist, and the numbers B and C are small.
+
+- *No run makes three wait steps in a row, so C = 3 will do, and there are no anchors.* At slip 0 the run inserted behind place 0 has the digit k₁ and the length 1. So after one wait step k₁ = 1. The second one inserts a run with the digit 1 and the length 1. So then k₁ = v₁ = 1, and the third step inserts nothing behind place 0.
+- *Five neighbouring runs are never all frozen, so B = 5 will do, and there are no permanent runs.* By (1), and as nothing is inserted, a frozen run (v, k) is one of these:
+  - (3, 3), and the next run has the length 3. Its digit is not 3, so it is not frozen.
+  - (2, 2), and the next run has a length equal to its digit. If it is frozen, it is (3, 3), as (1, 1) is never frozen.
+  - (v, 1) with v = 2 or 3, and the next run has a length equal to its digit. If it is frozen, it is (2, 2) or (3, 3).
+  - (1, 2), and the next run has the length 1; or (3, 2), and the next run has the length 3 and another digit, so it is not frozen.
+
+  So at most four frozen runs stand side by side, and only as (1, 2), (3, 1), (2, 2), (3, 3), which is 11 3 22 333.
+
+So there are no walls, t₁ is 0, and section 8 holds as it stands. The sections 3 to 7 are not needed. [Conway's theorem on a circle](CIRCLE_THEOREM.md) says more about this slip, by another way.
+
+### Every whole number
+
+Slip −1 − S writes the mirror image of what slip S writes on the mirrored circle ([why](README.md#what-matters-is-the-distance)). A circle and its mirror image have the same word lengths at all times. So the recurrence for slip S also serves slip −1 − S. For S = 0, 1, 2, … the slips S and −1 − S are all the whole numbers. ∎
 
 ## 9. What is new here
 
@@ -293,18 +344,28 @@ Until this text was written, [the chain](EVERY_SLIP.md#2-the-chain) went a longe
 
 - **Three results are not used:** chains of waits, averages over long times, and the [circle that grows linearly](EVERY_SLIP.md#another-way-in-a-circle-that-grows-linearly). A slip without two rows A and B has only fast endless waits, if it has any, and for those the recurrence was already known. This also gives one recurrence for all circles of a slip, which the way through the chains does not.
 - **Endless waits are looked at forwards in time only.** So "a run that has waited for C steps goes on for ever" becomes "a run that *is going to* make C wait steps is an anchor now". That can be seen nearby, and the ages and marks of [FAST_WAITS.md](FAST_WAITS.md#5-ages-and-marks) are not needed.
-- **Neutral steps:** only that their number is bounded, with a limit. That makes the proof shorter. The [exact bounds](MELTING.md#neutral-steps-in-a-row) are on the old page.
+- **Neutral steps:** only a simple bound on their number. The [exact bounds](MELTING.md#neutral-steps-in-a-row) are on the old page.
+
+**What changed on 28 December,** when the proof was put into Lean:
+
+- *All whole numbers.* The Theorem was for S ≥ 1. Now it is for every whole number. Parker asked for this.
+- *Lemmas 3 and 6 without limits,* with numbers for A and n.
+- *Proposition 8 with whole numbers.* It used the best rate of insertions, a real number, and its supremum. Now a whole number goes down by 1 until this must end.
+- *Proposition 9 without the frozen tail.*
+- *Section 8 with one way to end a list in place of three, and without a matrix.* The theorem of Cayley and Hamilton is not needed any more, only Lemma 14.
 
 **What the longer way still gives.** If some circle of a slip has no recurrence, then by [LINEAR_CIRCLE.md](LINEAR_CIRCLE.md) there is not only a pair of rows, but a whole *circle* that grows linearly. So there would be more to exclude than is needed here. That page is still worth a check, but the Theorem above does not need it.
 
 ## 10. Where to look for a mistake
 
-1. Section 4: is the number of insertions of y really counted apart from those further out?
-2. Section 5, point 1: do the first m_B − 1 blocks always cover the same part of the text?
-3. Lemma 10: the rows agree up to place S + 1 *before and after* each step. Is that always so within the T steps?
-4. Lemma 11: a temporary stretch has temporary parents. Is the run that waits always the same one while going back?
-5. Lemma 13, stop 1: is a run before p ever asked about something behind p + S? And stop 3: are r + h runs known from *each* run that comes from run i?
+1. Section 4: is the number of insertions of y really counted apart from those further out? (Yes: the version in Lean counts them in the same way.)
+2. Section 5, point 1: do the first m_B − 1 blocks always cover the same part of the text? (Yes: checked in Lean.)
+3. Lemma 10: the rows agree up to place S + 1 *before and after* each step. Is that always so within the T steps? (Yes: checked in Lean.)
+4. Lemma 11: a temporary stretch has temporary parents. Is the run that waits always the same one while going back? (Yes: checked in Lean.)
+5. Lemma 13: is a run before a wall w ever asked about something behind w + S? And are r + 1 + h runs known from *each* run that comes from run i? (No, and yes: checked in Lean.)
 
-**What was checked by machine.** The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) The new parts, Lemma 10 in its forward form and the labels of section 8, have no test of their own. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
+What Lean cannot check is whether [its statements](lean/README.md#the-statements) say what is meant here. **A person should look there first.**
+
+**What was checked by machine.** The whole Theorem, [in Lean](lean/README.md#proofmd-section-by-section). The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) Lemma 10 in its forward form and the labels of section 8 were not tried on examples. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
 
 [One theory for every slip: the chain, its history, what blocks it](EVERY_SLIP.md) · [Slipped look-and-say](README.md)
