@@ -20,10 +20,10 @@ An *endless wait* is one that never ends. It is *slow* if it makes at most S + 1
 
 | | Step | For | How | Read by |
 |---|---|---|---|---|
-| 1 | A circle never changes, or it makes a new run at least once in every five steps. [Page](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader; for circles also [Lean](lean/README.md) |
-| 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Page](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 1 | A circle never changes, or it makes a new run at least once in every five steps. [Page](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader; [checked in Lean](lean/README.md) |
+| 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Page](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#parts-of-proofmd) |
 | 3 | If a slip has a slow endless wait, it has one that comes back to itself exactly and ends in a frozen tail. [Page](REPEATING_WAITS.md) | all S ≥ 1 | by hand | both AIs |
-| 4 | Such a wait comes back after *two* steps. So there are two rows A and B that make each other. [Page](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
+| 4 | Such a wait comes back after *two* steps. So there are two rows A and B that make each other. [Page](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#parts-of-proofmd) |
 | 5 | If a slip has no slow endless wait, one recurrence serves all its circles. [Page](FAST_WAITS.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
 | **6** | **There are no such rows A and B.** | **S = 1 to 34 only** | [computer search](NO_ENDLESS_WAIT.md) | **open for S ≥ 35** |
 

@@ -12,5 +12,6 @@ build Rule GraphData
 build Graph TwoRows
 build FiveSteps RowCircle
 build AllSlips FiniteRows
+build Ends
 "$L" Check.lean
 "$PY" -B compare_rule.py "$L" "$(cygpath -m "$code" 2>/dev/null || echo "$code")"

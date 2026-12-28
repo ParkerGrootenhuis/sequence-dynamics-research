@@ -1,6 +1,6 @@
 # Slipped look-and-say in Lean: the five-step theorem, and parts of the proof for every slip
 
-**Status: the five-step theorem and sections 2 and 5 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
+**Status: the five-step theorem and sections 2, 3 and 5 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
 
 > **Theorem.** Take any whole number as a slip, and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 >
@@ -15,9 +15,11 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 
 **Section 2, for S ≥ 0.** Lemma 3 is proved first, without taking limits, and with numbers for A: 2048(S + 4) + 4S + 4 in part (a) and 2S + 10 in part (b). The rank of the graph never rises along a row. So in every long enough piece it stands still for S + 4 places, and it can do that only in the big group. That happens near both ends, so everything between is in the big group too. Lemmas 1 and 2 follow. The number in (a) is far larger than needed: [6S + 12](../REPEATING_WAITS.md) is enough by a draft proof.
 
+**Section 3, for S ≥ 1.** Lemmas 4 to 7, on the two ends of a frozen stretch. Lemma 6 is proved without a limit too, and with a number: after a loss, 2S + 12 steps in a row never all lose just S runs. So in T steps after the first loss the right end loses at least ST + ⌊T/(2S + 12)⌋ runs, while the left end gains at most ST + 1. The [bounds in MELTING.md](../MELTING.md#neutral-steps-in-a-row) are sharper, by a draft proof. Rows begin at a place 0 here. For the left end the stretch may not begin at that place, and for the right end place 0 lies in the stretch.
+
 **Section 5, for S ≥ 1.** Proposition 9: let every step of a row R be a wait step, let R be the same again after P steps, and let these insert at most PS runs. Then R is the same again after two steps, and not after one. Nothing is assumed about frozen runs far out. No such row is known.
 
-**Not done:** sections 3, 4 and 6 to 8. So the theorem of PROOF.md is still a draft proof.
+**Not done:** sections 4 and 6 to 8. So the theorem of PROOF.md is still a draft proof.
 
 ## The statements
 
@@ -28,6 +30,10 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 | `fact_one`, `fact_two` | facts 1 and 2, for circles |
 | `quiet_piece`, `frozen_piece` | Lemma 3 (a) and (b) of PROOF.md |
 | `lemma_one`, `lemma_two` | Lemmas 1 and 2, for rows that are endless both ways |
+| `left_gain` | Lemma 4 |
+| `EndAt.wait`, `EndAt.loss`, `next_loss` | Lemma 5 |
+| `few_neutral`, `right_loss` | Lemma 6, and what it gives in the long run |
+| `parent` | Lemma 7 |
 | `two_rows` | Proposition 9 |
 | `next_circle` | the rule on rows, played on a circle read round and round, is the rule on circles |
 | `mirror` | slip −1 − S writes the mirror image of what slip S writes on the mirrored circle |
@@ -48,6 +54,7 @@ Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.s
 | [FiveSteps.lean](FiveSteps.lean) | The proof for S ≥ 0 |
 | [AllSlips.lean](AllSlips.lean) | The mirror, and every whole number |
 | [FiniteRows.lean](FiniteRows.lean) | Section 2 of PROOF.md |
+| [Ends.lean](Ends.lean) | Section 3 of PROOF.md |
 | [TwoRows.lean](TwoRows.lean) | The rule on rows, and section 5 of PROOF.md |
 | [RowCircle.lean](RowCircle.lean) | Rows and circles follow the same rule |
 | [Check.lean](Check.lean) | Prints the statements and the axioms |
