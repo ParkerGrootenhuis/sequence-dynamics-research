@@ -66,7 +66,7 @@ So for each single slip a finite search decides it. [A new one](PAIRS.md) is fas
 - *One cannot look at a few places only.* A frozen tail is allowed, and it looks the same as a stretch that would have to be excluded.
 - *Rows that nearly do it exist.* For S = 5, 9, 13, … two rows [make each other](REPEATING_WAITS.md#4-such-rows-do-exist-without-the-waiting), and only some of the lengths at the places 1 to S differ. So a proof has to use that these lengths are the same. [All such pairs up to S = 28](PAIRS.md) are known: five families and four single ones.
 
-**A guess.** For S > 17 such rows only repeat their frozen tail from place S on, or earlier. [If that is true](PAIRS.md#4-the-guess), the open step is closed. For large slips even less would do: ChatGPT proved that two rows as in the open question [change over nearly 3S/2 places or more](PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part).
+**A guess.** For S > 17 such rows only repeat their frozen tail from place S on, or earlier. [If that is true](PAIRS.md#4-the-guess), the open step is closed. For large slips even less would do: ChatGPT proved that two rows as in the open question [change over nearly 3S/2 places or more](PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part). For one kind of tail, one that repeats every five runs, it also [proved an exact limit](FIVE_RUN_TAILS.md) at every fifth slip. That excludes a wait there, but not with other tails.
 
 **What would help.** A proof of that guess. Or a reason why many new runs cannot fit into two such rows, or a way to follow a run across a place where a new run comes in, or a slip with such a pair. Nobody has proved that there is none.
 

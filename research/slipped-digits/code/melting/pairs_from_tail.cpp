@@ -1,5 +1,6 @@
 // PAIRS.md: all pairs of rows A, B that make each other, with a new run behind place 0 in both steps and an endless frozen tail.
-//   g++ -O3 -fopenmp -std=c++20 ;  ./pairs_from_tail FROM TO [NMAX]      slips FROM..TO, tails with a period of at most NMAX runs (default: all)
+//   g++ -O3 -fopenmp -std=c++20 ;  ./pairs_from_tail FROM TO [NMAX [NMIN]]   slips FROM..TO, tails with a period of at most NMAX runs (default: all)
+// With NMIN only tails with a period of NMIN..NMAX runs, and it also prints how long the longest walk gets (FIVE_RUN_TAILS.md).
 // The tail has a period of n runs, the two steps make a and b new runs, a + b is a multiple of n and at most 2S.  a <= b, as the
 // other order is the same pair.  The rows are built from the tail to the LEFT.  Row Y at place i is either run j = i - d of the other
 // row X, or was inserted behind it.  Its digit w is known already, as its own image stands further right.  With c = length of X at
@@ -23,7 +24,8 @@ struct Walk{
    for(int t=1;t<=m+n;t++){if(t==m+1)e[x]+="( ";e[x]+=to_string(v[x][o+t])+"^"+to_string(k[x][o+t])+" ";}e[x]+=")";}
   if(a==b&&e[1]<e[0])swap(e[0],e[1]);
   out.push_back({n,a,b,act,nd,first,6-p-q,e[0],e[1]});}
- void go(State s){while(true){steps++;
+ int longest=0; // places done in both rows, from the first event on
+ void go(State s){while(true){steps++;if(s.ev>0)longest=max(longest,s.ev-max(s.i[0],s.i[1]));
    if(s.i[0]<=Z-n&&s.i[1]<=Z-n&&s.ev<=Z-n)return; // the rows must leave the tail within its first n places: otherwise move it by a period
    if(min(s.i[0],s.i[1])<1500){fprintf(stderr,"walk too long\n");exit(4);}
    if(s.end){int r=s.d[0]?1:0;if(s.i[r]-s.d[1-r]<s.end-1)return;} // one row has ended, the other has too many new runs left
@@ -62,9 +64,9 @@ struct Circles{int n,s;vector<int> ord;sc e[320],d[320]; int m(int j){return((j%
  template<class F> void rec(int t,int stop,F&f){if(t==stop){f();return;}int q=ord[t];for(int z=0;z<6;z++){e[q]=z&1;d[q]=z/2+1;
    if(d[m(q-1)]!=d[q]&&d[m(q+1)]!=d[q]&&rule(q)&&rule(m(q+1))&&rule(m(q-s))&&rule(m(q-s-1)))rec(t+1,stop,f);}d[q]=0;}
 };
-int main(int c,char**w){int nmax=c>3?atoi(w[3]):9999;setvbuf(stdout,0,_IOLBF,0);
+int main(int c,char**w){int nmax=c>3?atoi(w[3]):9999,nmin=c>4?atoi(w[4]):2;setvbuf(stdout,0,_IOLBF,0);
  for(S=atoi(w[1]);S<=atoi(w[2]);S++){vector<unique_ptr<Walk>> ws(omp_get_max_threads());for(auto&u:ws)u=make_unique<Walk>();
-  for(int n=2;n<=min(nmax,2*S);n++){Circles L(n);int sp=min(n,8);vector<array<pair<sc,sc>,8>> pre;auto f=[&]{array<pair<sc,sc>,8> z{};for(int t=0;t<sp;t++)z[t]={L.e[L.ord[t]],L.d[L.ord[t]]};pre.push_back(z);};L.rec(0,sp,f);
+  for(int n=nmin;n<=min(nmax,2*S);n++){Circles L(n);int sp=min(n,8);vector<array<pair<sc,sc>,8>> pre;auto f=[&]{array<pair<sc,sc>,8> z{};for(int t=0;t<sp;t++)z[t]={L.e[L.ord[t]],L.d[L.ord[t]]};pre.push_back(z);};L.rec(0,sp,f);
    #pragma omp parallel
    {Walk&u=*ws[omp_get_thread_num()];Circles l=L;
     #pragma omp for schedule(dynamic,1)
@@ -75,5 +77,6 @@ int main(int c,char**w){int nmax=c>3?atoi(w[3]):9999;setvbuf(stdout,0,_IOLBF,0);
   out.erase(unique(out.begin(),out.end(),[&](const Pair&p,const Pair&q){return key(p)==key(q);}),out.end());
   int waits=0;for(auto&o:out)waits+=!o.nd;
   printf("S=%d %s: %ld tails, %ld starts, %ld steps, %zu pairs, %d of them waits\n",S,nmax<2*S?("tails up to "+to_string(nmax)).c_str():"all tails",words,jobs,steps,out.size(),waits);
+  if(c>4){int l=0;for(auto&u:ws)l=max(l,u->longest);printf("  longest walk with tails of %d to %d runs: %d = S%+d\n",nmin,nmax,l,l-S);}
   for(auto&o:out)printf("  pair S=%d digit %d tail %d new %d+%d changing %d differ %d first %d A %s B %s\n",S,o.v0,o.n,o.a,o.b,o.act,o.nd,o.first,o.A.c_str(),o.B.c_str());}
 }

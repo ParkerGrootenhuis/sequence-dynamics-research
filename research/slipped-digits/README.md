@@ -324,6 +324,7 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 | [A repeating wait needs more than a few insertions](FEW_INSERTIONS.md) | For no slip is there one with at most 12 insertions in two steps (digit 1) or at most 8 (digit 3). A draft proof, computer-assisted. More insertions are still possible |
 | [Rows that make each other: nine pairs, and a guess](PAIRS.md) | All pairs of rows that come close to a repeating wait, up to slip 28. What they have in common would close the open step, if it holds for every slip. A search and a conjecture |
 | [Three facts about pairs, with proofs](PAIRS_PROOFS.md) | ChatGPT's proofs: at which slips such a pair occurs, how far a repeating wait would have to change, and why there are fewer than 2S new runs. Draft proofs |
+| [Tails that repeat every five runs](FIVE_RUN_TAILS.md) | ChatGPT's exact limit for one kind of frozen tail, at infinitely many slips: two rows built from it break down after S + 8 places at the latest. A draft proof with a computer part |
 | [Six quiet windows make a run frozen](SIX_WINDOWS.md) | ChatGPT's bound for the part of a repeating wait that is not frozen: at most (21S² + 35S − 44)/2 runs. A draft proof, computer-assisted |
 
 **Growth and stretches on a circle.**

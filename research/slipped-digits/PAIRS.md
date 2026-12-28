@@ -106,6 +106,6 @@ The number of tails grows by about 1.6 for each slip, and the time doubles: abou
 2. Section 5: is it enough to let the rows leave the tail within its first n places?
 3. Lemma 30: does no run but run 0 ask for the length at place S? And does nothing ask for the length at place 0?
 4. **To break the conjecture:** a pair for S > 17 with a changing part longer than S. Look at the longest tails for S ≥ 29, or at S > 100. By Theorem Q each such pair occurs at one slip only, so it cannot be found by looking at other slips.
-5. **To prove it:** once the changing part is longer than S, the walk reads lengths that it made itself, and no longer only the tail. Why does it nearly always break then?
+5. **To prove it:** once the changing part is longer than S, the walk reads lengths that it made itself, and no longer only the tail. Why does it nearly always break then? For tails that repeat every 5 runs, at S = 27, 32, 37, …, [there is an answer](FIVE_RUN_TAILS.md): every walk breaks after S + 8 places at the latest.
 
-[Three facts about pairs, with proofs](PAIRS_PROOFS.md) · [The proof for every slip](PROOF.md) · [What is left of the slow waits](REPEATING_WAITS.md) · [Slipped look-and-say](README.md)
+[Three facts about pairs, with proofs](PAIRS_PROOFS.md) · [Tails that repeat every five runs](FIVE_RUN_TAILS.md) · [The proof for every slip](PROOF.md) · [What is left of the slow waits](REPEATING_WAITS.md) · [Slipped look-and-say](README.md)
