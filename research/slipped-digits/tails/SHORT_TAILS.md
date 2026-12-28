@@ -1,6 +1,6 @@
 # Tails that repeat within 20 runs: no wait at any slip, with one exception
 
-**Status: a draft proof with a large computer part.** By Claude, asked by Parker, 27 December 2026. ChatGPT [read the proof](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/167), found no gap in it, corrected the wording of the theorem and made the program stricter. No person has read it. The method is ChatGPT's, from [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md). Here it is made to work for a tail of any repeat length. The page uses the words of [PAIRS.md](PAIRS.md) and of that page: *pair*, *wait*, *walk*, *event*.
+**Status: a draft proof with a large computer part.** By Claude, asked by Parker, 27 December 2026. ChatGPT [read the proof](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/167), found no gap in it, corrected the wording of the theorem and made the program stricter. No person has read it. The method is ChatGPT's, from [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md). Here it is made to work for a tail of any repeat length. The page uses the words of [PAIRS.md](../PAIRS.md) and of that page: *pair*, *wait*, *walk*, *event*.
 
 ## 1. The result
 
@@ -12,12 +12,12 @@ A tail with n runs is frozen for S if and only if it is for S + n. So the cases 
 
 > **So no slip has a wait with a tail that repeats within 20 runs, except perhaps for that one class.**
 
-*Proof.* A wait is a pair, and has fewer than 2S new runs by [Theorem T](PAIRS_PROOFS.md#3-fewer-than-2s-new-runs).
+*Proof.* A wait is a pair, and has fewer than 2S new runs by [Theorem T](../PAIRS_PROOFS.md#3-fewer-than-2s-new-runs).
 
-- *S ≥ 82.* As in [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md#1-the-result), m ≤ S + 20. By the proof of [Theorem R](PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part) the frozen lengths at the places m + 1 to S + ⌈S/2⌉ are mirrored between the two rows. These are at least ⌈S/2⌉ − 20 ≥ 21 places, so one more than n at least. So two neighbouring lengths 2 2 are among them, and their mirror image is 1 1 or 3 3. No frozen row has that.
-- *S < 82.* The search of [PAIRS.md](PAIRS.md#2-what-was-found) covers all tails of up to 21 runs for S ≤ 100, and found no wait. ∎
+- *S ≥ 82.* As in [FIVE_RUN_TAILS.md](FIVE_RUN_TAILS.md#1-the-result), m ≤ S + 20. By the proof of [Theorem R](../PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part) the frozen lengths at the places m + 1 to S + ⌈S/2⌉ are mirrored between the two rows. These are at least ⌈S/2⌉ − 20 ≥ 21 places, so one more than n at least. So two neighbouring lengths 2 2 are among them, and their mirror image is 1 1 or 3 3. No frozen row has that.
+- *S < 82.* The search of [PAIRS.md](../PAIRS.md#2-what-was-found) covers all tails of up to 21 runs for S ≤ 100, and found no wait. ∎
 
-**What it does not say.** A tail at slip S may take up to 2S runs to repeat. Going on to 21, 22, … never ends, and it does not close the open step of [the proof for every slip](PROOF.md).
+**What it does not say.** A tail at slip S may take up to 2S runs to repeat. Going on to 21, 22, … never ends, and it does not close the open step of [the proof for every slip](../PROOF.md).
 
 ## 2. What changes for other repeat lengths
 
@@ -67,11 +67,11 @@ For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 f
 
 ## 5. The checks
 
-[short_tails.py](code/melting/short_tails.py) does all of sections 2 and 3.
+[short_tails.py](../code/melting/short_tails.py) does all of sections 2 and 3.
 
 - CI runs `slipped-digits-short-tails`: the tails of up to 10 runs, the control, and the count of section 3 up to 16 runs. Of the exception it only checks that a walk is left for h = 8. All tails up to 20 runs are the manual check `slipped-digits-short-tails-all`, about five minutes on 16 cores.
 - **The control.** For six classes the longest walk is known from the search. Asked to exclude walks of that length, the program has to fail, and does.
-- **A search without the proof** ([pairs_from_tail.cpp](code/melting/pairs_from_tail.cpp)) for tails of up to 12 runs and S = 80 to 140 agrees: no walk of more than S + 20 places, but for the exception. (For the exception it went to 100.)
+- **A search without the proof** ([pairs_from_tail.cpp](../code/melting/pairs_from_tail.cpp)) for tails of up to 12 runs and S = 80 to 140 agrees: no walk of more than S + 20 places, but for the exception. (For the exception it went to 100.)
 - The list of tails was made in two ways. ChatGPT compared the two lists tail by tail: they are the same.
 - ChatGPT also ran the program again for the tails of up to 12 runs. The run for 13 to 20 runs was only done by Claude.
 
@@ -84,4 +84,6 @@ For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 f
 5. **Later:** the same holds for tails whose *lengths* repeat within 20 runs, [with any digits](FREE_DIGITS.md), but for three cases.
 6. **For all tails at once** one would have to shorten the tail itself, or find a limit that does not depend on n.
 
-[Tails that repeat every five runs](FIVE_RUN_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails that repeat every five runs](FIVE_RUN_TAILS.md) · [Rows that make each other](../PAIRS.md) · [The proof for every slip](../PROOF.md) · [Slipped look-and-say](../README.md)
+
+[Why these pages are off the main path](README.md)

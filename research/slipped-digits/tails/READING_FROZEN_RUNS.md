@@ -4,7 +4,7 @@
 
 ## 1. The question
 
-Take a frozen tail with the digits V and the lengths K. Build a row from it to the left, as in [PAIRS.md](PAIRS.md#5-the-search-from-the-tail-to-the-left), and let everything it reads be frozen. With r insertions so far, the count at run p is c = K[p + S + 1 + r]. The rules are:
+Take a frozen tail with the digits V and the lengths K. Build a row from it to the left, as in [PAIRS.md](../PAIRS.md#5-the-search-from-the-tail-to-the-left), and let everything it reads be frozen. With r insertions so far, the count at run p is c = K[p + S + 1 + r]. The rules are:
 
 - After a run that is not inserted, c has to be V[p] or V[p + 1]. If c = V[p], the run may be inserted. Then r grows by 1.
 - After an inserted run, V[p] has to differ from V[p + 2], and the run is not inserted. It reads the same count again.
@@ -37,7 +37,7 @@ All later insertions read one of these counts, so they are at runs with the digi
 
 On a closed path with an insertion r takes every value modulo n. So at some time r is a multiple of n, and at the latest one move after it became so, the last run is not inserted. From there the path is one that starts with r = 0. It has endlessly many insertions, against the first part. ∎
 
-**It is sharp, for an endless family.** Let n = 4m and S = 2m − 1. Take the lengths 1 3 1 3 … 1 3 (m times) and then 2m twos. Take the digits 1 2 3 2 1 2 3 2 … (2m places) and then 1 3 1 3 … (m times). This is frozen, and its shortest period is 4m. Here x = 2 has A = 2m and B = m. Exactly m insertions are possible: at the places 2m and 2m − 3, 2m − 5, …, 1. **[Finite]** [family.py](code/melting/frozen_reading/family.py) checks this for m = 1 to 100.
+**It is sharp, for an endless family.** Let n = 4m and S = 2m − 1. Take the lengths 1 3 1 3 … 1 3 (m times) and then 2m twos. Take the digits 1 2 3 2 1 2 3 2 … (2m places) and then 1 3 1 3 … (m times). This is frozen, and its shortest period is 4m. Here x = 2 has A = 2m and B = m. Exactly m insertions are possible: at the places 2m and 2m − 3, 2m − 5, …, 1. **[Finite]** [family.py](../code/melting/frozen_reading/family.py) checks this for m = 1 to 100.
 
 ## 3. Short lengths, any digits
 
@@ -49,7 +49,7 @@ The digits of a frozen tail can take much longer to repeat than its lengths. For
 
 > x = K[j + S] exactly if e[j] = 1, and x = K[j + S + 1] exactly if e[j + 1] = 0.
 
-These sets repeat every d runs too. Now let the row choose any digit from D[p] at each place, and remember only the last two. This allows every real tail, and more. There are at most 12d² states, with r modulo d. So either the number of insertions is limited, or there is a closed path with an insertion. **[Finite]** [lengths.py](code/melting/frozen_reading/lengths.py) goes through all lengths up to d = 20 and all slips. There is no such closed path. ∎
+These sets repeat every d runs too. Now let the row choose any digit from D[p] at each place, and remember only the last two. This allows every real tail, and more. There are at most 12d² states, with r modulo d. So either the number of insertions is limited, or there is a closed path with an insertion. **[Finite]** [lengths.py](../code/melting/frozen_reading/lengths.py) goes through all lengths up to d = 20 and all slips. There is no such closed path. ∎
 
 | d | 4 | 5 | 6 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -62,8 +62,8 @@ Tails whose lengths take more than 20 runs to repeat, and where all three digits
 ## 5. The checks
 
 - CI runs `slipped-digits-frozen-reading`: `family.py`, and `lengths.py` up to d = 16. The manual check `slipped-digits-frozen-reading-all` goes to 20.
-- [second.py](code/melting/frozen_reading/second.py), by Claude, is written without looking at the other two. It tests Theorem W on 916,833 beginnings of paths in all tails of up to 15 runs, and Theorem X on 9,049. It also makes the table again up to d = 15. CI goes to 12 in both.
-- [cycle.py](code/melting/frozen_reading/cycle.py), by Claude, is the SAT search for n = 4 to 70, in the manual check (about a minute on 16 cores). For n = 2 and 3 there is no frozen tail. It needs `python-sat`. With half of the frozen rule left out it does find closed paths, as it should. ChatGPT made such a search too, up to n = 97, but there some cases stayed undecided.
+- [second.py](../code/melting/frozen_reading/second.py), by Claude, is written without looking at the other two. It tests Theorem W on 916,833 beginnings of paths in all tails of up to 15 runs, and Theorem X on 9,049. It also makes the table again up to d = 15. CI goes to 12 in both.
+- [cycle.py](../code/melting/frozen_reading/cycle.py), by Claude, is the SAT search for n = 4 to 70, in the manual check (about a minute on 16 cores). For n = 2 and 3 there is no frozen tail. It needs `python-sat`. With half of the frozen rule left out it does find closed paths, as it should. ChatGPT made such a search too, up to n = 97, but there some cases stayed undecided.
 
 ## 6. Where to look for a mistake
 
@@ -71,4 +71,6 @@ Tails whose lengths take more than 20 runs to repeat, and where all three digits
 2. Theorem X: the first insertion, if its digit is not x.
 3. Theorem Y: are two remembered digits enough, also when the path goes round more than once?
 
-[Tails whose lengths repeat within 20 runs](FREE_DIGITS.md) · [Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails whose lengths repeat within 20 runs](FREE_DIGITS.md) · [Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](../PAIRS.md) · [The proof for every slip](../PROOF.md) · [Slipped look-and-say](../README.md)
+
+[Why these pages are off the main path](README.md)

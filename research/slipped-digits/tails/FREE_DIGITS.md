@@ -1,6 +1,6 @@
 # Tails whose lengths repeat within 20 runs, with any digits
 
-**Status: a draft proof with a large computer part.** By Claude, asked by Parker, 27 December 2026. ChatGPT [read it](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/170), found no gap in the proof, and corrected two statements in section 3. No person has read it. It joins the method of [SHORT_TAILS.md](SHORT_TAILS.md), which is ChatGPT's, with ChatGPT's idea to look at the lengths alone ([READING_FROZEN_RUNS.md](READING_FROZEN_RUNS.md#3-short-lengths-any-digits)). The page uses the words of [PAIRS.md](PAIRS.md): *pair*, *wait*, *walk*.
+**Status: a draft proof with a large computer part.** By Claude, asked by Parker, 27 December 2026. ChatGPT [read it](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/pull/170), found no gap in the proof, and corrected two statements in section 3. No person has read it. It joins the method of [SHORT_TAILS.md](SHORT_TAILS.md), which is ChatGPT's, with ChatGPT's idea to look at the lengths alone ([READING_FROZEN_RUNS.md](READING_FROZEN_RUNS.md#3-short-lengths-any-digits)). The page uses the words of [PAIRS.md](../PAIRS.md): *pair*, *wait*, *walk*.
 
 ## 1. The result
 
@@ -13,12 +13,12 @@ The digits of a frozen tail can take far longer to repeat than its lengths. So t
 
 *Proof.*
 
-- *S ≤ 34:* there is no wait at all ([NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md)).
+- *S ≤ 34:* there is no wait at all ([NO_ENDLESS_WAIT.md](../NO_ENDLESS_WAIT.md)).
 - *S = 35 to 81:* **[Finite]** the exact search of section 3.
 - *S ≥ 80:* by section 2 no walk has more than S + 20 places. The rest is as in [SHORT_TAILS.md](SHORT_TAILS.md#1-the-result): from S = 82 on there are at least d + 1 mirrored frozen lengths, so two neighbouring lengths 2 2 among them, whose mirror image cannot be frozen. This step uses only the lengths.
 - *One class, d = 17 and S = 8 mod 17,* has a wider limit: S + 39 places, for S ≥ 120. Then S ≥ 114 is enough for the same step. The slips 93 and 110 are done by the exact search. ∎
 
-**What it does not say.** At slip S also the lengths may take up to 2S runs to repeat. So this does not close the open step of [the proof for every slip](PROOF.md).
+**What it does not say.** At slip S also the lengths may take up to 2S runs to repeat. So this does not close the open step of [the proof for every slip](../PROOF.md).
 
 ## 2. Large slips: digits as sets
 
@@ -37,11 +37,11 @@ The numbers a + b of new runs are multiples of the period of the whole tail, so 
 3. The first copy can reach it, and the program allows any number of steps. So one value H stands for all h ≥ H here too: the places agree modulo d, and H − 1 ≤ h − 1.
 4. Beyond depth H − 1 there is no test. The first copy is there for good once i is large. So the test plays no part when the set of states has to come back.
 
-**[Finite]** [free_digits.py](code/melting/free_digits.py) settles all classes (d, S mod d) with d ≤ 20 but the three open ones. Four classes needed more room, and one the wider limit.
+**[Finite]** [free_digits.py](../code/melting/free_digits.py) settles all classes (d, S mod d) with d ≤ 20 but the three open ones. Four classes needed more room, and one the wider limit.
 
 ## 3. Small slips: an exact search
 
-[free_digits_exact.cpp](code/melting/free_digits_exact.cpp) does the search of [PAIRS.md](PAIRS.md#5-the-search-from-the-tail-to-the-left) for one slip and one d, with none of the simplifications above. The digits of the tail are a + b variables, since its period divides a + b. A variable gets a value only when a rule asks for it. So one run settles all tails with these lengths, whatever their digits. As in PAIRS.md the first event may be moved into the first places of the tail, here by a multiple of d. This keeps the lengths, and only gives the variables other names.
+[free_digits_exact.cpp](../code/melting/free_digits_exact.cpp) does the search of [PAIRS.md](../PAIRS.md#5-the-search-from-the-tail-to-the-left) for one slip and one d, with none of the simplifications above. The digits of the tail are a + b variables, since its period divides a + b. A variable gets a value only when a rule asks for it. So one run settles all tails with these lengths, whatever their digits. As in PAIRS.md the first event may be moved into the first places of the tail, here by a multiple of d. This keeps the lengths, and only gives the variables other names.
 
 - **[Finite]** For S = 35 to 81 and all d ≤ 20 there is no wait. The three open classes are included here.
 - It finds the known pairs, and no others. For S = 17 and d = 5 these are all five: two from families and the three single ones. (If both steps make the same number of new runs, a pair may be counted twice, with A and B exchanged.)
@@ -56,11 +56,11 @@ There are 88 patterns of lengths with d ≤ 16, up to rotation. In just two of t
 | Slips | Digits | Lengths | Longest walks |
 |---|---|---|---|
 | S = 4 mod 6 | 1 2 3 2 ? 2 | 2 3 2 2 1 2 | 2S + 8 places and more |
-| S = 1 mod 6 | 1 2 ? 2 3 2 | 2 2 1 2 2 3 | 14 to 29 more than S |
+| S = 1 mod 6 | 1 2 ? 2 3 2 | 2 2 1 2 2 3 | about 4S/3 for some slips: S + 53 places at S = 157 |
 
 A run can only be inserted if it and its two neighbours are all different. So while this pattern is intact, a new run can only be a 2 between a 1 and a 3. Whether this is why the walks get so long is not known.
 
-It may also be a way to a proof. A pair has to use up all its new runs, and [so far no walk came near that](SHORT_TAILS.md#4-the-exception-6-runs-s--28-34-40-). **An upper bound for the number of insertions in this pattern** would settle the case.
+**Corrected on 28 December 2026.** An earlier version said that the walks for S = 1 mod 6 have 14 to 29 places more than S. But they get longer: at S = 67, 85, 103, 121, 139 and 157 there are walks of S + 23, 29, 35, 41, 47 and 53 places. So no limit of the form S + constant is likely there. It also hoped for an upper bound on the insertions. Up to depth S their number grows with S.
 
 The third open case, d = 17, looks different. Its longest walks have S + 14 places at S = 86, 103 and 120. So the limit should hold, but the program did not finish.
 
@@ -79,4 +79,6 @@ The third open case, d = 17, looks different. Its longest walks have S + 14 plac
 3. Section 2: the test for the two copies of B. Is the first copy always still before the second when it is used?
 4. Section 3: is every real tail one choice of the variables? Is a value always tried when it matters?
 
-[Tails that repeat within 20 runs](SHORT_TAILS.md) · [A row that reads only frozen runs](READING_FROZEN_RUNS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails that repeat within 20 runs](SHORT_TAILS.md) · [A row that reads only frozen runs](READING_FROZEN_RUNS.md) · [Rows that make each other](../PAIRS.md) · [The proof for every slip](../PROOF.md) · [Slipped look-and-say](../README.md)
+
+[Why these pages are off the main path](README.md)

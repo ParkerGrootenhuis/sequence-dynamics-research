@@ -1,10 +1,10 @@
 # Tails that repeat every five runs: an exact limit for infinitely many slips
 
-**Status: a draft proof with a computer part.** By ChatGPT, asked by Parker, 27 December 2026 ([issue 165](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/165)). Claude read every step, found no gap, compared the result with a search that does not use the proof, and wrote this page. No person has read it. The page belongs to [PAIRS.md](PAIRS.md) and uses its words: *pair*, *wait*, *changing part* and *event*.
+**Status: a draft proof with a computer part.** By ChatGPT, asked by Parker, 27 December 2026 ([issue 165](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/165)). Claude read every step, found no gap, compared the result with a search that does not use the proof, and wrote this page. No person has read it. The page belongs to [PAIRS.md](../PAIRS.md) and uses its words: *pair*, *wait*, *changing part* and *event*.
 
 ## 1. The result
 
-[Section 5 of PAIRS.md](PAIRS.md#5-the-search-from-the-tail-to-the-left) builds two rows from their frozen tail to the left, one place at a time. Call this a *walk*. Most walks break down before they give a pair. The *length* of a walk is the number of places that are done in both rows, counted from the first event on, that place included.
+[Section 5 of PAIRS.md](../PAIRS.md#5-the-search-from-the-tail-to-the-left) builds two rows from their frozen tail to the left, one place at a time. Call this a *walk*. Most walks break down before they give a pair. The *length* of a walk is the number of places that are done in both rows, counted from the first event on, that place included.
 
 > **Theorem U.** Let S ≥ 27 be 2 more than a multiple of 5: S = 27, 32, 37, … Of all walks from a tail that repeats every 5 runs, the longest has exactly S + 8 places.
 
@@ -12,7 +12,7 @@ This is about all such tails (there are four, up to rotation), all numbers a, b 
 
 > **So no wait has such a tail at these slips.**
 
-*Proof.* A finished pair has done all places down to place 1, and its first event is at place m or further right. So m ≤ S + 8. By the proof of [Theorem R](PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part), in a wait the frozen lengths at the places m + 1 to S + ⌈S/2⌉ of one row are the mirror images of those of the other row. These are at least ⌈S/2⌉ − 8 ≥ 6 places. The tail repeats every 5 runs and has two neighbouring lengths 2 2 in it, so they occur among 6 places. The digit at place 0 of a wait is 1 or 3, so their mirror image is 3 3 or 1 1. No frozen row has that. ∎
+*Proof.* A finished pair has done all places down to place 1, and its first event is at place m or further right. So m ≤ S + 8. By the proof of [Theorem R](../PAIRS_PROOFS.md#2-a-wait-would-need-a-long-changing-part), in a wait the frozen lengths at the places m + 1 to S + ⌈S/2⌉ of one row are the mirror images of those of the other row. These are at least ⌈S/2⌉ − 8 ≥ 6 places. The tail repeats every 5 runs and has two neighbouring lengths 2 2 in it, so they occur among 6 places. The digit at place 0 of a wait is 1 or 3, so their mirror image is 3 3 or 1 1. No frozen row has that. ∎
 
 **What it does not say.** It is about one kind of tail, at every fifth slip. At slip S a tail may take up to 2S runs to repeat, so there are ever more kinds. No limit for all of them is known.
 
@@ -49,7 +49,7 @@ Neither row has to wait for the other for ever, as 5 does not divide 2S.
 
 ## 3. From infinitely many cases to finitely many
 
-The program [uniform.py](code/melting/five_runs/uniform.py) allows somewhat more than the rules. So if it finds no walk of S + 9 places, there is none.
+The program [uniform.py](../code/melting/five_runs/uniform.py) allows somewhat more than the rules. So if it finds no walk of S + 9 places, there is none.
 
 **Digits that are given.** If the search began p places before the first event, the digits of B at j < a − p are given. As a < g, they are those of the tail. For j < S they obey the rules by themselves. For j ≥ S they need not, and the program allows for that.
 
@@ -73,7 +73,7 @@ The program [uniform.py](code/melting/five_runs/uniform.py) allows somewhat more
 
 This is the case h ≥ 43 with a − p > S. Let D = a − p − S > 0, e = b + p ≥ 1 and Z = N + D = S − e. Then h = D + e. Test only min(Z + 29, S + 9) runs of A. All their digits are those of the tail. Let t = i − u.
 
-**The beginning.** For t < Z both lengths of B are those of the tail. The first event is an insertion, as any other run would agree with the tail. **[Finite]** At most two insertions are possible here, and after the second at most one more run ([prefix.py](code/melting/five_runs/prefix.py)). So down to i = Z − 3 the only insertion is the one at 0, and the lengths of A from i = 1 to there repeat every 5.
+**The beginning.** For t < Z both lengths of B are those of the tail. The first event is an insertion, as any other run would agree with the tail. **[Finite]** At most two insertions are possible here, and after the second at most one more run ([prefix.py](../code/melting/five_runs/prefix.py)). So down to i = Z − 3 the only insertion is the one at 0, and the lengths of A from i = 1 to there repeat every 5.
 
 **The rest.** From t = Z on B is made as needed, at depth h + t. It asks for lengths of A at t − N − r, between D and D + 28, and one before. Its digit is that of the tail until t = S, then E[t − S], and 8 is the largest such index.
 
@@ -85,7 +85,7 @@ This is the case h ≥ 43 with a − p > S. Let D = a − p − S > 0, e = b + p
 
 In the last two the runs left out lie in the part that repeats every 5, and the two runs before the seam stay. The conditions h ≥ 43 and S ≥ 27 still hold.
 
-**[Finite]** For N up to 49, D up to 59 and e up to 50 no walk survives ([seed.py](code/melting/five_runs/seed.py)). So S + 8 is an upper bound. ∎
+**[Finite]** For N up to 49, D up to 59 and e up to 50 no walk survives ([seed.py](../code/melting/five_runs/seed.py)). So S + 8 is an upper bound. ∎
 
 ## 5. A walk that gets there
 
@@ -96,13 +96,13 @@ Take a = 5 and b = S + 3, the digits 12132 and the lengths 13222. Begin 3 places
 
 Then both rows are done to depth S + 7, which makes S + 8 places. At depth S + 8 A can still go on. B has the digit 2 there, next to a 1, and c is the length of A at depth 8, which is 3. So neither choice is allowed.
 
-**For every such slip.** For S ≥ 52, put five more runs into each row at depth 18 of A. There A reads B one and two places further on, and its digit from five places back. B reads only the tail. So both rows repeat every 5, and the same five steps come again. All that follows moves along by 5, and what B reads from A stands at depth 13 or less, before the new runs. So the same clash comes at S + 8 again. **[Finite]** [lower.py](code/melting/five_runs/lower.py) does the walk for S = 27, 32, …, 302. ∎
+**For every such slip.** For S ≥ 52, put five more runs into each row at depth 18 of A. There A reads B one and two places further on, and its digit from five places back. B reads only the tail. So both rows repeat every 5, and the same five steps come again. All that follows moves along by 5, and what B reads from A stands at depth 13 or less, before the new runs. So the same clash comes at S + 8 again. **[Finite]** [lower.py](../code/melting/five_runs/lower.py) does the walk for S = 27, 32, …, 302. ∎
 
 ## 6. The checks
 
 CI runs `slipped-digits-five-run-tails`: the four programs, and two checks by Claude.
 
-- **A search without the proof.** [pairs_from_tail.cpp](code/melting/pairs_from_tail.cpp) goes through all these walks, with none of the steps of sections 2 to 4. The longest had S + 8 places at all 56 slips from 27 to 302. CI goes to 202. This goes beyond the largest sizes in the program of section 3. So only the steps to *all* sizes rest on the argument alone.
+- **A search without the proof.** [pairs_from_tail.cpp](../code/melting/pairs_from_tail.cpp) goes through all these walks, with none of the steps of sections 2 to 4. The longest had S + 8 places at all 56 slips from 27 to 302. CI goes to 202. This goes beyond the largest sizes in the program of section 3. So only the steps to *all* sizes rest on the argument alone.
 - **A control.** Asked to exclude walks of S + 8 places, `uniform.py --control` has to fail, and does.
 - Also, for S = 62, 102 and 147, the longest real walk for each h in the middle was found in the program of section 3 as well. (A quick test, not kept here.)
 
@@ -114,4 +114,6 @@ CI runs `slipped-digits-five-run-tails`: the four programs, and two checks by Cl
 4. **Other tails.** [Later](SHORT_TAILS.md) the method was extended to all tails that repeat within 20 runs. It works for all but one kind, with 6 runs: there walks of 2S + 8 places exist.
 5. **All tails at once** would need more: one limit for every tail, or a way to shorten long tails.
 
-[Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](PAIRS.md) · [Three facts about pairs](PAIRS_PROOFS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](../PAIRS.md) · [Three facts about pairs](../PAIRS_PROOFS.md) · [The proof for every slip](../PROOF.md) · [Slipped look-and-say](../README.md)
+
+[Why these pages are off the main path](README.md)
