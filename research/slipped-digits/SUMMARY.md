@@ -2,7 +2,7 @@
 
 *A two-page summary for a mathematician. Parker Grootenhuis, with Claude and ChatGPT, December 2026.*
 
-**Please read this first.** The proofs below are drafts. They were written by two AI systems, which also checked each other's work. Another session of one of them then read the steps that hold for all slips, and found no gap in them. Some parts rest on computer searches. Parker has read the proof in one piece, but no mathematician has checked any of it. A reader who finds a mistake would help us as much as one who finds a proof.
+**Please read this first.** Two of the results below, rows 1 and 3 of the table, are [checked in Lean](lean/README.md). The other proofs are drafts. All were written by two AI systems, which also checked each other's work. Another session of one of them then read the steps that hold for all slips, and found no gap in them. Some parts rest on computer searches. Parker has read the proof in one piece, but no mathematician has checked any of it. A reader who finds a mistake would help us as much as one who finds a proof.
 
 ## The rule
 
@@ -26,13 +26,13 @@ where [ ] is 1 if the statement is true and 0 if not. If d = k<sub>i+S+1</sub> i
 
 For S = 0, Conway's theorem makes the lengths follow a linear recurrence. **Is that so for every slip?**
 
-What seems to be true (draft proofs):
+What is known. Rows 1 and 3 are checked in Lean, row 2 is a draft proof that uses a computer search:
 
 | | Statement | Slips |
 |---|---|---|
 | 1 | A circle either never changes, like `11331222` for S = 1, or makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md), [checked in Lean](lean/README.md) | all S ≥ 1 |
 | 2 | The lengths of every circle follow a linear recurrence. One recurrence serves all circles of the same slip. [Proof](NO_ENDLESS_WAIT.md) | S = 1 to 34 |
-| 3 | If some circle does *not* follow a recurrence, then for the same slip there are two rows A and B that make each other, as described below. [Proof](PROOF.md) | all S ≥ 1 |
+| 3 | If some circle does *not* follow a recurrence, then for the same slip there are two rows A and B that make each other, as described below. [Proof](PROOF.md), [checked in Lean](lean/README.md) | all S ≥ 1 |
 
 **The two rows.** A row here begins with a run p and goes on for ever to the right. One step makes B from A, and one step makes A from B. In both steps a new run is inserted right behind p, and the lengths of p and of the S runs behind it stay the same. From some place on, both rows are frozen: no step changes anything there. So for S > 34 one question is left:
 
@@ -71,7 +71,7 @@ If a circle does not follow a recurrence, there is even a [whole circle](LINEAR_
 
 1. **A reason why there are no two such rows**, or an example. A reason why a circle that changes must grow faster than linearly would do as well.
 2. **Known results.** Is there a theorem about growth in Lindenmayer systems with one-sided context, or in expanding cellular automata, that applies here? Vitányi showed in 1974 that no algorithm can tell the growth of every system with context. So a proof probably has to use what is special about this rule.
-3. **A check of the proof.** It is written out [in one piece](PROOF.md), and needs no other page. Its last section says where to look for a mistake first.
+3. **A check of the statements.** The proof is written out [in one piece](PROOF.md), and Lean has checked it. What a person still has to check is that [the statements in Lean](lean/README.md#the-statements) say what is meant.
 
 The [overview page](README.md) has the other results, among them the growth constants for small slips. For S = 1 and 2 these are algebraic numbers of degree 1,757 and 13,697. We found no earlier study of the slips S ≥ 1, but no expert has been asked.
 

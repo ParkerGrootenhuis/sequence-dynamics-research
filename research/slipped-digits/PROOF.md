@@ -1,6 +1,6 @@
 # The proof for every slip, in one piece
 
-**Status: draft proof, by hand but for one small graph. Sections 2 to 7 are [checked in Lean](lean/README.md#parts-of-proofmd).** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. **No mathematician has read it, and no person has checked it independently.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
+**Status: Theorem, [checked in Lean](lean/README.md) on 28 December 2026.** Lean has all of the Theorem below, for circles, in a few places by a simpler way. The text here was written before that. Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. **No mathematician has read it, and no person has checked the statements in Lean.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
 
 It proves everything but one step, and that step is stated exactly. Nothing from other pages is needed to follow it.
 
@@ -86,7 +86,7 @@ This does not contain S. So for every S our row is an endless walk in one fixed 
 
 *Proof.* If not, there are examples in which the bad run is as far as we like from both ends. Put it (in (b): the run it comes from) at one fixed place and take a limit. The limit is a row, endless both ways, in which nothing is inserted in five steps, or in which all runs are frozen after a step. It has a run at the fixed place that is not frozen, or behind which something was inserted. That contradicts Lemma 2 or 1. ∎
 
-*In Lean* Lemma 3 is proved without limits and with a number for A, [as described here](lean/README.md#parts-of-proofmd).
+*In Lean* Lemma 3 is proved without limits and with a number for A, [as described here](lean/README.md#proofmd-section-by-section).
 
 A circle that is not frozen never becomes frozen, by Lemma 1. So **by Lemma 2 it makes a new run at least once in every five steps.**
 
@@ -147,7 +147,7 @@ Suppose there are chains of any length. Put a mark in the middle at a fixed plac
 
 Going on with d = 3, 5, 7, … we reach a contradiction for every S. ∎
 
-*In Lean* this is proved without a limit, with n = 2S + 11: [see there](lean/README.md#parts-of-proofmd).
+*In Lean* this is proved without a limit, with n = 2S + 11: [see there](lean/README.md#proofmd-section-by-section).
 
 So in T steps after a first loss, the right end loses at least ST + ⌊T/(n + 1)⌋ runs, as long as the stretch keeps at least S + 2 runs. That is more than the left end can gain, if T is large.
 
@@ -183,7 +183,7 @@ Fix n. All insertions of y in n steps come from the runs up to some place L, whi
 
 **It is slow.** In jP steps R inserts jG runs, and the active part has the same size again. So the left end of the tail has gained jG runs. By Lemma 4, jG ≤ SjP + 1 for all j. So N_P(R) = G ≤ PS. ∎
 
-*In Lean* the Proposition is proved in a slightly different way, with whole numbers in place of r: [see there](lean/README.md#parts-of-proofmd).
+*In Lean* the Proposition is proved in a slightly different way, with whole numbers in place of r: [see there](lean/README.md#proofmd-section-by-section).
 
 ## 5. Two rows
 
@@ -214,7 +214,7 @@ Put Δ = m_B − m_A ≥ 0. So each step from A inserts at least S + Δ runs, an
 
 Both contradict N_P(R) ≤ PS. ∎
 
-**A little more is true.** The proof never uses that the runs of R are frozen from some place on. So the Proposition holds for every row in K that is the same again after P steps, with at most PS insertions in these steps. This form is [checked in Lean](lean/README.md#parts-of-proofmd). That A and B are frozen far out, as the Theorem says, comes from Proposition 8.
+**A little more is true.** The proof never uses that the runs of R are frozen from some place on. So the Proposition holds for every row in K that is the same again after P steps, with at most PS insertions in these steps. This form is [checked in Lean](lean/README.md#proofmd-section-by-section). That A and B are frozen far out, as the Theorem says, comes from Proposition 8.
 
 ## 6. Without such rows, long waits last for ever
 
@@ -295,6 +295,8 @@ runs in a row are known, that run included. For each of the first r of them one 
 
 All numbers used, A, n, C, B, h, M and r, depend on S only. So the labels and the matrix are the same for all circles. A frozen circle has a constant length. So the recurrence with the polynomial (x − 1)P(x⁵) serves all circles of this slip. ∎
 
+*In Lean* there is one stop in place of three, and no matrix: [see there](lean/README.md#proofmd-section-by-section).
+
 ## 9. What is new here
 
 Until this text was written, [the chain](EVERY_SLIP.md#2-the-chain) went a longer way.
@@ -311,8 +313,8 @@ Until this text was written, [the chain](EVERY_SLIP.md#2-the-chain) went a longe
 2. Section 5, point 1: do the first m_B − 1 blocks always cover the same part of the text? (Yes: checked in Lean.)
 3. Lemma 10: the rows agree up to place S + 1 *before and after* each step. Is that always so within the T steps? (Yes: checked in Lean.)
 4. Lemma 11: a temporary stretch has temporary parents. Is the run that waits always the same one while going back? (Yes: checked in Lean.)
-5. Lemma 13, stop 1: is a run before p ever asked about something behind p + S? And stop 3: are r + h runs known from *each* run that comes from run i?
+5. Lemma 13, stop 1: is a run before p ever asked about something behind p + S? And stop 3: are r + h runs known from *each* run that comes from run i? (Lean has a version with one stop for both cases, and there the answer is yes.)
 
-**What was checked by machine.** Sections 2 to 7, [in Lean](lean/README.md#parts-of-proofmd). The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) The new parts, Lemma 10 in its forward form and the labels of section 8, have no test of their own. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
+**What was checked by machine.** The whole Theorem, [in Lean](lean/README.md#proofmd-section-by-section). The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) The new parts, Lemma 10 in its forward form and the labels of section 8, have no test of their own. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
 
 [One theory for every slip: the chain, its history, what blocks it](EVERY_SLIP.md) · [Slipped look-and-say](README.md)

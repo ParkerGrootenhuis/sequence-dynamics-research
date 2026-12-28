@@ -1,6 +1,6 @@
 import AllSlips
 import RowCircle
-import Melting
+import RecurrenceAll
 open Slipped
 #check @five_steps_all
 #check @four_not_enough_all
@@ -25,6 +25,10 @@ open Slipped
 #check @permanent_local
 #check @without_two_rows
 #print TwoRows
+#print Wait
+#check @alike_children
+#check @recurrence
+#check @recurrence_all
 #print axioms five_steps_all
 #print axioms four_not_enough_all
 #print axioms expand_stepZ
@@ -48,3 +52,6 @@ open Slipped
 #print axioms short
 #print axioms permanent_local
 #print axioms without_two_rows
+#print axioms alike_children
+#print axioms recurrence
+#print axioms recurrence_all

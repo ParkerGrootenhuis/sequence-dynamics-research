@@ -16,5 +16,8 @@ build Ends
 build Endless
 build Anchors
 build Melting
+build Labels
+build Recurrence
+build RecurrenceAll
 "$L" Check.lean
 "$PY" -B compare_rule.py "$L" "$(cygpath -m "$code" 2>/dev/null || echo "$code")"
