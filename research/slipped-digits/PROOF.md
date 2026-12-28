@@ -1,6 +1,6 @@
 # The proof for every slip, in one piece
 
-**Status: draft proof, by hand but for one small graph.** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. **No mathematician has read it, and no person has checked it independently.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
+**Status: draft proof, by hand but for one small graph. Sections 2 and 5 are [checked in Lean](lean/README.md#parts-of-proofmd).** Asked by Parker, 27 December 2026. Written by Claude from the separate pages, with the ideas of both AIs: the graph in section 2, the end of the neutral steps in section 3 and the two rows in section 5 are ChatGPT's. Parker has read it and found nothing wrong. ChatGPT has [read it too](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), found no gap, and asked for six small changes, which are made. **No mathematician has read it, and no person has checked it independently.** The pages it comes from were read by both AIs, and most of them by a third reader. What is new here is listed [at the end](#9-what-is-new-here).
 
 It proves everything but one step, and that step is stated exactly. Nothing from other pages is needed to follow it.
 
@@ -85,6 +85,8 @@ This does not contain S. So for every S our row is an endless walk in one fixed 
 > (b) Take neighbouring runs that are frozen after a step, and leave out A at each end. Each of the others is an old run, and was frozen before the step.
 
 *Proof.* If not, there are examples in which the bad run is as far as we like from both ends. Put it (in (b): the run it comes from) at one fixed place and take a limit. The limit is a row, endless both ways, in which nothing is inserted in five steps, or in which all runs are frozen after a step. It has a run at the fixed place that is not frozen, or behind which something was inserted. That contradicts Lemma 2 or 1. ∎
+
+*In Lean* Lemma 3 is proved without limits and with a number for A, [as described here](lean/README.md#parts-of-proofmd).
 
 A circle that is not frozen never becomes frozen, by Lemma 1. So **by Lemma 2 it makes a new run at least once in every five steps.**
 
@@ -208,6 +210,8 @@ Put Δ = m_B − m_A ≥ 0. So each step from A inserts at least S + Δ runs, an
 
 Both contradict N_P(R) ≤ PS. ∎
 
+**A little more is true.** The proof never uses that the runs of R are frozen from some place on. So the Proposition holds for every row in K that is the same again after P steps, with at most PS insertions in these steps. This form is [checked in Lean](lean/README.md#parts-of-proofmd). That A and B are frozen far out, as the Theorem says, comes from Proposition 8.
+
 ## 6. Without such rows, long waits last for ever
 
 From here on S is a slip **without** two rows A and B as in the Theorem. By Propositions 8 and 9, K is empty, or there is a T ≥ 1 with N_T(x) ≥ T(S + 1) for all x in K.
@@ -300,11 +304,11 @@ Until this text was written, [the chain](EVERY_SLIP.md#2-the-chain) went a longe
 ## 10. Where to look for a mistake
 
 1. Section 4: is the number of insertions of y really counted apart from those further out?
-2. Section 5, point 1: do the first m_B − 1 blocks always cover the same part of the text?
+2. Section 5, point 1: do the first m_B − 1 blocks always cover the same part of the text? (Yes: checked in Lean.)
 3. Lemma 10: the rows agree up to place S + 1 *before and after* each step. Is that always so within the T steps?
 4. Lemma 11: a temporary stretch has temporary parents. Is the run that waits always the same one while going back?
 5. Lemma 13, stop 1: is a run before p ever asked about something behind p + S? And stop 3: are r + h runs known from *each* run that comes from run i?
 
-**What was checked by machine.** The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) The new parts, Lemma 10 in its forward form and the labels of section 8, have no test of their own. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
+**What was checked by machine.** Sections 2 and 5, [in Lean](lean/README.md#parts-of-proofmd). The graph in section 2, by two programs that run on every push. ChatGPT counted it again with [a new program](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), and Claude confirmed the numbers with another. The [separate pages](EVERY_SLIP.md) list tests of single steps: both ends of a stretch, the neutral steps, agreement, walls and the count in section 5. **[Empirical]** Lemmas 4 and 5 as they are worded here were also tried on random circles for S = 1 to 6, 8 and 11, with the text written out and a name on each run: 1.8 million steps, no exception. Only 1,345 of them were wait steps, nearly all for S = 1 to 3. (A quick test; its program is not kept here.) The new parts, Lemma 10 in its forward form and the labels of section 8, have no test of their own. No run that waits for ever is known, so the proof cannot be tried as a whole on an example.
 
 [One theory for every slip: the chain, its history, what blocks it](EVERY_SLIP.md) · [Slipped look-and-say](README.md)
