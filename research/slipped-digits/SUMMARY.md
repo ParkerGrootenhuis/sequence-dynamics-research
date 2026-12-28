@@ -32,7 +32,7 @@ What is known. Rows 1 and 3 are checked in Lean, row 2 is a draft proof that use
 |---|---|---|
 | 1 | A circle either never changes, like `11331222` for S = 1, or makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md), [checked in Lean](lean/README.md) | all S ≥ 1 |
 | 2 | The lengths of every circle follow a linear recurrence. One recurrence serves all circles of the same slip. [Proof](NO_ENDLESS_WAIT.md) | S = 1 to 34 |
-| 3 | If some circle does *not* follow a recurrence, then for the same slip there are two rows A and B that make each other, as described below. [Proof](PROOF.md), [checked in Lean](lean/README.md) | all S ≥ 1 |
+| 3 | If some circle does *not* follow a recurrence, then for the same slip there are two rows A and B that make each other, as described below. [Proof](PROOF.md), [checked in Lean](lean/README.md) | all whole numbers; for 0 and −1 every circle follows one |
 
 **The two rows.** A row here begins with a run p and goes on for ever to the right. One step makes B from A, and one step makes A from B. In both steps a new run is inserted right behind p, and the lengths of p and of the S runs behind it stay the same. From some place on, both rows are frozen: no step changes anything there. So for S > 34 one question is left:
 

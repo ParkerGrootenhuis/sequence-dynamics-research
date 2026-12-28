@@ -2,7 +2,7 @@ import Labels
 /-!
 # The recurrence (section 8 of PROOF.md)
 
-`recurrence` is the Theorem of PROOF.md: if a slip `S ≥ 1` has no two rows A and B, one linear
+`recurrence` is the Theorem of PROOF.md: if a slip `S ≥ 0` has no two rows A and B, one linear
 recurrence with whole coefficients and leading coefficient 1 serves the word lengths of all
 circles of this slip, from some step on.
 
@@ -11,6 +11,9 @@ all that comes from a run with this label after 0, 5, 10, … steps. This gives 
 lists of whole numbers. `combination` says that in every such sequence some list is a sum of
 whole multiples of the ones before it. That is the recurrence. One more entry, always 1, makes
 it serve circles that never change.
+
+Slip 0, look-and-say on a circle, has no such rows (`no_rows_zero`), and needs only section 8:
+long waits and long frozen stretches do not occur.
 -/
 namespace Slipped
 
@@ -271,14 +274,11 @@ theorem spread (a x : Nat → Int) (K : Nat) :
       ite_eq_left (by omega : (5*K+0) % 5 = 0), show (5*K+0)/5 = K by omega]
     simp
 
-/-- **The Theorem of PROOF.md.** Let `S ≥ 1` have no two rows A and B. Then there are a number
-`d` and whole numbers `a 0` to `a (d-1)` such that for every circle, from some step on,
-
-    length (t+d) = a 0 * length t + a 1 * length (t+1) + … + a (d-1) * length (t+d-1). -/
-theorem recurrence {S : Nat} (hS : 1 ≤ S) (no : ¬ TwoRows S) :
+/-- The recurrence, from the two numbers `B` and `C` that sections 2 to 7 give. -/
+theorem recurrence_of {S B C : Nat} (bd : Bound S C) (settle : ∀ c, Good c → step S c ≠ c →
+      ∃ t1, ∀ t, t1 ≤ t → Settled S B (at' (iter S t c))) :
     ∃ (d : Nat) (a : Nat → Int), ∀ c, Good c → ∃ t1, ∀ t, t1 ≤ t →
       wordLength S c (t+d) = isum (fun i => a i * wordLength S c (t+i)) d := by
-  obtain ⟨B, C, bd, settle⟩ := without_two_rows hS no
   have hr : 1 ≤ reach S B C := by unfold reach; omega
   let L := label' (S := S) hr
   let n := (reach S B C + 16)^(reach S B C + S + 3)
@@ -328,5 +328,80 @@ theorem recurrence {S : Nat} (hS : 1 ≤ S) (no : ¬ TwoRows S) :
     rw [isum_mul, wordLength_weight hc]
     congr 1
     exact isum_congr fun i _ => hv j _ (calm i)
+
+/-! ### Slip 0 -/
+
+/-- At slip 0 no run makes three wait steps in a row. -/
+theorem bound_zero : Bound 0 3 := by
+  intro z _ w
+  exfalso
+  have w0 := (w 0 (by omega)).1; have w1 := (w 1 (by omega)).1; have w2 := (w 2 (by omega)).1
+  have e1 := next_ins 0 _ 0 w0
+  have e2 := next_ins 0 _ 0 w1
+  rw [pos_zero] at e1 e2
+  have l : (later 0 z 2 1).len = 1 := congrArg Run.len e2
+  have d : (later 0 z 2 1).digit = 1 := by
+    refine (congrArg Run.digit e2).trans ?_
+    exact congrArg Run.len e1
+  exact w2.2 (l.trans d.symm)
+
+/-- What slip 0 asks of a frozen run and the next one. -/
+theorem frozen_zero {f : Nat → Run} {i : Nat} (z : Frozen 0 f i) :
+    ((f i).len = (f i).digit ∧ (f (i+1)).len = (f i).digit ∧ (f i).len = 3 ∨
+     (f i).len = (f i).digit ∧ (f (i+1)).len ≠ (f i).digit ∧ (f i).len = 2 ∨
+     (f i).len ≠ (f i).digit ∧ (f (i+1)).len = (f i).digit ∧ (f i).len = 2 ∨
+     (f i).len ≠ (f i).digit ∧ (f (i+1)).len ≠ (f i).digit ∧ (f i).len = 1) ∧
+    ((f (i+1)).len = (f i).digit ∨ (f (i+1)).len = (f (i+1)).digit) := by
+  constructor
+  · have e : 1 + (if (f i).len = (f i).digit then 1 else 0) +
+      (if (f (i+1)).len = (f i).digit then 1 else 0) = (f i).len := congrArg Run.len z.1
+    split at e <;> split at e <;> omega
+  · have := z.2
+    change ¬ ((f (i+1)).len ≠ _ ∧ (f (i+1)).len ≠ _) at this
+    omega
+
+/-- At slip 0 five frozen runs never stand side by side. Four can: 11 3 22 333. -/
+theorem five_frozen {f : Nat → Run} (h : GoodRow f) (a : Nat)
+    (fz : ∀ i, a ≤ i → i < a+5 → Frozen 0 f i) : False := by
+  have z0 := frozen_zero (fz a (by omega) (by omega))
+  have z1 := frozen_zero (fz (a+1) (by omega) (by omega))
+  have z2 := frozen_zero (fz (a+2) (by omega) (by omega))
+  have z3 := frozen_zero (fz (a+3) (by omega) (by omega))
+  have z4 := frozen_zero (fz (a+4) (by omega) (by omega))
+  have d0 := h.ne a; have d1 := h.ne (a+1); have d2 := h.ne (a+2)
+  have d3 := h.ne (a+3); have d4 := h.ne (a+4)
+  have x0 := h.digit a; have x1 := h.digit (a+1); have x2 := h.digit (a+2)
+  have x3 := h.digit (a+3); have x4 := h.digit (a+4)
+  simp only [Nat.add_assoc, Nat.reduceAdd] at *
+  omega
+
+theorem settled_zero {f : Nat → Run} (h : GoodRow f) : Settled 0 5 f :=
+  fun a fz => (five_frozen h a fz).elim
+
+/-- Slip 0 has no two rows A and B. -/
+theorem no_rows_zero : ¬ TwoRows 0 := by
+  intro h
+  obtain ⟨x, hx⟩ := h.endless
+  have w0 := (hx.2 0).1; have w1 := (hx.2 1).1; have w2 := (hx.2 2).1
+  have e1 := next_ins 0 _ 0 w0
+  have e2 := next_ins 0 _ 0 w1
+  rw [pos_zero] at e1 e2
+  have l : (later 0 x 2 1).len = 1 := congrArg Run.len e2
+  have d : (later 0 x 2 1).digit = 1 :=
+    (congrArg Run.digit e2).trans (congrArg Run.len e1)
+  exact w2.2 (l.trans d.symm)
+
+/-- **The Theorem of PROOF.md.** Let `S ≥ 0` have no two rows A and B. Then there are a number
+`d` and whole numbers `a 0` to `a (d-1)` such that for every circle, from some step on,
+
+    length (t+d) = a 0 * length t + a 1 * length (t+1) + … + a (d-1) * length (t+d-1). -/
+theorem recurrence {S : Nat} (no : ¬ TwoRows S) :
+    ∃ (d : Nat) (a : Nat → Int), ∀ c, Good c → ∃ t1, ∀ t, t1 ≤ t →
+      wordLength S c (t+d) = isum (fun i => a i * wordLength S c (t+i)) d := by
+  by_cases z : S = 0
+  · subst z
+    exact recurrence_of bound_zero fun c h _ => ⟨0, fun t _ => settled_zero (h.iter t).row⟩
+  · obtain ⟨B, C, bd, settle⟩ := without_two_rows (by omega : 1 ≤ S) no
+    exact recurrence_of bd settle
 
 end Slipped

@@ -29,6 +29,7 @@ open Slipped
 #check @alike_children
 #check @recurrence
 #check @recurrence_all
+#check @recurrence_look_and_say
 #print axioms five_steps_all
 #print axioms four_not_enough_all
 #print axioms expand_stepZ
@@ -55,3 +56,4 @@ open Slipped
 #print axioms alike_children
 #print axioms recurrence
 #print axioms recurrence_all
+#print axioms recurrence_look_and_say

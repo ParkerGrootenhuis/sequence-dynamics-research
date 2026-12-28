@@ -2,9 +2,11 @@
 
 **Status: Theorems, checked by Lean: the five-step theorem, and the Theorem of [PROOF.md](../PROOF.md), all of it.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
 
-> **Theorem 1 (the recurrence).** Let S ≥ 1 be a slip without two rows A and B that make each other in wait steps and end in a frozen tail. Then one linear recurrence, with whole coefficients and leading coefficient 1, serves the word lengths of all circles of this slip, from some step on. The same holds for its mirror image, slip −1 − S.
+> **Theorem 1 (the recurrence).** Let s be any whole number, positive, negative or 0. Put S = s if s ≥ 0, and S = −1 − s if s < 0. If slip S has no two rows A and B that make each other in wait steps and end in a frozen tail, then one linear recurrence, with whole coefficients and leading coefficient 1, serves the word lengths of all circles of slip s, from some step on.
+>
+> For s = 0 and s = −1, look-and-say on a circle and its mirror image, there are no such rows, so the recurrence always holds.
 
-**What this does not say.** It does not say that there are no such rows. For S = 1 to 34 that rests on a [computer search](../NO_ENDLESS_WAIT.md), which is not in Lean. For S ≥ 35 it is open. Slips 0 and −1 are look-and-say and its mirror image, with [another proof](../CIRCLE_THEOREM.md), not in Lean either.
+**What this does not say.** It does not say that there are no such rows for S ≥ 1. For S = 1 to 34 that rests on a [computer search](../NO_ENDLESS_WAIT.md), which is not in Lean. For S ≥ 35 it is open. That also decides, or leaves open, their mirror images −1 − S.
 
 > **Theorem 2 (five steps).** Take any whole number as a slip, and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 >
@@ -13,9 +15,11 @@
 The proof of Theorem 2 is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by hand, and fact 1, ChatGPT's proof, with a graph of 1,728 states. Two things are different.
 
 - **Every whole number.** The page asks for S ≥ 1, but the proof never uses this. So slip 0, look-and-say on a circle, is included. Negative slips follow from the [mirror](../README.md#what-matters-is-the-distance): slip −1 − S is slip S read backwards. Parker pointed this out, and it is proved here too.
-- **Circles first.** The page proves facts 1 and 2 for all endless rows. `fact_one` and `fact_two` are for circles, which is what the theorem needs. Endless rows come next.
+- **Circles first.** The page proves facts 1 and 2 for all endless rows. `fact_one` and `fact_two` are for circles, which is what Theorem 2 needs. Theorem 1 uses `quiet_piece` for rows.
 
 ## PROOF.md, section by section
+
+The page was brought in line with the Lean proof on 28 December 2026. Its arguments are the ones used here, but for small differences.
 
 **Section 2, for S ≥ 0.** Lemma 3 is proved first, without taking limits, and with numbers for A: 2048(S + 4) + 4S + 4 in part (a) and 2S + 10 in part (b). The rank of the graph never rises along a row. So in every long enough piece it stands still for S + 4 places, and it can do that only in the big group. That happens near both ends, so everything between is in the big group too. Lemmas 1 and 2 follow. The number in (a) is far larger than needed: [6S + 12](../REPEATING_WAITS.md) is enough by a draft proof.
 
@@ -36,12 +40,11 @@ The proof of Theorem 2 is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.m
 
 **Section 7, for S ≥ 1.** Lemma 11, for circles: there is a number B, depending on S and C only, such that in every circle that is not frozen, from some time on, B frozen runs in a row always lie in a permanent stretch. B and that time are given by formulas in C. Going back from parent to parent is done with a simple bound here: a step back takes away at most S + 2 runs. In place of the longest temporary stretch at each time, a stretch that was longer and longer in the past would at last have been longer than the circle. From that time on one can see nearby whether a run is permanent.
 
-**Section 8, for S ≥ 1.** Lemmas 12 and 13 and the Theorem. Two things are simpler than on the page.
+**Section 8, for S ≥ 0.** Lemmas 12 to 14 and the Theorem. In Lean a block has one run more than M, and the lists are numbered from 0.
 
-- *One stop for the lists in place of three.* Call a run a wall if it is an anchor or permanent. A list ends at the first wall behind its first run, or after r runs. It has the digits up to there and the lengths up to S places further.
-- *No matrix.* For each label write down the length of all that comes from it after 0, 5, 10, … steps. That is a sequence of lists of whole numbers. In every such sequence some list is a sum of whole multiples of the ones before it (`combination`). This is the recurrence. One more entry, always 1, makes it serve frozen circles too.
+**Slip 0.** `bound_zero` and `five_frozen` are the two facts that take the place of the sections 3 to 7.
 
-The proof gives no size for the recurrence, as C comes from a limit. So the theorem of PROOF.md is still a draft proof.
+**Negative slips.** They follow from `mirror`. The proof gives no size for the recurrence, as C comes from a limit.
 
 ## The statements
 
@@ -62,7 +65,10 @@ The proof gives no size for the recurrence, as C comes from a limit. So the theo
 | `short`, `permanent_local` | Lemma 11, and that a permanent run can be seen nearby |
 | `without_two_rows` | sections 2 to 7 together |
 | `blocks_insert`, `alike_children` | Lemmas 12 and 13 |
-| `recurrence`, `recurrence_all` | **Theorem 1**, for S ≥ 1 and for all whole numbers but 0 and −1 |
+| `combination` | Lemma 14 |
+| `recurrence` | Theorem 1 for S ≥ 0 |
+| `recurrence_all` | **Theorem 1**, for every whole number |
+| `recurrence_look_and_say`, `no_rows_zero` | slips 0 and −1, where nothing is assumed |
 | `TwoRows`, `two_rows_or_fast` | the two rows A and B, and Propositions 8 and 9 together |
 | `next_circle` | the rule on rows, played on a circle read round and round, is the rule on circles |
 | `mirror` | slip −1 − S writes the mirror image of what slip S writes on the mirrored circle |
@@ -88,7 +94,7 @@ Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.s
 | [Anchors.lean](Anchors.lean) | Section 6 of PROOF.md |
 | [Melting.lean](Melting.lean) | Section 7 of PROOF.md |
 | [Labels.lean](Labels.lean), [Recurrence.lean](Recurrence.lean) | Section 8 of PROOF.md |
-| [RecurrenceAll.lean](RecurrenceAll.lean) | Negative slips |
+| [RecurrenceAll.lean](RecurrenceAll.lean) | Theorem 1 for every whole number |
 | [TwoRows.lean](TwoRows.lean) | The rule on rows, and section 5 of PROOF.md |
 | [RowCircle.lean](RowCircle.lean) | Rows and circles follow the same rule |
 | [Check.lean](Check.lean) | Prints the statements and the axioms |

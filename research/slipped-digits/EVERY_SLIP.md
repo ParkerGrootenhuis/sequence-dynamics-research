@@ -8,7 +8,7 @@
 
 > **Conjecture.** For every whole number S, the lengths of every circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3, follow a linear recurrence.
 
-For S = 0 this is [Conway's theorem on a circle](CIRCLE_THEOREM.md). For S = 1 to 34 there is a [draft proof](NO_ENDLESS_WAIT.md). Slip −1 − S is slip S [in a mirror](README.md#what-matters-is-the-distance), so negative slips need no work of their own. From here on S ≥ 1.
+For S = 0 this is proved and [checked in Lean](lean/README.md), and follows from [Conway's theorem on a circle](CIRCLE_THEOREM.md) too. For S = 1 to 34 there is a [draft proof](NO_ENDLESS_WAIT.md). Slip −1 − S is slip S [in a mirror](README.md#what-matters-is-the-distance), so negative slips need no work of their own. From here on S ≥ 1.
 
 What would make it *one* theory is that the same argument serves all slips. **It does, except for one step.**
 
