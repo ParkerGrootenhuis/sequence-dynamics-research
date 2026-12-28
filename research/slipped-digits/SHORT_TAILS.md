@@ -81,6 +81,7 @@ For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 f
 2. Section 2: does anything else in FIVE_RUN_TAILS.md use that n is 5?
 3. Section 1: are all tails of up to 20 runs in the list?
 4. **To go further:** prove [the conjecture of section 3](READING_FROZEN_RUNS.md), or settle the exception.
-5. **For all tails at once** one would have to shorten the tail itself, or find a limit that does not depend on n.
+5. **Later:** the same holds for tails whose *lengths* repeat within 20 runs, [with any digits](FREE_DIGITS.md), but for three cases.
+6. **For all tails at once** one would have to shorten the tail itself, or find a limit that does not depend on n.
 
 [Tails that repeat every five runs](FIVE_RUN_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
