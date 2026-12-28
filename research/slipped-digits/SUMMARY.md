@@ -30,7 +30,7 @@ What seems to be true (draft proofs):
 
 | | Statement | Slips |
 |---|---|---|
-| 1 | A circle either never changes, like `11331222` for S = 1, or makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md) | all S ≥ 1 |
+| 1 | A circle either never changes, like `11331222` for S = 1, or makes a new run at least once in every five steps. [Proof](EVERY_SLIP_FACTS.md), [checked in Lean](lean/README.md) | all S ≥ 1 |
 | 2 | The lengths of every circle follow a linear recurrence. One recurrence serves all circles of the same slip. [Proof](NO_ENDLESS_WAIT.md) | S = 1 to 34 |
 | 3 | If some circle does *not* follow a recurrence, then for the same slip there are two rows A and B that make each other, as described below. [Proof](PROOF.md) | all S ≥ 1 |
 

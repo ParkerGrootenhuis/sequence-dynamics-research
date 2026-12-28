@@ -55,7 +55,7 @@ In the picture the digits are moved S places to the right, and the columns are r
 | S = 1 to 34: the lengths of every circle of 1s, 2s and 3s without longer runs follow a linear recurrence | **Theorem**, [computer-assisted](NO_ENDLESS_WAIT.md), draft proof |
 | S = 1 to 34: for each slip one recurrence serves all these circles, and they have finitely many growth rates | **Theorem**, [computer-assisted](NO_ENDLESS_WAIT.md), draft proof |
 | S = 0 to 3, from 132 and 1232 on a circle: the number of different stretches of n runs grows in proportion to n | **Theorem**, [computer-assisted](LINEAR_STRETCHES.md), draft proof |
-| Every S ≥ 1: every such circle is frozen from the start or makes a new run at least once in every five steps, and four are not enough | **Theorem**, [computer-assisted](EVERY_SLIP_FACTS.md), draft proof |
+| Every whole number S: every such circle is frozen from the start or makes a new run at least once in every five steps, and four are not enough | **Theorem**, [checked in Lean](lean/README.md) ([proof](EVERY_SLIP_FACTS.md)) |
 | Every S ≥ 1: if some such circle follows no recurrence, then for the same S there is one whose number of runs grows linearly | **Theorem**, [draft proof](LINEAR_CIRCLE.md) |
 | Every S ≥ 1: if there are no two rows that make each other in wait steps and end in a frozen tail, then one recurrence serves all such circles | **Theorem**, [draft proof](PROOF.md) |
 | There are no two such rows, and no circle that grows linearly, for S ≥ 35. Either would give the recurrence for every slip | **Open**, [what blocks it](EVERY_SLIP.md#3-what-blocks-it) |
@@ -311,7 +311,7 @@ The frozen region depends on the start. For S = 1 it has the block 2³ 1² 2² 1
 | [A two-page summary for a mathematician](SUMMARY.md) | **Start here for the open question:** does every circle follow a recurrence, for every slip? |
 | [One theory for every slip](EVERY_SLIP.md) | The proof so far, step by step: what holds for all slips at once, how it came about, and the one step that is missing |
 | [The proof for every slip, in one piece](PROOF.md) | Everything but the last step, as one text that needs no other page. A draft proof, read by both AIs |
-| [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A draft proof for all slips at once, with a small graph found by ChatGPT |
+| [For every slip, a circle is frozen or grows for ever](EVERY_SLIP_FACTS.md) | It makes a new run at least once in every five steps. A proof for all slips at once, with a small graph found by ChatGPT, [checked in Lean](lean/README.md) |
 | [Why frozen pieces melt: an argument for every slip](MELTING.md) | Draft proofs by hand for every slip. How long the right end can wait before it melts is left open there |
 | [For slips 1 to 5, every circle follows a recurrence](FROZEN_PIECES.md) | Frozen pieces melt faster than they grow: a draft proof, computer-assisted |
 | [For slips 1 to 34, every circle follows a recurrence](NO_ENDLESS_WAIT.md) | A draft proof, computer-assisted. For larger slips one question is left, and a third of it is settled |
