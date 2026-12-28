@@ -4,6 +4,8 @@
 
 > **Theorem 1 (the recurrence).** Let s be any whole number, positive, negative or 0. Put S = s if s ≥ 0, and S = −1 − s if s < 0. If slip S has no two rows A and B that make each other in wait steps and end in a frozen tail, then one linear recurrence, with whole coefficients and leading coefficient 1, serves the word lengths of all circles of slip s, from some step on.
 >
+> Also, for every n, one such recurrence serves all circles of slip s that begin with at most n runs, *from the first step on*.
+>
 > For s = 0 and s = −1, look-and-say on a circle and its mirror image, there are no such rows, so the recurrence always holds.
 
 **What this does not say.** It does not say that there are no such rows for S ≥ 1. For S = 1 to 34 that rests on a [computer search](../NO_ENDLESS_WAIT.md), which is not in Lean. For S ≥ 35 it is open. That also decides, or leaves open, their mirror images −1 − S.
@@ -38,9 +40,11 @@ The page was brought in line with the Lean proof on 28 December 2026. Its argume
 
 **Section 6, for S ≥ 1.** Lemma 10: if there are no two rows A and B, there is a number C such that C wait steps in a row are always the beginning of an endless wait. So whether a run waits for ever depends only on it and the (C + 1)(S + 1) runs behind it. This takes limits, so C is not a number one can read off.
 
-**Section 7, for S ≥ 1.** Lemma 11, for circles: there is a number B, depending on S and C only, such that in every circle that is not frozen, from some time on, B frozen runs in a row always lie in a permanent stretch. B and that time are given by formulas in C. Going back from parent to parent is done with a simple bound here: a step back takes away at most S + 2 runs. In place of the longest temporary stretch at each time, a stretch that was longer and longer in the past would at last have been longer than the circle. From that time on one can see nearby whether a run is permanent.
+**Section 7, for S ≥ 1.** Lemma 11′, for circles: there is a number B, depending on S and C only, such that in every circle that is not frozen, from some time on, B frozen runs in a row always lie in a permanent stretch. B and that time are given by formulas in C. Going back from parent to parent is done with a simple bound here: a step back takes away at most S + 2 runs. In place of the longest temporary stretch at each time, a stretch that was longer and longer in the past would at last have been longer than the circle. From that time on one can see nearby whether a run is permanent.
 
 **Section 8, for S ≥ 0.** Lemmas 12 to 14 and the Theorem. In Lean a block has one run more than M, and the lists are numbered from 0.
+
+**Each circle, from the first step on.** This is part 1 of the Theorem. Its proof does not use Lemma 6, `few_neutral`: a temporary stretch never gets much longer than it was at the start (`back_to_start`). It was found after the rest, on 28 December 2026. So in Lean part 2 came first, and part 1 uses some of its files.
 
 **Slip 0.** `bound_zero` and `five_frozen` are the two facts that take the place of the sections 3 to 7.
 
@@ -62,12 +66,15 @@ The page was brought in line with the Lean proof on 28 December 2026. Its argume
 | `slow_or_fast` | Proposition 8 |
 | `two_rows` | Proposition 9 |
 | `long_wait`, `anchor_local` | Lemma 10, and that an anchor can be seen nearby |
-| `short`, `permanent_local` | Lemma 11, and that a permanent run can be seen nearby |
+| `short`, `permanent_local` | Lemma 11′, and that a permanent run can be seen nearby |
 | `without_two_rows` | sections 2 to 7 together |
 | `blocks_insert`, `alike_children` | Lemmas 12 and 13 |
 | `combination` | Lemma 14 |
 | `recurrence` | Theorem 1 for S ≥ 0 |
 | `recurrence_all` | **Theorem 1**, for every whole number |
+| `recurrence_each`, `recurrence_each_all` | Theorem 1 for circles of at most n runs, from the first step on: for S ≥ 0, and for every whole number |
+| `Chain.bound`, `back_to_start`, `short_each` | Lemma 11 |
+| `recurrence_zero` | slip 0: one recurrence for all circles, from the first step on |
 | `recurrence_look_and_say`, `no_rows_zero` | slips 0 and −1, where nothing is assumed |
 | `TwoRows`, `two_rows_or_fast` | the two rows A and B, and Propositions 8 and 9 together |
 | `next_circle` | the rule on rows, played on a circle read round and round, is the rule on circles |
@@ -95,6 +102,7 @@ Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.s
 | [Melting.lean](Melting.lean) | Section 7 of PROOF.md |
 | [Labels.lean](Labels.lean), [Recurrence.lean](Recurrence.lean) | Section 8 of PROOF.md |
 | [RecurrenceAll.lean](RecurrenceAll.lean) | Theorem 1 for every whole number |
+| [EachCircle.lean](EachCircle.lean) | Part 1 of the Theorem, without Lemma 6 |
 | [TwoRows.lean](TwoRows.lean) | The rule on rows, and section 5 of PROOF.md |
 | [RowCircle.lean](RowCircle.lean) | Rows and circles follow the same rule |
 | [Check.lean](Check.lean) | Prints the statements and the axioms |
