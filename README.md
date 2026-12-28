@@ -100,6 +100,7 @@ Why some small changes matter so much, and others hardly at all, is open. There 
 | One-sided RG | N(t) = 4√(t/3) + O(log t)? | **Open** | [Checkpoint 44](research/rg/CHECKPOINT_44.md) |
 | RG-F | Growth rate | **Open**; precursor bounds | [Precursor report](research/rg/RG_F_PRECURSOR_REPORT.md) |
 | Recursive Look-and-Say | Describe run lengths and values separately | **Exploratory**. One version appears to double, one grows by about 1.89, one grows linearly | [Overview](research/recursive-look-and-say/README.md) |
+| Rule 30 | Can the centre column of this cellular automaton repeat? | **Exploratory**. A centre of period 4 seems to be impossible: a wall forms beside it and keeps the disorder out, in all 30,576 cases certified. **Open**: a proof for every start, and the other periods above 1 | [Findings](research/rule-30/README.md) |
 | Sporadic Look-and-Say | Can one rule generate the Monster? | **In progress** (checkpoint 28). **Open**: derive the seed and stopping rule | [Overview](research/sporadic-look-and-say/) · [Forward and reverse](research/sporadic-look-and-say/CHECKPOINT_28.md) |
 | Minimal rulebases | What do the smallest rule sets do? | **Exploratory** | [Exploration](research/minimal-rulebases/Minimal_Rulebases_START_HERE.md) |
 

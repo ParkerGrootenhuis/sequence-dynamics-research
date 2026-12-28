@@ -1,0 +1,5 @@
+first bits 1101110011000101100100111010111001110101
+0.862389783947384048640800246086751128108532963624550615261958 (truncated)
+share of 1s in 20000 bits: 0.506
+certain continued fraction terms 5870 first [0, 1, 6, 3, 1, 2, 1, 18, 7, 1, 19, 2, 39, 1, 2, 41, 1, 1, 1, 1, 1, 3, 4, 1, 1] largest 2625
+if rational, the denominator has at least about 3006 digits
