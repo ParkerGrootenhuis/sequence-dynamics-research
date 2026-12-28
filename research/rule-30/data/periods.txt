@@ -1,0 +1,32 @@
+P=4 0001: 4 words; impossible 2 (all shown with m<=4), still possible 2
+    0011  cap reached, set size 617596
+    0001  cap reached, set size 419456
+P=4 0011: 5 words; impossible 2 (all shown with m<=4), still possible 3
+    1110  cap reached, set size 601200
+    0110  cap reached, set size 419456
+    0001  cap reached, set size 617596
+P=4 0111: 6 words; impossible 5 (all shown with m<=4), still possible 1
+    0101  cap reached, set size 361304
+P=8 0001: 7 words; impossible 6 (all shown with m<=26), still possible 1
+    01110000  alive at the largest m, set size 10851
+P=8 0011: 9 words; impossible 9 (all shown with m<=4), still possible 0
+P=8 0111: 16 words; impossible 15 (all shown with m<=10), still possible 1
+    01010000  cap reached, set size 720240
+P=12 0001: 24 words; impossible 23 (all shown with m<=8), still possible 1
+    111101110000  alive at the largest m, set size 49144
+P=12 0011: 35 words; impossible 35 (all shown with m<=8), still possible 0
+P=12 0111: 76 words; impossible 76 (all shown with m<=32), still possible 0
+P=16 0001: 76 words; impossible 75 (all shown with m<=6), still possible 1
+    0111001100110011  alive at the largest m, set size 124031
+P=16 0011: 126 words; impossible 126 (all shown with m<=6), still possible 0
+P=16 0111: 351 words; impossible 351 (all shown with m<=8), still possible 0
+P=20 0001: 272 words; impossible 272 (all shown with m<=10), still possible 0
+P=20 0011: 504 words; impossible 504 (all shown with m<=8), still possible 0
+P=20 0111: 1776 words; impossible 1776 (all shown with m<=10), still possible 0
+P=24 0001: 948 words; impossible 948 (all shown with m<=20), still possible 0
+P=24 0011: 1995 words; impossible 1995 (all shown with m<=12), still possible 0
+P=24 0111: 9082 words; impossible 9082 (all shown with m<=12), still possible 0
+P=28 0001: 3496 words; impossible 3496 (all shown with m<=20), still possible 0
+P=28 0011: 8280 words; impossible 8279 (all shown with m<=12), still possible 1
+    1110111001100110011001100110  alive at the largest m, set size 3659
+P=28 0111: 48204 words; impossible 48204 (all shown with m<=16), still possible 0
