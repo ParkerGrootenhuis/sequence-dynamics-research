@@ -1,6 +1,6 @@
 import AllSlips
 import RowCircle
-import RecurrenceAll
+import EachCircle
 open Slipped
 #check @five_steps_all
 #check @four_not_enough_all
@@ -30,6 +30,7 @@ open Slipped
 #check @recurrence
 #check @recurrence_all
 #check @recurrence_look_and_say
+#check @recurrence_each_all
 #print axioms five_steps_all
 #print axioms four_not_enough_all
 #print axioms expand_stepZ
@@ -57,3 +58,5 @@ open Slipped
 #print axioms recurrence
 #print axioms recurrence_all
 #print axioms recurrence_look_and_say
+#print axioms recurrence_each_all
+#print axioms recurrence_zero

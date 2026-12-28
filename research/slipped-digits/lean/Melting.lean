@@ -48,7 +48,7 @@ theorem back_step (hf : GoodRow f) (fin : ∀ n, ∃ i, n ≤ i ∧ ¬ Frozen S 
     (J : Stretch S (next S f) c d) (long : c + big S + k + S + 2 ≤ d) (hm : 1 ≤ m) (hc : 2*m ≤ c)
     (temp : ¬ Endless S (drop (d+1) (next S f))) :
     ∃ a b, Stretch S f a b ∧ m ≤ a ∧ a + big S + k ≤ b ∧ c ≤ pos f S a ∧ pos f S a ≤ c+S+1 ∧
-      ¬ Endless S (drop (b+1) f) := by
+      ¬ Endless S (drop (b+1) f) ∧ d ≤ pos f S a + (b-a) + 1 := by
   obtain ⟨a, b, P, ab, st⟩ := parent hf fin J (by unfold big at long; omega)
   obtain ⟨_, p1, p2⟩ := st a (Nat.le_refl _) ab
   have pa := pos_le (S := S) (f := f) a
@@ -70,7 +70,7 @@ theorem back_step (hf : GoodRow f) (fin : ∀ n, ∃ i, n ≤ i ∧ ¬ Frozen S 
       · exact x (fzJ _ (by omega))
       · exact x (fzJ _ (by omega))
     · have := ch.hi; exact (E.loss ch).2 (fzJ _ (by omega))
-  refine ⟨a, b, P, by omega, by omega, p1, left, fun en => temp ?_⟩
+  refine ⟨a, b, P, by omega, by omega, p1, left, fun en => temp ?_, right⟩
   -- a permanent stretch stays the permanent stretch before the same anchor
   have q1 : pos (drop a f) S (b-a+1) = b-a+1 :=
     pos_quiet (L := b-a+1) (fun i hi => (E.frozen i (by omega)).2) _ (Nat.le_refl _)
@@ -124,7 +124,7 @@ theorem chain (hf : GoodRow f) (T : Nat) : ∀ c d,
     intro c d fin J long hc temp
     rw [Nat.mul_succ] at long
     rw [Nat.pow_succ] at hc
-    obtain ⟨x, y, P, m1, m2, m3, m4, tp⟩ := back_step (hf.later T) (fin T) (k := S*T+2*T)
+    obtain ⟨x, y, P, m1, m2, m3, m4, tp, _⟩ := back_step (hf.later T) (fin T) (k := S*T+2*T)
       (m := 2^T) J (by omega) Nat.one_le_two_pow (by omega) temp
     obtain ⟨a, b, ea, eb, st, t0, li⟩ := ih x y fin P m2 m1 tp
     refine ⟨fun t => if t ≤ T then a t else c, fun t => if t ≤ T then b t else d, ?_, ?_, ?_, ?_, ?_⟩
@@ -411,44 +411,17 @@ theorem iter_length (S : Nat) (c : List Run) {s t : Nat} (h : s ≤ t) :
     · subst e; exact Nat.le_refl _
     · exact Nat.le_trans (ih (by omega)) (length_le_step S _)
 
-/-- **Lemma 11.** `lim S C` depends on the slip only. In every circle that is not frozen, from
-some time on, so many frozen runs in a row always lie in a permanent stretch. -/
-theorem short (hS : 1 ≤ S) {C : Nat} (bd : Bound S C) (h : Good c) (nf : step S c ≠ c) :
-    ∃ t1, ∀ t, t1 ≤ t → Settled S (lim S C) (at' (iter S t c)) := by
-  generalize hT : rounds S C = T
-  have T1 : 1 ≤ T := by unfold rounds at hT; omega
-  refine ⟨T*((iter S T c).length + 1), fun t ht a fz => ?_⟩
-  -- a long temporary stretch now would have been longer than the circle at the beginning
-  have noLong : ¬ Long S (iter S t c) (lim S C) := by
-    intro l
-    have go (k : Nat) : ∀ s m, lim S C ≤ m → Long S (iter S (s+k*T) c) m →
-        Long S (iter S s c) (m+k) := by
-      induction k with
-      | zero => intro s m _ l; rw [Nat.zero_mul] at l; exact l
-      | succ k ih =>
-        intro s m hm l
-        rw [Nat.succ_mul, ← Nat.add_assoc, iter_add] at l
-        have := Long.back hS bd (h.iter (s+k*T)) (never_frozen h nf _) hm (by rw [hT]; exact l)
-        have := ih s (m+1) (by omega) this
-        rwa [show m+1+k = m+(k+1) by omega] at this
-    have e : t = t%T + (t/T)*T := by rw [Nat.mul_comm]; exact (Nat.mod_add_div t T).symm
-    rw [e] at l
-    have a1 := (go _ _ _ (Nat.le_refl _) l).lt (h.iter _) (never_frozen h nf _)
-    have a2 := iter_length S c (Nat.le_of_lt (Nat.mod_lt t T1))
-    have a3 : (iter S T c).length + 1 ≤ t/T := by
-      rw [Nat.le_div_iff_mul_le (by omega), Nat.mul_comm]; exact ht
-    omega
-  have g := h.iter (S := S) t
-  have nf' := never_frozen h nf t
-  generalize iter S t c = u at *
+/-- Without a long temporary stretch, `B` frozen runs in a row lie in a permanent one. -/
+theorem settled_of {u : List Run} {B : Nat} (g : Good u) (nf' : step S u ≠ u) (B1 : 1 ≤ B)
+    (noLong : ¬ Long S u B) : Settled S B (at' u) := by
+  intro a fz
   have hN : 0 < u.length := by have := g.two; omega
-  have B1 : 1 ≤ lim S C := by unfold lim; omega
   -- the stretch around these runs, one turn further on
   obtain ⟨x, ⟨x1, x2⟩, xm⟩ := least (fun i => u.length + a ≤ i ∧ ¬ Frozen S (at' u) i) (by
     obtain ⟨i, h1, _, h3⟩ := turn g nf' (u.length + a); exact ⟨i, h1, h3⟩)
   have shift (i : Nat) : Frozen S (at' u) (u.length + i) ↔ Frozen S (at' u) i := by
     have := frozen_circle (S := S) u 1 i; rwa [Nat.one_mul] at this
-  have xB : u.length + a + lim S C ≤ x := by
+  have xB : u.length + a + B ≤ x := by
     apply Nat.le_of_not_lt; intro l
     have := (shift (x-u.length)).mpr (fz _ (by omega) (by omega))
     rw [show u.length + (x-u.length) = x by omega] at this; exact x2 this
@@ -474,6 +447,35 @@ theorem short (hS : 1 ≤ S) {C : Nat} (bd : Bound S C) (h : Good c) (nf : step 
   · have := drop_circle u 1 (x-u.length)
     rw [Nat.one_mul, show u.length + (x-u.length) = x by omega] at this
     rwa [show x-1-u.length+1 = x-u.length by omega, ← this]
+
+/-- **Lemma 11.** `lim S C` depends on the slip only. In every circle that is not frozen, from
+some time on, so many frozen runs in a row always lie in a permanent stretch. -/
+theorem short (hS : 1 ≤ S) {C : Nat} (bd : Bound S C) (h : Good c) (nf : step S c ≠ c) :
+    ∃ t1, ∀ t, t1 ≤ t → Settled S (lim S C) (at' (iter S t c)) := by
+  generalize hT : rounds S C = T
+  have T1 : 1 ≤ T := by unfold rounds at hT; omega
+  refine ⟨T*((iter S T c).length + 1), fun t ht => ?_⟩
+  -- a long temporary stretch now would have been longer than the circle at the beginning
+  have noLong : ¬ Long S (iter S t c) (lim S C) := by
+    intro l
+    have go (k : Nat) : ∀ s m, lim S C ≤ m → Long S (iter S (s+k*T) c) m →
+        Long S (iter S s c) (m+k) := by
+      induction k with
+      | zero => intro s m _ l; rw [Nat.zero_mul] at l; exact l
+      | succ k ih =>
+        intro s m hm l
+        rw [Nat.succ_mul, ← Nat.add_assoc, iter_add] at l
+        have := Long.back hS bd (h.iter (s+k*T)) (never_frozen h nf _) hm (by rw [hT]; exact l)
+        have := ih s (m+1) (by omega) this
+        rwa [show m+1+k = m+(k+1) by omega] at this
+    have e : t = t%T + (t/T)*T := by rw [Nat.mul_comm]; exact (Nat.mod_add_div t T).symm
+    rw [e] at l
+    have a1 := (go _ _ _ (Nat.le_refl _) l).lt (h.iter _) (never_frozen h nf _)
+    have a2 := iter_length S c (Nat.le_of_lt (Nat.mod_lt t T1))
+    have a3 : (iter S T c).length + 1 ≤ t/T := by
+      rw [Nat.le_div_iff_mul_le (by omega), Nat.mul_comm]; exact ht
+    omega
+  exact settled_of (h.iter t) (never_frozen h nf t) (by unfold lim; omega) noLong
 end Circle
 
 /-- **Sections 2 to 7 together.** If a slip has no two rows A and B, there are numbers `B` and

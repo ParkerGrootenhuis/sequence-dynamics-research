@@ -274,10 +274,11 @@ theorem spread (a x : Nat → Int) (K : Nat) :
       ite_eq_left (by omega : (5*K+0) % 5 = 0), show (5*K+0)/5 = K by omega]
     simp
 
-/-- The recurrence, from the two numbers `B` and `C` that sections 2 to 7 give. -/
-theorem recurrence_of {S B C : Nat} (bd : Bound S C) (settle : ∀ c, Good c → step S c ≠ c →
-      ∃ t1, ∀ t, t1 ≤ t → Settled S B (at' (iter S t c))) :
-    ∃ (d : Nat) (a : Nat → Int), ∀ c, Good c → ∃ t1, ∀ t, t1 ≤ t →
+/-- The recurrence, from the two numbers `B` and `C`. It serves the circles with `P`, each one
+from the time `T c` on from which `B` frozen runs in a row are permanent. -/
+theorem recurrence_from {S B C : Nat} (bd : Bound S C) (P : List Run → Prop) (T : List Run → Nat)
+    (settle : ∀ c, Good c → P c → step S c ≠ c → ∀ t, T c ≤ t → Settled S B (at' (iter S t c))) :
+    ∃ (d : Nat) (a : Nat → Int), ∀ c, Good c → P c → ∀ t, T c ≤ t →
       wordLength S c (t+d) = isum (fun i => a i * wordLength S c (t+i)) d := by
   have hr : 1 ≤ reach S B C := by unfold reach; omega
   let L := label' (S := S) hr
@@ -301,22 +302,20 @@ theorem recurrence_of {S B C : Nat} (bd : Bound S C) (settle : ∀ c, Good c →
   obtain ⟨v, hv, v1⟩ := pick
   obtain ⟨K, hK⟩ := combination (n+1) v
   obtain ⟨a, ha⟩ := hK K (Nat.le_refl _)
-  refine ⟨5*K, fun i => if i % 5 = 0 then a (i/5) else 0, fun c hc => ?_⟩
+  refine ⟨5*K, fun i => if i % 5 = 0 then a (i/5) else 0, fun c hc pc t h1 => ?_⟩
   by_cases fz : step S c = c
   · -- a circle that never changes
     have st (t : Nat) : iter S t c = c := by
       induction t with
       | zero => rfl
       | succ t ih => rw [iter, ih, fz]
-    refine ⟨0, fun t _ => ?_⟩
     rw [spread a (fun i => wordLength S c (t+i))]
     have w (t : Nat) : wordLength S c t = wordLength S c 0 := by unfold wordLength; rw [st, st]
     have one := ha n (by omega)
     rw [v1, isum_congr (h := a) fun j _ => by rw [v1, Int.mul_one]] at one
     rw [w, isum_congr (h := fun j => wordLength S c 0 * a j) fun j _ => by rw [w, Int.mul_comm],
       isum_mul, ← one, Int.mul_one]
-  · obtain ⟨t1, ht⟩ := settle c hc fz
-    refine ⟨t1, fun t h1 => ?_⟩
+  · have ht := settle c hc pc fz
     rw [spread a (fun i => wordLength S c (t+i)), wordLength_weight hc]
     have calm (i : Nat) : Calm S B (drop i (at' (iter S t c))) := by
       refine Calm.drop ⟨(hc.iter t).row, fun s => ?_⟩ i
@@ -328,6 +327,20 @@ theorem recurrence_of {S B C : Nat} (bd : Bound S C) (settle : ∀ c, Good c →
     rw [isum_mul, wordLength_weight hc]
     congr 1
     exact isum_congr fun i _ => hv j _ (calm i)
+
+/-- The same, if we only know that there is such a time for each circle. -/
+theorem recurrence_of {S B C : Nat} (bd : Bound S C) (settle : ∀ c, Good c → step S c ≠ c →
+      ∃ t1, ∀ t, t1 ≤ t → Settled S B (at' (iter S t c))) :
+    ∃ (d : Nat) (a : Nat → Int), ∀ c, Good c → ∃ t1, ∀ t, t1 ≤ t →
+      wordLength S c (t+d) = isum (fun i => a i * wordLength S c (t+i)) d := by
+  have ex (c : List Run) : ∃ t1, Good c → step S c ≠ c → ∀ t, t1 ≤ t →
+      Settled S B (at' (iter S t c)) := by
+    by_cases h : Good c ∧ step S c ≠ c
+    · obtain ⟨t1, ht⟩ := settle c h.1 h.2; exact ⟨t1, fun _ _ => ht⟩
+    · exact ⟨0, fun x y => (h ⟨x, y⟩).elim⟩
+  obtain ⟨d, a, h⟩ := recurrence_from bd (fun _ => True) (fun c => Classical.choose (ex c))
+    fun c hc _ nf => Classical.choose_spec (ex c) hc nf
+  exact ⟨d, a, fun c hc => ⟨_, h c hc trivial⟩⟩
 
 /-! ### Slip 0 -/
 
