@@ -52,7 +52,7 @@ This would be a statement about *every* tail. It would not close the open step b
 - **Local rules are not enough.** Look only at the rules between neighbouring runs, and between places S + 1 apart, for a few such steps. Then a row can get past this shift.
 - **Counting is not enough.** In a closed walk both the digits and the lengths run through the whole tail a whole number of times. So each pattern of neighbours is seen equally often per round. Together with the local rules this still allows insertions, for all shares that were tried.
 
-So a proof has to use the order of the runs around the tail. (The last two are quick tests, not kept here.)
+So a proof has to use the order of the runs around the tail. (The last two are quick tests, not kept here.) **Later:** ChatGPT proved the conjecture for [two endless kinds of tails](READING_FROZEN_RUNS.md), among them all whose *lengths* repeat within 20 runs.
 
 ## 4. The exception: 6 runs, S = 28, 34, 40, …
 
@@ -80,7 +80,7 @@ For g = S + 2 it is 13 at every one of these slips, and for g = S + 8 it is 32 f
 1. Section 2: the three ways to shorten a walk. Is the box large enough in each case, also after more than one cut?
 2. Section 2: does anything else in FIVE_RUN_TAILS.md use that n is 5?
 3. Section 1: are all tails of up to 20 runs in the list?
-4. **To go further:** prove the conjecture of section 3, or settle the exception.
+4. **To go further:** prove [the conjecture of section 3](READING_FROZEN_RUNS.md), or settle the exception.
 5. **For all tails at once** one would have to shorten the tail itself, or find a limit that does not depend on n.
 
 [Tails that repeat every five runs](FIVE_RUN_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
