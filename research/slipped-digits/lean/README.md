@@ -1,6 +1,6 @@
 # Slipped look-and-say in Lean: the five-step theorem, and parts of the proof for every slip
 
-**Status: the five-step theorem and sections 2, 3 and 5 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
+**Status: the five-step theorem and sections 2 to 5 of [PROOF.md](../PROOF.md) are checked by Lean. The rest of PROOF.md is not.** Lean 4.35.0 without Mathlib. No person has reviewed the statements yet.
 
 > **Theorem.** Take any whole number as a slip, and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
 >
@@ -17,9 +17,18 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 
 **Section 3, for S ≥ 1.** Lemmas 4 to 7, on the two ends of a frozen stretch. Lemma 6 is proved without a limit too, and with a number: after a loss, 2S + 12 steps in a row never all lose just S runs. So in T steps after the first loss the right end loses at least ST + ⌊T/(2S + 12)⌋ runs, while the left end gains at most ST + 1. The [bounds in MELTING.md](../MELTING.md#neutral-steps-in-a-row) are sharper, by a draft proof. Rows begin at a place 0 here. For the left end the stretch may not begin at that place, and for the right end place 0 lies in the stretch.
 
+**Section 4, for S ≥ 1.** Proposition 8, on runs that wait for ever. It still takes limits of rows. But the best rate r, a real number, is not needed:
+
+- Start with a row that inserts at most S + 1 runs a step on average, at all times.
+- If its active part has some size again and again, it comes back, as in PROOF.md.
+- If not, the active part runs away. Take a limit of later rows, from times after which the count never again gets further above its rate. This limit inserts at least one run fewer in every five steps.
+- So the rate falls by 1/5 each time. As every step inserts a run, this ends after finitely many rounds.
+
+**Sections 4 and 5 together** (`two_rows_or_fast`): for every S ≥ 1 there are two rows A and B as in the Theorem of PROOF.md, or there is one T such that every row that waits for ever inserts at least T(S + 1) runs in its first T steps.
+
 **Section 5, for S ≥ 1.** Proposition 9: let every step of a row R be a wait step, let R be the same again after P steps, and let these insert at most PS runs. Then R is the same again after two steps, and not after one. Nothing is assumed about frozen runs far out. No such row is known.
 
-**Not done:** sections 4 and 6 to 8. So the theorem of PROOF.md is still a draft proof.
+**Not done:** sections 6 to 8, which get the recurrence from the second case. So the theorem of PROOF.md is still a draft proof.
 
 ## The statements
 
@@ -34,7 +43,9 @@ The proof is the one in [EVERY_SLIP_FACTS.md](../EVERY_SLIP_FACTS.md): fact 2 by
 | `EndAt.wait`, `EndAt.loss`, `next_loss` | Lemma 5 |
 | `few_neutral`, `right_loss` | Lemma 6, and what it gives in the long run |
 | `parent` | Lemma 7 |
+| `slow_or_fast` | Proposition 8 |
 | `two_rows` | Proposition 9 |
+| `TwoRows`, `two_rows_or_fast` | the two rows A and B, and Propositions 8 and 9 together |
 | `next_circle` | the rule on rows, played on a circle read round and round, is the rule on circles |
 | `mirror` | slip −1 − S writes the mirror image of what slip S writes on the mirrored circle |
 | `expand_stepZ`, `Good.stepZ` | the rule on runs writes the same circular word as the rule on words, and neighbours still differ after a step, so it lists the runs of that word |
@@ -43,7 +54,7 @@ A step never removes a run, so "makes a new run" is written as "has more runs af
 
 ## What is trusted
 
-Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and that `sayZ`, `Good` and, for rows, `next`, `Wait` and `inserted` say what is meant. The table in `GraphData.lean` comes from `gen_graph.py`, but need not be trusted: Lean checks every arrow of the graph.
+Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and that `sayZ`, `Good` and, for rows, `next`, `Wait`, `Endless`, `TwoRows` and `inserted` say what is meant. The table in `GraphData.lean` comes from `gen_graph.py`, but need not be trusted: Lean checks every arrow of the graph.
 
 ## Files
 
@@ -55,6 +66,7 @@ Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.s
 | [AllSlips.lean](AllSlips.lean) | The mirror, and every whole number |
 | [FiniteRows.lean](FiniteRows.lean) | Section 2 of PROOF.md |
 | [Ends.lean](Ends.lean) | Section 3 of PROOF.md |
+| [Endless.lean](Endless.lean) | Section 4 of PROOF.md |
 | [TwoRows.lean](TwoRows.lean) | The rule on rows, and section 5 of PROOF.md |
 | [RowCircle.lean](RowCircle.lean) | Rows and circles follow the same rule |
 | [Check.lean](Check.lean) | Prints the statements and the axioms |

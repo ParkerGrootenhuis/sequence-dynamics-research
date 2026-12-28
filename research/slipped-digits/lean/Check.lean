@@ -1,6 +1,6 @@
 import AllSlips
 import RowCircle
-import Ends
+import Endless
 open Slipped
 #check @five_steps_all
 #check @four_not_enough_all
@@ -17,6 +17,9 @@ open Slipped
 #check @right_loss
 #check @parent
 #check @two_rows
+#check @slow_or_fast
+#check @two_rows_or_fast
+#print TwoRows
 #print axioms five_steps_all
 #print axioms four_not_enough_all
 #print axioms expand_stepZ
@@ -33,3 +36,5 @@ open Slipped
 #print axioms right_loss
 #print axioms parent
 #print axioms two_rows
+#print axioms slow_or_fast
+#print axioms two_rows_or_fast

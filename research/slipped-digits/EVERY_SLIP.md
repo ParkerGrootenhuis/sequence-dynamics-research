@@ -22,7 +22,7 @@ An *endless wait* is one that never ends. It is *slow* if it makes at most S + 1
 |---|---|---|---|---|
 | 1 | A circle never changes, or it makes a new run at least once in every five steps. [Page](EVERY_SLIP_FACTS.md) | all S ≥ 1 | by hand and a small graph | both AIs, and a third reader; [checked in Lean](lean/README.md) |
 | 2 | Long frozen stretches melt: once the right end has begun to lose runs, it loses more than the left end gains. [Page](MELTING.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#parts-of-proofmd) |
-| 3 | If a slip has a slow endless wait, it has one that comes back to itself exactly and ends in a frozen tail. [Page](REPEATING_WAITS.md) | all S ≥ 1 | by hand | both AIs |
+| 3 | If a slip has a slow endless wait, it has one that comes back to itself exactly and ends in a frozen tail. [Page](REPEATING_WAITS.md) | all S ≥ 1 | by hand | both AIs; the form in PROOF.md is [checked in Lean](lean/README.md#parts-of-proofmd) |
 | 4 | Such a wait comes back after *two* steps. So there are two rows A and B that make each other. [Page](TWO_PHASES.md) | all S ≥ 1 | by hand | both AIs, and a third reader; the form in PROOF.md is [checked in Lean](lean/README.md#parts-of-proofmd) |
 | 5 | If a slip has no slow endless wait, one recurrence serves all its circles. [Page](FAST_WAITS.md) | all S ≥ 1 | by hand | both AIs, and a third reader |
 | **6** | **There are no such rows A and B.** | **S = 1 to 34 only** | [computer search](NO_ENDLESS_WAIT.md) | **open for S ≥ 35** |
@@ -31,7 +31,7 @@ So if step 6 holds for a slip, that slip has no slow endless wait, by the steps 
 
 The third reader is another Claude session. The column is about the separate pages. The proof in one piece has a simpler form of step 5. It was written by Claude and [read by ChatGPT](https://github.com/ParkerGrootenhuis/sequence-dynamics-research/issues/162), which found no gap. In step 6, slip 34 rests on one program only. For S = 1 to 34 the search shows more: no wait lasts for ever at all.
 
-**A person should look first** at sections 4 and 8 of [PROOF.md](PROOF.md). No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
+**A person should look first** at sections 6 to 8 of [PROOF.md](PROOF.md). Sections 2 to 5 are checked in Lean. No endless wait is known, so the steps 3 to 5 could not be tried as a whole on an example.
 
 ### Another way in: a circle that grows linearly
 
