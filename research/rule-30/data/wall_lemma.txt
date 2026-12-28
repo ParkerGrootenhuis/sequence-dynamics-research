@@ -1,0 +1,5 @@
+safe choices of cells 9-13 at the 8 moments, out of 32: [23, 24, 18, 21, 14, 30, 27, 28]
+strip, leftwards from the wall: 0111 1001 1100 0100 0100 1100 0101 0111 1001 ...
+0001 cases 10192 certified 10192 widest strip 17 last step 740
+0011 cases 10192 certified 10192 widest strip 16 last step 980
+0111 cases 10192 certified 10192 widest strip 14 last step 480

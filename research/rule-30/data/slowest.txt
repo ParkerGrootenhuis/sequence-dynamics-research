@@ -1,0 +1,6 @@
+0001: 65536 cases; share still unsettled after 100: 0.357864 300: 0.015625 500: 0.000977 700: 0.000153 900: 0.000000 1100: 0.000000 1300: 0.000000 1500: 0.000000
+   slowest right side by width: 2:78 4:154 6:300 8:543 10:543 12:735 14:735  still changing near the end: 0
+0011: 65536 cases; share still unsettled after 100: 0.311371 300: 0.046051 500: 0.008820 700: 0.001602 900: 0.000320 1100: 0.000015 1300: 0.000015 1500: 0.000000
+   slowest right side by width: 2:339 4:339 6:520 8:639 10:639 12:968 14:1340  still changing near the end: 0
+0111: 65536 cases; share still unsettled after 100: 0.148590 300: 0.003967 500: 0.000107 700: 0.000000 900: 0.000000 1100: 0.000000 1300: 0.000000 1500: 0.000000
+   slowest right side by width: 2:299 4:299 6:299 8:299 10:353 12:542 14:542  still changing near the end: 0
