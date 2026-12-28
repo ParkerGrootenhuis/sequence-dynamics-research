@@ -33,7 +33,7 @@ The repository belongs to Parker Grootenhuis, who asks the questions, runs the l
 | Do real slips approach it? | Open. [One step would be enough](research/slipped-digits/ONE_STEP.md) says exactly what is missing. The measurements show a damped wave, and [a small excess after it](research/slipped-digits/LARGE_SLIPS_TEST_2026-12-25.md) at slips 72 to 112. The calculation of it is [about 20% too small](research/slipped-digits/LARGE_SLIPS_TEST_2.md), and why is not known |
 | Is that constant algebraic? | [Open](research/slipped-digits/WHAT_KIND_OF_NUMBER.md) |
 | Can the slip lie between whole numbers? | Yes, by mixing two slips. [Draft proofs](research/slipped-digits/HALF_SLIPS.md) of growth √2 at average −½, 3/2 and −5/2; open at 7/2 and beyond, and at fractions such as ½ and ⅓ |
-| Can a circle of 1s, 2s and 3s settle down later? | No, for every slip. It is frozen from the start or makes a new run [at least once in every five steps](research/slipped-digits/EVERY_SLIP_FACTS.md), and four are not enough (draft proof) |
+| Can a circle of 1s, 2s and 3s settle down later? | No, for every slip. It is frozen from the start or makes a new run [at least once in every five steps](research/slipped-digits/EVERY_SLIP_FACTS.md), and four are not enough ([checked in Lean](research/slipped-digits/lean/README.md)) |
 | Does every such circle follow a recurrence? | [Draft proof](research/slipped-digits/NO_ENDLESS_WAIT.md) for S = 1 to 34. For larger slips [one step](research/slipped-digits/EVERY_SLIP.md) is missing: item 5 below |
 | Do circles always grow at the usual rate, or become loops? | [Draft proof](research/slipped-digits/GROWTH_RATE.md) for S = 1 and 2, for 1s, 2s and 3s without longer runs. Conjecture beyond that |
 

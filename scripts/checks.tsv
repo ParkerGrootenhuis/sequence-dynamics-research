@@ -117,6 +117,7 @@ fast	slipped-digits-melting-wait	.	d=$(mktemp -d) && g=research/slipped-digits &
 fast	slipped-digits-five-steps	.	cmp <(python3 research/slipped-digits/code/frozen/five_steps.py) <(sed "1d;/^# no_new_run.py/,\$d" research/slipped-digits/data/every_slip_facts.txt)
 fast	slipped-digits-five-steps-second	.	cmp <(python3 research/slipped-digits/code/frozen/five_steps_second.py) <(sed "1d;/^# no_new_run.py/,\$d" research/slipped-digits/data/every_slip_facts.txt)
 fast	slipped-digits-four-steps	.	cmp <(python3 research/slipped-digits/code/frozen/four_steps.py) <(sed 1d research/slipped-digits/data/four_steps.txt)
+manual	slipped-digits-five-steps-lean	.	bash research/slipped-digits/lean/check.sh | tee /dev/stderr | scripts/expect.sh "^stepZ agrees with slip_rule.py on 3000 random circles"
 fast	slipped-digits-no-new-run	.	cmp <(python3 research/slipped-digits/code/frozen/no_new_run.py) <(sed "1,/^# no_new_run.py/d;/^# no_new_run_sat/,\$d" research/slipped-digits/data/every_slip_facts.txt)
 manual	slipped-digits-no-new-run-sat	.	python3 -m pip install python-sat && cmp <(python3 research/slipped-digits/code/frozen/no_new_run_sat.py) <(sed "1,/^# no_new_run_sat/d" research/slipped-digits/data/every_slip_facts.txt)
 fast	slipped-digits-no-endless-wait	.	d=$(mktemp -d) && g=research/slipped-digits && g++ -O3 -march=native -fopenmp -std=c++20 -o "$d/o" $g/code/melting/endless.cpp && for s in $(seq 7 17); do "$d/o" $s || exit 1; done > "$d/out" && cmp "$d/out" <(sed "1d;/^S=18/,\$d" $g/data/no_endless_wait.txt)

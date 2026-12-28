@@ -1,8 +1,10 @@
 # For every slip, a circle is frozen or grows for ever
 
-**Status: draft proof, computer-assisted.** Asked by Parker, 26 December 2026. The proof of fact 1 is ChatGPT's. Claude checked it by hand against the rule and wrote a second program for its graph. Fact 2 and an [earlier proof](#an-earlier-proof-with-nine-steps) of fact 1 with nine steps are Claude's. ChatGPT read both and found no gap. Another Claude session then read everything as a third reader. It found no gap either, and got the same graph with a program of its own. No person has read it yet. How it came about is under [History](#history).
+**Status: the theorem is [checked in Lean](lean/README.md), for every whole number as a slip. Facts 1 and 2 for endless rows are a draft proof, computer-assisted.** Lean has the two facts for circles only, which is all the theorem needs. Asked by Parker, 26 December 2026. The proof of fact 1 is ChatGPT's. Claude checked it by hand against the rule and wrote a second program for its graph. Fact 2 and an [earlier proof](#an-earlier-proof-with-nine-steps) of fact 1 with nine steps are Claude's. ChatGPT read both and found no gap. Another Claude session then read everything as a third reader. It found no gap either, and got the same graph with a program of its own. No person has read it yet. How it came about is under [History](#history).
 
 > **Theorem.** Take any slip S ≥ 1 and any circle of at least two runs, with digits 1, 2 and 3 and no run longer than 3. Either no step ever changes it, or it makes a new run at least once in every five steps, for ever.
+
+The proof never uses S ≥ 1, so S = 0 is included. Negative slips are [mirror images](README.md#what-matters-is-the-distance) of these, so the theorem holds for every whole number.
 
 So there are no longer cycles, and no circle settles down later. Until now this was known for S = 1 to 6, one slip at a time. Five is the best possible number: [four steps are not enough](#four-steps-are-never-enough), for any slip.
 
@@ -97,7 +99,7 @@ So the lengths at times 2 and 3 are the same everywhere. The row at time 2 makes
 
 ## Four steps are never enough
 
-*By Claude, 26 December 2026; not read by anybody else yet.* The five in the theorem is the best possible number, for every slip:
+*By Claude, 26 December 2026; [checked in Lean](lean/README.md).* The five in the theorem is the best possible number, for every slip:
 
 > **For every S ≥ 1 there is a circle that makes no new run in four steps and makes one in the fifth.**
 
@@ -124,6 +126,7 @@ This is done for S = 1 to 34 in [NO_ENDLESS_WAIT.md](NO_ENDLESS_WAIT.md).
 
 ## The checks
 
+- **Lean:** [the theorem and the four-step examples](lean/README.md), for every whole number as a slip. This is the manual check `slipped-digits-five-steps-lean`.
 - The graph: [five_steps.py](code/frozen/five_steps.py) is ChatGPT's program, and [five_steps_second.py](code/frozen/five_steps_second.py) is Claude's, written from the text. They print the same numbers. They are the fast checks `slipped-digits-five-steps` and `slipped-digits-five-steps-second`.
 - **[Empirical]** For S = 1 to 6 and 8 a solver made about 48,000 finite rows without a new run in five steps, with changes near their ends. Played again from the rule, their 2.5 million steps from place to place were all arrows of the graph. (A quick test; its program is not kept here.)
 - The earlier proof, part 1: [no_new_run.py](code/frozen/no_new_run.py) is the fast check `slipped-digits-no-new-run`. The solver program tests the same thing in another way, for grids that repeat along x with a period of 2 to 14. It finds no change between times 2 and 3 either.
