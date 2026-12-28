@@ -1,6 +1,6 @@
 # Rule 30: which centre columns are possible?
 
-**Status: Exploratory.** Nothing here has been peer reviewed, and nothing here settles whether the centre column repeats. The main finding is certified by computer for many cases, and is a **Conjecture** in general. A few searches found no earlier work on period 4, but they were not thorough, so none of this is claimed to be new.
+**Status: Exploratory.** Nothing here has been peer reviewed, and nothing here settles whether the centre column repeats. The main finding is certified by computer for many cases, and is a **Conjecture** in general. Much of the work on period 4 was already known: the strip, the wall and the missing step are all in the Wolfram Institute's [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit). See [Earlier work on period 4](#earlier-work-on-period-4). None of this is claimed to be new.
 
 Rule 30 updates a row of white (0) and black (1) cells: new cell = left XOR (centre OR right). From one black cell, the centre column begins 1, 1, 0, 1, 1, 1, 0, 0, … Whether it ever settles into repeating is the first of [Wolfram's Rule 30 prize problems](https://writings.stephenwolfram.com/2019/10/announ), and it is open.
 
@@ -47,6 +47,22 @@ Let the centre repeat every 4 steps: 0001, 0011 or 0111, from any starting point
 
 **[Conjecture]** For a centre of period 4, column 1 ends up repeating for every finite right side.
 
+### Earlier work on period 4
+
+The first version of this page said that a few searches had found no earlier work. They had missed the Rule30PrizeKit, a public collection of results checked in Lean. Claude has read the descriptions and main statements of its modules on period 4, not every proof, and has not searched the prize's submissions site.
+
+**Already there:**
+
+- **The strip and the wall.** The strip is what the kit calls the *ether*, and the wall is the same wall. The kit proves that both stay for ever, for every width of the strip. [Rule30Ether](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30Ether.lean) Its list has 109 states of the wall and the 5 cells behind it. The safe choices above give 185, which include all 109.
+- **The wall's 8-step clock.** [Rule30PeriodFourSecondary](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30PeriodFourSecondary.lean)
+- **The missing step.** It is stated there as two open conjectures, *Absorption* and the weaker *Lock*. Absorption says that every finite right side reaches the strip and the wall. Lock asks only that column 1 ends up repeating at the steps where the centre is white, or that some column to the right of the centre ends up repeating. Lock is enough to exclude period 4. The conjecture above implies Lock.
+- **Some cases of Absorption**, proved for right sides with one black cell, and for those that begin with about 30 white cells. [Rule30EtherSingleCell](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30EtherSingleCell.lean), [Rule30EtherSingleCellWords](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30EtherSingleCellWords.lean)
+- **The pattern of 80 columns** for the centre 0001, listed below. The kit also uses it to build finite right sides that take as long as one likes to settle. [Rule30CarrierAbsorption](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30CarrierAbsorption.lean)
+
+**Not found there**, in what was read: the bounds on the number of sequences and on the periods of column 1, and the searches for slow right sides. That does not show that they are new.
+
+**A warning from period 3.** For the centre 001, the kit first asked whether every finite right side reaches one particular trap. That is false, because there is a second trap. [Rule30EtherThreeNotAbsorption](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30EtherThreeNotAbsorption.lean) So for period 4 it is safer to aim for Lock than for the wall.
+
 ### Looking for an exception
 
 - **Finite right sides [Empirical].** All 196,608 cases with up to 14 cells settled within 4,000 steps, the slowest at step 1,340. After 500 steps fewer than 1% were left. [Output](data/slowest.txt)
@@ -62,7 +78,7 @@ These two results hold for **every** right side, finite or not. They keep m cell
 
 ### What is missing
 
-A proof that a finite right side cannot keep column 1 irregular for ever. The slow right sides suggest that some *infinite* right side may do so. If one exists, no argument about every right side can work, and a proof has to use that the row is finite. More computing alone would then not be enough. We do not know whether one exists. It would be useful to find one, or to show that the factor above falls to 1.
+A proof that a finite right side cannot keep column 1 irregular for ever. The slow right sides suggest that some *infinite* right side may do so. If one exists, no argument about every right side can work, and a proof has to use that the row is finite. More computing alone would then not be enough. We do not know whether one exists. It would be useful to find one, or to show that the factor above falls to 1. No such right side was found in the kit either. It does prove a limit of the method: if the cells beyond the first 20 may do anything, column 1 can stay irregular. [Rule30EtherTrapWidth20](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ef935cbb7a45834f351fdd503021870e0d94f47/lean/Ruliology/CellularAutomata/Rule30EtherTrapWidth20.lean)
 
 **Periods 2 and 3 are different.** With 6,000 steps, column 1 was seen to repeat in 6 of 104 cases for the centre 01, and in 28 of 312 for 001 and 011. [Output](data/settle.txt)
 

@@ -37,7 +37,7 @@ Each project has its own folder with a README that lists every file. Reports are
 | [increment-annihilate/](increment-annihilate/) | Increment-and-annihilate | Open for base 10. [First returns across bases](increment-annihilate/BASES.md) checked through base 129 · [Collision recursion](increment-annihilate/COLLISIONS.md) · [Collision law](increment-annihilate/COLLISION_LAW.md) |
 | [rg/](rg/) | One-sided RG and RG-F | Open: one-sided RG square-root asymptotic; RG-F growth rate |
 | [recursive-look-and-say/](recursive-look-and-say/) | Recursive Look-and-Say | **Exploratory**. Concat appears to double, alternate grows by about 1.89, expand grows linearly |
-| [rule-30/](rule-30/) | Rule 30: which centre columns are possible? | **Exploratory**. A centre of period 4 seems to be impossible, since a [wall](rule-30/README.md) forms beside it. Certified for 30,576 cases, not proved in general |
+| [rule-30/](rule-30/) | Rule 30: which centre columns are possible? | **Exploratory**. A centre of period 4 seems to be impossible, since a [wall](rule-30/README.md) forms beside it. Certified for 30,576 cases, not proved in general. The wall was already known |
 | [sporadic-look-and-say/](sporadic-look-and-say/) | Sporadic Look-and-Say | In progress: [checkpoint 28](sporadic-look-and-say/CHECKPOINT_28.md). Open: a single rule for the seed and stopping size |
 | [minimal-rulebases/](minimal-rulebases/) | Minimal rulebases | Exploratory |
 
