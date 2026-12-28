@@ -71,4 +71,4 @@ Tails whose lengths take more than 20 runs to repeat, and where all three digits
 2. Theorem X: the first insertion, if its digit is not x.
 3. Theorem Y: are two remembered digits enough, also when the path goes round more than once?
 
-[Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
+[Tails whose lengths repeat within 20 runs](FREE_DIGITS.md) · [Tails that repeat within 20 runs](SHORT_TAILS.md) · [Rows that make each other](PAIRS.md) · [The proof for every slip](PROOF.md) · [Slipped look-and-say](README.md)
